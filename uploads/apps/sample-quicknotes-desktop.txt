@@ -1,0 +1,2 @@
+QuickNotes Desktop Package Placeholder
+Replace this sample app with your own .exe, .apk, or .zip build from the Developer Dashboard!

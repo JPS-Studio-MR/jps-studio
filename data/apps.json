@@ -1,0 +1,101 @@
+[
+  {
+    "id": "app-focuspulse",
+    "name": "FocusPulse Timer",
+    "tagline": "Minimalist Pomodoro & deep work timer — launch in browser or download offline",
+    "description": "FocusPulse is a distraction-free productivity timer built for creators and developers. You can launch and use it right inside your browser or download the standalone HTML app to run offline anywhere.",
+    "developer": "JPS Studio",
+    "category": "Productivity",
+    "platform": "Web App",
+    "version": "1.2.0",
+    "changelog": "Added sleek gradient timer display, pause/resume controls, and offline single-file bundle.",
+    "status": "published",
+    "featured": true,
+    "accentColor": "#6366f1",
+    "iconPath": null,
+    "fileName": "FocusPulse-v1.2.0.html",
+    "storedFileName": "sample-focuspulse-v1.2.0.html",
+    "fileSize": 3158,
+    "sha256": "3e28a626bbf9c1fd508472cbde3bd33dd8558b1a25e48cdc577626f2d993c01c",
+    "webUrl": "",
+    "downloads": 428,
+    "reviews": [
+      {
+        "author": "Aarav",
+        "rating": 5,
+        "comment": "Super clean and launches instantaneously!",
+        "createdAt": "2026-12-03T16:44:57.294Z"
+      },
+      {
+        "author": "Meera",
+        "rating": 5,
+        "comment": "Love that I can download the single HTML file too.",
+        "createdAt": "2026-12-03T16:44:57.294Z"
+      }
+    ],
+    "createdAt": "2026-12-03T16:44:57.294Z",
+    "updatedAt": "2026-12-03T16:44:57.294Z"
+  },
+  {
+    "id": "app-quicknotes",
+    "name": "QuickNotes Pro",
+    "tagline": "Fast markdown scratchpad and code snippet organizer for Windows",
+    "description": "Organize ideas, snippets, and daily checklists with instant keyboard shortcuts and local-first storage. Replace this demo entry with your own Windows (.exe / .msi) or cross-platform build anytime.",
+    "developer": "Indigo Labs",
+    "category": "Utilities",
+    "platform": "Windows",
+    "version": "2.4.1",
+    "changelog": "Improved dark mode contrast and faster startup speed.",
+    "status": "published",
+    "featured": false,
+    "accentColor": "#06b6d4",
+    "iconPath": null,
+    "fileName": "QuickNotes-Pro-Setup-2.4.1.txt",
+    "storedFileName": "sample-quicknotes-desktop.txt",
+    "fileSize": 132,
+    "sha256": "7070aee0a2f36dabe90b38b76af71b3d2ad6a7f4b7d90d43bd0b240ea7d13ad0",
+    "webUrl": "",
+    "downloads": 194,
+    "reviews": [
+      {
+        "author": "Rohan",
+        "rating": 4,
+        "comment": "Lightweight and quick setup.",
+        "createdAt": "2026-12-03T16:44:57.294Z"
+      }
+    ],
+    "createdAt": "2026-12-03T16:44:57.294Z",
+    "updatedAt": "2026-12-03T16:44:57.294Z"
+  },
+  {
+    "id": "app-droidkit",
+    "name": "DroidKit Utility",
+    "tagline": "One-tap APK installer helper and device storage analyzer for Android",
+    "description": "Inspect storage usage, clean residual cache, and manage sideloaded APKs safely. Upload your real .apk package from the Developer Dashboard to let Android visitors install directly.",
+    "developer": "ByteCraft Mobile",
+    "category": "Developer Tools",
+    "platform": "Android",
+    "version": "1.0.8",
+    "changelog": "Initial public release with Android 14+ support.",
+    "status": "published",
+    "featured": false,
+    "accentColor": "#10b981",
+    "iconPath": null,
+    "fileName": "DroidKit-v1.0.8-demo.txt",
+    "storedFileName": "sample-droidkit-cleaner.txt",
+    "fileSize": 115,
+    "sha256": "ab3ede7e50ba510692252a4c9bf90eb9fd68152021358a2826e5bcb3ec5aae0e",
+    "webUrl": "",
+    "downloads": 312,
+    "reviews": [
+      {
+        "author": "Kabir",
+        "rating": 5,
+        "comment": "Works smoothly on my Pixel.",
+        "createdAt": "2026-12-03T16:44:57.294Z"
+      }
+    ],
+    "createdAt": "2026-12-03T16:44:57.294Z",
+    "updatedAt": "2026-12-03T16:44:57.294Z"
+  }
+]

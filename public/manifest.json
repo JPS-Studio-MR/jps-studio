@@ -1,0 +1,16 @@
+{
+  "name": "JPS Studio — Mini App Store",
+  "short_name": "JPS Studio",
+  "description": "App Publishing & Direct Download Portal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090f",
+  "theme_color": "#07090f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

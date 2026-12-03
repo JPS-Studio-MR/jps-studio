@@ -1,0 +1,2 @@
+DroidKit Android Utility Placeholder
+Upload your real .apk file in the Developer Dashboard to publish it for users.

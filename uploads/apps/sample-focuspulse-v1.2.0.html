@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusPulse - Interactive Mini Web App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #182038, #090b10 70%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(20, 26, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 24px; }
+    .timer {
+      font-size: 4rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -2px;
+      margin: 16px 0 28px;
+      background: linear-gradient(135deg, #818cf8, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .actions { display: flex; gap: 10px; justify-content: center; }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); opacity: 0.95; }
+    .primary { background: linear-gradient(135deg, #6366f1, #06b6d4); color: #fff; }
+    .secondary { background: rgba(255,255,255,0.08); color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>FocusPulse Timer</h1>
+    <p>Installed &amp; launched directly from JPS Studio</p>
+    <div class="timer" id="display">25:00</div>
+    <div class="actions">
+      <button class="primary" id="toggleBtn">Start Focus</button>
+      <button class="secondary" id="resetBtn">Reset</button>
+    </div>
+  </div>
+  <script>
+    let seconds = 25 * 60;
+    let timer = null;
+    const display = document.getElementById('display');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    function render() {
+      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      display.textContent = m + ':' + s;
+    }
+    toggleBtn.onclick = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        toggleBtn.textContent = 'Resume';
+      } else {
+        toggleBtn.textContent = 'Pause';
+        timer = setInterval(() => {
+          if (seconds > 0) { seconds--; render(); }
+          else { clearInterval(timer); timer = null; toggleBtn.textContent = 'Done!'; }
+        }, 1000);
+      }
+    };
+    resetBtn.onclick = () => {
+      clearInterval(timer);
+      timer = null;
+      seconds = 25 * 60;
+      toggleBtn.textContent = 'Start Focus';
+      render();
+    };
+  </script>
+</body>
+</html>

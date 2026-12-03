@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07090f" />
+  <title>JPS Studio — Mini App Store &amp; Publishing Portal</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" id="brandMark">J</span>
+        <span id="storeName">JPS Studio</span>
+        <span class="brand-badge">Store</span>
+      </a>
+
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search apps, tools, developers..." />
+        <span class="search-kbd">Ctrl K</span>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary btn-sm" id="installStoreBtn" style="display:none;">Install Portal</button>
+        <a href="/admin.html" class="btn btn-primary btn-sm">Developer Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section" id="heroSection" style="display:none;"></section>
+
+    <section class="filters-bar">
+      <div class="pill-group" id="platformPills">
+        <button class="pill active" data-platform="All">All Platforms</button>
+        <button class="pill" data-platform="Web App">Web App</button>
+        <button class="pill" data-platform="Android">Android</button>
+        <button class="pill" data-platform="Windows">Windows</button>
+        <button class="pill" data-platform="macOS">macOS</button>
+        <button class="pill" data-platform="Linux">Linux</button>
+        <button class="pill" data-platform="Cross-Platform">Cross-Platform</button>
+      </div>
+
+      <div class="filter-controls">
+        <select id="categorySelect" class="select-input">
+          <option value="All">All Categories</option>
+          <option value="Productivity">Productivity</option>
+          <option value="Utilities">Utilities</option>
+          <option value="Developer Tools">Developer Tools</option>
+          <option value="AI &amp; Media">AI &amp; Media</option>
+          <option value="Games">Games</option>
+          <option value="Education">Education</option>
+        </select>
+        <select id="sortSelect" class="select-input">
+          <option value="popular">Most Popular</option>
+          <option value="newest">Newest</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2 class="section-title" id="catalogTitle">All Published Apps</h2>
+        <span id="appsCount" style="color: var(--text-muted); font-size: 0.88rem;">0 apps</span>
+      </div>
+      <div class="apps-grid" id="appsGrid"></div>
+    </section>
+  </main>
+
+  <!-- App Detail Modal -->
+  <div class="modal-backdrop" id="appModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" id="appModalContent"></div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

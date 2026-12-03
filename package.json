@@ -1,0 +1,12 @@
+{
+  "name": "jps-studio-mini-app-store",
+  "version": "1.0.0",
+  "description": "JPS Studio - Mini App Publishing & Download Portal with Admin Dashboard and Public Storefront",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
