@@ -207,7 +207,7 @@ function renderGrid() {
           <div style="display:flex; gap:8px;">
             ${
               app.canLaunch
-                ? `<a href="${escapeHtml(app.launchUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" onclick="event.stopPropagation()">Use</a>`
+                ? `<a href="${escapeHtml(app.launchUrl)}" target="_blank" rel="noopener" class="btn ${app.downloadUrl ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="event.stopPropagation()">${app.downloadUrl ? 'Use' : 'Launch ↗'}</a>`
                 : ''
             }
             ${
@@ -310,7 +310,7 @@ function renderModal(app) {
       }
       ${
         app.canLaunch
-          ? `<a href="${escapeHtml(app.launchUrl)}" target="_blank" rel="noopener" class="btn btn-secondary">Launch &amp; Use App ↗</a>`
+          ? `<a href="${escapeHtml(app.launchUrl)}" target="_blank" rel="noopener" class="btn ${app.downloadUrl ? 'btn-secondary' : 'btn-primary'}">Launch &amp; Use App ↗</a>`
           : ''
       }
       <button class="btn btn-ghost" id="copyShareBtn">Copy Share Link</button>
