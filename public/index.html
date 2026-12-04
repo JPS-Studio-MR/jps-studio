@@ -36,6 +36,51 @@
   </header>
 
   <main class="container">
+    <section class="showcase-section" id="godownShowcaseSection" aria-label="Godown Hisaab Live App">
+      <div class="showcase-card">
+        <div class="showcase-main">
+          <div class="showcase-head">
+            <div class="app-icon lg">
+              <img src="/uploads/icons/app-godown-hisaab.svg" alt="Godown Hisaab icon" />
+            </div>
+            <div>
+              <div class="showcase-title-row">
+                <h1 class="showcase-title">Godown Hisaab</h1>
+                <span class="badge badge-live"><span class="live-dot"></span>Live</span>
+              </div>
+              <p class="showcase-subtitle">Smart Inventory &amp; Stock Manager (Maal Aaya, Maal Bika &amp; Live Stock)</p>
+            </div>
+          </div>
+
+          <p class="showcase-desc">
+            Wholesalers aur dukandaron ke liye fast mobile inventory app. Apne Google Drive par 100% safe cloud sync ke saath kabhi bhi, kahin bhi stock manage karein.
+          </p>
+
+          <div class="showcase-badges">
+            <span class="badge badge-sync">Free Google Drive Sync</span>
+            <span class="badge badge-platform">Android &amp; iOS Ready</span>
+          </div>
+        </div>
+
+        <div class="showcase-actions">
+          <a href="https://godown-hisaab.onrender.com" target="_blank" rel="noopener" class="btn btn-primary">
+            Open / Install App ↗
+          </a>
+          <a href="https://github.com/JPS-Studio-MR/godown-hisaab/releases/latest/download/godown-hisaab.apk" target="_blank" rel="noopener" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download Android APK
+          </a>
+          <button type="button" class="btn btn-ghost btn-sm showcase-help-btn" id="howToInstallBtn">
+            How to Install?
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section class="hero-section" id="heroSection" style="display:none;"></section>
 
     <section class="filters-bar">
@@ -80,6 +125,50 @@
   <!-- App Detail Modal -->
   <div class="modal-backdrop" id="appModalBackdrop" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" id="appModalContent"></div>
+  </div>
+
+  <!-- How to Install Modal -->
+  <div class="modal-backdrop" id="installGuideBackdrop" aria-hidden="true">
+    <div class="modal install-guide-modal" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+      <button class="modal-close" id="closeInstallGuideBtn" aria-label="Close">✕</button>
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px; padding-right:36px;">
+        <div class="app-icon">
+          <img src="/uploads/icons/app-godown-hisaab.svg" alt="Godown Hisaab icon" />
+        </div>
+        <div>
+          <h2 id="installGuideTitle" style="font-size:1.3rem; font-weight:800;">How to Install Godown Hisaab</h2>
+          <p style="font-size:0.86rem; color:var(--text-secondary);">Mobile aur desktop dono par 30 seconds mein install karein</p>
+        </div>
+      </div>
+
+      <div class="install-guide-list">
+        <div class="install-step-card">
+          <div class="install-step-head">
+            <span class="badge badge-published">Android</span>
+          </div>
+          <p class="install-step-text">Link khol kar Chrome mein <strong>"Install App"</strong> dabayein (ya direct APK install karein).</p>
+        </div>
+
+        <div class="install-step-card">
+          <div class="install-step-head">
+            <span class="badge badge-platform">iPhone (iOS)</span>
+          </div>
+          <p class="install-step-text">Safari mein link khol kar neeche <strong>Share icon → "Add to Home Screen"</strong> dabayein.</p>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+        <a href="https://godown-hisaab.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open / Install App ↗</a>
+        <a href="https://github.com/JPS-Studio-MR/godown-hisaab/releases/latest/download/godown-hisaab.apk" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download Android APK
+        </a>
+      </div>
+    </div>
   </div>
 
   <div class="toast-container" id="toastContainer"></div>

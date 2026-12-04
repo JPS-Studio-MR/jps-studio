@@ -21,6 +21,9 @@ const els = {
   catalogTitle: document.getElementById('catalogTitle'),
   modalBackdrop: document.getElementById('appModalBackdrop'),
   modalContent: document.getElementById('appModalContent'),
+  installGuideBackdrop: document.getElementById('installGuideBackdrop'),
+  howToInstallBtn: document.getElementById('howToInstallBtn'),
+  closeInstallGuideBtn: document.getElementById('closeInstallGuideBtn'),
   toastContainer: document.getElementById('toastContainer'),
   installStoreBtn: document.getElementById('installStoreBtn'),
 };
@@ -418,13 +421,38 @@ els.modalBackdrop.addEventListener('click', (e) => {
   if (e.target === els.modalBackdrop) closeModal();
 });
 
+function openInstallGuide() {
+  if (!els.installGuideBackdrop) return;
+  els.installGuideBackdrop.classList.add('open');
+  els.installGuideBackdrop.setAttribute('aria-hidden', 'false');
+}
+
+function closeInstallGuide() {
+  if (!els.installGuideBackdrop) return;
+  els.installGuideBackdrop.classList.remove('open');
+  els.installGuideBackdrop.setAttribute('aria-hidden', 'true');
+}
+
+if (els.howToInstallBtn) {
+  els.howToInstallBtn.addEventListener('click', openInstallGuide);
+}
+if (els.closeInstallGuideBtn) {
+  els.closeInstallGuideBtn.addEventListener('click', closeInstallGuide);
+}
+if (els.installGuideBackdrop) {
+  els.installGuideBackdrop.addEventListener('click', (e) => {
+    if (e.target === els.installGuideBackdrop) closeInstallGuide();
+  });
+}
+
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     els.searchInput.focus();
   }
-  if (e.key === 'Escape' && state.selectedAppId) {
-    closeModal();
+  if (e.key === 'Escape') {
+    if (state.selectedAppId) closeModal();
+    closeInstallGuide();
   }
 });
 
