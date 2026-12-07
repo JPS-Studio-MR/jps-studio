@@ -2984,6 +2984,21 @@ input[type=number] {
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
 }
 
+.dealer-ac-dropdown {
+  max-height: 200px;
+}
+
+.dealer-ac-phone {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  white-space: nowrap;
+}
+
 .bill-ac-item {
   width: 100%;
   border: none;
@@ -3587,8 +3602,10 @@ input[type=number] {
             <div class="stock-entry-grid">
               <div class="form-group" style="margin-bottom:0;">
                 <label data-i18n="lblStockItemName" for="newStockName">Item Name (Search) *</label>
-                <input type="text" id="newStockName" list="stockInItemDatalist" oninput="onStockInItemSelect()" placeholder="Item name..." class="fast-nav" />
-                <datalist id="stockInItemDatalist"></datalist>
+                <div class="bill-item-ac-wrap">
+                  <input type="text" id="newStockName" name="dm_stock_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="onStockInItemFocus()" oninput="onStockInItemSelect()" onblur="onStockInItemBlur()" onkeydown="onStockInItemKeydown(event)" placeholder="Item name..." class="fast-nav" />
+                  <div id="stockInAutocompleteList" class="bill-ac-dropdown dealer-ac-dropdown hidden" role="listbox"></div>
+                </div>
               </div>
 
               <div class="form-group" style="margin-bottom:0;">
@@ -3616,7 +3633,10 @@ input[type=number] {
 
               <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
                 <label data-i18n="lblDealerName" for="newStockDealerName">Dealer Name</label>
-                <input type="text" id="newStockDealerName" placeholder="Dealer name" class="fast-nav" />
+                <div class="bill-item-ac-wrap">
+                  <input type="text" id="newStockDealerName" name="dm_stock_dealer_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" onfocus="onDealerSearchFocus()" oninput="onDealerSearchChange()" onblur="onDealerSearchBlur()" onkeydown="onDealerSearchKeydown(event)" placeholder="Dealer name" class="fast-nav" />
+                  <div id="dealerAutocompleteList" class="bill-ac-dropdown dealer-ac-dropdown hidden" role="listbox"></div>
+                </div>
               </div>
 
               <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
@@ -4861,9 +4881,32 @@ input[type=number] {
     };
   }
 
+  function normalizeDealers(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out = {};
+    Object.values(raw).forEach((entry) => {
+      if (!entry || typeof entry !== 'object') return;
+      const dealerName = String(entry.dealerName || entry.name || '').trim().slice(0, 80);
+      if (!dealerName) return;
+      const dealerMobile = String(entry.dealerMobile || entry.phone || '').trim().slice(0, 20);
+      const key = dealerName.toLowerCase();
+      const prev = out[key];
+      const lastUsed = String(entry.lastUsed || '');
+      if (!prev || lastUsed >= (prev.lastUsed || '')) {
+        out[key] = {
+          dealerName,
+          dealerMobile: dealerMobile || prev?.dealerMobile || '',
+          lastUsed,
+        };
+      }
+    });
+    return out;
+  }
+
   function buildDrivePayload(data) {
     const payload = {
       inventory: data?.inventory && typeof data.inventory === 'object' && !Array.isArray(data.inventory) ? data.inventory : {},
+      dealers: normalizeDealers(data?.dealers),
       customers: data?.customers && typeof data.customers === 'object' && !Array.isArray(data.customers) ? data.customers : {},
       invoices: Array.isArray(data?.invoices) ? data.invoices : [],
       invoiceSeq: String(data?.invoiceSeq || '1000'),
@@ -5057,6 +5100,7 @@ input[type=number] {
     normalizeStaffPermissions,
     normalizeStaffUsers,
     normalizeStaffRules,
+    normalizeDealers,
     buildDrivePayload,
     createSyncQueue,
     withAutoRefresh,
@@ -5086,6 +5130,7 @@ const {
   normalizeStaffPermissions,
   normalizeStaffUsers,
   normalizeStaffRules,
+  normalizeDealers,
   buildDrivePayload,
   createSyncQueue,
   withAutoRefresh,
@@ -6244,6 +6289,7 @@ function keyKhata(email) { return `dm_khata_${userEmailKey(email) || 'local'}`; 
 function keyInvoices(email) { return `dm_invoices_${userEmailKey(email) || 'local'}`; }
 function keyInvoiceSeq(email) { return `dm_invoice_seq_${userEmailKey(email) || 'local'}`; }
 function keyStock(email) { return `dm_stock_${userEmailKey(email) || 'local'}`; }
+function keyDealers(email) { return `dm_dealers_${userEmailKey(email) || 'local'}`; }
 function keyPins(email) { return `dm_pins_${userEmailKey(email) || 'local'}`; }
 function keyStaffUsers(email) { return `dm_staff_${userEmailKey(email) || 'local'}`; }
 function keyStaffRules(email) { return `dm_staff_rules_${userEmailKey(email) || 'local'}`; }
@@ -6265,6 +6311,7 @@ let adminCustomersData = [];
 let adminTicketsData = [];
 
 let inventory = {};
+let savedDealers = {};
 let customers = {};
 let invoices = [];
 let businessProfile = {
@@ -6344,6 +6391,10 @@ function loadUserDataFromStorage(email) {
   staffPin = normPins.staffPin || '0000';
   pinsUpdatedAt = normPins.updatedAt || '';
 
+  const storedDealers = getStoredData(keyDealers(e), {});
+  savedDealers = normalizeDealers ? normalizeDealers(storedDealers) : (storedDealers && typeof storedDealers === 'object' ? storedDealers : {});
+  rebuildSavedDealersFromInventory();
+
   const savedStaff = getStoredData(keyStaffUsers(e), []);
   staffUsers = normalizeStaffUsers ? normalizeStaffUsers(savedStaff) : (Array.isArray(savedStaff) ? savedStaff : []);
 
@@ -6403,6 +6454,7 @@ function persistPerUserAllData() {
   const e = activeEmailKey();
   try {
     localStorage.setItem(keyStock(e), JSON.stringify(inventory));
+    localStorage.setItem(keyDealers(e), JSON.stringify(savedDealers));
     localStorage.setItem(keyKhata(e), JSON.stringify(customers));
     localStorage.setItem(keyInvoices(e), JSON.stringify(invoices));
     persistPerUserProfile();
@@ -6417,6 +6469,7 @@ function buildDriveSnapshot() {
   const seq = localStorage.getItem(keyInvoiceSeq(e)) || '1000';
   const payload = {
     inventory,
+    dealers: savedDealers,
     customers,
     invoices,
     invoiceSeq: seq,
@@ -6799,6 +6852,10 @@ function applyDriveDataLocally(remoteData) {
     inventory = remoteData.inventory || {};
     customers = remoteData.customers || {};
     invoices = Array.isArray(remoteData.invoices) ? remoteData.invoices : [];
+    if (remoteData.dealers && normalizeDealers) {
+      savedDealers = { ...savedDealers, ...normalizeDealers(remoteData.dealers) };
+    }
+    rebuildSavedDealersFromInventory();
     if (remoteData.invoiceSeq) {
       localStorage.setItem(keyInvoiceSeq(e), String(remoteData.invoiceSeq));
     }
@@ -7592,6 +7649,7 @@ function loadSampleDataForTesting(opts = {}) {
     invoices.unshift(inv);
   });
 
+  rebuildSavedDealersFromInventory();
   saveAll();
   showToast('✓ Sample stock, customers & bills loaded!');
   return true;
@@ -9008,6 +9066,11 @@ function addStock() {
   }
 
   saveAll();
+  if (isOwnerMode && dealerName) {
+    upsertSavedDealer(dealerName, dealerPhone);
+  }
+  hideStockInAutocomplete();
+  hideDealerAutocomplete();
   document.getElementById('newStockName').value = '';
   document.getElementById('newStockQty').value = '';
   document.getElementById('newStockRate').value = '';
@@ -9019,15 +9082,408 @@ function addStock() {
   document.getElementById('newStockName').focus();
 }
 
-function onStockInItemSelect() {
-  const name = document.getElementById('newStockName').value.trim();
-  if (inventory[name]) {
-    document.getElementById('newStockRate').value = inventory[name].saleRate || '';
-    if (isOwnerMode) {
-      document.getElementById('newStockBuyRate').value = inventory[name].buyRate || '';
-      document.getElementById('newStockDealerName').value = inventory[name].dealerName || '';
-      document.getElementById('newStockDealerPhone').value = inventory[name].dealerPhone || '';
+// ==================== DEALER & STOCK-IN LIVE AUTOCOMPLETE ====================
+function upsertSavedDealer(name, mobile = '') {
+  const cleanName = String(name || '').trim();
+  if (!cleanName) return;
+  const cleanPhone = String(mobile || '').trim();
+  const key = cleanName.toLowerCase();
+  const prev = savedDealers[key];
+  savedDealers[key] = {
+    dealerName: cleanName,
+    dealerMobile: cleanPhone || prev?.dealerMobile || '',
+    lastUsed: new Date().toISOString(),
+  };
+  persistPerUserAllData();
+}
+
+function rebuildSavedDealersFromInventory() {
+  if (!savedDealers || typeof savedDealers !== 'object') savedDealers = {};
+  Object.values(inventory || {}).forEach((d) => {
+    if (!d || typeof d !== 'object') return;
+    const cleanName = String(d.dealerName || '').trim();
+    if (!cleanName) return;
+    const key = cleanName.toLowerCase();
+    const prev = savedDealers[key];
+    const dPhone = String(d.dealerPhone || '').trim();
+    const fallbackTs = d.date ? `${d.date}T${d.time || '00:00'}:00.000Z` : '';
+    savedDealers[key] = {
+      dealerName: prev?.dealerName || cleanName,
+      dealerMobile: prev?.dealerMobile || dPhone,
+      lastUsed: prev?.lastUsed || fallbackTs,
+    };
+  });
+}
+
+function getRankedDealerMatches(query) {
+  rebuildSavedDealersFromInventory();
+  const q = String(query || '').trim().toLowerCase();
+  const list = Object.values(savedDealers).filter((d) => d && d.dealerName);
+  const sortFn = (a, b) => {
+    const tDiff = String(b.lastUsed || '').localeCompare(String(a.lastUsed || ''));
+    return tDiff !== 0 ? tDiff : a.dealerName.localeCompare(b.dealerName);
+  };
+  if (!q) return [...list].sort(sortFn);
+
+  const starts = [];
+  const contains = [];
+  list.forEach((d) => {
+    const nameLower = d.dealerName.toLowerCase();
+    const phoneLower = String(d.dealerMobile || '').toLowerCase();
+    if (nameLower.startsWith(q)) {
+      starts.push(d);
+    } else if (nameLower.split(/\s+/).some((w) => w.startsWith(q)) || nameLower.includes(q) || phoneLower.includes(q)) {
+      contains.push(d);
     }
+  });
+  starts.sort(sortFn);
+  contains.sort(sortFn);
+  return [...starts, ...contains];
+}
+
+let dealerAcMatches = [];
+let dealerAcIndex = -1;
+let dealerAcHasNewOption = false;
+let dealerAcBlurTimer = null;
+
+function hideDealerAutocomplete() {
+  if (dealerAcBlurTimer) {
+    clearTimeout(dealerAcBlurTimer);
+    dealerAcBlurTimer = null;
+  }
+  dealerAcIndex = -1;
+  const listEl = document.getElementById('dealerAutocompleteList');
+  if (listEl) listEl.classList.add('hidden');
+}
+
+function renderDealerAutocomplete() {
+  const input = document.getElementById('newStockDealerName');
+  const listEl = document.getElementById('dealerAutocompleteList');
+  if (!input || !listEl) return;
+
+  const rawQuery = input.value.trim();
+  const lowerQuery = rawQuery.toLowerCase();
+  dealerAcMatches = getRankedDealerMatches(rawQuery);
+  const hasExact = Boolean(rawQuery && dealerAcMatches.some((d) => d.dealerName.toLowerCase() === lowerQuery));
+  dealerAcHasNewOption = Boolean(rawQuery && !hasExact);
+
+  const totalRows = dealerAcMatches.length + (dealerAcHasNewOption ? 1 : 0);
+  if (totalRows === 0) {
+    listEl.innerHTML = `<div class="bill-ac-item" style="color:var(--text-muted); cursor:default;">Type a dealer name to add...</div>`;
+    listEl.classList.remove('hidden');
+    return;
+  }
+
+  if (dealerAcIndex >= totalRows) dealerAcIndex = totalRows - 1;
+  let html = dealerAcMatches
+    .map((d, idx) => {
+      const mobileHtml = d.dealerMobile
+        ? `<span class="dealer-ac-phone">📱 ${escapeHtml(d.dealerMobile)}</span>`
+        : `<span class="bill-ac-qty out">No mobile</span>`;
+      return `
+        <button type="button" role="option" data-dealer-idx="${idx}" class="bill-ac-item${idx === dealerAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); selectDealerAutocompleteItem(${idx});" onclick="selectDealerAutocompleteItem(${idx});">
+          <span class="bill-ac-name">${escapeHtml(d.dealerName)}</span>
+          <span class="bill-ac-meta">${mobileHtml}</span>
+        </button>
+      `;
+    })
+    .join('');
+
+  if (dealerAcHasNewOption) {
+    const addIdx = dealerAcMatches.length;
+    html += `
+      <button type="button" role="option" data-dealer-idx="${addIdx}" class="bill-ac-item bill-ac-manual${addIdx === dealerAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); selectNewDealerItem();" onclick="selectNewDealerItem();">
+        <span>+ Add new dealer: "${escapeHtml(rawQuery)}"</span>
+      </button>
+    `;
+  }
+
+  listEl.innerHTML = html;
+  listEl.classList.remove('hidden');
+}
+
+function selectDealerAutocompleteItem(idx) {
+  const chosen = dealerAcMatches[idx];
+  if (!chosen) return;
+  const nameInput = document.getElementById('newStockDealerName');
+  const phoneInput = document.getElementById('newStockDealerPhone');
+  if (nameInput) nameInput.value = chosen.dealerName;
+  if (phoneInput && chosen.dealerMobile) phoneInput.value = chosen.dealerMobile;
+  hideDealerAutocomplete();
+}
+
+function selectNewDealerItem() {
+  const nameInput = document.getElementById('newStockDealerName');
+  const phoneInput = document.getElementById('newStockDealerPhone');
+  if (nameInput) nameInput.value = nameInput.value.trim();
+  hideDealerAutocomplete();
+  if (phoneInput) {
+    phoneInput.focus();
+    if (phoneInput.select) phoneInput.select();
+  }
+}
+
+function scrollInputAboveKeyboard(elId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  try {
+    if (typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  } catch {}
+}
+
+function onDealerSearchFocus() {
+  if (dealerAcBlurTimer) {
+    clearTimeout(dealerAcBlurTimer);
+    dealerAcBlurTimer = null;
+  }
+  scrollInputAboveKeyboard('newStockDealerName');
+  dealerAcIndex = -1;
+  renderDealerAutocomplete();
+}
+
+function onDealerSearchChange() {
+  dealerAcIndex = 0;
+  renderDealerAutocomplete();
+}
+
+function onDealerSearchBlur() {
+  if (dealerAcBlurTimer) clearTimeout(dealerAcBlurTimer);
+  dealerAcBlurTimer = setTimeout(() => {
+    hideDealerAutocomplete();
+  }, 160);
+}
+
+function onDealerSearchKeydown(e) {
+  const listEl = document.getElementById('dealerAutocompleteList');
+  const isOpen = listEl && !listEl.classList.contains('hidden');
+  const totalRows = dealerAcMatches.length + (dealerAcHasNewOption ? 1 : 0);
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isOpen) {
+      renderDealerAutocomplete();
+      return;
+    }
+    if (totalRows > 0) {
+      dealerAcIndex = (dealerAcIndex + 1) % totalRows;
+      renderDealerAutocomplete();
+    }
+    return;
+  }
+
+  if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isOpen && totalRows > 0) {
+      dealerAcIndex = (dealerAcIndex - 1 + totalRows) % totalRows;
+      renderDealerAutocomplete();
+    }
+    return;
+  }
+
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isOpen && totalRows > 0) {
+      const targetIdx = dealerAcIndex >= 0 ? dealerAcIndex : 0;
+      if (targetIdx < dealerAcMatches.length) {
+        selectDealerAutocompleteItem(targetIdx);
+      } else {
+        selectNewDealerItem();
+        return;
+      }
+    }
+    const phoneInput = document.getElementById('newStockDealerPhone');
+    if (phoneInput) phoneInput.focus();
+    return;
+  }
+
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    e.stopPropagation();
+    hideDealerAutocomplete();
+  }
+}
+
+let stockInAcMatches = [];
+let stockInAcIndex = -1;
+let stockInAcHasNewOption = false;
+let stockInAcBlurTimer = null;
+
+function hideStockInAutocomplete() {
+  if (stockInAcBlurTimer) {
+    clearTimeout(stockInAcBlurTimer);
+    stockInAcBlurTimer = null;
+  }
+  stockInAcIndex = -1;
+  const listEl = document.getElementById('stockInAutocompleteList');
+  if (listEl) listEl.classList.add('hidden');
+}
+
+function renderStockInAutocomplete() {
+  const input = document.getElementById('newStockName');
+  const listEl = document.getElementById('stockInAutocompleteList');
+  if (!input || !listEl) return;
+
+  const rawQuery = input.value.trim();
+  const lowerQuery = rawQuery.toLowerCase();
+  stockInAcMatches = getRankedBillAutocompleteItems(rawQuery);
+  const hasExact = Boolean(rawQuery && Object.keys(inventory).some((k) => k.toLowerCase() === lowerQuery));
+  stockInAcHasNewOption = Boolean(rawQuery && !hasExact);
+
+  const totalRows = stockInAcMatches.length + (stockInAcHasNewOption ? 1 : 0);
+  if (totalRows === 0) {
+    listEl.innerHTML = `<div class="bill-ac-item" style="color:var(--text-muted); cursor:default;">Type an item name to add new stock...</div>`;
+    listEl.classList.remove('hidden');
+    return;
+  }
+
+  if (stockInAcIndex >= totalRows) stockInAcIndex = totalRows - 1;
+  let html = stockInAcMatches
+    .map(({ item, d, bal }, idx) => {
+      const qtyCls = bal <= 0 ? 'out' : (bal <= 5 ? 'low' : 'ok');
+      const buyMeta = isOwnerMode && d.buyRate ? `Buy ₹${d.buyRate} · ` : '';
+      return `
+        <button type="button" role="option" data-stockin-idx="${idx}" class="bill-ac-item${idx === stockInAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); selectStockInAutocompleteItem(${idx});" onclick="selectStockInAutocompleteItem(${idx});">
+          <span class="bill-ac-name">${escapeHtml(item)}</span>
+          <span class="bill-ac-meta">
+            <span class="bill-ac-rate">${buyMeta}₹${d.saleRate ?? 0}</span>
+            <span class="bill-ac-qty ${qtyCls}">${bal} PC</span>
+          </span>
+        </button>
+      `;
+    })
+    .join('');
+
+  if (stockInAcHasNewOption) {
+    const newIdx = stockInAcMatches.length;
+    html += `
+      <button type="button" role="option" data-stockin-idx="${newIdx}" class="bill-ac-item bill-ac-manual${newIdx === stockInAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); selectNewStockInItem();" onclick="selectNewStockInItem();">
+        <span>+ New item: "${escapeHtml(rawQuery)}"</span>
+      </button>
+    `;
+  }
+
+  listEl.innerHTML = html;
+  listEl.classList.remove('hidden');
+}
+
+function applyStockInDetailsFromItem(itemName) {
+  const d = inventory[itemName];
+  if (!d) return;
+  document.getElementById('newStockRate').value = d.saleRate ?? '';
+  if (isOwnerMode) {
+    document.getElementById('newStockBuyRate').value = d.buyRate ?? '';
+    document.getElementById('newStockDealerName').value = d.dealerName || '';
+    document.getElementById('newStockDealerPhone').value = d.dealerPhone || '';
+  }
+}
+
+function selectStockInAutocompleteItem(idx) {
+  const chosen = stockInAcMatches[idx];
+  if (!chosen) return;
+  const nameInput = document.getElementById('newStockName');
+  const qtyInput = document.getElementById('newStockQty');
+  if (nameInput) nameInput.value = chosen.item;
+  applyStockInDetailsFromItem(chosen.item);
+  hideStockInAutocomplete();
+  if (qtyInput) {
+    qtyInput.focus();
+    if (qtyInput.select) qtyInput.select();
+  }
+}
+
+function selectNewStockInItem() {
+  const nameInput = document.getElementById('newStockName');
+  const qtyInput = document.getElementById('newStockQty');
+  if (nameInput) nameInput.value = nameInput.value.trim();
+  hideStockInAutocomplete();
+  if (qtyInput) {
+    qtyInput.focus();
+    if (qtyInput.select) qtyInput.select();
+  }
+}
+
+function onStockInItemFocus() {
+  if (stockInAcBlurTimer) {
+    clearTimeout(stockInAcBlurTimer);
+    stockInAcBlurTimer = null;
+  }
+  scrollInputAboveKeyboard('newStockName');
+  stockInAcIndex = -1;
+  renderStockInAutocomplete();
+}
+
+function onStockInItemSelect() {
+  const val = document.getElementById('newStockName').value.trim();
+  const exactKey = Object.keys(inventory).find((k) => k.toLowerCase() === val.toLowerCase());
+  if (exactKey) {
+    applyStockInDetailsFromItem(exactKey);
+  }
+  stockInAcIndex = 0;
+  renderStockInAutocomplete();
+}
+
+function onStockInItemBlur() {
+  if (stockInAcBlurTimer) clearTimeout(stockInAcBlurTimer);
+  stockInAcBlurTimer = setTimeout(() => {
+    hideStockInAutocomplete();
+  }, 160);
+}
+
+function onStockInItemKeydown(e) {
+  const listEl = document.getElementById('stockInAutocompleteList');
+  const isOpen = listEl && !listEl.classList.contains('hidden');
+  const totalRows = stockInAcMatches.length + (stockInAcHasNewOption ? 1 : 0);
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isOpen) {
+      renderStockInAutocomplete();
+      return;
+    }
+    if (totalRows > 0) {
+      stockInAcIndex = (stockInAcIndex + 1) % totalRows;
+      renderStockInAutocomplete();
+    }
+    return;
+  }
+
+  if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isOpen && totalRows > 0) {
+      stockInAcIndex = (stockInAcIndex - 1 + totalRows) % totalRows;
+      renderStockInAutocomplete();
+    }
+    return;
+  }
+
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isOpen && totalRows > 0) {
+      const targetIdx = stockInAcIndex >= 0 ? stockInAcIndex : 0;
+      if (targetIdx < stockInAcMatches.length) {
+        selectStockInAutocompleteItem(targetIdx);
+        return;
+      }
+      selectNewStockInItem();
+      return;
+    }
+    const qtyInput = document.getElementById('newStockQty');
+    if (qtyInput) qtyInput.focus();
+    return;
+  }
+
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    e.stopPropagation();
+    hideStockInAutocomplete();
   }
 }
 
@@ -9108,6 +9564,9 @@ function saveEditedStock() {
   if (newName !== editingStockKey) delete inventory[editingStockKey];
   inventory[newName] = updatedEntry;
 
+  if (isOwnerMode && newDealerName) {
+    upsertSavedDealer(newDealerName, newDealerPhone);
+  }
   closeEditStockModal();
   saveAll();
   showToast(`✓ '${newName}' updated!`);
@@ -9978,6 +10437,7 @@ function resetAllUserData() {
   if (!requireOwnerAccess('🔒 Owner Mode required to reset data!')) return;
   if (!confirm('Clear all bills, customer khata, and stock for this account?')) return;
   inventory = {};
+  savedDealers = {};
   customers = {};
   invoices = [];
   saveAll();
@@ -9988,7 +10448,7 @@ function exportBackupData() {
   const e = activeEmailKey();
   const invoiceSeq = localStorage.getItem(keyInvoiceSeq(e)) || '1000';
   const data = {
-    inventory, customers, invoices, invoiceSeq, businessProfile,
+    inventory, dealers: savedDealers, customers, invoices, invoiceSeq, businessProfile,
     pins: { ownerPin, staffPin, updatedAt: pinsUpdatedAt },
     staffUsers, staffRules, autoLockOnOpen,
     senderConfig, language: currentLang, supportPhone
@@ -10018,6 +10478,8 @@ function importBackupData(event) {
       if (!confirm('Restore data from this backup? Current data will be replaced.')) return;
 
       if (parsed.inventory && typeof parsed.inventory === 'object') inventory = parsed.inventory;
+      if (parsed.dealers && normalizeDealers) savedDealers = normalizeDealers(parsed.dealers);
+      rebuildSavedDealersFromInventory();
       if (parsed.customers && typeof parsed.customers === 'object') customers = parsed.customers;
       if (Array.isArray(parsed.invoices)) invoices = parsed.invoices;
       if (parsed.businessProfile && typeof parsed.businessProfile === 'object') {
@@ -10066,7 +10528,11 @@ document.addEventListener('click', (e) => {
   if (e.target.id === 'moreSheet') closeMoreSheet();
   if (e.target.id === 'unifiedFilterSheet') closeUnifiedFilterSheet();
   if (e.target.classList.contains('modal-backdrop')) e.target.classList.add('hidden');
-  if (!e.target?.closest?.('.bill-item-ac-wrap')) hideBillItemAutocomplete();
+  if (!e.target?.closest?.('.bill-item-ac-wrap')) {
+    hideBillItemAutocomplete();
+    hideDealerAutocomplete();
+    hideStockInAutocomplete();
+  }
 });
 
 window.addEventListener('keydown', function (e) {
@@ -10104,7 +10570,7 @@ window.addEventListener('keydown', function (e) {
   }
 
   const activeEl = document.activeElement;
-  if (!activeEl || !activeEl.classList.contains('fast-nav') || activeEl.id === 'billItemSearchInput') return;
+  if (!activeEl || !activeEl.classList.contains('fast-nav') || activeEl.id === 'billItemSearchInput' || activeEl.id === 'newStockName' || activeEl.id === 'newStockDealerName') return;
 
   const navElements = Array.from(document.querySelectorAll('.fast-nav:not(:disabled):not([readonly])')).filter((el) => el.offsetParent !== null);
   const index = navElements.indexOf(activeEl);
