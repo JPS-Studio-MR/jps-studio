@@ -1756,28 +1756,38 @@ input[type=number] {
 .stock-entry-pair {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
   width: 100%;
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .stock-entry-pair:has(> .owner-confidential.hidden) {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .stock-entry-pair > .form-group {
   min-width: 0;
   width: 100%;
+  max-width: 100%;
+  margin-bottom: 0;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .stock-entry-pair input,
 .stock-entry-pair input[type="date"],
 .stock-entry-pair input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
   width: 100%;
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
+  padding: 9px 8px;
+  font-size: 0.84rem;
 }
 
 .stock-entry-pair .label-row {
@@ -4861,6 +4871,44 @@ input[type=number] {
   background: #2563eb;
 }
 
+/* ==================== STOCK VIEW SEGMENTED PILLS ==================== */
+.stock-view-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 8px 14px 10px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.stock-view-pill {
+  appearance: none;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #475569;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.stock-view-pill.active {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+}
+
+.stock-arrival-qty {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #16a34a;
+  white-space: nowrap;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -5527,9 +5575,13 @@ input[type=number] {
           <div class="active-filter-strip hidden" id="stockActiveFilterBar"></div>
 
           <div class="surface-card" style="padding:0; overflow:hidden;">
-            <div style="padding:12px 16px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div id="stockRegisterHeader" style="padding:12px 16px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <strong data-i18n="stockLiveTitle" style="font-size:0.9rem;">📋 Live Shop Stock Register</strong>
               <span id="stockViewNotice" data-i18n="stockStaffNotice" class="mini-badge mini-badge-icon" title="Buy rates and dealer info are hidden" aria-label="Buy rates and dealer info are hidden">🔒</span>
+            </div>
+            <div id="stockViewToggle" class="stock-view-pills" role="tablist" aria-label="Stock View Mode">
+              <button type="button" id="btnStockViewRecent" class="stock-view-pill active" data-stock-view="recent" data-i18n="fRecent" onclick="setStockViewMode('recent')">Recently Added</button>
+              <button type="button" id="btnStockViewTotal" class="stock-view-pill" data-stock-view="totalStock" data-i18n="fTotalStock" onclick="setStockViewMode('totalStock')">Total Stock</button>
             </div>
 
             <div class="desktop-only" style="overflow-x:auto;">
@@ -7425,9 +7477,40 @@ input[type=number] {
     return out;
   }
 
+  function normalizeStockEntries(list) {
+    if (!Array.isArray(list)) return [];
+    const seen = new Set();
+    const out = [];
+    list.forEach((raw) => {
+      if (!raw || typeof raw !== 'object') return;
+      const itemName = String(raw.itemName || raw.name || '').trim();
+      const qtyAdded = Math.max(0, parseInt(raw.qtyAdded ?? raw.qty, 10) || 0);
+      if (!itemName || qtyAdded <= 0) return;
+      const id = String(raw.id || '').trim() || `se_${Date.parse(raw.timestamp || '') || out.length + 1}_${itemName.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+      if (seen.has(id)) return;
+      seen.add(id);
+      const tsIso = String(raw.timestamp || raw.updatedAt || raw.createdAt || '').trim() || new Date().toISOString();
+      out.push({
+        id,
+        itemName,
+        qtyAdded,
+        buyRate: Number(raw.buyRate) || 0,
+        saleRate: Number(raw.saleRate) || 0,
+        dealerName: String(raw.dealerName || '').trim(),
+        dealerMobile: String(raw.dealerMobile || raw.dealerPhone || '').trim(),
+        date: String(raw.date || '').trim(),
+        time: String(raw.time || '').trim(),
+        timestamp: tsIso,
+      });
+    });
+    out.sort((a, b) => (Date.parse(b.timestamp || '') || 0) - (Date.parse(a.timestamp || '') || 0));
+    return out;
+  }
+
   function buildDrivePayload(data) {
     const payload = {
       inventory: data?.inventory && typeof data.inventory === 'object' && !Array.isArray(data.inventory) ? data.inventory : {},
+      stockEntries: normalizeStockEntries(data?.stockEntries),
       dealers: normalizeDealers(data?.dealers),
       customers: data?.customers && typeof data.customers === 'object' && !Array.isArray(data.customers) ? data.customers : {},
       invoices: Array.isArray(data?.invoices) ? data.invoices : [],
@@ -7624,6 +7707,7 @@ input[type=number] {
     normalizeStaffUsers,
     normalizeStaffRules,
     normalizeDealers,
+    normalizeStockEntries,
     normalizeCollections,
     buildDrivePayload,
     createSyncQueue,
@@ -7655,6 +7739,7 @@ const {
   normalizeStaffUsers,
   normalizeStaffRules,
   normalizeDealers,
+  normalizeStockEntries,
   normalizeCollections,
   buildDrivePayload,
   createSyncQueue,
@@ -7918,6 +8003,7 @@ const i18nDict = {
     fCustom: "Custom",
     fNewest: "Newest First",
     fRecent: "Recently Added",
+    fTotalStock: "Total Stock",
     fOldest: "Oldest First",
     fNameAZ: "Name (A → Z)",
     fNameZA: "Name (Z → A)",
@@ -8244,6 +8330,7 @@ const i18nDict = {
     fCustom: "Custom",
     fNewest: "Sabse Naya Pehle",
     fRecent: "Recently Added",
+    fTotalStock: "Total Stock",
     fOldest: "Purana Pehle",
     fNameAZ: "Naam (A → Z)",
     fNameZA: "Naam (Z → A)",
@@ -8570,6 +8657,7 @@ const i18nDict = {
     fCustom: "कस्टम",
     fNewest: "सबसे नया पहले",
     fRecent: "हाल ही में जोड़ा",
+    fTotalStock: "कुल स्टॉक",
     fOldest: "पुराना पहले",
     fNameAZ: "नाम (A → Z)",
     fNameZA: "नाम (Z → A)",
@@ -8896,6 +8984,7 @@ const i18nDict = {
     fCustom: "ਕਸਟਮ",
     fNewest: "ਸਭ ਤੋਂ ਨਵਾਂ ਪਹਿਲਾਂ",
     fRecent: "ਤਾਜ਼ਾ ਜੋੜਿਆ",
+    fTotalStock: "ਕੁੱਲ ਸਟਾਕ",
     fOldest: "ਪੁਰਾਣਾ ਪਹਿਲਾਂ",
     fNameAZ: "ਨਾਮ (A → Z)",
     fNameZA: "ਨਾਮ (Z → A)",
@@ -9084,6 +9173,7 @@ function keyKhata(email) { return `dm_khata_${userEmailKey(email) || 'local'}`; 
 function keyInvoices(email) { return `dm_invoices_${userEmailKey(email) || 'local'}`; }
 function keyInvoiceSeq(email) { return `dm_invoice_seq_${userEmailKey(email) || 'local'}`; }
 function keyStock(email) { return `dm_stock_${userEmailKey(email) || 'local'}`; }
+function keyStockEntries(email) { return `dm_stock_entries_${userEmailKey(email) || 'local'}`; }
 function keyDealers(email) { return `dm_dealers_${userEmailKey(email) || 'local'}`; }
 function keyCollections(email) { return `dm_collections_${userEmailKey(email) || 'local'}`; }
 function keyBiometricCred(email) { return `dm_biometric_${userEmailKey(email) || 'local'}`; }
@@ -9117,6 +9207,7 @@ const promoCarouselState = {
 };
 
 let inventory = {};
+let stockEntries = [];
 let savedDealers = {};
 let customers = {};
 let invoices = [];
@@ -9192,9 +9283,64 @@ function getNextStockOrderIso() {
       if (Number.isFinite(isoMs) && isoMs > maxIsoMs) maxIsoMs = isoMs;
     });
   }
+  if (Array.isArray(stockEntries)) {
+    stockEntries.forEach((entry) => {
+      const isoMs = Date.parse((entry && (entry.timestamp || entry.updatedAt || entry.createdAt)) || '');
+      if (Number.isFinite(isoMs) && isoMs > maxIsoMs) maxIsoMs = isoMs;
+    });
+  }
   const nextMs = Math.max(Date.now(), lastStockTimestampMs + 1, maxIsoMs + 1);
   lastStockTimestampMs = nextMs;
   return new Date(nextMs).toISOString();
+}
+
+function buildFallbackStockEntriesFromInventory(invObj) {
+  if (!invObj || typeof invObj !== 'object' || Array.isArray(invObj)) return [];
+  const out = [];
+  Object.keys(invObj).forEach((itemName, idx) => {
+    const d = invObj[itemName];
+    if (!d || typeof d !== 'object') return;
+    const qtyAdded = Math.max(0, parseInt(d.totalIn, 10) || 0);
+    if (qtyAdded <= 0) return;
+    const ms = getStockItemTimestampMs(d) || (Date.now() - idx * 1000);
+    const tsIso = d.updatedAt || d.createdAt || new Date(ms).toISOString();
+    out.push({
+      id: `se_legacy_${idx + 1}_${itemName.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
+      itemName,
+      qtyAdded,
+      buyRate: Number(d.buyRate) || 0,
+      saleRate: Number(d.saleRate) || 0,
+      dealerName: String(d.dealerName || '').trim(),
+      dealerMobile: String(d.dealerPhone || d.dealerMobile || '').trim(),
+      date: String(d.date || '').trim(),
+      time: String(d.time || '').trim(),
+      timestamp: tsIso,
+    });
+  });
+  out.sort((a, b) => (Date.parse(b.timestamp || '') || 0) - (Date.parse(a.timestamp || '') || 0));
+  return out;
+}
+
+function recordStockArrivalEntry(entryData) {
+  const itemName = String(entryData?.itemName || '').trim();
+  const qtyAdded = Math.max(0, parseInt(entryData?.qtyAdded, 10) || 0);
+  if (!itemName || qtyAdded <= 0) return null;
+  const tsIso = String(entryData?.timestamp || '').trim() || getNextStockOrderIso();
+  const entry = {
+    id: `se_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+    itemName,
+    qtyAdded,
+    buyRate: Number(entryData?.buyRate) || 0,
+    saleRate: Number(entryData?.saleRate) || 0,
+    dealerName: String(entryData?.dealerName || '').trim(),
+    dealerMobile: String(entryData?.dealerMobile || '').trim(),
+    date: String(entryData?.date || '').trim(),
+    time: String(entryData?.time || '').trim(),
+    timestamp: tsIso,
+  };
+  if (!Array.isArray(stockEntries)) stockEntries = [];
+  stockEntries.unshift(entry);
+  return entry;
 }
 let activeFilterTarget = 'stock';
 let draftFilters = {};
@@ -9203,6 +9349,12 @@ let draftFilters = {};
 function loadUserDataFromStorage(email) {
   const e = userEmailKey(email) || 'local';
   inventory = getStoredData(keyStock(e), {});
+  const storedStockEntries = getStoredData(keyStockEntries(e), null);
+  if (Array.isArray(storedStockEntries) && (storedStockEntries.length > 0 || Object.keys(inventory).length === 0)) {
+    stockEntries = normalizeStockEntries ? normalizeStockEntries(storedStockEntries) : storedStockEntries;
+  } else {
+    stockEntries = buildFallbackStockEntriesFromInventory(inventory);
+  }
   customers = getStoredData(keyKhata(e), {});
   invoices = getStoredData(keyInvoices(e), []);
   const storedCols = getStoredData(keyCollections(e), []);
@@ -9288,6 +9440,7 @@ function persistPerUserAllData() {
   const e = activeEmailKey();
   try {
     localStorage.setItem(keyStock(e), JSON.stringify(inventory));
+    localStorage.setItem(keyStockEntries(e), JSON.stringify(stockEntries));
     localStorage.setItem(keyDealers(e), JSON.stringify(savedDealers));
     localStorage.setItem(keyKhata(e), JSON.stringify(customers));
     localStorage.setItem(keyInvoices(e), JSON.stringify(invoices));
@@ -9304,6 +9457,7 @@ function buildDriveSnapshot() {
   const seq = localStorage.getItem(keyInvoiceSeq(e)) || '1000';
   const payload = {
     inventory,
+    stockEntries,
     dealers: savedDealers,
     customers,
     invoices,
@@ -9728,17 +9882,22 @@ function applyDriveDataLocally(remoteData) {
   const e = activeEmailKey();
   const hasLocalData =
     Object.keys(inventory).length > 0 ||
+    stockEntries.length > 0 ||
     Object.keys(customers).length > 0 ||
     invoices.length > 0 ||
     collections.length > 0;
   const hasRemoteData =
     Object.keys(remoteData.inventory || {}).length > 0 ||
+    (remoteData.stockEntries || []).length > 0 ||
     Object.keys(remoteData.customers || {}).length > 0 ||
     (remoteData.invoices || []).length > 0 ||
     (remoteData.collections || []).length > 0;
 
   if (hasRemoteData || !hasLocalData) {
     inventory = remoteData.inventory || {};
+    stockEntries = Array.isArray(remoteData.stockEntries) && remoteData.stockEntries.length > 0
+      ? (normalizeStockEntries ? normalizeStockEntries(remoteData.stockEntries) : remoteData.stockEntries)
+      : buildFallbackStockEntriesFromInventory(inventory);
     customers = remoteData.customers || {};
     invoices = Array.isArray(remoteData.invoices) ? remoteData.invoices : [];
     collections = normalizeCollections
@@ -13094,6 +13253,25 @@ function clearStockSearch() {
   renderStockUI();
 }
 
+function setStockViewMode(mode) {
+  stockFilters.sort = mode === 'totalStock' ? 'totalStock' : 'recent';
+  renderStockUI();
+}
+
+function formatStockArrivalSubtext(se, invItem, texts) {
+  const dt = formatDateTimeForActiveLang(se.timestamp || '', se.date || '', se.time || '');
+  const shortDate = String(dt.date || se.date || '').replace(/\s+\d{4}$/, '').trim();
+  const timeDateLabel = dt.time
+    ? (shortDate ? `${dt.time}, ${shortDate}` : dt.time)
+    : (shortDate || '-');
+  const sRate = Number(se.saleRate || invItem?.saleRate || 0);
+  if (isOwnerMode) {
+    const bRate = Number(se.buyRate || 0);
+    return `${timeDateLabel} • Buy: ₹${bRate} • Sale: ₹${sRate}`;
+  }
+  return `${timeDateLabel} • ${texts.thStockSaleRate}: ₹${sRate}`;
+}
+
 function renderStockUI() {
   let totalIn = 0;
   let totalSold = 0;
@@ -13101,6 +13279,13 @@ function renderStockUI() {
   const tbody = document.getElementById('stockTableBody');
   const cardsList = document.getElementById('stockCardsList');
   const texts = i18nDict[currentLang] || i18nDict.english;
+  const isRecentArrivalMode = stockFilters.sort === 'recent';
+
+  const btnRecent = document.getElementById('btnStockViewRecent');
+  const btnTotal = document.getElementById('btnStockViewTotal');
+  if (btnRecent) btnRecent.classList.toggle('active', isRecentArrivalMode);
+  if (btnTotal) btnTotal.classList.toggle('active', !isRecentArrivalMode);
+
   const viewNoticeEl = document.getElementById('stockViewNotice');
   if (viewNoticeEl) {
     viewNoticeEl.innerText = isOwnerMode ? '🔓' : '🔒';
@@ -13109,27 +13294,6 @@ function renderStockUI() {
   }
   tbody.innerHTML = '';
   if (cardsList) cardsList.innerHTML = '';
-
-  if (isOwnerMode) {
-    thead.innerHTML = `
-      <th>${texts.thStockItem}</th>
-      <th>${texts.thStockDateTime}</th>
-      <th>${texts.thStockDealer}</th>
-      <th class="num">${texts.thStockBuyRate}</th>
-      <th class="num">${texts.thStockSaleRate}</th>
-      <th class="center">${texts.thStockIn}</th>
-      <th class="center">${texts.thStockSold}</th>
-      <th class="center">${texts.thStockBal}</th>
-      <th class="center">${texts.thAction}</th>
-    `;
-  } else {
-    thead.innerHTML = `
-      <th>${texts.thStockItemFull}</th>
-      <th class="num">${texts.thStockSaleRate}</th>
-      <th class="center">${texts.thStockInShop}</th>
-      <th class="center">${texts.thStockStatus}</th>
-    `;
-  }
 
   let lowItems = [];
   const allKeys = Object.keys(inventory);
@@ -13142,38 +13306,312 @@ function renderStockUI() {
   });
 
   const query = (document.getElementById('searchStockInput')?.value || '').trim();
-  let entries = allKeys.map((item) => ({ item, d: inventory[item], bal: inventory[item].totalIn - inventory[item].sold }));
-  if (stockFilters.status === 'IN_STOCK') entries = entries.filter((e) => e.bal > 5);
-  else if (stockFilters.status === 'LOW') entries = entries.filter((e) => e.bal > 0 && e.bal <= 5);
-  else if (stockFilters.status === 'OUT') entries = entries.filter((e) => e.bal <= 0);
+  const filterByStockStatus = (rows) => {
+    if (stockFilters.status === 'IN_STOCK') return rows.filter((e) => e.bal > 5);
+    if (stockFilters.status === 'LOW') return rows.filter((e) => e.bal > 0 && e.bal <= 5);
+    if (stockFilters.status === 'OUT') return rows.filter((e) => e.bal <= 0);
+    return rows;
+  };
 
-  entries = rankAndFilterStockEntries(entries, query, isOwnerMode);
+  let displayCount = 0;
 
-  if (!query) {
-    if (stockFilters.sort === 'recent') {
-      entries.sort((a, b) => {
-        const diff = getStockItemTimestampMs(b.d) - getStockItemTimestampMs(a.d);
-        return diff !== 0 ? diff : a.item.localeCompare(b.item);
-      });
-    } else if (stockFilters.sort === 'nameAsc') entries.sort((a, b) => a.item.localeCompare(b.item));
-    else if (stockFilters.sort === 'nameDesc') entries.sort((a, b) => b.item.localeCompare(a.item));
-    else if (stockFilters.sort === 'lowHigh') entries.sort((a, b) => a.bal - b.bal);
-    else if (stockFilters.sort === 'highLow') entries.sort((a, b) => b.bal - a.bal);
+  if (isRecentArrivalMode) {
+    if (isOwnerMode) {
+      thead.innerHTML = `
+        <th>${texts.thStockItem}</th>
+        <th>${texts.thStockDateTime}</th>
+        <th>${texts.thStockDealer}</th>
+        <th class="num">${texts.thStockBuyRate}</th>
+        <th class="num">${texts.thStockSaleRate}</th>
+        <th class="center">Added</th>
+        <th class="center">${texts.thStockBal}</th>
+        <th class="center">${texts.thAction}</th>
+      `;
+    } else {
+      thead.innerHTML = `
+        <th>${texts.thStockItemFull}</th>
+        <th>${texts.thStockDateTime}</th>
+        <th class="num">${texts.thStockSaleRate}</th>
+        <th class="center">Added</th>
+      `;
+    }
+
+    const baseArrivals = Array.isArray(stockEntries) && stockEntries.length > 0
+      ? stockEntries
+      : buildFallbackStockEntriesFromInventory(inventory);
+
+    let arrivalRows = baseArrivals.map((se) => {
+      const invItem = inventory[se.itemName];
+      const bal = invItem ? (invItem.totalIn - invItem.sold) : se.qtyAdded;
+      return {
+        item: se.itemName,
+        se,
+        invItem,
+        bal,
+        d: {
+          dealerName: se.dealerName || invItem?.dealerName || '',
+          dealerPhone: se.dealerMobile || invItem?.dealerPhone || '',
+        },
+      };
+    });
+
+    arrivalRows = filterByStockStatus(arrivalRows);
+    arrivalRows = rankAndFilterStockEntries(arrivalRows, query, isOwnerMode);
+    if (!query) {
+      arrivalRows.sort((a, b) => (Date.parse(b.se.timestamp || '') || 0) - (Date.parse(a.se.timestamp || '') || 0));
+    }
+
+    displayCount = arrivalRows.length;
+    if (arrivalRows.length === 0) {
+      const colSpan = isOwnerMode ? 8 : 4;
+      tbody.innerHTML = `<tr><td colspan="${colSpan}" class="center" style="padding:20px; color:var(--text-muted); font-weight:700;">No items found</td></tr>`;
+      if (cardsList) cardsList.innerHTML = `<div class="paytm-empty-row">No items found</div>`;
+    }
+
+    arrivalRows.forEach(({ item, se, invItem, bal }) => {
+      const safeItem = escapeHtml(item);
+      const dateTimeStr = [se.date, se.time].filter(Boolean).join(' ') || '-';
+      const dealerStr = se.dealerName
+        ? (se.dealerMobile ? `${escapeHtml(se.dealerName)} (${escapeHtml(se.dealerMobile)})` : escapeHtml(se.dealerName))
+        : (se.dealerMobile ? escapeHtml(se.dealerMobile) : '-');
+      const sRate = Number(se.saleRate || invItem?.saleRate || 0);
+      const bRate = Number(se.buyRate || 0);
+      const subtext = formatStockArrivalSubtext(se, invItem, texts);
+
+      if (isOwnerMode) {
+        const tr = document.createElement('tr');
+        tr.style.cursor = 'pointer';
+        tr.innerHTML = `
+          <td style="font-weight:700;">${safeItem}</td>
+          <td style="color:var(--text-muted);">${escapeHtml(dateTimeStr)}</td>
+          <td>${dealerStr}</td>
+          <td class="num" style="font-weight:700; color:var(--primary);">₹${bRate}</td>
+          <td class="num" style="font-weight:700; color:var(--in);">₹${sRate}</td>
+          <td class="center" style="font-weight:800; color:#16a34a;">+${se.qtyAdded} PC</td>
+          <td class="center" style="font-weight:700;">${bal}</td>
+          <td class="center"></td>
+        `;
+        tr.onclick = (ev) => {
+          if (ev?.target?.closest?.('button')) return;
+          if (inventory[item]) openStockDetailsModal(item);
+        };
+        if (inventory[item]) {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-ghost btn-sm';
+          editBtn.innerText = texts.btnEdit || 'Edit';
+          editBtn.onclick = (ev) => {
+            if (ev && ev.stopPropagation) ev.stopPropagation();
+            openEditStockModal(item);
+          };
+          tr.lastElementChild.appendChild(editBtn);
+        }
+        tbody.appendChild(tr);
+      } else {
+        const tr = document.createElement('tr');
+        tr.style.cursor = 'pointer';
+        tr.innerHTML = `
+          <td style="font-weight:700;">${safeItem}</td>
+          <td style="color:var(--text-muted);">${escapeHtml(dateTimeStr)}</td>
+          <td class="num" style="font-weight:800; color:var(--in);">₹${sRate}</td>
+          <td class="center" style="font-weight:800; color:#16a34a;">+${se.qtyAdded} PC</td>
+        `;
+        tr.onclick = () => {
+          if (inventory[item]) openStockDetailsModal(item);
+        };
+        tbody.appendChild(tr);
+      }
+
+      if (cardsList) {
+        const card = document.createElement('div');
+        card.className = 'paytm-row stock-clickable-card';
+        card.innerHTML = `
+          <div class="paytm-row-left">
+            <div class="paytm-row-info">
+              <div class="paytm-row-title">${safeItem}</div>
+              <div class="paytm-row-sub">${escapeHtml(subtext)}</div>
+            </div>
+          </div>
+          <div class="paytm-row-right">
+            <div class="paytm-amt-block">
+              <div class="stock-arrival-qty">+${se.qtyAdded} PC</div>
+            </div>
+          </div>
+        `;
+        card.onclick = () => {
+          if (inventory[item]) openStockDetailsModal(item);
+        };
+        cardsList.appendChild(card);
+      }
+    });
+  } else {
+    if (isOwnerMode) {
+      thead.innerHTML = `
+        <th>${texts.thStockItem}</th>
+        <th>${texts.thStockDateTime}</th>
+        <th>${texts.thStockDealer}</th>
+        <th class="num">${texts.thStockBuyRate}</th>
+        <th class="num">${texts.thStockSaleRate}</th>
+        <th class="center">${texts.thStockIn}</th>
+        <th class="center">${texts.thStockSold}</th>
+        <th class="center">${texts.thStockBal}</th>
+        <th class="center">${texts.thAction}</th>
+      `;
+    } else {
+      thead.innerHTML = `
+        <th>${texts.thStockItemFull}</th>
+        <th class="num">${texts.thStockSaleRate}</th>
+        <th class="center">${texts.thStockInShop}</th>
+        <th class="center">${texts.thStockStatus}</th>
+      `;
+    }
+
+    let entries = allKeys.map((item) => ({ item, d: inventory[item], bal: inventory[item].totalIn - inventory[item].sold }));
+    entries = filterByStockStatus(entries);
+    entries = rankAndFilterStockEntries(entries, query, isOwnerMode);
+
+    if (!query) {
+      if (stockFilters.sort === 'totalStock') {
+        entries.sort((a, b) => {
+          const diff = getStockItemTimestampMs(b.d) - getStockItemTimestampMs(a.d);
+          return diff !== 0 ? diff : a.item.localeCompare(b.item);
+        });
+      } else if (stockFilters.sort === 'nameAsc') entries.sort((a, b) => a.item.localeCompare(b.item));
+      else if (stockFilters.sort === 'nameDesc') entries.sort((a, b) => b.item.localeCompare(a.item));
+      else if (stockFilters.sort === 'lowHigh') entries.sort((a, b) => a.bal - b.bal);
+      else if (stockFilters.sort === 'highLow') entries.sort((a, b) => b.bal - a.bal);
+    }
+
+    displayCount = entries.length;
+    if (entries.length === 0) {
+      const colSpan = isOwnerMode ? 9 : 4;
+      tbody.innerHTML = `<tr><td colspan="${colSpan}" class="center" style="padding:20px; color:var(--text-muted); font-weight:700;">No items found</td></tr>`;
+      if (cardsList) {
+        cardsList.innerHTML = `<div class="paytm-empty-row">No items found</div>`;
+      }
+    }
+
+    entries.forEach(({ item, d, bal }) => {
+      const safeItem = escapeHtml(item);
+      const dateTimeStr = [d.date, d.time].filter(Boolean).join(' ') || '-';
+      const dealerStr = d.dealerName
+        ? (d.dealerPhone ? `${escapeHtml(d.dealerName)} (${escapeHtml(d.dealerPhone)})` : escapeHtml(d.dealerName))
+        : (d.dealerPhone ? escapeHtml(d.dealerPhone) : '-');
+      const statusColor = bal <= 0 ? '#ef4444' : (bal <= 5 ? '#f97316' : '#22c55e');
+      const statusTitle = bal <= 0 ? texts.stockStatusOut : (bal <= 5 ? texts.stockStatusLow : texts.stockStatusOk);
+      const statusDotHtml = `<span class="stock-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${statusColor};vertical-align:middle;flex-shrink:0;" title="${escapeHtml(statusTitle)}" aria-label="${escapeHtml(statusTitle)}"></span>`;
+      const qtyCountColor = bal <= 0 ? '#ef4444' : (bal <= 5 ? '#f97316' : '#0f172a');
+
+      if (isOwnerMode) {
+        const tr = document.createElement('tr');
+        tr.style.cursor = 'pointer';
+        tr.innerHTML = `
+          <td style="font-weight:700;"><span style="display:inline-flex;align-items:center;gap:7px;">${statusDotHtml}<span>${safeItem}</span></span></td>
+          <td style="color:var(--text-muted);">${escapeHtml(dateTimeStr)}</td>
+          <td>${dealerStr}</td>
+          <td class="num" style="font-weight:700; color:var(--primary);">₹${d.buyRate || 0}</td>
+          <td class="num" style="font-weight:700; color:var(--in);">₹${d.saleRate}</td>
+          <td class="center">${d.totalIn}</td>
+          <td class="center" style="color:var(--out);">${d.sold}</td>
+          <td class="center" style="font-weight:800; color:${qtyCountColor};">${bal}</td>
+          <td class="center"></td>
+        `;
+        tr.onclick = (ev) => {
+          if (ev?.target?.closest?.('button')) return;
+          openStockDetailsModal(item);
+        };
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn btn-ghost btn-sm';
+        editBtn.innerText = texts.btnEdit || 'Edit';
+        editBtn.onclick = (ev) => {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          openEditStockModal(item);
+        };
+        tr.lastElementChild.appendChild(editBtn);
+        tbody.appendChild(tr);
+
+        if (cardsList) {
+          const card = document.createElement('div');
+          card.className = `paytm-row stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
+          card.innerHTML = `
+            <div class="paytm-row-left">
+              <div class="paytm-row-info">
+                <div class="paytm-row-title">${safeItem}</div>
+                <div class="paytm-row-sub" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>${escapeHtml(texts.thStockBuyRate)}: ₹${d.buyRate || 0} • ${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}</span></div>
+              </div>
+            </div>
+            <div class="paytm-row-right">
+              <div class="paytm-amt-block">
+                <div class="paytm-amt-val" style="color:${qtyCountColor};">${bal} PC</div>
+              </div>
+            </div>
+          `;
+          card.onclick = (ev) => {
+            if (ev?.target?.closest?.('button')) return;
+            openStockDetailsModal(item);
+          };
+          const mEditBtn = document.createElement('button');
+          mEditBtn.type = 'button';
+          mEditBtn.className = 'paytm-icon-btn';
+          mEditBtn.setAttribute('aria-label', 'Edit stock item');
+          mEditBtn.setAttribute('title', 'Edit');
+          mEditBtn.innerHTML = PAYTM_EDIT_PENCIL_SVG;
+          mEditBtn.onclick = (ev) => {
+            if (ev && ev.stopPropagation) ev.stopPropagation();
+            openEditStockModal(item);
+          };
+          card.lastElementChild.appendChild(mEditBtn);
+          cardsList.appendChild(card);
+        }
+      } else {
+        const tr = document.createElement('tr');
+        tr.style.cursor = 'pointer';
+        tr.innerHTML = `
+          <td style="font-weight:700;">${safeItem}</td>
+          <td class="num" style="font-weight:800; color:var(--in);">₹${d.saleRate}</td>
+          <td class="center" style="font-weight:800; color:${qtyCountColor};">${bal} PC</td>
+          <td class="center">${statusDotHtml}</td>
+        `;
+        tr.onclick = () => openStockDetailsModal(item);
+        tbody.appendChild(tr);
+
+        if (cardsList) {
+          const card = document.createElement('div');
+          card.className = `paytm-row stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
+          card.innerHTML = `
+            <div class="paytm-row-left">
+              <div class="paytm-row-info">
+                <div class="paytm-row-title">${safeItem}</div>
+                <div class="paytm-row-sub" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}</span></div>
+              </div>
+            </div>
+            <div class="paytm-row-right">
+              <div class="paytm-amt-block">
+                <div class="paytm-amt-val" style="color:${qtyCountColor};">${bal} PC</div>
+              </div>
+            </div>
+          `;
+          card.onclick = () => openStockDetailsModal(item);
+          cardsList.appendChild(card);
+        }
+      }
+    });
   }
 
   const statusBar = document.getElementById('stockSearchStatus');
   if (statusBar) {
-    const hasFilter = Boolean(query) || stockFilters.status !== 'ALL' || stockFilters.sort !== 'recent';
+    const hasFilter = Boolean(query) || stockFilters.status !== 'ALL' || (stockFilters.sort !== 'recent' && stockFilters.sort !== 'totalStock');
     if (hasFilter) {
       statusBar.classList.remove('hidden');
-      statusBar.classList.toggle('empty', entries.length === 0);
-      if (entries.length === 0) {
+      statusBar.classList.toggle('empty', displayCount === 0);
+      if (displayCount === 0) {
         statusBar.innerText = query ? `No items found matching "${query}"` : 'No items found';
       } else {
-        const noun = entries.length === 1 ? 'item' : 'items';
+        const noun = displayCount === 1 ? 'item' : 'items';
         statusBar.innerText = query
-          ? `Showing ${entries.length} ${noun} matching "${query}"`
-          : `Showing ${entries.length} ${noun}`;
+          ? `Showing ${displayCount} ${noun} matching "${query}"`
+          : `Showing ${displayCount} ${noun}`;
       }
     } else {
       statusBar.classList.add('hidden');
@@ -13181,126 +13619,6 @@ function renderStockUI() {
       statusBar.innerText = '';
     }
   }
-
-  if (entries.length === 0) {
-    const colSpan = isOwnerMode ? 9 : 4;
-    tbody.innerHTML = `<tr><td colspan="${colSpan}" class="center" style="padding:20px; color:var(--text-muted); font-weight:700;">No items found</td></tr>`;
-    if (cardsList) {
-      cardsList.innerHTML = `<div class="paytm-empty-row">No items found</div>`;
-    }
-  }
-
-  entries.forEach(({ item, d, bal }) => {
-    const safeItem = escapeHtml(item);
-    const dateTimeStr = [d.date, d.time].filter(Boolean).join(' ') || '-';
-    const dealerStr = d.dealerName
-      ? (d.dealerPhone ? `${escapeHtml(d.dealerName)} (${escapeHtml(d.dealerPhone)})` : escapeHtml(d.dealerName))
-      : (d.dealerPhone ? escapeHtml(d.dealerPhone) : '-');
-    const statusBadge = bal <= 0
-      ? `<span class="pill pill-danger">${texts.stockStatusOut}</span>`
-      : bal <= 5
-        ? `<span class="pill pill-out">${texts.stockStatusLow}</span>`
-        : `<span class="pill pill-in">${texts.stockStatusOk}</span>`;
-    const statusColor = bal <= 0 ? '#ef4444' : (bal <= 5 ? '#f97316' : '#22c55e');
-    const statusTitle = bal <= 0 ? texts.stockStatusOut : (bal <= 5 ? texts.stockStatusLow : texts.stockStatusOk);
-    const statusDotHtml = `<span class="stock-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${statusColor};vertical-align:middle;flex-shrink:0;" title="${escapeHtml(statusTitle)}" aria-label="${escapeHtml(statusTitle)}"></span>`;
-    const qtyCountColor = bal <= 0 ? '#ef4444' : (bal <= 5 ? '#f97316' : '#0f172a');
-
-    if (isOwnerMode) {
-      const tr = document.createElement('tr');
-      tr.style.cursor = 'pointer';
-      tr.innerHTML = `
-        <td style="font-weight:700;"><span style="display:inline-flex;align-items:center;gap:7px;">${statusDotHtml}<span>${safeItem}</span></span></td>
-        <td style="color:var(--text-muted);">${escapeHtml(dateTimeStr)}</td>
-        <td>${dealerStr}</td>
-        <td class="num" style="font-weight:700; color:var(--primary);">₹${d.buyRate || 0}</td>
-        <td class="num" style="font-weight:700; color:var(--in);">₹${d.saleRate}</td>
-        <td class="center">${d.totalIn}</td>
-        <td class="center" style="color:var(--out);">${d.sold}</td>
-        <td class="center" style="font-weight:800; color:${qtyCountColor};">${bal}</td>
-        <td class="center"></td>
-      `;
-      tr.onclick = (ev) => {
-        if (ev?.target?.closest?.('button')) return;
-        openStockDetailsModal(item);
-      };
-      const editBtn = document.createElement('button');
-      editBtn.type = 'button';
-      editBtn.className = 'btn btn-ghost btn-sm';
-      editBtn.innerText = texts.btnEdit || 'Edit';
-      editBtn.onclick = (ev) => {
-        if (ev && ev.stopPropagation) ev.stopPropagation();
-        openEditStockModal(item);
-      };
-      tr.lastElementChild.appendChild(editBtn);
-      tbody.appendChild(tr);
-
-      if (cardsList) {
-        const card = document.createElement('div');
-        card.className = `paytm-row stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
-        card.innerHTML = `
-          <div class="paytm-row-left">
-            <div class="paytm-row-info">
-              <div class="paytm-row-title">${safeItem}</div>
-              <div class="paytm-row-sub" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>${escapeHtml(texts.thStockBuyRate)}: ₹${d.buyRate || 0} • ${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}</span></div>
-            </div>
-          </div>
-          <div class="paytm-row-right">
-            <div class="paytm-amt-block">
-              <div class="paytm-amt-val" style="color:${qtyCountColor};">${bal} PC</div>
-            </div>
-          </div>
-        `;
-        card.onclick = (ev) => {
-          if (ev?.target?.closest?.('button')) return;
-          openStockDetailsModal(item);
-        };
-        const mEditBtn = document.createElement('button');
-        mEditBtn.type = 'button';
-        mEditBtn.className = 'paytm-icon-btn';
-        mEditBtn.setAttribute('aria-label', 'Edit stock item');
-        mEditBtn.setAttribute('title', 'Edit');
-        mEditBtn.innerHTML = PAYTM_EDIT_PENCIL_SVG;
-        mEditBtn.onclick = (ev) => {
-          if (ev && ev.stopPropagation) ev.stopPropagation();
-          openEditStockModal(item);
-        };
-        card.lastElementChild.appendChild(mEditBtn);
-        cardsList.appendChild(card);
-      }
-    } else {
-      const tr = document.createElement('tr');
-      tr.style.cursor = 'pointer';
-      tr.innerHTML = `
-        <td style="font-weight:700;">${safeItem}</td>
-        <td class="num" style="font-weight:800; color:var(--in);">₹${d.saleRate}</td>
-        <td class="center" style="font-weight:800; color:${qtyCountColor};">${bal} PC</td>
-        <td class="center">${statusDotHtml}</td>
-      `;
-      tr.onclick = () => openStockDetailsModal(item);
-      tbody.appendChild(tr);
-
-      if (cardsList) {
-        const card = document.createElement('div');
-        card.className = `paytm-row stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
-        card.innerHTML = `
-          <div class="paytm-row-left">
-            <div class="paytm-row-info">
-              <div class="paytm-row-title">${safeItem}</div>
-              <div class="paytm-row-sub" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}</span></div>
-            </div>
-          </div>
-          <div class="paytm-row-right">
-            <div class="paytm-amt-block">
-              <div class="paytm-amt-val" style="color:${qtyCountColor};">${bal} PC</div>
-            </div>
-          </div>
-        `;
-        card.onclick = () => openStockDetailsModal(item);
-        cardsList.appendChild(card);
-      }
-    }
-  });
 
   document.getElementById('totalStockIn').innerText = totalIn;
   document.getElementById('totalSold').innerText = totalSold;
@@ -13379,6 +13697,18 @@ function addStock() {
     }
   }
 
+  recordStockArrivalEntry({
+    itemName: name,
+    qtyAdded: qty,
+    buyRate: isOwnerMode ? (!isNaN(buyRateInput) && buyRateInput >= 0 ? buyRate : 0) : 0,
+    saleRate: inventory[name]?.saleRate || saleRate,
+    dealerName: isOwnerMode ? dealerName : '',
+    dealerMobile: isOwnerMode ? dealerPhone : '',
+    date,
+    time,
+    timestamp: actionIso,
+  });
+
   saveAll();
   if (isOwnerMode && dealerName) {
     upsertSavedDealer(dealerName, dealerPhone);
@@ -13444,6 +13774,19 @@ function upsertStockEntryRecord({ name, qty, saleRate, buyRate, dealerName, deal
       inventory[targetKey].saleRate = sRate;
     }
   }
+
+  recordStockArrivalEntry({
+    itemName: targetKey,
+    qtyAdded: q,
+    buyRate: isOwnerMode ? bRate : 0,
+    saleRate: inventory[targetKey]?.saleRate || sRate,
+    dealerName: isOwnerMode ? dName : '',
+    dealerMobile: isOwnerMode ? dPhone : '',
+    date,
+    time,
+    timestamp: actionIso,
+  });
+
   return true;
 }
 
@@ -14324,7 +14667,14 @@ function saveEditedStock() {
     updatedAt: actionIso
   };
 
-  if (newName !== editingStockKey) delete inventory[editingStockKey];
+  if (newName !== editingStockKey) {
+    delete inventory[editingStockKey];
+    if (Array.isArray(stockEntries)) {
+      stockEntries.forEach((se) => {
+        if (se && se.itemName === editingStockKey) se.itemName = newName;
+      });
+    }
+  }
   inventory[newName] = updatedEntry;
 
   if (isOwnerMode && newDealerName) {
@@ -14340,6 +14690,9 @@ function deleteStockItem() {
   const itemName = editingStockKey;
   if (!confirm(`Delete '${itemName}' from stock?`)) return;
   delete inventory[itemName];
+  if (Array.isArray(stockEntries)) {
+    stockEntries = stockEntries.filter((se) => se && se.itemName !== itemName);
+  }
   closeEditStockModal();
   saveAll();
   showToast(`🗑️ '${itemName}' deleted`);
@@ -15624,7 +15977,7 @@ function renderUnifiedFilterBody() {
       ${chip('status', 'ALL', t('fAll'))}${chip('status', 'IN_STOCK', t('fInStock'))}${chip('status', 'LOW', t('fLowStock'))}${chip('status', 'OUT', t('fOutOfStock'))}
     </div></div>`;
     html += `<div class="uf-section"><div class="uf-section-label">${escapeHtml(t('lblFilterSortBy'))}</div><div class="uf-chip-grid">
-      ${chip('sort', 'recent', t('fRecent'))}${chip('sort', 'nameAsc', t('fNameAZ'))}${chip('sort', 'lowHigh', t('fStockLowHigh'))}${chip('sort', 'highLow', t('fStockHighLow'))}
+      ${chip('sort', 'recent', t('fRecent'))}${chip('sort', 'totalStock', t('fTotalStock'))}${chip('sort', 'nameAsc', t('fNameAZ'))}${chip('sort', 'lowHigh', t('fStockLowHigh'))}${chip('sort', 'highLow', t('fStockHighLow'))}
     </div></div>`;
   } else if (activeFilterTarget === 'bills') {
     html += `<div class="uf-section"><div class="uf-section-label">${escapeHtml(t('lblFilterStatus'))}</div><div class="uf-chip-grid">
