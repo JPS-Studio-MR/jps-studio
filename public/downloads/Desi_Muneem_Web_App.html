@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0F172A" />
+  <meta name="theme-color" content="#F5F7FA" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Desi Muneem" />
   <title>Desi Muneem — Wholesale Billing, Khata &amp; Stock</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG1CZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZG1CZykiLz4KICA8cmVjdCB4PSIxMjQiIHk9IjEwOCIgd2lkdGg9IjI2NCIgaGVpZ2h0PSIyOTYiIHJ4PSIyOCIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTgiLz4KICA8cGF0aCBkPSJNMTc0IDE4OGgxNjRNMTc0IDI0OGgxNjRNMTc0IDMwOGgxMDQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzg0IiBjeT0iMTM2IiByPSI0MiIgZmlsbD0iIzEwYjk4MSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEyIi8+Cjwvc3ZnPgo=" />
   <style>
 :root {
-  --bg: #f1f5f9;
+  --bg: #F5F7FA;
   --surface: #ffffff;
   --surface-alt: #f8fafc;
   --border: #e2e8f0;
@@ -40,7 +40,7 @@
 }
 
 html {
-  background-color: #0F172A;
+  background-color: #F5F7FA;
   overflow-x: clip;
   width: 100%;
   max-width: 100vw;
@@ -49,7 +49,7 @@ html {
 body {
   margin: 0;
   font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-  background-color: var(--bg);
+  background-color: #F5F7FA;
   color: var(--text);
   line-height: 1.45;
   overflow-x: clip;
@@ -63,7 +63,7 @@ body {
 }
 
 .app-shell {
-  background-color: var(--bg);
+  background-color: #F5F7FA;
   min-height: 100vh;
   width: 100%;
   max-width: 100vw;
@@ -458,23 +458,22 @@ body {
   gap: 12px;
 }
 
-/* ==================== TOP APP HEADER ==================== */
+/* ==================== TOP APP HEADER (PAYTM LIGHT HOME BAR) ==================== */
 .topbar {
-  background: #0F172A;
-  color: #f8fafc;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
-  padding-bottom: 6px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: #F5F7FA;
+  color: #0F172A;
+  position: relative;
+  z-index: 40;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px;
+  box-shadow: none;
+  border-bottom: none;
 }
 
 .topbar-inner {
   max-width: 1360px;
   margin: 0 auto;
-  min-height: 44px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -490,12 +489,12 @@ body {
 
 .header-avatar-btn {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   padding: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border: 1.5px solid #cbd5e1;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
+  background: #ffffff;
   cursor: pointer;
   flex-shrink: 0;
   display: grid;
@@ -504,7 +503,7 @@ body {
 }
 
 .header-avatar-btn:hover {
-  border-color: rgba(255, 255, 255, 0.6);
+  border-color: #2563eb;
   transform: scale(1.03);
 }
 
@@ -517,7 +516,7 @@ body {
   place-items: center;
   color: #ffffff;
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .header-avatar-dot {
@@ -528,8 +527,8 @@ body {
   height: 11px;
   border-radius: 50%;
   background: #10b981;
-  border: 2px solid #0f172a;
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+  border: 2px solid #F5F7FA;
+  box-shadow: none;
 }
 
 .brand-title-wrap {
@@ -541,13 +540,34 @@ body {
 
 .brand-title {
   margin: 0;
-  font-size: 1.06rem;
+  font-size: 1.12rem;
   font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.01em;
+  color: #0F172A;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.brand-logo-paytm {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.brand-desi {
+  color: #0F172A;
+  font-weight: 800;
+}
+
+.brand-heart {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.brand-muneem {
+  color: #2563EB;
+  font-weight: 800;
 }
 
 .sr-only {
@@ -571,7 +591,7 @@ body {
   border-radius: 0;
   border: none;
   background: transparent;
-  color: #e2e8f0;
+  color: #1E293B;
   font-size: 1.15rem;
   line-height: 1;
   display: inline-flex;
@@ -585,13 +605,13 @@ body {
 .role-icon-btn.owner {
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: #1E293B;
 }
 
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
@@ -605,7 +625,7 @@ body {
   border-radius: 0;
   border: none;
   background: transparent;
-  color: #f8fafc;
+  color: #1E293B;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -618,19 +638,18 @@ body {
 }
 
 @media (max-width: 390px) {
-  .topbar-inner {
-    padding: 0 10px;
-    gap: 6px;
+  .topbar {
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 8px;
   }
   .topbar-right {
-    gap: 4px;
+    gap: 2px;
   }
   .header-avatar-btn {
     width: 36px;
     height: 36px;
   }
   .brand-title {
-    font-size: 0.96rem;
+    font-size: 1.02rem;
   }
 }
 
@@ -638,7 +657,7 @@ body {
 .bell-btn:hover,
 .more-menu-btn:hover {
   background: transparent;
-  opacity: 0.8;
+  opacity: 0.72;
 }
 
 .bell-unread-dot {
@@ -649,7 +668,7 @@ body {
   height: 8px;
   border-radius: 50%;
   background: #ef4444;
-  border: 1.5px solid #0F172A;
+  border: 1.5px solid #F5F7FA;
 }
 
 /* ==================== DESKTOP SIDEBAR + MAIN LAYOUT ==================== */
@@ -750,6 +769,77 @@ body {
 
 .page-view.active {
   display: block;
+}
+
+@keyframes paytmSlideIn {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.page-view.active.paytm-inner-page {
+  animation: paytmSlideIn 260ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.paytm-inner-header {
+  background: #F5F7FA;
+  padding: 4px 2px 12px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .paytm-inner-header {
+    margin: -14px -12px 10px;
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) 16px 12px;
+  }
+}
+
+.paytm-inner-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.paytm-back-btn {
+  background: transparent;
+  border: none;
+  padding: 4px 8px 4px 0;
+  color: #0F172A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.paytm-inner-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.paytm-ctx-btn {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .page-title-bar {
@@ -2821,14 +2911,15 @@ input[type=number] {
   position: fixed;
   inset: 0;
   z-index: 9960;
-  background: var(--bg, #f1f5f9);
+  background: #F5F7FA;
   display: flex;
   flex-direction: column;
-  transform: translateX(100%);
+  transform: translateX(28px);
+  opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
-  will-change: transform;
+  transition: transform 260ms cubic-bezier(0.32, 0.72, 0, 1), opacity 260ms cubic-bezier(0.32, 0.72, 0, 1), visibility 260ms ease;
+  will-change: transform, opacity;
 }
 
 .slide-page[data-level="3"] { z-index: 9965; }
@@ -2836,38 +2927,50 @@ input[type=number] {
 
 .slide-page.open {
   transform: translateX(0);
+  opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
 .slide-page-header {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  color: #ffffff;
+  background: #F5F7FA;
+  color: #0F172A;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 16px 12px;
   flex-shrink: 0;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
+  box-shadow: none;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.slide-page-header.paytm-slide-stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  border-bottom: none;
 }
 
 .slide-back-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font-size: 1.25rem;
+  width: auto;
+  height: auto;
+  padding: 4px 8px 4px 0;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  color: #0F172A;
+  font-size: 24px;
   font-weight: 700;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .slide-back-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: transparent;
+  opacity: 0.72;
 }
 
 .slide-header-meta {
@@ -2877,16 +2980,17 @@ input[type=number] {
 
 .slide-header-title {
   margin: 0;
-  font-size: 1.06rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #0F172A;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 .slide-header-sub {
   margin: 2px 0 0;
   font-size: 0.76rem;
-  color: #cbd5e1;
+  color: #64748b;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4729,8 +4833,8 @@ input[type=number] {
   <!-- ==================== 2. MAIN APP SHELL ==================== -->
   <div class="app-shell hidden" id="appShell">
 
-    <!-- Top App Header (Godown Hisaab Dark Navy Bar) -->
-    <header class="topbar">
+    <!-- Top App Header (Paytm-Style Home Only Light Header) -->
+    <header class="topbar" id="appTopBar">
       <div class="topbar-inner">
         <div class="topbar-left">
           <button type="button" class="header-avatar-btn" id="btnAccountProfile" onclick="openAccountSheet()" title="Account &amp; Business Profile" aria-label="Account and Business Profile" aria-expanded="false">
@@ -4739,7 +4843,11 @@ input[type=number] {
             <span class="header-avatar-dot" id="headerDriveDot" aria-hidden="true"></span>
           </button>
           <div class="brand-title-wrap">
-            <h1 class="brand-title">Desi Muneem</h1>
+            <h1 class="brand-title brand-logo-paytm">
+              <span class="brand-desi">Desi</span>
+              <span class="brand-heart" aria-hidden="true">❤️</span>
+              <span class="brand-muneem">Muneem</span>
+            </h1>
           </div>
         </div>
 
@@ -4927,9 +5035,18 @@ input[type=number] {
         </section>
 
         <!-- ==================== TAB 2: BILL HISTORY ==================== -->
-        <section id="tabHistory" class="tab-content page-view hidden">
-          <div class="page-title-bar">
-            <h2 data-i18n="historyTitle" class="page-title">📚 Bill History Records</h2>
+        <section id="tabHistory" class="tab-content page-view paytm-inner-page hidden">
+          <div class="paytm-inner-header">
+            <div class="paytm-inner-top-row">
+              <button type="button" class="paytm-back-btn" id="btnBackBills" onclick="goHomeScreen()" aria-label="Back to Home">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"/>
+                  <polyline points="12 19 5 12 12 5"/>
+                </svg>
+              </button>
+              <button type="button" class="paytm-ctx-btn" onclick="openNewBillPage()" data-i18n="qaNewBill">+ New Bill</button>
+            </div>
+            <h2 data-i18n="innerTitleBills" class="paytm-inner-title">Bills</h2>
           </div>
 
           <div class="unified-search-bar">
@@ -4968,9 +5085,18 @@ input[type=number] {
         </section>
 
         <!-- ==================== TAB 3: CUSTOMER KHATA ==================== -->
-        <section id="tabCustomers" class="tab-content page-view hidden">
-          <div class="page-title-bar">
-            <h2 data-i18n="khataTitle" class="page-title">👥 Customer Udhaari Ledger</h2>
+        <section id="tabCustomers" class="tab-content page-view paytm-inner-page hidden">
+          <div class="paytm-inner-header">
+            <div class="paytm-inner-top-row">
+              <button type="button" class="paytm-back-btn" id="btnBackLedger" onclick="goHomeScreen()" aria-label="Back to Home">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"/>
+                  <polyline points="12 19 5 12 12 5"/>
+                </svg>
+              </button>
+              <button type="button" class="paytm-ctx-btn" onclick="openNewBillPage()" data-i18n="qaNewBill">+ New Bill</button>
+            </div>
+            <h2 id="ledgerInnerPageTitle" data-i18n="innerTitleLedger" class="paytm-inner-title">Ledger</h2>
           </div>
 
           <div class="ledger-seg-tabs" id="ledgerViewToggle" role="tablist" aria-label="Ledger View">
@@ -5060,9 +5186,18 @@ input[type=number] {
         </section>
 
         <!-- ==================== TAB 4: ADVANCED STOCK REGISTER ==================== -->
-        <section id="tabStock" class="tab-content page-view hidden">
-          <div class="page-title-bar">
-            <h2 data-i18n="stockLiveTitle" class="page-title">📦 Live Stock Register</h2>
+        <section id="tabStock" class="tab-content page-view paytm-inner-page hidden">
+          <div class="paytm-inner-header">
+            <div class="paytm-inner-top-row">
+              <button type="button" class="paytm-back-btn" id="btnBackStock" onclick="goHomeScreen()" aria-label="Back to Home">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"/>
+                  <polyline points="12 19 5 12 12 5"/>
+                </svg>
+              </button>
+              <button type="button" class="paytm-ctx-btn" onclick="focusAddStockSection()" data-i18n="qaAddStock">+ Add Stock</button>
+            </div>
+            <h2 data-i18n="innerTitleStock" class="paytm-inner-title">Stock</h2>
           </div>
 
           <!-- AI Scan Bill / Parchhi Card -->
@@ -5092,7 +5227,7 @@ input[type=number] {
             </div>
           </div>
 
-          <div class="surface-card">
+          <div class="surface-card" id="newStockEntryCard">
             <div class="card-header-row">
               <h3 data-i18n="stockInTitle" class="section-heading" style="margin:0;">📦 New Stock Entry</h3>
               <span id="stockFormBadge" data-i18n="stockLockBadge" class="mini-badge mini-badge-icon" title="Locked" aria-label="Locked">🔒</span>
@@ -5296,12 +5431,17 @@ input[type=number] {
 
   <!-- ==================== AUTOMATION PAGE 1: DEDICATED SLIDE-IN NEW BILL ==================== -->
   <div class="slide-page" id="pageNewBill" data-level="2" role="dialog" aria-modal="true" aria-hidden="true" aria-label="New Bill Fast Billing Counter">
-    <div class="slide-page-header">
-      <button type="button" class="slide-back-btn" id="btnBackNewBill" onclick="goBackSlidePage()" aria-label="Back">←</button>
-      <div class="slide-header-meta">
-        <h2 class="slide-header-title" data-i18n="fastBillingTitle">⚡ Fast Billing Counter</h2>
-        <p class="slide-header-sub" data-i18n="navHint">Fast keyboard entry enabled</p>
+    <div class="slide-page-header paytm-slide-stacked">
+      <div class="paytm-inner-top-row" style="margin-bottom:2px;">
+        <button type="button" class="slide-back-btn" id="btnBackNewBill" onclick="goBackSlidePage()" aria-label="Back">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <button type="button" class="paytm-ctx-btn" onclick="switchTab('tabHistory'); closeAllSlidePages();" data-i18n="innerTitleBills">Bills</button>
       </div>
+      <h2 class="paytm-inner-title" data-i18n="tabBilling">New Bill</h2>
     </div>
     <div class="slide-page-body">
       <div class="slide-page-inner" style="max-width:920px;">
@@ -5422,12 +5562,17 @@ input[type=number] {
 
   <!-- ==================== AUTOMATION PAGE 2: POST-BILL INVOICE READY & AUTO-ACTIONS ==================== -->
   <div class="slide-page" id="pageBillSuccess" data-level="3" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Bill Generated Ready">
-    <div class="slide-page-header">
-      <button type="button" class="slide-back-btn" id="btnBackBillSuccess" onclick="goBackSlidePage()" aria-label="Back">←</button>
-      <div class="slide-header-meta">
-        <h2 class="slide-header-title" data-i18n="bsPageTitle">Bill Generated</h2>
-        <p class="slide-header-sub" data-i18n="bsPageSub">Invoice Ready &amp; Auto-Actions</p>
+    <div class="slide-page-header paytm-slide-stacked">
+      <div class="paytm-inner-top-row" style="margin-bottom:2px;">
+        <button type="button" class="slide-back-btn" id="btnBackBillSuccess" onclick="goBackSlidePage()" aria-label="Back">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <button type="button" class="paytm-ctx-btn" onclick="finishBillSuccessToHome()" data-i18n="tabHome">Home</button>
       </div>
+      <h2 class="paytm-inner-title" data-i18n="bsPageTitle">Bill Generated</h2>
     </div>
     <div class="slide-page-body">
       <div class="slide-page-inner">
@@ -7304,6 +7449,9 @@ const i18nDict = {
     tabBilling: "New Bill",
     tabHome: "Home",
     tabHistory: "Bill History",
+    innerTitleBills: "Bills",
+    innerTitleLedger: "Ledger",
+    innerTitleStock: "Stock",
     tabHistoryShort: "Bills",
     tabCustomers: "Credit Ledger",
     tabCustomersShort: "Ledger",
@@ -7627,6 +7775,9 @@ const i18nDict = {
     tabBilling: "Naya Bill",
     tabHome: "Home",
     tabHistory: "Bill Record",
+    innerTitleBills: "Bills",
+    innerTitleLedger: "Ledger",
+    innerTitleStock: "Stock",
     tabHistoryShort: "Bills",
     tabCustomers: "Udhaari Khata",
     tabCustomersShort: "Khata",
@@ -7950,6 +8101,9 @@ const i18nDict = {
     tabBilling: "नया बिल",
     tabHome: "होम",
     tabHistory: "बिल रिकॉर्ड",
+    innerTitleBills: "बिल्स",
+    innerTitleLedger: "बहीखाता",
+    innerTitleStock: "स्टॉक",
     tabHistoryShort: "बिल्स",
     tabCustomers: "उधारी बहीखाता",
     tabCustomersShort: "बहीखाता",
@@ -8273,6 +8427,9 @@ const i18nDict = {
     tabBilling: "ਨਵਾਂ ਬਿੱਲ",
     tabHome: "ਹੋਮ",
     tabHistory: "ਬਿੱਲ ਰਿਕਾਰਡ",
+    innerTitleBills: "ਬਿੱਲ",
+    innerTitleLedger: "ਖਾਤਾ",
+    innerTitleStock: "ਸਟਾਕ",
     tabHistoryShort: "ਬਿੱਲ",
     tabCustomers: "ਉਧਾਰ ਖਾਤਾ",
     tabCustomersShort: "ਖਾਤਾ",
@@ -10845,8 +11002,16 @@ async function triggerDrawerSyncNow() {
 
 // ==================== PAYTM-STYLE SLIDE-IN NAVIGATION & MULTI-USER ====================
 let slidePageStack = [];
+let activeTabId = 'tabBilling';
 let revealedPinIds = new Set();
 let openActionMenuStaffId = null;
+
+function syncTopBarVisibility() {
+  const topBar = document.getElementById('appTopBar');
+  if (!topBar) return;
+  const hasOpenSlides = Array.isArray(slidePageStack) && slidePageStack.length > 0;
+  topBar.classList.toggle('hidden', activeTabId !== 'tabBilling' || hasOpenSlides);
+}
 
 function openSlidePage(pageId) {
   const el = document.getElementById(pageId);
@@ -10856,6 +11021,7 @@ function openSlidePage(pageId) {
   }
   el.classList.add('open');
   el.setAttribute('aria-hidden', 'false');
+  syncTopBarVisibility();
 }
 
 function closeSlidePage(pageId) {
@@ -10865,6 +11031,7 @@ function closeSlidePage(pageId) {
     el.setAttribute('aria-hidden', 'true');
   }
   slidePageStack = slidePageStack.filter((id) => id !== pageId);
+  syncTopBarVisibility();
 }
 
 function goBackSlidePage() {
@@ -10876,6 +11043,7 @@ function goBackSlidePage() {
     el.classList.remove('open');
     el.setAttribute('aria-hidden', 'true');
   }
+  syncTopBarVisibility();
 }
 
 function closeAllSlidePages() {
@@ -10888,6 +11056,7 @@ function closeAllSlidePages() {
     }
   });
   slidePageStack = [];
+  syncTopBarVisibility();
 }
 
 function openBusinessDetailsPage() {
@@ -12341,6 +12510,7 @@ updateLiveDateTime();
 
 // ==================== NAVIGATION, 2-STEP BILL FLOW & SAVE/RENDER ====================
 function switchTab(tabId) {
+  activeTabId = tabId || 'tabBilling';
   document.querySelectorAll('.tab-content').forEach((el) => {
     el.classList.add('hidden');
     el.classList.remove('active');
@@ -12361,6 +12531,16 @@ function switchTab(tabId) {
     const el = document.getElementById(id);
     if (el) el.classList.add('active');
   });
+  syncTopBarVisibility();
+}
+
+function focusAddStockSection() {
+  const card = document.getElementById('newStockEntryCard');
+  if (card && typeof card.scrollIntoView === 'function') {
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const nameEl = document.getElementById('newStockName');
+  if (nameEl) nameEl.focus();
 }
 
 function goHomeScreen() {
@@ -14545,6 +14725,10 @@ function setLedgerView(view) {
   if (custSec) custSec.classList.toggle('hidden', !isCustomers);
   if (colSec) colSec.classList.toggle('hidden', isCustomers);
   if (filterBtn) filterBtn.classList.toggle('hidden', !isCustomers);
+  const ledgerHeading = document.getElementById('ledgerInnerPageTitle');
+  if (ledgerHeading) {
+    ledgerHeading.innerText = isCustomers ? t('innerTitleLedger') : t('ledgerTabCollections');
+  }
 
   renderLedgerFilterChipsBar();
   if (isCustomers) {
