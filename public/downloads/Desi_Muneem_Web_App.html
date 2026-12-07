@@ -2314,6 +2314,552 @@ input[type=number] {
   }
 }
 
+/* ==================== PAYTM-STYLE SLIDE-IN SUB-PAGES ==================== */
+.drawer-section-card {
+  background: var(--surface-alt, #f8fafc);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 10px 6px;
+  margin-bottom: 10px;
+}
+
+.drawer-section-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary, #2563eb);
+  padding: 2px 6px 8px;
+}
+
+.sheet-item-chevron {
+  justify-content: space-between;
+}
+
+.sheet-item-chevron .sheet-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sheet-chevron {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-muted, #64748b);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.slide-page {
+  position: fixed;
+  inset: 0;
+  z-index: 9960;
+  background: var(--bg, #f1f5f9);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
+  will-change: transform;
+}
+
+.slide-page[data-level="3"] { z-index: 9965; }
+.slide-page[data-level="4"] { z-index: 9970; }
+
+.slide-page.open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.slide-page-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
+}
+
+.slide-back-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.slide-back-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.slide-header-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.slide-header-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.slide-header-sub {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slide-header-pill {
+  background: rgba(37, 99, 235, 0.28);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  color: #dbeafe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.slide-page-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+.slide-page-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.slide-page-footer {
+  flex-shrink: 0;
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.paytm-list-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.paytm-row {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.16s ease;
+}
+
+.paytm-row:last-child {
+  border-bottom: none;
+}
+
+.paytm-row:hover {
+  background: #f8fafc;
+}
+
+.paytm-row-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.paytm-row-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.paytm-icon-blue { background: #eff6ff; color: #2563eb; }
+.paytm-icon-green { background: #ecfdf5; color: #16a34a; }
+.paytm-icon-amber { background: #fff7ed; color: #ea580c; }
+.paytm-icon-indigo { background: #eef2ff; color: #4f46e5; }
+.paytm-icon-slate { background: #f1f5f9; color: #334155; }
+
+.paytm-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.paytm-row-text strong {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.paytm-row-text small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.paytm-row-chevron {
+  font-size: 1.4rem;
+  color: #94a3b8;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.paytm-form-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.users-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.users-search-wrap input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.92rem;
+  color: var(--text);
+  padding: 4px;
+}
+
+.user-directory-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  position: relative;
+}
+
+.user-directory-card.owner-card {
+  border-color: #bfdbfe;
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+}
+
+.user-directory-card.paused-card {
+  opacity: 0.78;
+  border-color: #fed7aa;
+  background: #fffaf5;
+}
+
+.user-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.user-card-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.user-avatar-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.user-avatar-circle.staff-avatar {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.user-card-name {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.user-card-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.user-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-role-admin {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badge-role-staff {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badge-status-joined {
+  background: #ecfdf5;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badge-status-paused {
+  background: #fff7ed;
+  color: #ea580c;
+  border: 1px solid #fed7aa;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.pin-peek-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pin-eye-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 0.85rem;
+}
+
+.perm-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.perm-chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.user-dots-btn {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.user-action-menu {
+  position: absolute;
+  right: 16px;
+  top: 50px;
+  z-index: 20;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+  min-width: 155px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-action-menu button {
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.user-action-menu button:last-child {
+  border-bottom: none;
+}
+
+.user-action-menu button:hover {
+  background: #f8fafc;
+}
+
+.user-action-menu button.danger {
+  color: #dc2626;
+}
+
+.btn-pill-primary {
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.94rem;
+  padding: 12px 26px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+}
+
+.btn-pill-primary:hover {
+  background: #1d4ed8;
+}
+
+.perm-checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.perm-check-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.perm-check-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.toggle-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.locked-kpi-value {
+  color: var(--text-muted) !important;
+  font-size: 0.95rem !important;
+}
+
+.staff-lock-banner {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
 /* ==================== PRINT STYLES ==================== */
 @media print {
   body * {
@@ -2977,36 +3523,40 @@ input[type=number] {
       </div>
 
       <div class="sheet-menu-list">
-        <button class="sheet-item" type="button" id="btnBusinessProfile" onclick="closeAccountSheet(); openBusinessProfileModal();">
-          <span class="sheet-item-icon">🏪</span>
-          <span class="sheet-item-text">
-            <strong data-i18n="menuBusinessProfile">My Business Profile</strong>
-            <small data-i18n="menuBusinessProfileSub">Edit shop name, address &amp; city</small>
+        <div class="drawer-section-card" id="drawerMyBusinessCard">
+          <div class="drawer-section-title" data-i18n="drawerMyBusinessTitle">My Business</div>
+          <button class="sheet-item sheet-item-chevron" type="button" id="btnBusinessDetails" onclick="closeAccountSheet(); openBusinessDetailsPage();">
+            <span class="sheet-item-left">
+              <span class="sheet-item-icon">🏪</span>
+              <span class="sheet-item-text">
+                <strong data-i18n="menuBusinessDetails">Business Details</strong>
+                <small data-i18n="menuBusinessDetailsSub">Manage Profile, Store Operations, Staff &amp; Roles, PIN Lock, Backup</small>
+              </span>
+            </span>
+            <span class="sheet-chevron" aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <button class="sheet-item hidden sheet-item-chevron" type="button" id="btnAdminCustomers" onclick="closeAccountSheet(); openAdminModal();">
+          <span class="sheet-item-left">
+            <span class="sheet-item-icon">👥</span>
+            <span class="sheet-item-text">
+              <strong data-i18n="menuAdminCustomers">All Customers (Admin)</strong>
+              <small data-i18n="menuAdminCustomersSub">Customer directory &amp; support messages</small>
+            </span>
           </span>
+          <span class="sheet-chevron" aria-hidden="true">›</span>
         </button>
 
-        <button class="sheet-item hidden" type="button" id="btnAdminCustomers" onclick="closeAccountSheet(); openAdminModal();">
-          <span class="sheet-item-icon">👥</span>
-          <span class="sheet-item-text">
-            <strong data-i18n="menuAdminCustomers">All Customers (Admin)</strong>
-            <small data-i18n="menuAdminCustomersSub">Customer directory &amp; support messages</small>
+        <button class="sheet-item sheet-item-chevron" type="button" id="btnPhoneSync" onclick="closeAccountSheet(); openPhoneSyncModal();">
+          <span class="sheet-item-left">
+            <span class="sheet-item-icon">📱</span>
+            <span class="sheet-item-text">
+              <strong data-i18n="menuPhoneSync">Phone Sync</strong>
+              <small data-i18n="menuPhoneSyncSub">Auto-sync across Android &amp; iOS</small>
+            </span>
           </span>
-        </button>
-
-        <button class="sheet-item" type="button" id="btnPhoneSync" onclick="closeAccountSheet(); openPhoneSyncModal();">
-          <span class="sheet-item-icon">📱</span>
-          <span class="sheet-item-text">
-            <strong data-i18n="menuPhoneSync">Phone Sync</strong>
-            <small data-i18n="menuPhoneSyncSub">Auto-sync across Android &amp; iOS</small>
-          </span>
-        </button>
-
-        <button class="sheet-item" type="button" id="btnDrawerChangePin" onclick="closeAccountSheet(); openChangePinModal();">
-          <span class="sheet-item-icon">🔑</span>
-          <span class="sheet-item-text">
-            <strong data-i18n="menuChangePin">Change Security PIN</strong>
-            <small data-i18n="menuChangePinSub">Update Owner or Staff PIN</small>
-          </span>
+          <span class="sheet-chevron" aria-hidden="true">›</span>
         </button>
 
         <div class="sheet-divider"></div>
@@ -3020,6 +3570,267 @@ input[type=number] {
         </button>
       </div>
     </div>
+  </div>
+
+  <!-- ==================== LEVEL 2: BUSINESS DETAILS SLIDE-IN PAGE ==================== -->
+  <div class="slide-page" id="pageBusinessDetails" data-level="2" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Business Details">
+    <div class="slide-page-header">
+      <button type="button" class="slide-back-btn" onclick="goBackSlidePage()" aria-label="Back">←</button>
+      <div class="slide-header-meta">
+        <h2 class="slide-header-title" data-i18n="bdPageTitle">Business Details</h2>
+        <p class="slide-header-sub" id="bdHeaderShopSub">Desi Munim Store Settings</p>
+      </div>
+    </div>
+    <div class="slide-page-body">
+      <div class="slide-page-inner">
+        <div class="paytm-list-card">
+          <button type="button" class="paytm-row" id="btnBdManageProfile" onclick="openManageProfilePage()">
+            <span class="paytm-row-left">
+              <span class="paytm-row-icon paytm-icon-blue">🏪</span>
+              <span class="paytm-row-text">
+                <strong data-i18n="bdManageProfile">Manage Profile</strong>
+                <small data-i18n="bdManageProfileSub">Business &amp; Owner details, Full Address, Mobile, GST/Type</small>
+              </span>
+            </span>
+            <span class="paytm-row-chevron" aria-hidden="true">›</span>
+          </button>
+
+          <button type="button" class="paytm-row" id="btnBdStoreOps" onclick="openStoreOperationsPage()">
+            <span class="paytm-row-left">
+              <span class="paytm-row-icon paytm-icon-indigo">👥</span>
+              <span class="paytm-row-text">
+                <strong data-i18n="bdStoreOps">Store Operations</strong>
+                <small data-i18n="bdStoreOpsSub">Add store staff &amp; roles, Staff PIN &amp; permissions</small>
+              </span>
+            </span>
+            <span class="paytm-row-chevron" aria-hidden="true">›</span>
+          </button>
+
+          <button type="button" class="paytm-row" id="btnBdSecurityPin" onclick="openChangePinModal()">
+            <span class="paytm-row-left">
+              <span class="paytm-row-icon paytm-icon-amber">🔐</span>
+              <span class="paytm-row-text">
+                <strong data-i18n="bdSecurityPin">App Security &amp; PIN Lock</strong>
+                <small data-i18n="bdSecurityPinSub">Owner PIN setup, Auto-lock on app open</small>
+              </span>
+            </span>
+            <span class="paytm-row-chevron" aria-hidden="true">›</span>
+          </button>
+
+          <button type="button" class="paytm-row" id="btnBdCloudSync" onclick="openPhoneSyncModal()">
+            <span class="paytm-row-left">
+              <span class="paytm-row-icon paytm-icon-green">☁️</span>
+              <span class="paytm-row-text">
+                <strong data-i18n="bdCloudSync">Cloud Sync &amp; Backup</strong>
+                <small data-i18n="bdCloudSyncSub">Google Drive Auto-Sync, Export/Restore JSON</small>
+              </span>
+            </span>
+            <span class="paytm-row-chevron" aria-hidden="true">›</span>
+          </button>
+
+          <button type="button" class="paytm-row" id="btnBdReports" onclick="openBusinessReportsFromSettings()">
+            <span class="paytm-row-left">
+              <span class="paytm-row-icon paytm-icon-slate">📊</span>
+              <span class="paytm-row-text">
+                <strong data-i18n="bdReports">Business Reports &amp; Statements</strong>
+                <small id="bdReportsSubText" data-i18n="bdReportsSub">View Hisaab, Udhaar &amp; Sales Reports</small>
+              </span>
+            </span>
+            <span class="paytm-row-chevron" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEVEL 3A: MANAGE PROFILE SLIDE-IN PAGE ==================== -->
+  <div class="slide-page" id="pageManageProfile" data-level="3" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Manage Profile">
+    <div class="slide-page-header">
+      <button type="button" class="slide-back-btn" onclick="goBackSlidePage()" aria-label="Back">←</button>
+      <div class="slide-header-meta">
+        <h2 class="slide-header-title" data-i18n="bpModalTitle">🏪 Manage Profile</h2>
+        <p class="slide-header-sub" data-i18n="bdManageProfileSub">Business &amp; Owner details, Full Address, Mobile, GST/Type</p>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault(); saveBusinessProfile();" class="modal-form-flex" style="flex:1; min-height:0;">
+      <div class="slide-page-body">
+        <div class="slide-page-inner">
+          <div class="paytm-form-card">
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="bpOwnerLabel" for="bpOwnerName">Owner Name *</label>
+                <input type="text" id="bpOwnerName" placeholder="e.g. Ramesh Gupta" required />
+              </div>
+              <div class="form-group">
+                <label data-i18n="bpEmailLabel" for="bpEmail">Email</label>
+                <input type="email" id="bpEmail" readonly style="background:var(--surface-alt); color:var(--text-muted);" placeholder="owner@shop.com" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="bpShopLabel" for="bpShopName">Shop / Business Name *</label>
+                <input type="text" id="bpShopName" placeholder="e.g. Gupta Wholesale Traders" required />
+              </div>
+              <div class="form-group">
+                <label data-i18n="bpPhoneLabel" for="bpPhone">Mobile / WhatsApp *</label>
+                <input type="tel" id="bpPhone" placeholder="e.g. 9876543210" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="bpAddressLabel" for="bpAddress">Full Shop / Godown Address</label>
+              <textarea id="bpAddress" rows="2" placeholder="Shop No., Market Road, Landmark"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="bpCityLabel" for="bpCity">City / State</label>
+                <input type="text" id="bpCity" placeholder="e.g. Jaipur, Rajasthan" />
+              </div>
+              <div class="form-group">
+                <label data-i18n="bpBusinessTypeLabel" for="bpBusinessType">Business Type</label>
+                <select id="bpBusinessType">
+                  <option value="Wholesaler">Wholesaler</option>
+                  <option value="Retailer">Retailer</option>
+                  <option value="Distributor">Distributor</option>
+                  <option value="Kirana Store">Kirana Store</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label data-i18n="bpTaglineLabel" for="bpTagline">Bill Tagline / GST (Optional)</label>
+              <input type="text" id="bpTagline" placeholder="e.g. Wholesale &amp; Supplier" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-page-footer">
+        <button type="submit" id="btnSaveBusinessProfile" data-i18n="btnSaveBusinessProfile" class="btn-pill-primary" style="width:100%; max-width:440px;">💾 Save Business Details</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ==================== LEVEL 3B: STORE OPERATIONS SLIDE-IN PAGE ==================== -->
+  <div class="slide-page" id="pageStoreOperations" data-level="3" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Store Operations">
+    <div class="slide-page-header">
+      <button type="button" class="slide-back-btn" onclick="goBackSlidePage()" aria-label="Back">←</button>
+      <div class="slide-header-meta">
+        <h2 class="slide-header-title" data-i18n="soPageTitle">Store Operations</h2>
+        <p class="slide-header-sub" data-i18n="bdStoreOpsSub">Add store staff &amp; roles, Staff PIN &amp; permissions</p>
+      </div>
+    </div>
+    <div class="slide-page-body">
+      <div class="slide-page-inner">
+        <div class="paytm-list-card">
+          <button type="button" class="paytm-row" id="btnSoManageUsers" onclick="openManageUsersPage()">
+            <span class="paytm-row-left">
+              <span class="paytm-row-icon paytm-icon-blue">🧑‍💼</span>
+              <span class="paytm-row-text">
+                <strong data-i18n="soManageUsersTitle">Add store staff &amp; roles</strong>
+                <small data-i18n="soManageUsersSub">Allow staff to manage store, billing &amp; entries with custom PIN</small>
+              </span>
+            </span>
+            <span class="paytm-row-chevron" aria-hidden="true">›</span>
+          </button>
+
+          <button type="button" class="paytm-row" id="btnSoStaffPerms" onclick="openStaffPermissionsPage()">
+            <span class="paytm-row-left">
+              <span class="paytm-row-icon paytm-icon-amber">🛡️</span>
+              <span class="paytm-row-text">
+                <strong data-i18n="soStaffPermsTitle">Staff Permissions &amp; PIN Rules</strong>
+                <small data-i18n="soStaffPermsSub">Control rate edit, delete &amp; report access for staff</small>
+              </span>
+            </span>
+            <span class="paytm-row-chevron" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEVEL 4A: MANAGE USERS SLIDE-IN PAGE (PAYTM BUSINESS STYLE) ==================== -->
+  <div class="slide-page" id="pageManageUsers" data-level="4" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Manage Users">
+    <div class="slide-page-header">
+      <button type="button" class="slide-back-btn" onclick="goBackSlidePage()" aria-label="Back">←</button>
+      <div class="slide-header-meta">
+        <h2 class="slide-header-title" data-i18n="muPageTitle">Manage Users</h2>
+        <p class="slide-header-sub" data-i18n="muPageSub">Owner Administrator &amp; Staff PIN Directory</p>
+      </div>
+      <span class="slide-header-pill" id="muCountPill">1 User</span>
+    </div>
+    <div class="slide-page-body">
+      <div class="slide-page-inner">
+        <div class="users-search-wrap">
+          <span aria-hidden="true">🔍</span>
+          <input type="text" id="manageUsersSearchInput" oninput="onManageUsersSearchInput()" data-i18n-placeholder="muSearchPh" placeholder="Search by mobile number, email or name..." />
+          <button type="button" id="btnClearManageUsersSearch" class="btn-clear-search hidden" onclick="clearManageUsersSearch()">✕</button>
+        </div>
+
+        <div id="manageUsersList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </div>
+    <div class="slide-page-footer">
+      <button type="button" class="btn-pill-primary" id="btnOpenAddUserModal" onclick="openAddUserModal()" data-i18n="btnAddNewUser">+ Add new user</button>
+    </div>
+  </div>
+
+  <!-- ==================== LEVEL 4B: STAFF PERMISSIONS & PIN RULES PAGE ==================== -->
+  <div class="slide-page" id="pageStaffPermissions" data-level="4" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Staff Permissions and PIN Rules">
+    <div class="slide-page-header">
+      <button type="button" class="slide-back-btn" onclick="goBackSlidePage()" aria-label="Back">←</button>
+      <div class="slide-header-meta">
+        <h2 class="slide-header-title" data-i18n="soStaffPermsTitle">Staff Permissions &amp; PIN Rules</h2>
+        <p class="slide-header-sub" data-i18n="soStaffPermsSub">Control rate edit, delete &amp; report access for staff</p>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault(); saveStaffPermissionRules();" class="modal-form-flex" style="flex:1; min-height:0;">
+      <div class="slide-page-body">
+        <div class="slide-page-inner">
+          <div class="paytm-form-card">
+            <h3 style="margin:0 0 6px; font-size:0.96rem;" data-i18n="spDefaultRulesHeading">Default Quick-Staff PIN Access (PIN: 0000 / Master Staff)</h3>
+            <p class="field-hint" style="margin:0 0 12px;" data-i18n="spDefaultRulesHint">Named staff added via Manage Users follow their individual permission checkboxes. These rules control the fallback Staff PIN.</p>
+            <div class="perm-checkbox-grid">
+              <label class="perm-check-item">
+                <span data-i18n="permCreateBills">Create Bills / Memo</span>
+                <input type="checkbox" id="ruleCreateBills" />
+              </label>
+              <label class="perm-check-item">
+                <span data-i18n="permAddUdhaar">Add Udhaar / Jama</span>
+                <input type="checkbox" id="ruleAddUdhaar" />
+              </label>
+              <label class="perm-check-item">
+                <span data-i18n="permStockInOut">Stock In / Out</span>
+                <input type="checkbox" id="ruleStockInOut" />
+              </label>
+              <label class="perm-check-item">
+                <span data-i18n="permEditRates">Edit Item Rates</span>
+                <input type="checkbox" id="ruleEditRates" />
+              </label>
+              <label class="perm-check-item">
+                <span data-i18n="permDeleteEntries">Delete Entries</span>
+                <input type="checkbox" id="ruleDeleteEntries" />
+              </label>
+              <label class="perm-check-item">
+                <span data-i18n="permViewReports">View Profit &amp; Reports</span>
+                <input type="checkbox" id="ruleViewReports" />
+              </label>
+            </div>
+          </div>
+
+          <div class="paytm-form-card">
+            <label class="toggle-setting-row" for="spAutoLockCheckbox">
+              <span>
+                <strong style="display:block; font-size:0.92rem;" data-i18n="spAutoLockTitle">Auto-lock on app open</strong>
+                <small style="color:var(--text-muted); font-size:0.78rem;" data-i18n="spAutoLockSub">Require Owner or Staff PIN each time the app reopens</small>
+              </span>
+              <input type="checkbox" id="spAutoLockCheckbox" checked style="width:20px; height:20px; accent-color:#2563eb;" />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="slide-page-footer">
+        <button type="submit" id="btnSaveStaffRules" data-i18n="btnSaveChanges" class="btn-pill-primary" style="width:100%; max-width:440px;">💾 Save Rules</button>
+      </div>
+    </form>
   </div>
 
   <!-- ==================== 3-DOTS MORE TOOLS & 4-LANGUAGE DRAWER ==================== -->
@@ -3140,67 +3951,80 @@ input[type=number] {
 
   <!-- ==================== STICKY-FOOTER MODALS ==================== -->
 
-  <!-- MY BUSINESS PROFILE MODAL -->
-  <div id="businessProfileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <!-- ADD / EDIT STAFF USER MODAL -->
+  <div id="userFormModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="userFormModalTitle">
     <div class="modal modal-flex-shell">
       <div class="modal-header">
-        <h3 data-i18n="bpModalTitle">🏪 My Business Profile</h3>
-        <button type="button" onclick="closeBusinessProfileModal()" class="modal-close" aria-label="Close">✕</button>
+        <h3 id="userFormModalTitle" data-i18n="userModalAddTitle">👤 Add New User</h3>
+        <button type="button" onclick="closeUserFormModal()" class="modal-close" aria-label="Close">✕</button>
       </div>
-      <form onsubmit="event.preventDefault(); saveBusinessProfile();" class="modal-form-flex">
+      <form onsubmit="event.preventDefault(); saveStaffUser();" class="modal-form-flex">
         <div class="modal-body">
+          <input type="hidden" id="staffEditId" />
           <div class="form-row">
             <div class="form-group">
-              <label data-i18n="bpOwnerLabel" for="bpOwnerName">Owner Name *</label>
-              <input type="text" id="bpOwnerName" placeholder="e.g. Ramesh Gupta" required />
+              <label data-i18n="lblStaffName" for="staffNameInput">Staff Name *</label>
+              <input type="text" id="staffNameInput" placeholder="e.g. Suresh Verma" required />
             </div>
             <div class="form-group">
-              <label data-i18n="bpEmailLabel" for="bpEmail">Email</label>
-              <input type="email" id="bpEmail" readonly style="background:var(--surface-alt); color:var(--text-muted);" placeholder="owner@shop.com" />
+              <label data-i18n="lblStaffContact" for="staffContactInput">Mobile Number or Gmail *</label>
+              <input type="text" id="staffContactInput" placeholder="e.g. 9876543210 or staff@gmail.com" required />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label data-i18n="bpShopLabel" for="bpShopName">Shop / Business Name *</label>
-              <input type="text" id="bpShopName" placeholder="e.g. Gupta Wholesale Traders" required />
-            </div>
-            <div class="form-group">
-              <label data-i18n="bpPhoneLabel" for="bpPhone">Mobile / WhatsApp *</label>
-              <input type="tel" id="bpPhone" placeholder="e.g. 9876543210" required />
-            </div>
-          </div>
-          <div class="form-group">
-            <label data-i18n="bpAddressLabel" for="bpAddress">Full Shop / Godown Address</label>
-            <textarea id="bpAddress" rows="2" placeholder="Shop No., Market Road, Landmark"></textarea>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label data-i18n="bpCityLabel" for="bpCity">City / State</label>
-              <input type="text" id="bpCity" placeholder="e.g. Jaipur, Rajasthan" />
-            </div>
-            <div class="form-group">
-              <label data-i18n="bpBusinessTypeLabel" for="bpBusinessType">Business Type</label>
-              <select id="bpBusinessType">
-                <option value="Wholesaler">Wholesaler</option>
-                <option value="Retailer">Retailer</option>
-                <option value="Distributor">Distributor</option>
-                <option value="Kirana Store">Kirana Store</option>
-                <option value="Other">Other</option>
+              <label data-i18n="lblStaffRole" for="staffRoleSelect">Role</label>
+              <select id="staffRoleSelect" onchange="onStaffRolePresetChange()">
+                <option value="Manager">Manager</option>
+                <option value="Billing & Counter Staff" selected>Billing &amp; Counter Staff</option>
+                <option value="Stock & Udhaar Entry">Stock &amp; Udhaar Entry</option>
               </select>
             </div>
+            <div class="form-group">
+              <label data-i18n="lblStaffPin" for="staffPinInput">4-Digit Staff Login PIN *</label>
+              <input type="tel" id="staffPinInput" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 1122" required />
+            </div>
           </div>
-          <div class="form-group">
-            <label data-i18n="bpTaglineLabel" for="bpTagline">Bill Tagline / GST (Optional)</label>
-            <input type="text" id="bpTagline" placeholder="e.g. Wholesale &amp; Supplier" />
+          <div class="form-group" id="staffStatusGroup">
+            <label data-i18n="lblStaffStatus" for="staffStatusSelect">Account Status</label>
+            <select id="staffStatusSelect">
+              <option value="active">Joined / Active</option>
+              <option value="paused">Paused</option>
+            </select>
           </div>
-          <div style="padding-top:8px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span style="font-size:0.78rem; color:var(--text-muted);" data-i18n="bpPinManageHint">Customize 4-digit Owner &amp; Staff PINs</span>
-            <button type="button" class="btn btn-ghost btn-sm" id="btnManagePinsFromProfile" onclick="closeBusinessProfileModal(); openChangePinModal();" data-i18n="menuChangePin">🔑 Change Security PIN</button>
+          <div class="form-group" style="margin-bottom:0;">
+            <label data-i18n="lblStaffPermissions">Allowed Permissions</label>
+            <div class="perm-checkbox-grid">
+              <label class="perm-check-item">
+                <span data-i18n="permCreateBills">Create Bills / Memo</span>
+                <input type="checkbox" id="permCreateBills" checked />
+              </label>
+              <label class="perm-check-item">
+                <span data-i18n="permAddUdhaar">Add Udhaar / Jama</span>
+                <input type="checkbox" id="permAddUdhaar" checked />
+              </label>
+              <label class="perm-check-item">
+                <span data-i18n="permStockInOut">Stock In / Out</span>
+                <input type="checkbox" id="permStockInOut" checked />
+              </label>
+              <label class="perm-check-item">
+                <span data-i18n="permEditRates">Edit Item Rates</span>
+                <input type="checkbox" id="permEditRates" />
+              </label>
+              <label class="perm-check-item">
+                <span data-i18n="permDeleteEntries">Delete Entries</span>
+                <input type="checkbox" id="permDeleteEntries" />
+              </label>
+              <label class="perm-check-item">
+                <span data-i18n="permViewReports">View Profit &amp; Reports</span>
+                <input type="checkbox" id="permViewReports" />
+              </label>
+            </div>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" onclick="closeBusinessProfileModal()" data-i18n="btnCancel" class="btn btn-ghost">Cancel</button>
-          <button type="submit" id="btnSaveBusinessProfile" data-i18n="btnSaveBusinessProfile" class="btn btn-primary">💾 Save Business Profile</button>
+          <button type="button" onclick="closeUserFormModal()" data-i18n="btnCancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="btnSaveStaffUser" data-i18n="btnSaveUser" class="btn btn-primary">💾 Save User</button>
         </div>
       </form>
     </div>
@@ -3448,6 +4272,13 @@ input[type=number] {
             <label data-i18n="lblConfirmPin" for="inputConfirmPin">Confirm New PIN</label>
             <input type="password" id="inputConfirmPin" maxlength="6" placeholder="Confirm PIN" />
           </div>
+          <label class="toggle-setting-row" for="toggleAutoLockOnOpen" style="margin-top:8px;">
+            <span>
+              <strong style="display:block; font-size:0.88rem;" data-i18n="spAutoLockTitle">Auto-lock on app open</strong>
+              <small style="color:var(--text-muted); font-size:0.74rem;" data-i18n="spAutoLockSub">Require Owner or Staff PIN each time the app reopens</small>
+            </span>
+            <input type="checkbox" id="toggleAutoLockOnOpen" checked onchange="onToggleAutoLockChanged(this.checked)" style="width:18px; height:18px; accent-color:#2563eb;" />
+          </label>
         </div>
         <div class="modal-footer">
           <button type="button" onclick="closeChangePinModal()" data-i18n="btnCancel" class="btn btn-ghost">Cancel</button>
@@ -3577,6 +4408,11 @@ input[type=number] {
       <div class="modal-body">
         <div class="acct-sync-card" style="margin-bottom:14px;">
           <div class="acct-sync-text" id="modalSyncStatus">✅ Offline &amp; Local Storage Ready</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="triggerDrawerSyncNow()" data-i18n="btnSyncNow">↻ Sync Now</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="exportBackupData()" data-i18n="menuSaveBackup">📤 Export Backup</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="triggerRestoreBackup()" data-i18n="menuRestoreBackup">📥 Restore Backup</button>
         </div>
         <p style="font-size:0.84rem; color:var(--text-muted); margin:0 0 10px;" data-i18n="syncDesc">
           Run Desi Munim on your laptop and open the LAN link below on your mobile browser on the same Wi-Fi, or transfer your JSON backup file anytime.
@@ -3758,6 +4594,67 @@ input[type=number] {
     };
   }
 
+  const DEFAULT_STAFF_PERMISSIONS = {
+    createBills: true,
+    addUdhaar: true,
+    stockInOut: true,
+    editRates: false,
+    deleteEntries: false,
+    viewReports: false,
+  };
+
+  function normalizeStaffPermissions(raw, fallback = DEFAULT_STAFF_PERMISSIONS) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    return {
+      createBills: typeof src.createBills === 'boolean' ? src.createBills : Boolean(fallback.createBills),
+      addUdhaar: typeof src.addUdhaar === 'boolean' ? src.addUdhaar : Boolean(fallback.addUdhaar),
+      stockInOut: typeof src.stockInOut === 'boolean' ? src.stockInOut : Boolean(fallback.stockInOut),
+      editRates: typeof src.editRates === 'boolean' ? src.editRates : Boolean(fallback.editRates),
+      deleteEntries: typeof src.deleteEntries === 'boolean' ? src.deleteEntries : Boolean(fallback.deleteEntries),
+      viewReports: typeof src.viewReports === 'boolean' ? src.viewReports : Boolean(fallback.viewReports),
+    };
+  }
+
+  function normalizeStaffUsers(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    const seenIds = new Set();
+    return rawList
+      .filter((u) => u && typeof u === 'object')
+      .map((u, idx) => {
+        const cleanPin = String(u.pin || '').replace(/[^0-9]/g, '').slice(0, 6);
+        const name = String(u.name || '').trim().slice(0, 80);
+        const contact = String(u.contact || u.mobile || u.email || '').trim().slice(0, 120);
+        let id = String(u.id || `staff_${idx + 1}`).trim().slice(0, 60);
+        while (seenIds.has(id)) id += '_1';
+        seenIds.add(id);
+        const allowedRoles = ['Manager', 'Billing & Counter Staff', 'Stock & Udhaar Entry'];
+        const role = allowedRoles.includes(u.role) ? u.role : 'Billing & Counter Staff';
+        const status = u.status === 'paused' ? 'paused' : 'active';
+        return {
+          id,
+          name: name || 'Staff Member',
+          contact,
+          role,
+          pin: cleanPin.length >= 4 ? cleanPin : '',
+          status,
+          permissions: normalizeStaffPermissions(u.permissions),
+          joinedAt: String(u.joinedAt || new Date().toISOString()),
+          updatedAt: String(u.updatedAt || u.joinedAt || ''),
+        };
+      })
+      .filter((u) => u.pin.length >= 4);
+  }
+
+  function normalizeStaffRules(raw) {
+    if (!raw || typeof raw !== 'object') {
+      return { ...DEFAULT_STAFF_PERMISSIONS, updatedAt: '' };
+    }
+    return {
+      ...normalizeStaffPermissions(raw, DEFAULT_STAFF_PERMISSIONS),
+      updatedAt: String(raw.updatedAt || ''),
+    };
+  }
+
   function buildDrivePayload(data) {
     const payload = {
       inventory: data?.inventory && typeof data.inventory === 'object' && !Array.isArray(data.inventory) ? data.inventory : {},
@@ -3765,6 +4662,9 @@ input[type=number] {
       invoices: Array.isArray(data?.invoices) ? data.invoices : [],
       invoiceSeq: String(data?.invoiceSeq || '1000'),
       pins: normalizePins(data?.pins),
+      staffUsers: normalizeStaffUsers(data?.staffUsers),
+      staffRules: normalizeStaffRules(data?.staffRules),
+      autoLockOnOpen: typeof data?.autoLockOnOpen === 'boolean' ? data.autoLockOnOpen : true,
       senderConfig: data?.senderConfig && typeof data.senderConfig === 'object' ? data.senderConfig : { defaultWaType: 'ask_everytime', sim1: '', sim2: '' },
       supportPhone: String(data?.supportPhone || '9876543210'),
       language: String(data?.language || 'hindi'),
@@ -3947,6 +4847,10 @@ input[type=number] {
     hasBusinessDetails,
     mergeBusinessProfiles,
     normalizePins,
+    DEFAULT_STAFF_PERMISSIONS,
+    normalizeStaffPermissions,
+    normalizeStaffUsers,
+    normalizeStaffRules,
     buildDrivePayload,
     createSyncQueue,
     withAutoRefresh,
@@ -3972,6 +4876,10 @@ const {
   hasBusinessDetails,
   mergeBusinessProfiles,
   normalizePins,
+  DEFAULT_STAFF_PERMISSIONS,
+  normalizeStaffPermissions,
+  normalizeStaffUsers,
+  normalizeStaffRules,
   buildDrivePayload,
   createSyncQueue,
   withAutoRefresh,
@@ -4232,7 +5140,49 @@ const i18nDict = {
     fStockLowHigh: "Stock (Low → High)",
     fStockHighLow: "Stock (High → Low)",
     fHighestAmt: "Highest Amount",
-    fHighestDue: "Highest Due"
+    fHighestDue: "Highest Due",
+    drawerMyBusinessTitle: "My Business",
+    menuBusinessDetails: "Business Details",
+    menuBusinessDetailsSub: "Manage Profile, Store Operations, Staff & Roles, PIN Lock, Backup",
+    bdPageTitle: "Business Details",
+    bdManageProfile: "Manage Profile",
+    bdManageProfileSub: "Business & Owner details, Full Address, Mobile, GST/Type",
+    bdStoreOps: "Store Operations",
+    bdStoreOpsSub: "Add store staff & roles, Staff PIN & permissions",
+    bdSecurityPin: "App Security & PIN Lock",
+    bdSecurityPinSub: "Owner PIN setup, Auto-lock on app open",
+    bdCloudSync: "Cloud Sync & Backup",
+    bdCloudSyncSub: "Google Drive Auto-Sync, Export/Restore JSON",
+    bdReports: "Business Reports & Statements",
+    bdReportsSub: "View Ledger, Credit & Sales Reports",
+    soPageTitle: "Store Operations",
+    soManageUsersTitle: "Add store staff & roles",
+    soManageUsersSub: "Allow staff to manage store, billing & entries with custom PIN",
+    soStaffPermsTitle: "Staff Permissions & PIN Rules",
+    soStaffPermsSub: "Control rate edit, delete & report access for staff",
+    muPageTitle: "Manage Users",
+    muPageSub: "Owner Administrator & Staff PIN Directory",
+    muSearchPh: "Search by mobile number, email or name...",
+    btnAddNewUser: "+ Add new user",
+    spDefaultRulesHeading: "Default Quick-Staff PIN Access (PIN: 0000 / Master Staff)",
+    spDefaultRulesHint: "Named staff added via Manage Users follow their individual permission checkboxes. These rules control the fallback Staff PIN.",
+    spAutoLockTitle: "Auto-lock on app open",
+    spAutoLockSub: "Require Owner or Staff PIN each time the app reopens",
+    userModalAddTitle: "👤 Add New User",
+    userModalEditTitle: "✏️ Edit Staff User",
+    lblStaffName: "Staff Name *",
+    lblStaffContact: "Mobile Number or Gmail *",
+    lblStaffRole: "Role",
+    lblStaffPin: "4-Digit Staff Login PIN *",
+    lblStaffStatus: "Account Status",
+    lblStaffPermissions: "Allowed Permissions",
+    permCreateBills: "Create Bills / Memo",
+    permAddUdhaar: "Add Credit / Receipts",
+    permStockInOut: "Stock In / Out",
+    permEditRates: "Edit Item Rates",
+    permDeleteEntries: "Delete Entries",
+    permViewReports: "View Profit & Reports",
+    btnSaveUser: "💾 Save User"
   },
   hinglish: {
     appSubtitle: "Wholesale Automation App",
@@ -4448,7 +5398,49 @@ const i18nDict = {
     fStockLowHigh: "Stock (Kam → Zyada)",
     fStockHighLow: "Stock (Zyada → Kam)",
     fHighestAmt: "Sabse Bada Bill",
-    fHighestDue: "Sabse Zyada Udhaari"
+    fHighestDue: "Sabse Zyada Udhaari",
+    drawerMyBusinessTitle: "My Business",
+    menuBusinessDetails: "Business Details",
+    menuBusinessDetailsSub: "Manage Profile, Store Operations, Staff & Roles, PIN Lock, Backup",
+    bdPageTitle: "Business Details",
+    bdManageProfile: "Manage Profile",
+    bdManageProfileSub: "Business aur Owner details, Full Address, Mobile, GST/Type",
+    bdStoreOps: "Store Operations",
+    bdStoreOpsSub: "Add store staff & roles, Staff PIN aur permissions",
+    bdSecurityPin: "App Security & PIN Lock",
+    bdSecurityPinSub: "Owner PIN setup, Auto-lock on app open",
+    bdCloudSync: "Cloud Sync & Backup",
+    bdCloudSyncSub: "Google Drive Auto-Sync, Export/Restore JSON",
+    bdReports: "Business Reports & Statements",
+    bdReportsSub: "Hisaab, Udhaar aur Sales Reports dekhein",
+    soPageTitle: "Store Operations",
+    soManageUsersTitle: "Add store staff & roles",
+    soManageUsersSub: "Staff ko custom PIN ke saath billing aur entries manage karne dein",
+    soStaffPermsTitle: "Staff Permissions & PIN Rules",
+    soStaffPermsSub: "Staff ke liye rate edit, delete aur report access control karein",
+    muPageTitle: "Manage Users",
+    muPageSub: "Owner Administrator aur Staff PIN Directory",
+    muSearchPh: "Mobile number, email ya name se khojein...",
+    btnAddNewUser: "+ Add new user",
+    spDefaultRulesHeading: "Default Quick-Staff PIN Access (PIN: 0000 / Master Staff)",
+    spDefaultRulesHint: "Manage Users se add kiye staff apni selected permissions follow karte hain. Yeh rules fallback Staff PIN ke liye hain.",
+    spAutoLockTitle: "Auto-lock on app open",
+    spAutoLockSub: "App dubara kholne par har baar Owner ya Staff PIN maange",
+    userModalAddTitle: "👤 Add New User",
+    userModalEditTitle: "✏️ Edit Staff User",
+    lblStaffName: "Staff Name *",
+    lblStaffContact: "Mobile Number ya Gmail *",
+    lblStaffRole: "Role",
+    lblStaffPin: "4-Digit Staff Login PIN *",
+    lblStaffStatus: "Account Status",
+    lblStaffPermissions: "Allowed Permissions",
+    permCreateBills: "Create Bills / Memo",
+    permAddUdhaar: "Add Udhaar / Jama",
+    permStockInOut: "Stock In / Out",
+    permEditRates: "Edit Item Rates",
+    permDeleteEntries: "Delete Entries",
+    permViewReports: "View Profit & Reports",
+    btnSaveUser: "💾 Save User"
   },
   hindi: {
     appSubtitle: "होलसेल ऑटोमेशन ऐप",
@@ -4664,7 +5656,49 @@ const i18nDict = {
     fStockLowHigh: "स्टॉक (कम → ज़्यादा)",
     fStockHighLow: "स्टॉक (ज़्यादा → कम)",
     fHighestAmt: "सबसे बड़ा बिल",
-    fHighestDue: "सबसे ज़्यादा उधारी"
+    fHighestDue: "सबसे ज़्यादा उधारी",
+    drawerMyBusinessTitle: "मेरा व्यापार",
+    menuBusinessDetails: "व्यापार विवरण (Business Details)",
+    menuBusinessDetailsSub: "प्रोफ़ाइल, स्टोर संचालन, स्टाफ, पिन लॉक, बैकअप",
+    bdPageTitle: "व्यापार विवरण",
+    bdManageProfile: "प्रोफ़ाइल प्रबंधन",
+    bdManageProfileSub: "दुकान और मालिक की जानकारी, पूरा पता, मोबाइल, GST",
+    bdStoreOps: "स्टोर संचालन",
+    bdStoreOpsSub: "स्टोर स्टाफ जोड़ें, स्टाफ पिन और अनुमतियां",
+    bdSecurityPin: "ऐप सुरक्षा और पिन लॉक",
+    bdSecurityPinSub: "मालिक पिन सेटअप, ऐप खुलने पर ऑटो-लॉक",
+    bdCloudSync: "क्लाउड सिंक और बैकअप",
+    bdCloudSyncSub: "गूगल ड्राइव ऑटो-सिंक, JSON एक्सपोर्ट/रीस्टोर",
+    bdReports: "व्यापार रिपोर्ट और विवरण",
+    bdReportsSub: "हिसाब, उधारी और बिक्री रिपोर्ट देखें",
+    soPageTitle: "स्टोर संचालन",
+    soManageUsersTitle: "स्टोर स्टाफ और भूमिकाएं जोड़ें",
+    soManageUsersSub: "कस्टम पिन के साथ स्टाफ को बिलिंग और एंट्री करने दें",
+    soStaffPermsTitle: "स्टाफ अनुमतियां और पिन नियम",
+    soStaffPermsSub: "रेट बदलना, डिलीट और रिपोर्ट एक्सेस नियंत्रित करें",
+    muPageTitle: "उपयोगकर्ता प्रबंधन",
+    muPageSub: "एडमिनिस्ट्रेटर और स्टाफ पिन सूची",
+    muSearchPh: "मोबाइल नंबर, ईमेल या नाम से खोजें...",
+    btnAddNewUser: "+ नया उपयोगकर्ता जोड़ें",
+    spDefaultRulesHeading: "डिफ़ॉल्ट क्विक-स्टाफ पिन नियम (पिन: 0000)",
+    spDefaultRulesHint: "यहाँ से जोड़े गए स्टाफ अपनी चुनी हुई अनुमतियों के अनुसार काम करते हैं।",
+    spAutoLockTitle: "ऐप खुलने पर ऑटो-लॉक",
+    spAutoLockSub: "हर बार ऐप खोलने पर पिन स्क्रीन दिखाएं",
+    userModalAddTitle: "👤 नया स्टाफ जोड़ें",
+    userModalEditTitle: "✏️ स्टाफ विवरण बदलें",
+    lblStaffName: "स्टाफ का नाम *",
+    lblStaffContact: "मोबाइल नंबर या जीमेल *",
+    lblStaffRole: "भूमिका (Role)",
+    lblStaffPin: "4-अंकों का स्टाफ लॉगिन पिन *",
+    lblStaffStatus: "खाता स्थिति",
+    lblStaffPermissions: "स्वीकृत अनुमतियां",
+    permCreateBills: "बिल / मेमो बनाएं",
+    permAddUdhaar: "उधारी / जमा जोड़ें",
+    permStockInOut: "स्टॉक आवक / जावक",
+    permEditRates: "आइटम रेट बदलें",
+    permDeleteEntries: "एंट्री डिलीट करें",
+    permViewReports: "मुनाफा और रिपोर्ट देखें",
+    btnSaveUser: "💾 उपयोगकर्ता सेव करें"
   },
   punjabi: {
     appSubtitle: "ਹੋਲਸੇਲ ਆਟੋਮੇਸ਼ਨ ਐਪ",
@@ -4880,7 +5914,49 @@ const i18nDict = {
     fStockLowHigh: "ਸਟਾਕ (ਘੱਟ → ਵੱਧ)",
     fStockHighLow: "ਸਟਾਕ (ਵੱਧ → ਘੱਟ)",
     fHighestAmt: "ਸਭ ਤੋਂ ਵੱਡਾ ਬਿੱਲ",
-    fHighestDue: "ਸਭ ਤੋਂ ਵੱਧ ਉਧਾਰੀ"
+    fHighestDue: "ਸਭ ਤੋਂ ਵੱਧ ਉਧਾਰੀ",
+    drawerMyBusinessTitle: "ਮੇਰਾ ਵਪਾਰ",
+    menuBusinessDetails: "ਵਪਾਰ ਵੇਰਵੇ (Business Details)",
+    menuBusinessDetailsSub: "ਪ੍ਰੋਫਾਈਲ, ਸਟੋਰ ਸੰਚਾਲਨ, ਸਟਾਫ, ਪਿੰਨ ਲਾਕ, ਬੈਕਅੱਪ",
+    bdPageTitle: "ਵਪਾਰ ਵੇਰਵੇ",
+    bdManageProfile: "ਪ੍ਰੋਫਾਈਲ ਪ੍ਰਬੰਧਨ",
+    bdManageProfileSub: "ਦੁਕਾਨ ਅਤੇ ਮਾਲਕ ਦੇ ਵੇਰਵੇ, ਪੂਰਾ ਪਤਾ, ਮੋਬਾਈਲ, GST",
+    bdStoreOps: "ਸਟੋਰ ਸੰਚਾਲਨ",
+    bdStoreOpsSub: "ਸਟੋਰ ਸਟਾਫ ਜੋੜੋ, ਸਟਾਫ ਪਿੰਨ ਅਤੇ ਅਧਿਕਾਰ",
+    bdSecurityPin: "ਐਪ ਸੁਰੱਖਿਆ ਅਤੇ ਪਿੰਨ ਲਾਕ",
+    bdSecurityPinSub: "ਮਾਲਕ ਪਿੰਨ ਸੈੱਟਅੱਪ, ਐਪ ਖੁੱਲ੍ਹਣ ਤੇ ਆਟੋ-ਲਾਕ",
+    bdCloudSync: "ਕਲਾਉਡ ਸਿੰਕ ਅਤੇ ਬੈਕਅੱਪ",
+    bdCloudSyncSub: "ਗੂਗਲ ਡਰਾਈਵ ਆਟੋ-ਸਿੰਕ, JSON ਐਕਸਪੋਰਟ/ਰੀਸਟੋਰ",
+    bdReports: "ਵਪਾਰ ਰਿਪੋਰਟਾਂ ਅਤੇ ਸਟੇਟਮੈਂਟਾਂ",
+    bdReportsSub: "ਹਿਸਾਬ, ਉਧਾਰੀ ਅਤੇ ਵਿਕਰੀ ਰਿਪੋਰਟਾਂ ਦੇਖੋ",
+    soPageTitle: "ਸਟੋਰ ਸੰਚਾਲਨ",
+    soManageUsersTitle: "ਸਟੋਰ ਸਟਾਫ ਅਤੇ ਰੋਲ ਜੋੜੋ",
+    soManageUsersSub: "ਕਸਟਮ ਪਿੰਨ ਨਾਲ ਸਟਾਫ ਨੂੰ ਬਿਲਿੰਗ ਅਤੇ ਐਂਟਰੀ ਕਰਨ ਦਿਓ",
+    soStaffPermsTitle: "ਸਟੋਰ ਸਟਾਫ ਅਧਿਕਾਰ ਅਤੇ ਪਿੰਨ ਨਿਯਮ",
+    soStaffPermsSub: "ਰੇਟ ਬਦਲਣਾ, ਡਿਲੀਟ ਅਤੇ ਰਿਪੋਰਟ ਪਹੁੰਚ ਕੰਟਰੋਲ ਕਰੋ",
+    muPageTitle: "ਉਪਭੋਗਤਾ ਪ੍ਰਬੰਧਨ",
+    muPageSub: "ਮਾਲਕ ਐਡਮਿਨ ਅਤੇ ਸਟਾਫ ਪਿੰਨ ਸੂਚੀ",
+    muSearchPh: "ਮੋਬਾਈਲ ਨੰਬਰ, ਈਮੇਲ ਜਾਂ ਨਾਮ ਨਾਲ ਖੋਜੋ...",
+    btnAddNewUser: "+ ਨਵਾਂ ਉਪਭੋਗਤਾ ਜੋੜੋ",
+    spDefaultRulesHeading: "ਡਿਫਾਲਟ ਕਵਿੱਕ-ਸਟਾਫ ਪਿੰਨ ਨਿਯਮ (ਪਿੰਨ: 0000)",
+    spDefaultRulesHint: "Manage Users ਤੋਂ ਜੋੜੇ ਸਟਾਫ ਆਪਣੇ ਚੁਣੇ ਅਧਿਕਾਰਾਂ ਮੁਤਾਬਕ ਕੰਮ ਕਰਦੇ ਹਨ।",
+    spAutoLockTitle: "ਐਪ ਖੁੱਲ੍ਹਣ ਤੇ ਆਟੋ-ਲਾਕ",
+    spAutoLockSub: "ਹਰ ਵਾਰ ਐਪ ਖੋਲ੍ਹਣ ਤੇ ਪਿੰਨ ਸਕ੍ਰੀਨ ਦਿਖਾਓ",
+    userModalAddTitle: "👤 ਨਵਾਂ ਸਟਾਫ ਜੋੜੋ",
+    userModalEditTitle: "✏️ ਸਟਾਫ ਵੇਰਵੇ ਬਦਲੋ",
+    lblStaffName: "ਸਟਾਫ ਦਾ ਨਾਮ *",
+    lblStaffContact: "ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਜੀਮੇਲ *",
+    lblStaffRole: "ਰੋਲ",
+    lblStaffPin: "4-ਅੰਕਾਂ ਦਾ ਸਟਾਫ ਲਾਗਇਨ ਪਿੰਨ *",
+    lblStaffStatus: "ਖਾਤਾ ਸਥਿਤੀ",
+    lblStaffPermissions: "ਮਨਜ਼ੂਰ ਅਧਿਕਾਰ",
+    permCreateBills: "ਬਿੱਲ / ਮੈਮੋ ਬਣਾਓ",
+    permAddUdhaar: "ਉਧਾਰੀ / ਜਮ੍ਹਾਂ ਜੋੜੋ",
+    permStockInOut: "ਸਟਾਕ ਆਮਦ / ਵਿਕਰੀ",
+    permEditRates: "ਆਈਟਮ ਰੇਟ ਬਦਲੋ",
+    permDeleteEntries: "ਐਂਟਰੀ ਡਿਲੀਟ ਕਰੋ",
+    permViewReports: "ਮੁਨਾਫਾ ਅਤੇ ਰਿਪੋਰਟਾਂ ਦੇਖੋ",
+    btnSaveUser: "💾 ਉਪਭੋਗਤਾ ਸੇਵ ਕਰੋ"
   }
 };
 
@@ -4932,7 +6008,11 @@ function applyLanguage() {
     if (texts[key]) el.setAttribute('placeholder', texts[key]);
   });
   const roleText = document.getElementById('roleText');
-  if (roleText) roleText.innerText = isOwnerMode ? texts.ownerModeText : texts.staffModeText;
+  if (roleText) {
+    roleText.innerText = isOwnerMode
+      ? texts.ownerModeText
+      : (activeStaffUser && activeStaffUser.name ? `${activeStaffUser.name}` : texts.staffModeText);
+  }
   const sheetLangVal = document.getElementById('sheetLangValue');
   if (sheetLangVal) sheetLangVal.innerText = LANG_LABELS[currentLang] || 'English';
   document.querySelectorAll('[data-lang-pick]').forEach((btn) => {
@@ -4951,6 +6031,8 @@ function keyInvoices(email) { return `dm_invoices_${userEmailKey(email) || 'loca
 function keyInvoiceSeq(email) { return `dm_invoice_seq_${userEmailKey(email) || 'local'}`; }
 function keyStock(email) { return `dm_stock_${userEmailKey(email) || 'local'}`; }
 function keyPins(email) { return `dm_pins_${userEmailKey(email) || 'local'}`; }
+function keyStaffUsers(email) { return `dm_staff_${userEmailKey(email) || 'local'}`; }
+function keyStaffRules(email) { return `dm_staff_rules_${userEmailKey(email) || 'local'}`; }
 function keyMeta(email) { return `dm_meta_${userEmailKey(email) || 'local'}`; }
 
 // ==================== AUTH, GOOGLE DRIVE SYNC & STATE ====================
@@ -4992,6 +6074,26 @@ let isRateLocked = true;
 let ownerPin = '1234';
 let staffPin = '0000';
 let pinsUpdatedAt = '';
+let staffUsers = [];
+let staffRules = {
+  createBills: true,
+  addUdhaar: true,
+  stockInOut: true,
+  editRates: false,
+  deleteEntries: false,
+  viewReports: false,
+  updatedAt: ''
+};
+let autoLockOnOpen = true;
+let activeStaffUser = null;
+let activePermissions = {
+  createBills: true,
+  addUdhaar: true,
+  stockInOut: true,
+  editRates: true,
+  deleteEntries: true,
+  viewReports: true
+};
 let isOwnerMode = false;
 let isAppUnlocked = false;
 
@@ -5028,9 +6130,18 @@ function loadUserDataFromStorage(email) {
   staffPin = normPins.staffPin || '0000';
   pinsUpdatedAt = normPins.updatedAt || '';
 
+  const savedStaff = getStoredData(keyStaffUsers(e), []);
+  staffUsers = normalizeStaffUsers ? normalizeStaffUsers(savedStaff) : (Array.isArray(savedStaff) ? savedStaff : []);
+
+  const savedRules = getStoredData(keyStaffRules(e), null);
+  staffRules = normalizeStaffRules
+    ? normalizeStaffRules(savedRules)
+    : (savedRules || { createBills: true, addUdhaar: true, stockInOut: true, editRates: false, deleteEntries: false, viewReports: false, updatedAt: '' });
+
   const meta = getStoredData(keyMeta(e), {});
   senderConfig = meta.senderConfig || { defaultWaType: 'ask_everytime', sim1: '', sim2: '' };
   supportPhone = meta.supportPhone || '9876543210';
+  autoLockOnOpen = typeof meta.autoLockOnOpen === 'boolean' ? meta.autoLockOnOpen : true;
   if (meta.language) currentLang = normalizeLanguageKey(meta.language);
   lastSyncAt = Number(meta.lastSyncAt || 0);
 }
@@ -5043,6 +6154,7 @@ function persistPerUserMeta(extra = {}) {
     senderConfig,
     supportPhone,
     language: currentLang,
+    autoLockOnOpen,
     lastSyncAt,
     ...extra,
   };
@@ -5055,6 +6167,14 @@ function persistPerUserPins() {
   const e = activeEmailKey();
   try {
     localStorage.setItem(keyPins(e), JSON.stringify({ ownerPin, staffPin, updatedAt: pinsUpdatedAt }));
+  } catch {}
+}
+
+function persistPerUserStaff() {
+  const e = activeEmailKey();
+  try {
+    localStorage.setItem(keyStaffUsers(e), JSON.stringify(staffUsers));
+    localStorage.setItem(keyStaffRules(e), JSON.stringify(staffRules));
   } catch {}
 }
 
@@ -5073,6 +6193,7 @@ function persistPerUserAllData() {
     localStorage.setItem(keyInvoices(e), JSON.stringify(invoices));
     persistPerUserProfile();
     persistPerUserPins();
+    persistPerUserStaff();
     persistPerUserMeta();
   } catch {}
 }
@@ -5087,6 +6208,9 @@ function buildDriveSnapshot() {
     invoiceSeq: seq,
     businessProfile,
     pins: { ownerPin, staffPin, updatedAt: pinsUpdatedAt },
+    staffUsers,
+    staffRules,
+    autoLockOnOpen,
     senderConfig,
     supportPhone,
     language: currentLang,
@@ -5474,6 +6598,21 @@ function applyDriveDataLocally(remoteData) {
     }
   }
 
+  if (Array.isArray(remoteData.staffUsers) && normalizeStaffUsers) {
+    staffUsers = normalizeStaffUsers(remoteData.staffUsers);
+  }
+  if (remoteData.staffRules && normalizeStaffRules) {
+    const remoteRules = normalizeStaffRules(remoteData.staffRules);
+    const localRuleTs = Date.parse(staffRules?.updatedAt || '') || 0;
+    const remoteRuleTs = Date.parse(remoteRules.updatedAt || '') || 0;
+    if (remoteRuleTs >= localRuleTs) {
+      staffRules = remoteRules;
+    }
+  }
+  if (typeof remoteData.autoLockOnOpen === 'boolean') {
+    autoLockOnOpen = remoteData.autoLockOnOpen;
+  }
+
   if (remoteData.senderConfig) senderConfig = remoteData.senderConfig;
   if (remoteData.supportPhone) supportPhone = remoteData.supportPhone;
   if (remoteData.language) currentLang = normalizeLanguageKey(remoteData.language);
@@ -5755,7 +6894,29 @@ async function restoreSessionOnBoot() {
     loadUserDataFromStorage(currentUser.email);
     renderAll();
     updateAccountDrawerUI();
-    showPinLockScreen();
+    if (autoLockOnOpen === false) {
+      isOwnerMode = true;
+      isAppUnlocked = true;
+      isRateLocked = false;
+      activeStaffUser = null;
+      activePermissions = {
+        createBills: true,
+        addUdhaar: true,
+        stockInOut: true,
+        editRates: true,
+        deleteEntries: true,
+        viewReports: true,
+      };
+      document.getElementById('authGate').classList.add('hidden');
+      document.getElementById('accountDisabledGate').classList.add('hidden');
+      document.getElementById('appLockScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      updateRoleUI();
+      updateRateLockUI();
+      renderAll();
+    } else {
+      showPinLockScreen();
+    }
     updateDriveStatus(navigator.onLine && !currentUser.isLocalOffline ? 'syncing' : 'offline');
   }
 
@@ -5837,36 +6998,85 @@ function backspacePin() {
   document.getElementById('lockErrorMsg').innerText = '';
 }
 
+function hasPermission(permKey) {
+  if (isOwnerMode) return true;
+  if (!activePermissions || typeof activePermissions !== 'object') return false;
+  return Boolean(activePermissions[permKey]);
+}
+
+function requirePermission(permKey, msg = '🔒 Permission restricted! Ask Owner for access.') {
+  if (hasPermission(permKey)) return true;
+  alert(msg);
+  return false;
+}
+
+function finishAppUnlock({ ownerMode, staffUser, perms }) {
+  isOwnerMode = Boolean(ownerMode);
+  activeStaffUser = staffUser || null;
+  activePermissions = perms || {
+    createBills: isOwnerMode,
+    addUdhaar: isOwnerMode,
+    stockInOut: isOwnerMode,
+    editRates: isOwnerMode,
+    deleteEntries: isOwnerMode,
+    viewReports: isOwnerMode,
+  };
+  isAppUnlocked = true;
+  isRateLocked = !isOwnerMode && !activePermissions.editRates;
+  document.getElementById('authGate').classList.add('hidden');
+  document.getElementById('appLockScreen').classList.add('hidden');
+  document.getElementById('appShell').classList.remove('hidden');
+  clearPin();
+  updateRoleUI();
+  updateRateLockUI();
+  renderAll();
+  if (!isOwnerMode && activeStaffUser && activeStaffUser.name) {
+    showToast(`✓ Unlocked as ${activeStaffUser.name} (${activeStaffUser.role})`);
+  }
+}
+
 function attemptUnlock() {
   const pin = enteredLockPin.trim();
   const err = document.getElementById('lockErrorMsg');
   if (pin === ownerPin) {
-    isOwnerMode = true;
-    isAppUnlocked = true;
-    isRateLocked = false;
-    document.getElementById('appLockScreen').classList.add('hidden');
-    document.getElementById('appShell').classList.remove('hidden');
-    clearPin();
-    updateRoleUI();
-    updateRateLockUI();
-    renderAll();
-  } else if (pin === staffPin) {
-    isOwnerMode = false;
-    isAppUnlocked = true;
-    isRateLocked = true;
-    document.getElementById('appLockScreen').classList.add('hidden');
-    document.getElementById('appShell').classList.remove('hidden');
-    clearPin();
-    updateRoleUI();
-    updateRateLockUI();
-    renderAll();
-  } else {
-    clearPin();
-    err.innerText = '❌ Invalid PIN. Please try again.';
+    finishAppUnlock({
+      ownerMode: true,
+      staffUser: null,
+      perms: { createBills: true, addUdhaar: true, stockInOut: true, editRates: true, deleteEntries: true, viewReports: true },
+    });
+    return;
   }
+
+  const matchedStaff = (Array.isArray(staffUsers) ? staffUsers : []).find((u) => u.pin === pin);
+  if (matchedStaff) {
+    if (matchedStaff.status === 'paused') {
+      clearPin();
+      err.innerText = '⏸️ This staff account is paused by the Owner.';
+      return;
+    }
+    finishAppUnlock({
+      ownerMode: false,
+      staffUser: matchedStaff,
+      perms: normalizeStaffPermissions ? normalizeStaffPermissions(matchedStaff.permissions) : matchedStaff.permissions,
+    });
+    return;
+  }
+
+  if (pin === staffPin) {
+    finishAppUnlock({
+      ownerMode: false,
+      staffUser: { id: 'default_staff', name: 'Staff', role: 'Billing & Counter Staff' },
+      perms: normalizeStaffPermissions ? normalizeStaffPermissions(staffRules) : { ...staffRules },
+    });
+    return;
+  }
+
+  clearPin();
+  err.innerText = '❌ Invalid PIN. Please try again.';
 }
 
 function lockAppNow() {
+  closeAllSlidePages();
   closeAccountSheet();
   closeMoreSheet();
   showPinLockScreen();
@@ -5876,6 +7086,7 @@ function instantLogout() {
   const tokenToRevoke = accessToken;
   const shouldLogoutServer = offlineAuthEnabled;
   clearStoredSession();
+  closeAllSlidePages();
   closeAccountSheet();
   closeMoreSheet();
   showAuthGate();
@@ -5905,12 +7116,16 @@ function requireOwnerAccess(msg = '🔒 Owner PIN required for this action!') {
 function toggleOwnerMode() {
   if (isOwnerMode) {
     isOwnerMode = false;
-    isRateLocked = true;
+    activeStaffUser = { id: 'default_staff', name: 'Staff', role: 'Billing & Counter Staff' };
+    activePermissions = normalizeStaffPermissions ? normalizeStaffPermissions(staffRules) : { ...staffRules };
+    isRateLocked = !activePermissions.editRates;
     showToast('🔒 Staff Mode active');
   } else {
     const entered = prompt('👑 Enter Owner PIN:');
     if (entered === ownerPin) {
       isOwnerMode = true;
+      activeStaffUser = null;
+      activePermissions = { createBills: true, addUdhaar: true, stockInOut: true, editRates: true, deleteEntries: true, viewReports: true };
       isRateLocked = false;
       showToast('✅ Owner Mode active');
     } else if (entered !== null) {
@@ -5949,8 +7164,10 @@ function updateRoleUI() {
     dateLockBadge.innerText = texts.unlockedBadge;
     timeLockBadge.innerText = texts.unlockedBadge;
   } else {
-    icon.innerText = '🔒';
-    text.innerText = texts.staffModeText;
+    icon.innerText = activeStaffUser && activeStaffUser.id !== 'default_staff' ? '👤' : '🔒';
+    text.innerText = activeStaffUser && activeStaffUser.name && activeStaffUser.id !== 'default_staff'
+      ? `${activeStaffUser.name} • ${activeStaffUser.role}`
+      : texts.staffModeText;
     btn.className = 'header-role-pill';
     notice.innerText = texts.stockStaffNotice;
     formBadge.innerText = texts.stockLockBadge;
@@ -5964,11 +7181,22 @@ function updateRoleUI() {
     updateLiveDateTime();
   }
 
-  // Gate Settings / Reset buttons visually in Staff mode
-  ['btnMoreSenderSettings', 'btnMoreRestoreBackup', 'btnResetAllData', 'btnDrawerChangePin'].forEach((id) => {
+  // Gate Settings / Reset / Store Ops visually in Staff mode
+  ['btnMoreSenderSettings', 'btnMoreRestoreBackup', 'btnResetAllData', 'btnDrawerChangePin', 'btnBdStoreOps', 'btnBdSecurityPin', 'btnSoManageUsers', 'btnSoStaffPerms'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.style.opacity = isOwnerMode ? '1' : '0.6';
   });
+
+  // Visual lock badges on restricted tabs & cards for Staff permissions
+  const histBadge = hasPermission('viewReports') ? '' : ' 🔒';
+  const btnTabH = document.getElementById('btnTabHistory');
+  const bnavH = document.getElementById('bnavHistory');
+  if (btnTabH) btnTabH.style.opacity = hasPermission('viewReports') ? '1' : '0.65';
+  if (bnavH) bnavH.style.opacity = hasPermission('viewReports') ? '1' : '0.65';
+  const bdRep = document.getElementById('btnBdReports');
+  const bdRepSub = document.getElementById('bdReportsSubText');
+  if (bdRep) bdRep.style.opacity = hasPermission('viewReports') ? '1' : '0.6';
+  if (bdRepSub) bdRepSub.innerText = `${t('bdReportsSub')}${histBadge}`;
 
   updateAccountDrawerUI();
 }
@@ -5998,7 +7226,7 @@ function updateRateLockUI() {
 
 function toggleRateLock() {
   if (isRateLocked) {
-    if (isOwnerMode) {
+    if (isOwnerMode || hasPermission('editRates')) {
       isRateLocked = false;
       updateRateLockUI();
       document.getElementById('billItemRate').focus();
@@ -6108,6 +7336,10 @@ function updateAccountDrawerUI() {
   if (adminBtn) {
     adminBtn.classList.toggle('hidden', userEmailKey(currentUser) !== ADMIN_EMAIL);
   }
+  const bdSub = document.getElementById('bdHeaderShopSub');
+  if (bdSub) {
+    bdSub.innerText = shopName ? `${shopName} • ${email || 'Store Settings'}` : (email || 'Desi Munim Store Settings');
+  }
 }
 
 async function triggerDrawerSyncNow() {
@@ -6133,7 +7365,60 @@ async function triggerDrawerSyncNow() {
   }
 }
 
-function openBusinessProfileModal() {
+// ==================== PAYTM-STYLE SLIDE-IN NAVIGATION & MULTI-USER ====================
+let slidePageStack = [];
+let revealedPinIds = new Set();
+let openActionMenuStaffId = null;
+
+function openSlidePage(pageId) {
+  const el = document.getElementById(pageId);
+  if (!el) return;
+  if (!slidePageStack.includes(pageId)) {
+    slidePageStack.push(pageId);
+  }
+  el.classList.add('open');
+  el.setAttribute('aria-hidden', 'false');
+}
+
+function closeSlidePage(pageId) {
+  const el = document.getElementById(pageId);
+  if (el) {
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+  }
+  slidePageStack = slidePageStack.filter((id) => id !== pageId);
+}
+
+function goBackSlidePage() {
+  openActionMenuStaffId = null;
+  if (slidePageStack.length === 0) return;
+  const topId = slidePageStack.pop();
+  const el = document.getElementById(topId);
+  if (el) {
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+  }
+}
+
+function closeAllSlidePages() {
+  openActionMenuStaffId = null;
+  [...slidePageStack].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.remove('open');
+      el.setAttribute('aria-hidden', 'true');
+    }
+  });
+  slidePageStack = [];
+}
+
+function openBusinessDetailsPage() {
+  updateAccountDrawerUI();
+  updateRoleUI();
+  openSlidePage('pageBusinessDetails');
+}
+
+function openManageProfilePage() {
   document.getElementById('bpOwnerName').value = businessProfile.ownerName || currentUser?.name || '';
   document.getElementById('bpEmail').value = currentUser?.email || businessProfile.email || '';
   document.getElementById('bpShopName').value = businessProfile.shopName || '';
@@ -6143,11 +7428,364 @@ function openBusinessProfileModal() {
   const typeEl = document.getElementById('bpBusinessType');
   if (typeEl) typeEl.value = businessProfile.businessType || 'Wholesaler';
   document.getElementById('bpTagline').value = businessProfile.tagline || '';
-  document.getElementById('businessProfileModal').classList.remove('hidden');
+  openSlidePage('pageManageProfile');
+}
+
+function openBusinessProfileModal() {
+  openManageProfilePage();
 }
 
 function closeBusinessProfileModal() {
-  document.getElementById('businessProfileModal').classList.add('hidden');
+  closeSlidePage('pageManageProfile');
+}
+
+function openStoreOperationsPage() {
+  if (!requireOwnerAccess('🔒 Owner PIN required for Store Operations!')) return;
+  openSlidePage('pageStoreOperations');
+}
+
+function openBusinessReportsFromSettings() {
+  if (!requirePermission('viewReports', '🔒 View Profit & Reports permission required from Owner!')) return;
+  closeAllSlidePages();
+  switchTab('tabHistory');
+}
+
+function onToggleAutoLockChanged(val) {
+  if (!requireOwnerAccess('🔒 Owner PIN required to change Auto-lock settings!')) {
+    const cb = document.getElementById('toggleAutoLockOnOpen');
+    if (cb) cb.checked = autoLockOnOpen;
+    return;
+  }
+  autoLockOnOpen = Boolean(val);
+  persistPerUserMeta({ autoLockOnOpen });
+  scheduleDriveSync();
+  showToast(autoLockOnOpen ? '🔐 Auto-lock enabled' : '🔓 Auto-lock disabled');
+}
+
+function openStaffPermissionsPage() {
+  if (!requireOwnerAccess('🔒 Owner PIN required to configure Staff Permissions!')) return;
+  const rules = normalizeStaffRules ? normalizeStaffRules(staffRules) : staffRules;
+  document.getElementById('ruleCreateBills').checked = Boolean(rules.createBills);
+  document.getElementById('ruleAddUdhaar').checked = Boolean(rules.addUdhaar);
+  document.getElementById('ruleStockInOut').checked = Boolean(rules.stockInOut);
+  document.getElementById('ruleEditRates').checked = Boolean(rules.editRates);
+  document.getElementById('ruleDeleteEntries').checked = Boolean(rules.deleteEntries);
+  document.getElementById('ruleViewReports').checked = Boolean(rules.viewReports);
+  document.getElementById('spAutoLockCheckbox').checked = Boolean(autoLockOnOpen);
+  openSlidePage('pageStaffPermissions');
+}
+
+function saveStaffPermissionRules() {
+  if (!requireOwnerAccess('🔒 Owner PIN required!')) return;
+  staffRules = {
+    createBills: Boolean(document.getElementById('ruleCreateBills').checked),
+    addUdhaar: Boolean(document.getElementById('ruleAddUdhaar').checked),
+    stockInOut: Boolean(document.getElementById('ruleStockInOut').checked),
+    editRates: Boolean(document.getElementById('ruleEditRates').checked),
+    deleteEntries: Boolean(document.getElementById('ruleDeleteEntries').checked),
+    viewReports: Boolean(document.getElementById('ruleViewReports').checked),
+    updatedAt: new Date().toISOString(),
+  };
+  autoLockOnOpen = Boolean(document.getElementById('spAutoLockCheckbox').checked);
+  persistPerUserStaff();
+  persistPerUserMeta({ autoLockOnOpen });
+  scheduleDriveSync();
+  goBackSlidePage();
+  showToast('✓ Staff Permissions & PIN Rules saved!');
+}
+
+function openManageUsersPage() {
+  if (!requireOwnerAccess('🔒 Owner PIN required to manage staff & roles!')) return;
+  openActionMenuStaffId = null;
+  document.getElementById('manageUsersSearchInput').value = '';
+  document.getElementById('btnClearManageUsersSearch').classList.add('hidden');
+  renderManageUsersList();
+  openSlidePage('pageManageUsers');
+}
+
+function onManageUsersSearchInput() {
+  const val = document.getElementById('manageUsersSearchInput').value;
+  document.getElementById('btnClearManageUsersSearch').classList.toggle('hidden', !val);
+  renderManageUsersList();
+}
+
+function clearManageUsersSearch() {
+  document.getElementById('manageUsersSearchInput').value = '';
+  document.getElementById('btnClearManageUsersSearch').classList.add('hidden');
+  renderManageUsersList();
+}
+
+function togglePinReveal(id) {
+  if (revealedPinIds.has(id)) revealedPinIds.delete(id);
+  else revealedPinIds.add(id);
+  renderManageUsersList();
+}
+
+function toggleUserActionMenu(staffId) {
+  openActionMenuStaffId = openActionMenuStaffId === staffId ? null : staffId;
+  renderManageUsersList();
+}
+
+function permissionSummaryChips(perms) {
+  const labels = [
+    ['createBills', 'Bills'],
+    ['addUdhaar', 'Udhaar'],
+    ['stockInOut', 'Stock'],
+    ['editRates', 'Rates'],
+    ['deleteEntries', 'Delete'],
+    ['viewReports', 'Reports'],
+  ];
+  return labels
+    .filter(([k]) => perms && perms[k])
+    .map(([, label]) => `<span class="perm-chip">✓ ${label}</span>`)
+    .join('');
+}
+
+function renderManageUsersList() {
+  const listEl = document.getElementById('manageUsersList');
+  if (!listEl) return;
+  const q = (document.getElementById('manageUsersSearchInput')?.value || '').trim().toLowerCase();
+  const ownerName = (businessProfile && businessProfile.ownerName) || currentUser?.name || 'Owner';
+  const ownerEmail = currentUser?.email || businessProfile?.email || 'Local Account';
+  const ownerPhone = businessProfile?.phone || '';
+  const ownerInitial = ownerName.split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'OW';
+  const ownerPinVisible = revealedPinIds.has('__owner__');
+
+  const totalUsers = 1 + (Array.isArray(staffUsers) ? staffUsers.length : 0);
+  const countPill = document.getElementById('muCountPill');
+  if (countPill) countPill.innerText = `${totalUsers} ${totalUsers === 1 ? 'User' : 'Users'}`;
+
+  let html = '';
+  const ownerMatches =
+    !q ||
+    ownerName.toLowerCase().includes(q) ||
+    ownerEmail.toLowerCase().includes(q) ||
+    ownerPhone.toLowerCase().includes(q) ||
+    'administrator'.includes(q);
+
+  if (ownerMatches) {
+    html += `
+      <div class="user-directory-card owner-card">
+        <div class="user-card-top">
+          <div class="user-card-id">
+            <div class="user-avatar-circle">${escapeHtml(ownerInitial)}</div>
+            <div>
+              <div class="user-card-name">${escapeHtml(ownerName)} • Administrator • Joined</div>
+              <div class="user-card-sub">${escapeHtml([ownerEmail, ownerPhone].filter(Boolean).join(' • '))}</div>
+            </div>
+          </div>
+        </div>
+        <div class="user-card-badges">
+          <span class="badge-role-admin">👑 Administrator</span>
+          <span class="badge-status-joined">● Joined</span>
+          <span class="pin-peek-pill">
+            PIN: <strong>${ownerPinVisible ? escapeHtml(ownerPin) : '••••'}</strong>
+            <button type="button" class="pin-eye-btn" onclick="togglePinReveal('__owner__')" aria-label="Show PIN">${ownerPinVisible ? '🙈' : '👁'}</button>
+          </span>
+        </div>
+      </div>
+    `;
+  }
+
+  const filteredStaff = (Array.isArray(staffUsers) ? staffUsers : []).filter((u) => {
+    if (!q) return true;
+    return (
+      String(u.name || '').toLowerCase().includes(q) ||
+      String(u.contact || '').toLowerCase().includes(q) ||
+      String(u.role || '').toLowerCase().includes(q)
+    );
+  });
+
+  filteredStaff.forEach((u) => {
+    const uInit = String(u.name || 'S').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'ST';
+    const isPaused = u.status === 'paused';
+    const pinShown = revealedPinIds.has(u.id);
+    const menuOpen = openActionMenuStaffId === u.id;
+    const escapedId = escapeHtml(u.id).replace(/'/g, '&#39;');
+    html += `
+      <div class="user-directory-card${isPaused ? ' paused-card' : ''}">
+        <div class="user-card-top">
+          <div class="user-card-id">
+            <div class="user-avatar-circle staff-avatar">${escapeHtml(uInit)}</div>
+            <div>
+              <div class="user-card-name">${escapeHtml(u.name)}</div>
+              <div class="user-card-sub">${escapeHtml(u.contact)}</div>
+            </div>
+          </div>
+          <button type="button" class="user-dots-btn" onclick="toggleUserActionMenu('${escapedId}')" aria-label="User actions">⋮</button>
+        </div>
+        ${menuOpen ? `
+          <div class="user-action-menu">
+            <button type="button" onclick="openEditUserModal('${escapedId}')">✏️ Edit User &amp; PIN</button>
+            <button type="button" onclick="toggleStaffStatus('${escapedId}')">${isPaused ? '▶ Activate User' : '⏸ Pause User'}</button>
+            <button type="button" class="danger" onclick="removeStaffUser('${escapedId}')">🗑️ Remove User</button>
+          </div>
+        ` : ''}
+        <div class="user-card-badges">
+          <span class="badge-role-staff">${escapeHtml(u.role)}</span>
+          <span class="${isPaused ? 'badge-status-paused' : 'badge-status-joined'}">${isPaused ? '⏸ Paused' : '✓ Joined / Active'}</span>
+          <span class="pin-peek-pill">
+            PIN: <strong>${pinShown ? escapeHtml(u.pin) : '••••'}</strong>
+            <button type="button" class="pin-eye-btn" onclick="togglePinReveal('${escapedId}')" aria-label="Show staff PIN">${pinShown ? '🙈' : '👁'}</button>
+          </span>
+        </div>
+        <div class="perm-chips-row">${permissionSummaryChips(u.permissions)}</div>
+      </div>
+    `;
+  });
+
+  if (!html) {
+    html = `<div class="paytm-form-card" style="text-align:center; color:var(--text-muted);">No matching user found for "${escapeHtml(q)}"</div>`;
+  }
+  listEl.innerHTML = html;
+}
+
+function getRolePermissionPreset(role) {
+  if (role === 'Manager') {
+    return { createBills: true, addUdhaar: true, stockInOut: true, editRates: true, deleteEntries: false, viewReports: true };
+  }
+  if (role === 'Stock & Udhaar Entry') {
+    return { createBills: false, addUdhaar: true, stockInOut: true, editRates: false, deleteEntries: false, viewReports: false };
+  }
+  return { createBills: true, addUdhaar: true, stockInOut: true, editRates: false, deleteEntries: false, viewReports: false };
+}
+
+function applyCheckboxesFromPerms(perms) {
+  document.getElementById('permCreateBills').checked = Boolean(perms.createBills);
+  document.getElementById('permAddUdhaar').checked = Boolean(perms.addUdhaar);
+  document.getElementById('permStockInOut').checked = Boolean(perms.stockInOut);
+  document.getElementById('permEditRates').checked = Boolean(perms.editRates);
+  document.getElementById('permDeleteEntries').checked = Boolean(perms.deleteEntries);
+  document.getElementById('permViewReports').checked = Boolean(perms.viewReports);
+}
+
+function onStaffRolePresetChange() {
+  if (document.getElementById('staffEditId').value) return;
+  const role = document.getElementById('staffRoleSelect').value;
+  applyCheckboxesFromPerms(getRolePermissionPreset(role));
+}
+
+function openAddUserModal() {
+  if (!requireOwnerAccess('🔒 Owner PIN required to add staff!')) return;
+  openActionMenuStaffId = null;
+  document.getElementById('staffEditId').value = '';
+  document.getElementById('userFormModalTitle').innerText = t('userModalAddTitle');
+  document.getElementById('staffNameInput').value = '';
+  document.getElementById('staffContactInput').value = '';
+  document.getElementById('staffRoleSelect').value = 'Billing & Counter Staff';
+  document.getElementById('staffPinInput').value = '';
+  document.getElementById('staffStatusSelect').value = 'active';
+  applyCheckboxesFromPerms(getRolePermissionPreset('Billing & Counter Staff'));
+  document.getElementById('userFormModal').classList.remove('hidden');
+}
+
+function openEditUserModal(staffId) {
+  if (!requireOwnerAccess('🔒 Owner PIN required to edit staff!')) return;
+  const target = staffUsers.find((u) => u.id === staffId);
+  if (!target) return;
+  openActionMenuStaffId = null;
+  document.getElementById('staffEditId').value = target.id;
+  document.getElementById('userFormModalTitle').innerText = t('userModalEditTitle');
+  document.getElementById('staffNameInput').value = target.name || '';
+  document.getElementById('staffContactInput').value = target.contact || '';
+  document.getElementById('staffRoleSelect').value = target.role || 'Billing & Counter Staff';
+  document.getElementById('staffPinInput').value = target.pin || '';
+  document.getElementById('staffStatusSelect').value = target.status === 'paused' ? 'paused' : 'active';
+  applyCheckboxesFromPerms(target.permissions || {});
+  document.getElementById('userFormModal').classList.remove('hidden');
+}
+
+function closeUserFormModal() {
+  document.getElementById('userFormModal').classList.add('hidden');
+}
+
+function saveStaffUser() {
+  if (!requireOwnerAccess('🔒 Owner PIN required!')) return;
+  const editId = document.getElementById('staffEditId').value.trim();
+  const name = document.getElementById('staffNameInput').value.trim();
+  const contact = document.getElementById('staffContactInput').value.trim();
+  const role = document.getElementById('staffRoleSelect').value;
+  const pin = document.getElementById('staffPinInput').value.trim();
+  const status = document.getElementById('staffStatusSelect').value === 'paused' ? 'paused' : 'active';
+
+  if (!name || !contact) {
+    alert('Staff Name and Mobile Number / Gmail are required!');
+    return;
+  }
+  if (!/^\d{4}$/.test(pin)) {
+    alert('Staff Login PIN must be exactly 4 digits (e.g. 1122)!');
+    return;
+  }
+  if (pin === ownerPin) {
+    alert('Staff PIN cannot be the same as the Owner Master PIN!');
+    return;
+  }
+  const conflict = staffUsers.find((u) => u.pin === pin && u.id !== editId);
+  if (conflict) {
+    alert(`PIN ${pin} is already assigned to ${conflict.name}. Use a unique 4-digit PIN!`);
+    return;
+  }
+
+  const permissions = {
+    createBills: Boolean(document.getElementById('permCreateBills').checked),
+    addUdhaar: Boolean(document.getElementById('permAddUdhaar').checked),
+    stockInOut: Boolean(document.getElementById('permStockInOut').checked),
+    editRates: Boolean(document.getElementById('permEditRates').checked),
+    deleteEntries: Boolean(document.getElementById('permDeleteEntries').checked),
+    viewReports: Boolean(document.getElementById('permViewReports').checked),
+  };
+
+  const now = new Date().toISOString();
+  if (editId) {
+    const idx = staffUsers.findIndex((u) => u.id === editId);
+    if (idx !== -1) {
+      staffUsers[idx] = { ...staffUsers[idx], name, contact, role, pin, status, permissions, updatedAt: now };
+    }
+  } else {
+    staffUsers.push({
+      id: `staff_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      name,
+      contact,
+      role,
+      pin,
+      status,
+      permissions,
+      joinedAt: now,
+      updatedAt: now,
+    });
+  }
+
+  persistPerUserStaff();
+  renderManageUsersList();
+  closeUserFormModal();
+  scheduleDriveSync();
+  showToast(editId ? `✓ ${name} updated!` : `✓ ${name} added (PIN: ${pin})!`);
+}
+
+function toggleStaffStatus(staffId) {
+  if (!requireOwnerAccess()) return;
+  const target = staffUsers.find((u) => u.id === staffId);
+  if (!target) return;
+  openActionMenuStaffId = null;
+  target.status = target.status === 'paused' ? 'active' : 'paused';
+  target.updatedAt = new Date().toISOString();
+  persistPerUserStaff();
+  renderManageUsersList();
+  scheduleDriveSync();
+  showToast(target.status === 'paused' ? `⏸ ${target.name} paused` : `▶ ${target.name} activated`);
+}
+
+function removeStaffUser(staffId) {
+  if (!requireOwnerAccess()) return;
+  const target = staffUsers.find((u) => u.id === staffId);
+  if (!target) return;
+  if (!confirm(`Remove staff member '${target.name}'?`)) return;
+  openActionMenuStaffId = null;
+  staffUsers = staffUsers.filter((u) => u.id !== staffId);
+  persistPerUserStaff();
+  renderManageUsersList();
+  scheduleDriveSync();
+  showToast(`🗑️ ${target.name} removed`);
 }
 
 function saveBusinessProfile() {
@@ -6712,11 +8350,22 @@ function renderAll() {
 }
 
 function calcMarketDue() {
+  const el = document.getElementById('totalMarketDue');
+  if (!hasPermission('viewReports')) {
+    if (el) {
+      el.innerText = '🔒 Locked';
+      el.classList.add('locked-kpi-value');
+    }
+    return;
+  }
   let marketDue = 0;
   Object.keys(customers).forEach((c) => {
     marketDue += customers[c].due || 0;
   });
-  document.getElementById('totalMarketDue').innerText = '₹' + marketDue;
+  if (el) {
+    el.innerText = '₹' + marketDue;
+    el.classList.remove('locked-kpi-value');
+  }
 }
 
 function renderDatalists() {
@@ -6919,6 +8568,7 @@ function renderStockUI() {
 }
 
 function addStock() {
+  if (!requirePermission('stockInOut', '🔒 Stock In / Out permission required from Owner!')) return;
   const name = document.getElementById('newStockName').value.trim();
   const qty = parseInt(document.getElementById('newStockQty').value, 10);
   const saleRate = parseFloat(document.getElementById('newStockRate').value) || 0;
@@ -6992,7 +8642,10 @@ function onStockInItemSelect() {
 
 let editingStockKey = null;
 function openEditStockModal(itemName) {
-  if (!requireOwnerAccess('🔒 Owner Mode required to edit stock!')) return;
+  if (!isOwnerMode && !hasPermission('editRates') && !hasPermission('deleteEntries')) {
+    requirePermission('editRates', '🔒 Edit Item Rates permission required from Owner!');
+    return;
+  }
   const d = inventory[itemName];
   if (!d) return;
 
@@ -7028,7 +8681,10 @@ function closeEditStockModal() {
 }
 
 function saveEditedStock() {
-  if (!requireOwnerAccess() || !editingStockKey || !inventory[editingStockKey]) return;
+  if ((!isOwnerMode && !hasPermission('editRates')) || !editingStockKey || !inventory[editingStockKey]) {
+    if (!isOwnerMode && !hasPermission('editRates')) requirePermission('editRates', '🔒 Edit Item Rates permission required from Owner!');
+    return;
+  }
   const oldData = inventory[editingStockKey];
   const newName = document.getElementById('editStockName').value.trim();
   const newTotalIn = parseInt(document.getElementById('editStockTotalIn').value, 10);
@@ -7051,9 +8707,9 @@ function saveEditedStock() {
     ...oldData,
     totalIn: newTotalIn,
     saleRate: newSaleRate,
-    buyRate: newBuyRate,
-    dealerName: newDealerName,
-    dealerPhone: newDealerPhone,
+    buyRate: isOwnerMode ? newBuyRate : (oldData.buyRate || 0),
+    dealerName: isOwnerMode ? newDealerName : (oldData.dealerName || ''),
+    dealerPhone: isOwnerMode ? newDealerPhone : (oldData.dealerPhone || ''),
     date: newDate || oldData.date || '',
     time: newTime || oldData.time || ''
   };
@@ -7067,7 +8723,7 @@ function saveEditedStock() {
 }
 
 function deleteStockItem() {
-  if (!requireOwnerAccess() || !editingStockKey || !inventory[editingStockKey]) return;
+  if (!requirePermission('deleteEntries', '🔒 Delete Entries permission required from Owner!') || !editingStockKey || !inventory[editingStockKey]) return;
   const itemName = editingStockKey;
   if (!confirm(`Delete '${itemName}' from stock?`)) return;
   delete inventory[itemName];
@@ -7113,9 +8769,11 @@ function validateItemNameLock() {
 }
 
 function addItemToCurrentInvoice() {
+  if (!requirePermission('createBills', '🔒 Create Bills / Memo permission required from Owner!')) return;
   const item = document.getElementById('billItemSearchInput').value.trim();
   const qty = parseInt(document.getElementById('billItemQty').value, 10);
-  const rate = isOwnerMode
+  const canCustomRate = isOwnerMode || (hasPermission('editRates') && !isRateLocked);
+  const rate = canCustomRate
     ? parseFloat(document.getElementById('billItemRate').value)
     : Number(inventory[item]?.saleRate ?? document.getElementById('billItemRate').value);
 
@@ -7149,7 +8807,7 @@ function addItemToCurrentInvoice() {
   document.getElementById('billItemSearchInput').value = '';
   document.getElementById('billItemQty').value = '';
   document.getElementById('billItemRate').value = '';
-  if (!isOwnerMode) {
+  if (!isOwnerMode && !hasPermission('editRates')) {
     isRateLocked = true;
     updateRateLockUI();
   }
@@ -7183,7 +8841,7 @@ function cancelItemEdit() {
 }
 
 function removeInvoiceItem(idx) {
-  if (!requireOwnerAccess('🔒 Owner PIN required to delete invoice items!')) return;
+  if (!requirePermission('deleteEntries', '🔒 Delete Entries permission required from Owner!')) return;
   if (editingItemIndex === idx) cancelItemEdit();
   currentInvoiceItems.splice(idx, 1);
   renderCurrentInvoiceTable();
@@ -7209,7 +8867,7 @@ function renderCurrentInvoiceTable() {
           <td class="num" style="font-weight:800;">₹${it.amount}</td>
           <td class="center">
             <button type="button" onclick="editInvoiceItem(${idx})" class="btn btn-ghost btn-sm">✏️</button>
-            ${isOwnerMode ? `<button type="button" onclick="removeInvoiceItem(${idx})" class="btn btn-danger btn-sm">✕</button>` : ''}
+            ${hasPermission('deleteEntries') ? `<button type="button" onclick="removeInvoiceItem(${idx})" class="btn btn-danger btn-sm">✕</button>` : ''}
           </td>
         </tr>`;
     });
@@ -7252,6 +8910,7 @@ function getNextInvoiceId() {
 }
 
 function generateAndSaveBill() {
+  if (!requirePermission('createBills', '🔒 Create Bills / Memo permission required from Owner!')) return;
   const name = document.getElementById('billCustName').value.trim();
   const phone = document.getElementById('billCustPhone').value.trim();
   const address = document.getElementById('billCustAddress').value.trim();
@@ -7433,6 +9092,7 @@ function renderCustomerTable() {
 }
 
 function collectCustomerPayment(name) {
+  if (!requirePermission('addUdhaar', '🔒 Add Udhaar / Jama permission required from Owner!')) return;
   const due = customers[name]?.due || 0;
   if (due <= 0) return alert('No balance due!');
   const pay = parseFloat(prompt(`'${name}' Balance Due: ₹${due}\nEnter collected amount:`));
@@ -7444,6 +9104,7 @@ function collectCustomerPayment(name) {
 }
 
 function saveManualCustomer() {
+  if (!requirePermission('addUdhaar', '🔒 Add Udhaar / Jama permission required from Owner!')) return;
   const name = document.getElementById('newCustName').value.trim();
   const phone = document.getElementById('newCustPhone').value.trim();
   const city = document.getElementById('newCustCity').value.trim();
@@ -7477,6 +9138,14 @@ function renderBillHistoryTable(overrideList) {
   const cardsList = document.getElementById('billHistoryCardsList');
   tbody.innerHTML = '';
   if (cardsList) cardsList.innerHTML = '';
+
+  if (!hasPermission('viewReports')) {
+    tbody.innerHTML = `<tr><td colspan="7" class="center" style="padding:20px; color:var(--text-muted); font-weight:700;">🔒 View Profit &amp; Reports permission required from Owner.</td></tr>`;
+    if (cardsList) {
+      cardsList.innerHTML = `<div class="staff-lock-banner"><span>🔒 Profit, Sales &amp; Reports are locked for this Staff PIN.</span></div>`;
+    }
+    return;
+  }
 
   let list = Array.isArray(overrideList) ? [...overrideList] : [...invoices];
   if (!Array.isArray(overrideList)) {
@@ -7668,6 +9337,8 @@ function openChangePinModal() {
   document.getElementById('inputOldPin').value = '';
   document.getElementById('inputNewPin').value = '';
   document.getElementById('inputConfirmPin').value = '';
+  const autoCb = document.getElementById('toggleAutoLockOnOpen');
+  if (autoCb) autoCb.checked = Boolean(autoLockOnOpen);
   document.getElementById('changePinModal').classList.remove('hidden');
 }
 function closeChangePinModal() { document.getElementById('changePinModal').classList.add('hidden'); }
@@ -7712,6 +9383,7 @@ function exportBackupData() {
   const data = {
     inventory, customers, invoices, invoiceSeq, businessProfile,
     pins: { ownerPin, staffPin, updatedAt: pinsUpdatedAt },
+    staffUsers, staffRules, autoLockOnOpen,
     senderConfig, language: currentLang, supportPhone
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -7753,6 +9425,13 @@ function importBackupData(event) {
         if (parsed.ownerPin) ownerPin = String(parsed.ownerPin);
         if (parsed.staffPin) staffPin = String(parsed.staffPin);
       }
+      if (Array.isArray(parsed.staffUsers) && normalizeStaffUsers) {
+        staffUsers = normalizeStaffUsers(parsed.staffUsers);
+      }
+      if (parsed.staffRules && normalizeStaffRules) {
+        staffRules = normalizeStaffRules(parsed.staffRules);
+      }
+      if (typeof parsed.autoLockOnOpen === 'boolean') autoLockOnOpen = parsed.autoLockOnOpen;
       if (parsed.senderConfig && typeof parsed.senderConfig === 'object') senderConfig = parsed.senderConfig;
       if (parsed.supportPhone) {
         supportPhone = String(parsed.supportPhone);
@@ -7804,10 +9483,15 @@ window.addEventListener('keydown', function (e) {
   }
 
   if (e.key === 'Escape') {
+    const anyModalOpen = Array.from(document.querySelectorAll('.modal-backdrop')).some((m) => !m.classList.contains('hidden'));
     closeAccountSheet();
     closeMoreSheet();
     closeUnifiedFilterSheet();
-    document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
+    if (anyModalOpen) {
+      document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
+    } else if (slidePageStack.length > 0) {
+      goBackSlidePage();
+    }
     return;
   }
 
