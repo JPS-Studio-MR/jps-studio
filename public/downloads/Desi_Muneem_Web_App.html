@@ -4909,6 +4909,45 @@ input[type=number] {
   white-space: nowrap;
 }
 
+.dealer-phone-protect-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.dealer-phone-protect-wrap input {
+  flex: 1;
+  min-width: 0;
+}
+
+.dealer-phone-protect-wrap input.dealer-phone-locked,
+.dealer-phone-protect-wrap input[readonly] {
+  background: #F1F5F9 !important;
+  color: #334155 !important;
+  border-color: #CBD5E1 !important;
+}
+
+.dealer-phone-edit-btn {
+  flex-shrink: 0;
+  appearance: none;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dealer-phone-edit-btn:active {
+  background: #F1F5F9;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -5497,39 +5536,42 @@ input[type=number] {
               <div class="form-group" style="margin-bottom:0;">
                 <label data-i18n="lblStockItemName" for="newStockName">Item Name (Search) *</label>
                 <div class="bill-item-ac-wrap">
-                  <input type="text" id="newStockName" name="dm_stock_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="onStockInItemFocus()" oninput="onStockInItemSelect()" onblur="onStockInItemBlur()" onkeydown="onStockInItemKeydown(event)" placeholder="Item name..." class="fast-nav" />
+                  <input type="text" id="newStockName" name="dm_stock_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" onfocus="onStockInItemFocus()" oninput="onStockInItemSelect()" onblur="onStockInItemBlur()" onkeydown="onStockInItemKeydown(event)" placeholder="Item name..." class="fast-nav" />
                   <div id="stockInAutocompleteList" class="bill-ac-dropdown dealer-ac-dropdown hidden" role="listbox"></div>
                 </div>
               </div>
 
               <div class="form-group" style="margin-bottom:0;">
                 <label data-i18n="lblStockQty" for="newStockQty">Quantity Received *</label>
-                <input type="number" id="newStockQty" placeholder="Qty (PC)" class="fast-nav" />
+                <input type="number" id="newStockQty" inputmode="numeric" enterkeyhint="next" onkeydown="handleStockEntryKeydown(event, 'newStockQty')" placeholder="Qty (PC)" class="fast-nav" />
               </div>
 
               <div class="stock-entry-pair" id="stockRatesPair">
                 <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
                   <label data-i18n="lblStockBuyRate" for="newStockBuyRate">Purchase Rate / PC (₹)</label>
-                  <input type="number" id="newStockBuyRate" placeholder="Buy Rate (₹)" class="fast-nav" />
+                  <input type="number" id="newStockBuyRate" inputmode="decimal" enterkeyhint="next" onkeydown="handleStockEntryKeydown(event, 'newStockBuyRate')" placeholder="Buy Rate (₹)" class="fast-nav" />
                 </div>
 
                 <div class="form-group" style="margin-bottom:0;">
                   <label data-i18n="lblStockSaleRate" for="newStockRate">Sale Rate / PC (₹) *</label>
-                  <input type="number" id="newStockRate" placeholder="Sale Rate (₹)" class="fast-nav" />
+                  <input type="number" id="newStockRate" inputmode="decimal" enterkeyhint="next" onkeydown="handleStockEntryKeydown(event, 'newStockRate')" placeholder="Sale Rate (₹)" class="fast-nav" />
                 </div>
               </div>
 
               <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
                 <label data-i18n="lblDealerName" for="newStockDealerName">Dealer Name</label>
                 <div class="bill-item-ac-wrap">
-                  <input type="text" id="newStockDealerName" name="dm_stock_dealer_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" onfocus="onDealerSearchFocus()" oninput="onDealerSearchChange()" onblur="onDealerSearchBlur()" onkeydown="onDealerSearchKeydown(event)" placeholder="Dealer name" class="fast-nav" />
+                  <input type="text" id="newStockDealerName" name="dm_stock_dealer_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" onfocus="onDealerSearchFocus()" oninput="onDealerSearchChange()" onblur="onDealerSearchBlur()" onkeydown="onDealerSearchKeydown(event)" placeholder="Dealer name" class="fast-nav" />
                   <div id="dealerAutocompleteList" class="bill-ac-dropdown dealer-ac-dropdown hidden" role="listbox"></div>
                 </div>
               </div>
 
               <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
                 <label data-i18n="lblDealerPhone" for="newStockDealerPhone">Dealer Mobile</label>
-                <input type="tel" id="newStockDealerPhone" placeholder="10-digit mobile" class="fast-nav" />
+                <div class="dealer-phone-protect-wrap">
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" enterkeyhint="done" id="newStockDealerPhone" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" onkeydown="handleStockEntryKeydown(event, 'newStockDealerPhone')" placeholder="10-digit mobile" class="fast-nav" />
+                  <button type="button" id="btnEditDealerPhone" class="dealer-phone-edit-btn hidden" onclick="unlockDealerMobileForEdit()" title="Edit Dealer Mobile" aria-label="Edit Dealer Mobile">✏️ Edit</button>
+                </div>
               </div>
 
               <div class="stock-entry-pair" id="stockDateTimePair">
@@ -13721,7 +13763,7 @@ function addStock() {
   document.getElementById('newStockRate').value = '';
   document.getElementById('newStockBuyRate').value = '';
   document.getElementById('newStockDealerName').value = '';
-  document.getElementById('newStockDealerPhone').value = '';
+  applyDealerPhoneValue('', false);
   if (!isOwnerMode) updateLiveDateTime();
   showToast(`✓ '${name}': ${qty} PC saved`);
   document.getElementById('newStockName').focus();
@@ -14192,13 +14234,77 @@ function renderDealerAutocomplete() {
   listEl.classList.remove('hidden');
 }
 
+function setDealerPhoneProtectionState(isLocked) {
+  const phoneInput = document.getElementById('newStockDealerPhone');
+  const editBtn = document.getElementById('btnEditDealerPhone');
+  if (phoneInput) {
+    phoneInput.readOnly = Boolean(isLocked);
+    if (isLocked) {
+      phoneInput.setAttribute?.('readonly', 'readonly');
+    } else {
+      phoneInput.removeAttribute?.('readonly');
+    }
+    phoneInput.classList.toggle('dealer-phone-locked', Boolean(isLocked));
+  }
+  if (editBtn) {
+    editBtn.classList.toggle('hidden', !isLocked);
+  }
+}
+
+function applyDealerPhoneValue(rawPhone, lockIfValid = true) {
+  const phoneInput = document.getElementById('newStockDealerPhone');
+  if (!phoneInput) return;
+  const cleanPhone = String(rawPhone || '').replace(/[^0-9]/g, '').slice(0, 10);
+  phoneInput.value = cleanPhone;
+  setDealerPhoneProtectionState(Boolean(lockIfValid && cleanPhone.length >= 7));
+}
+
+function unlockDealerMobileForEdit() {
+  setDealerPhoneProtectionState(false);
+  focusStockField(document.getElementById('newStockDealerPhone'));
+}
+
+function focusStockField(el) {
+  if (!el) return;
+  el.focus();
+  try {
+    if (typeof el.select === 'function') el.select();
+  } catch {}
+}
+
+function handleStockEntryKeydown(e, fieldId) {
+  if (!e || e.key !== 'Enter') return;
+  e.preventDefault();
+  if (typeof e.stopPropagation === 'function') e.stopPropagation();
+
+  if (fieldId === 'newStockQty') {
+    const nextId = isOwnerMode ? 'newStockBuyRate' : 'newStockRate';
+    focusStockField(document.getElementById(nextId));
+    return;
+  }
+  if (fieldId === 'newStockBuyRate') {
+    focusStockField(document.getElementById('newStockRate'));
+    return;
+  }
+  if (fieldId === 'newStockRate') {
+    if (!isOwnerMode) {
+      addStock();
+      return;
+    }
+    focusStockField(document.getElementById('newStockDealerName'));
+    return;
+  }
+  if (fieldId === 'newStockDealerPhone') {
+    addStock();
+  }
+}
+
 function selectDealerAutocompleteItem(idx) {
   const chosen = dealerAcMatches[idx];
   if (!chosen) return;
   const nameInput = document.getElementById('newStockDealerName');
-  const phoneInput = document.getElementById('newStockDealerPhone');
   if (nameInput) nameInput.value = chosen.dealerName;
-  if (phoneInput && chosen.dealerMobile) phoneInput.value = chosen.dealerMobile;
+  applyDealerPhoneValue(chosen.dealerMobile || '', true);
   hideDealerAutocomplete();
 }
 
@@ -14206,11 +14312,9 @@ function selectNewDealerItem() {
   const nameInput = document.getElementById('newStockDealerName');
   const phoneInput = document.getElementById('newStockDealerPhone');
   if (nameInput) nameInput.value = nameInput.value.trim();
+  applyDealerPhoneValue('', false);
   hideDealerAutocomplete();
-  if (phoneInput) {
-    phoneInput.focus();
-    if (phoneInput.select) phoneInput.select();
-  }
+  focusStockField(phoneInput);
 }
 
 function scrollInputAboveKeyboard(elId) {
@@ -14235,6 +14339,14 @@ function onDealerSearchFocus() {
 
 function onDealerSearchChange() {
   dealerAcIndex = 0;
+  const rawName = String(document.getElementById('newStockDealerName')?.value || '').trim().toLowerCase();
+  if (rawName) {
+    rebuildSavedDealersFromInventory();
+    const exactDealer = savedDealers[rawName];
+    if (exactDealer && exactDealer.dealerMobile) {
+      applyDealerPhoneValue(exactDealer.dealerMobile, true);
+    }
+  }
   renderDealerAutocomplete();
 }
 
@@ -14285,9 +14397,37 @@ function onDealerSearchKeydown(e) {
         selectNewDealerItem();
         return;
       }
+    } else {
+      const rawDealer = String(document.getElementById('newStockDealerName')?.value || '').trim().toLowerCase();
+      if (rawDealer) {
+        rebuildSavedDealersFromInventory();
+        const exactDealer = savedDealers[rawDealer];
+        if (exactDealer && exactDealer.dealerMobile) {
+          applyDealerPhoneValue(exactDealer.dealerMobile, true);
+        }
+      }
+      hideDealerAutocomplete();
     }
+
     const phoneInput = document.getElementById('newStockDealerPhone');
-    if (phoneInput) phoneInput.focus();
+    const phoneDigits = String(phoneInput?.value || '').replace(/[^0-9]/g, '');
+    const isProtected = Boolean(phoneInput && phoneInput.readOnly && phoneDigits.length >= 7);
+    const hasValidName = Boolean(document.getElementById('newStockName')?.value?.trim());
+    const hasValidQty = parseInt(document.getElementById('newStockQty')?.value || '0', 10) > 0;
+
+    if (isProtected) {
+      if (hasValidName && hasValidQty) {
+        addStock();
+      } else if (!hasValidName) {
+        focusStockField(document.getElementById('newStockName'));
+      } else {
+        focusStockField(document.getElementById('newStockQty'));
+      }
+      return;
+    }
+
+    setDealerPhoneProtectionState(false);
+    focusStockField(phoneInput);
     return;
   }
 
@@ -14367,8 +14507,10 @@ function applyStockInDetailsFromItem(itemName) {
   document.getElementById('newStockRate').value = d.saleRate ?? '';
   if (isOwnerMode) {
     document.getElementById('newStockBuyRate').value = d.buyRate ?? '';
-    document.getElementById('newStockDealerName').value = d.dealerName || '';
-    document.getElementById('newStockDealerPhone').value = d.dealerPhone || '';
+    const dName = String(d.dealerName || '').trim();
+    document.getElementById('newStockDealerName').value = dName;
+    const savedPhone = d.dealerPhone || (dName ? savedDealers[dName.toLowerCase()]?.dealerMobile : '') || '';
+    applyDealerPhoneValue(savedPhone, true);
   }
 }
 
@@ -14380,21 +14522,16 @@ function selectStockInAutocompleteItem(idx) {
   if (nameInput) nameInput.value = chosen.item;
   applyStockInDetailsFromItem(chosen.item);
   hideStockInAutocomplete();
-  if (qtyInput) {
-    qtyInput.focus();
-    if (qtyInput.select) qtyInput.select();
-  }
+  focusStockField(qtyInput);
 }
 
 function selectNewStockInItem() {
   const nameInput = document.getElementById('newStockName');
   const qtyInput = document.getElementById('newStockQty');
   if (nameInput) nameInput.value = nameInput.value.trim();
+  applyDealerPhoneValue('', false);
   hideStockInAutocomplete();
-  if (qtyInput) {
-    qtyInput.focus();
-    if (qtyInput.select) qtyInput.select();
-  }
+  focusStockField(qtyInput);
 }
 
 function onStockInItemFocus() {
@@ -16291,6 +16428,7 @@ window.addEventListener('keydown', function (e) {
   const index = navElements.indexOf(activeEl);
 
   if (e.key === 'Enter') {
+    if (['newStockQty', 'newStockBuyRate', 'newStockRate', 'newStockDealerPhone'].includes(activeEl.id)) return;
     e.preventDefault();
     if (activeEl.id === 'billItemRate' || (isRateLocked && activeEl.id === 'billItemQty')) {
       addItemToCurrentInvoice();
