@@ -7655,6 +7655,12 @@ function updateRoleUI() {
   if (bdRep) bdRep.style.opacity = hasPermission('viewReports') ? '1' : '0.6';
   if (bdRepSub) bdRepSub.innerText = `${t('bdReportsSub')}${histBadge}`;
 
+  const itemNotice = document.getElementById('itemEditNotice');
+  if (itemNotice && editingItemIndex === null) {
+    itemNotice.innerText = '🔒';
+    itemNotice.title = 'Locked';
+  }
+
   updateAccountDrawerUI();
 }
 
