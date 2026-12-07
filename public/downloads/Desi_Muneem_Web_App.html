@@ -3734,6 +3734,272 @@ input[type=number] {
   cursor: pointer;
 }
 
+/* Post-Bill Automation Page */
+@keyframes bsPopIn {
+  0% { transform: scale(0.7); opacity: 0; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.bs-success-banner {
+  background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+  border: 1px solid #86efac;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bs-check-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(22, 163, 74, 0.25);
+  animation: bsPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bs-success-title {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #166534;
+}
+
+.bs-success-sub {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #15803d;
+}
+
+.bs-receipt-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.bs-receipt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.bs-shop-name {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.bs-shop-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.bs-inv-badge {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.bs-cust-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.bs-totals-box {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.86rem;
+}
+
+.bs-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bs-total-account {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.bs-actions-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bs-action-primary {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 0.96rem;
+}
+
+.bs-actions-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* AI Scan Bill / Parchhi Card & Review Modal */
+@keyframes aiSpin {
+  to { transform: rotate(360deg); }
+}
+
+.ai-scan-card {
+  background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+
+.ai-scan-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ai-scan-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+.ai-scan-sub {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.ai-scan-badge {
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.ai-scan-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ai-scan-loader {
+  margin-top: 10px;
+  background: #ffffff;
+  border: 1px solid #c7d2fe;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.ai-scan-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid #bfdbfe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: aiSpin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+.ai-scan-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.ai-scan-row-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.ai-scan-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ai-match-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.ai-match-badge.matched {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ai-match-badge.new {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.ai-scan-row-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ai-scan-row-metrics label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -3940,7 +4206,7 @@ input[type=number] {
       <!-- Desktop Left Sidebar -->
       <aside class="desktop-sidebar" aria-label="Primary Navigation">
         <nav class="sidebar-nav">
-          <button class="nav-item active" onclick="switchTab('tabBilling')" id="btnTabBilling" type="button">
+          <button class="nav-item active" onclick="openNewBillPage()" id="btnTabBilling" type="button">
             <span class="nav-icon">🧾</span>
             <span data-i18n="tabBilling">New Bill</span>
           </button>
@@ -3960,7 +4226,7 @@ input[type=number] {
         </nav>
 
         <div class="sidebar-quick">
-          <button class="btn btn-primary sidebar-btn" onclick="switchTab('tabBilling'); document.getElementById('billCustName').focus();" type="button">
+          <button class="btn btn-primary sidebar-btn" onclick="openNewBillPage()" type="button">
             🧾 <span data-i18n="qaNewBill">New Bill</span>
           </button>
           <button class="btn btn-in sidebar-btn" onclick="switchTab('tabStock'); document.getElementById('newStockName').focus();" type="button">
@@ -4019,7 +4285,7 @@ input[type=number] {
           <div class="home-actions-card">
             <h2 class="section-heading" data-i18n="quickActionsTitle">Quick Actions</h2>
             <div class="home-actions-grid">
-              <button type="button" class="action-tile action-primary" onclick="document.getElementById('billCustName').focus()">
+              <button type="button" class="action-tile action-primary" id="btnHomeQuickNewBill" onclick="openNewBillPage()">
                 <span class="action-tile-icon">🧾</span>
                 <span class="action-tile-title" data-i18n="qaNewBill">New Bill</span>
                 <span class="action-tile-sub" data-i18n="qaNewBillSub">Create bills &amp; invoices</span>
@@ -4062,121 +4328,6 @@ input[type=number] {
               <button type="button" onclick="shareRecentWhatsApp()" class="btn btn-in btn-sm">💬 WhatsApp</button>
               <button type="button" onclick="shareRecentSMS()" class="btn btn-primary btn-sm">📩 SMS</button>
               <button type="button" onclick="openModalForRecentBill()" data-i18n="btnViewReceipt" class="btn btn-ghost btn-sm">📄 View Bill</button>
-            </div>
-          </div>
-
-          <!-- Fast Billing Counter Card -->
-          <div class="surface-card">
-            <div class="card-header-row">
-              <h2 data-i18n="fastBillingTitle" class="section-heading" style="margin:0;">⚡ Fast Billing Counter</h2>
-            </div>
-
-            <!-- Customer Inputs -->
-            <div class="billing-customer-grid">
-              <div class="form-group">
-                <label data-i18n="lblCustName" for="billCustName">Customer Name (Search)</label>
-                <input type="text" id="billCustName" list="customerList" placeholder="Enter name..." oninput="onCustomerSelect()" class="fast-nav" />
-                <datalist id="customerList"></datalist>
-              </div>
-              <div class="form-group">
-                <label data-i18n="lblCustPhone" for="billCustPhone">Mobile No (For WhatsApp/SMS) *</label>
-                <input type="tel" id="billCustPhone" placeholder="10-digit mobile" class="fast-nav" />
-              </div>
-              <div class="form-group">
-                <label data-i18n="lblCustAddress" for="billCustAddress">City / Address</label>
-                <input type="text" id="billCustAddress" placeholder="City or address" class="fast-nav" />
-              </div>
-              <div class="old-due-box">
-                <span data-i18n="lblOldDue" class="old-due-label">Old Balance Due:</span>
-                <p id="billCustOldDue" class="old-due-val">₹ 0</p>
-              </div>
-            </div>
-
-            <!-- Multi-Item Entry Row -->
-            <div id="itemEntryRowContainer" class="item-entry-box">
-              <div class="form-group">
-                <div class="label-row">
-                  <label data-i18n="lblItemName" for="billItemSearchInput">Item Name (Alphabet Search)</label>
-                  <span id="itemEditNotice" data-i18n="badgeItemLock" class="mini-badge mini-badge-icon" title="Locked" aria-label="Locked">🔒</span>
-                </div>
-                <div class="bill-item-ac-wrap">
-                  <input type="text" id="billItemSearchInput" name="dm_bill_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="onBillItemSearchFocus()" oninput="onBillItemSearchChange()" onblur="onBillItemSearchBlur()" onkeydown="onBillItemSearchKeydown(event)" placeholder="Type letter..." class="fast-nav" />
-                  <div id="billItemAutocompleteList" class="bill-ac-dropdown hidden" role="listbox"></div>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label data-i18n="lblQty" for="billItemQty">Quantity (PC)</label>
-                <input type="number" id="billItemQty" placeholder="Qty" class="fast-nav" />
-              </div>
-
-              <div class="form-group">
-                <div class="label-row">
-                  <label data-i18n="lblRate" for="billItemRate">Rate / PC (₹)</label>
-                  <button type="button" onclick="toggleRateLock()" id="btnRateLock" class="mini-badge mini-badge-icon locked" title="Locked" aria-label="Toggle rate lock">
-                    <span id="rateLockIcon">🔒</span>
-                  </button>
-                </div>
-                <input type="number" id="billItemRate" placeholder="Rate" class="fast-nav" />
-              </div>
-
-              <div class="form-group" style="display:flex; gap:6px;">
-                <button type="button" onclick="addItemToCurrentInvoice()" id="btnAddItemBtn" data-i18n="btnAddItem" class="btn btn-primary" style="flex:1;">
-                  + Add Item
-                </button>
-                <button type="button" onclick="cancelItemEdit()" id="btnCancelEdit" data-i18n="btnCancel" class="btn btn-ghost hidden">
-                  Cancel
-                </button>
-              </div>
-            </div>
-
-            <!-- Current Bill Table -->
-            <div class="table-card" style="box-shadow:none; margin-bottom:12px;">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th class="center" style="width:48px;">#</th>
-                    <th data-i18n="thItem">Item Description</th>
-                    <th data-i18n="thQty" class="center">Qty (PC)</th>
-                    <th data-i18n="thRate" class="num">Rate / PC</th>
-                    <th data-i18n="thAmount" class="num">Amount</th>
-                    <th data-i18n="thAction" class="center">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="invoiceItemsTbody">
-                  <tr>
-                    <td colspan="6" data-i18n="emptyBillText" class="center" style="padding:20px; color:var(--text-muted);">No items added to invoice yet.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Payment Calculations -->
-            <div class="payment-summary-grid">
-              <div>
-                <span data-i18n="lblGrandTotal" class="kpi-label">Grand Total:</span>
-                <p id="invoiceGrandTotal" class="big-amount">₹ 0</p>
-              </div>
-
-              <div class="form-group" style="margin-bottom:0;">
-                <div class="label-row">
-                  <label data-i18n="lblPaidAmount" for="billPaidAmount">Amount Paid (Cash)</label>
-                  <span data-i18n="badgeAutoFill" class="mini-badge auto">Auto-Filled</span>
-                </div>
-                <input type="number" id="billPaidAmount" oninput="calcUdhaari()" placeholder="0" class="fast-nav" />
-              </div>
-
-              <div class="payment-due-box">
-                <span data-i18n="lblUdhaariDue" class="old-due-label">Balance Due (Credit):</span>
-                <p id="invoiceDueAmount" class="big-amount due">₹ 0</p>
-              </div>
-            </div>
-
-            <div class="billing-footer-actions">
-              <button type="button" onclick="clearCurrentInvoice()" data-i18n="btnClearForm" class="btn btn-ghost">Clear Form</button>
-              <button type="button" onclick="generateAndSaveBill()" data-i18n="btnCreateBill" class="btn btn-in" style="padding:12px 22px; font-size:0.95rem;">
-                💾 Generate Bill &amp; Print / WhatsApp / SMS ➔
-              </button>
             </div>
           </div>
         </section>
@@ -4327,6 +4478,33 @@ input[type=number] {
             <h2 data-i18n="stockLiveTitle" class="page-title">📦 Live Stock Register</h2>
           </div>
 
+          <!-- AI Scan Bill / Parchhi Card -->
+          <div class="ai-scan-card" id="aiScanStockCard">
+            <div class="ai-scan-head">
+              <div>
+                <h3 class="ai-scan-title" data-i18n="aiScanTitle">✨ AI Scan Bill / Parchhi</h3>
+                <p class="ai-scan-sub" data-i18n="aiScanSub">Auto-extract items, qty &amp; rates from wholesale bill or handwritten parchhi</p>
+              </div>
+              <span class="ai-scan-badge">Gemini AI</span>
+            </div>
+            <input type="file" id="aiScanCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleAiStockFileSelected(event)" />
+            <input type="file" id="aiScanGalleryInput" accept="image/*" class="hidden" onchange="handleAiStockFileSelected(event)" />
+            <div class="ai-scan-actions">
+              <button type="button" id="btnAiScanCamera" onclick="triggerAiStockScan('camera')" class="btn btn-primary">
+                <span>📷</span>
+                <span data-i18n="btnAiCamera">Camera Scan</span>
+              </button>
+              <button type="button" id="btnAiScanGallery" onclick="triggerAiStockScan('gallery')" class="btn btn-ghost">
+                <span>🖼️</span>
+                <span data-i18n="btnAiGallery">Upload Photo (Gallery)</span>
+              </button>
+            </div>
+            <div id="aiScanLoader" class="ai-scan-loader hidden" role="status">
+              <span class="ai-scan-spinner" aria-hidden="true"></span>
+              <span id="aiScanLoaderText" data-i18n="aiScanningText">✨ Reading bill / parchhi with Gemini AI...</span>
+            </div>
+          </div>
+
           <div class="surface-card">
             <div class="card-header-row">
               <h3 data-i18n="stockInTitle" class="section-heading" style="margin:0;">📦 New Stock Entry</h3>
@@ -4432,7 +4610,7 @@ input[type=number] {
 
     <!-- Fixed 4-Tab Mobile Bottom Navigation Bar -->
     <nav class="mobile-bottom-nav" aria-label="Bottom Navigation">
-      <button class="bottom-nav-item active" onclick="switchTab('tabBilling')" id="bnavBilling" type="button">
+      <button class="bottom-nav-item active" onclick="openNewBillPage()" id="bnavBilling" type="button">
         <span class="bnav-icon">🧾</span>
         <span class="bnav-label" data-i18n="tabBilling">New Bill</span>
       </button>
@@ -4518,6 +4696,236 @@ input[type=number] {
             <small data-i18n="menuLogoutSub">Sign out from Google account</small>
           </span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AUTOMATION PAGE 1: DEDICATED SLIDE-IN NEW BILL ==================== -->
+  <div class="slide-page" id="pageNewBill" data-level="2" role="dialog" aria-modal="true" aria-hidden="true" aria-label="New Bill Fast Billing Counter">
+    <div class="slide-page-header">
+      <button type="button" class="slide-back-btn" id="btnBackNewBill" onclick="goBackSlidePage()" aria-label="Back">←</button>
+      <div class="slide-header-meta">
+        <h2 class="slide-header-title" data-i18n="fastBillingTitle">⚡ Fast Billing Counter</h2>
+        <p class="slide-header-sub" data-i18n="navHint">Fast keyboard entry enabled</p>
+      </div>
+    </div>
+    <div class="slide-page-body">
+      <div class="slide-page-inner" style="max-width:920px;">
+        <div class="surface-card" style="margin-bottom:0;">
+          <!-- Customer Inputs -->
+          <div class="billing-customer-grid">
+            <div class="form-group">
+              <label data-i18n="lblCustName" for="billCustName">Customer Name (Search)</label>
+              <div class="bill-item-ac-wrap">
+                <input type="text" id="billCustName" name="dm_bill_cust_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" onfocus="onBillCustFocus()" oninput="onBillCustInput()" onblur="onBillCustBlur()" onkeydown="onBillCustKeydown(event)" placeholder="Enter name..." class="fast-nav" />
+                <div id="billCustAutocompleteList" class="bill-ac-dropdown hidden" role="listbox"></div>
+              </div>
+              <datalist id="customerList"></datalist>
+            </div>
+            <div class="form-group">
+              <label data-i18n="lblCustPhone" for="billCustPhone">Mobile No (For WhatsApp/SMS) *</label>
+              <input type="tel" id="billCustPhone" placeholder="10-digit mobile" class="fast-nav" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="lblCustAddress" for="billCustAddress">City / Address</label>
+              <input type="text" id="billCustAddress" placeholder="City or address" class="fast-nav" />
+            </div>
+            <div class="old-due-box">
+              <span data-i18n="lblOldDue" class="old-due-label">Old Balance Due:</span>
+              <p id="billCustOldDue" class="old-due-val">₹ 0</p>
+            </div>
+          </div>
+
+          <!-- Multi-Item Entry Row -->
+          <div id="itemEntryRowContainer" class="item-entry-box">
+            <div class="form-group">
+              <div class="label-row">
+                <label data-i18n="lblItemName" for="billItemSearchInput">Item Name (Alphabet Search)</label>
+                <span id="itemEditNotice" data-i18n="badgeItemLock" class="mini-badge mini-badge-icon" title="Locked" aria-label="Locked">🔒</span>
+              </div>
+              <div class="bill-item-ac-wrap">
+                <input type="text" id="billItemSearchInput" name="dm_bill_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="onBillItemSearchFocus()" oninput="onBillItemSearchChange()" onblur="onBillItemSearchBlur()" onkeydown="onBillItemSearchKeydown(event)" placeholder="Type letter..." class="fast-nav" />
+                <div id="billItemAutocompleteList" class="bill-ac-dropdown hidden" role="listbox"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="lblQty" for="billItemQty">Quantity (PC)</label>
+              <input type="number" id="billItemQty" placeholder="Qty" class="fast-nav" />
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label data-i18n="lblRate" for="billItemRate">Rate / PC (₹)</label>
+                <button type="button" onclick="toggleRateLock()" id="btnRateLock" class="mini-badge mini-badge-icon locked" title="Locked" aria-label="Toggle rate lock">
+                  <span id="rateLockIcon">🔒</span>
+                </button>
+              </div>
+              <input type="number" id="billItemRate" placeholder="Rate" class="fast-nav" />
+            </div>
+
+            <div class="form-group" style="display:flex; gap:6px;">
+              <button type="button" onclick="addItemToCurrentInvoice()" id="btnAddItemBtn" data-i18n="btnAddItem" class="btn btn-primary" style="flex:1;">
+                + Add Item
+              </button>
+              <button type="button" onclick="cancelItemEdit()" id="btnCancelEdit" data-i18n="btnCancel" class="btn btn-ghost hidden">
+                Cancel
+              </button>
+            </div>
+          </div>
+
+          <!-- Current Bill Table -->
+          <div class="table-card" style="box-shadow:none; margin-bottom:12px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="center" style="width:48px;">#</th>
+                  <th data-i18n="thItem">Item Description</th>
+                  <th data-i18n="thQty" class="center">Qty (PC)</th>
+                  <th data-i18n="thRate" class="num">Rate / PC</th>
+                  <th data-i18n="thAmount" class="num">Amount</th>
+                  <th data-i18n="thAction" class="center">Action</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceItemsTbody">
+                <tr>
+                  <td colspan="6" data-i18n="emptyBillText" class="center" style="padding:20px; color:var(--text-muted);">No items added to invoice yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Payment Calculations -->
+          <div class="payment-summary-grid">
+            <div>
+              <span data-i18n="lblGrandTotal" class="kpi-label">Grand Total:</span>
+              <p id="invoiceGrandTotal" class="big-amount">₹ 0</p>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <div class="label-row">
+                <label data-i18n="lblPaidAmount" for="billPaidAmount">Amount Paid (Cash)</label>
+                <span data-i18n="badgeAutoFill" class="mini-badge auto">Auto-Filled</span>
+              </div>
+              <input type="number" id="billPaidAmount" oninput="calcUdhaari()" placeholder="0" class="fast-nav" />
+            </div>
+
+            <div class="payment-due-box">
+              <span data-i18n="lblUdhaariDue" class="old-due-label">Balance Due (Credit):</span>
+              <p id="invoiceDueAmount" class="big-amount due">₹ 0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-page-footer" style="justify-content:space-between; max-width:952px; width:100%; margin:0 auto;">
+      <button type="button" onclick="clearCurrentInvoice()" data-i18n="btnClearForm" class="btn btn-ghost">Clear Form</button>
+      <button type="button" id="btnGenerateBillSubmit" onclick="generateAndSaveBill()" data-i18n="btnCreateBill" class="btn btn-in" style="padding:12px 22px; font-size:0.95rem;">
+        💾 Generate Bill ➔
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== AUTOMATION PAGE 2: POST-BILL INVOICE READY & AUTO-ACTIONS ==================== -->
+  <div class="slide-page" id="pageBillSuccess" data-level="3" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Bill Generated Ready">
+    <div class="slide-page-header">
+      <button type="button" class="slide-back-btn" id="btnBackBillSuccess" onclick="goBackSlidePage()" aria-label="Back">←</button>
+      <div class="slide-header-meta">
+        <h2 class="slide-header-title" data-i18n="bsPageTitle">Bill Generated</h2>
+        <p class="slide-header-sub" data-i18n="bsPageSub">Invoice Ready &amp; Auto-Actions</p>
+      </div>
+    </div>
+    <div class="slide-page-body">
+      <div class="slide-page-inner">
+        <div class="bs-success-banner" id="bsSuccessBanner">
+          <div class="bs-check-circle" aria-hidden="true">✓</div>
+          <div>
+            <strong class="bs-success-title" data-i18n="bsSavedHeading">Invoice Saved &amp; Stock Updated</strong>
+            <p class="bs-success-sub" data-i18n="bsSavedSub">Inventory deducted, credit ledger updated &amp; Drive auto-sync triggered.</p>
+          </div>
+        </div>
+
+        <div class="bs-receipt-card" id="bsReceiptCard">
+          <div class="bs-receipt-top">
+            <div>
+              <strong id="bsShopName" class="bs-shop-name">DESI MUNIM</strong>
+              <div id="bsShopMeta" class="bs-shop-meta">Cash &amp; Credit Invoice</div>
+            </div>
+            <div class="bs-inv-badge" id="bsBillNo">DM-1001</div>
+          </div>
+
+          <div class="bs-cust-grid">
+            <div>
+              <strong id="bsCustName">Customer</strong>
+              <div id="bsCustPhone" style="font-size:0.8rem; color:var(--text-muted);">—</div>
+              <div id="bsCustCity" style="font-size:0.78rem; color:var(--text-muted);">—</div>
+            </div>
+            <div style="text-align:right; font-size:0.78rem; color:var(--text-muted);">
+              <div id="bsDateTime">—</div>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="data-table" style="font-size:0.82rem;">
+              <thead>
+                <tr>
+                  <th style="width:28px;">#</th>
+                  <th data-i18n="thItem">Item</th>
+                  <th class="center" data-i18n="thQty">Qty</th>
+                  <th class="num" data-i18n="thRate">Rate</th>
+                  <th class="num" data-i18n="thAmount">Amt</th>
+                </tr>
+              </thead>
+              <tbody id="bsItemsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="bs-totals-box">
+            <div class="bs-total-row">
+              <span data-i18n="wpTotalLabel">Invoice Total:</span>
+              <strong id="bsGrandTotal">₹0</strong>
+            </div>
+            <div class="bs-total-row" style="color:var(--in);">
+              <span data-i18n="wpPaidLabel">Cash Paid:</span>
+              <strong id="bsPaid">₹0</strong>
+            </div>
+            <div class="bs-total-row" style="color:var(--danger);">
+              <span data-i18n="wpDueLabel">Current Invoice Due:</span>
+              <strong id="bsBillDue">₹0</strong>
+            </div>
+            <div class="bs-total-row bs-total-account">
+              <span data-i18n="wpTotalKhataLabel">Total Customer Balance Due:</span>
+              <strong id="bsTotalAccountDue">₹0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="bs-actions-panel">
+          <button type="button" id="btnBsWhatsApp" onclick="shareRecentWhatsApp()" class="btn btn-in bs-action-primary">
+            <span>💬</span>
+            <span data-i18n="btnSendBillWa">Send Bill on WhatsApp</span>
+          </button>
+          <div class="bs-actions-grid-2">
+            <button type="button" id="btnBsPrint" onclick="printGeneratedBillFromSuccess()" class="btn btn-ghost">
+              <span>🖨️</span>
+              <span data-i18n="btnPrintDownloadReceipt">Print / Download Receipt</span>
+            </button>
+            <button type="button" id="btnBsSms" onclick="shareRecentSMS()" class="btn btn-primary">
+              <span>📩</span>
+              <span data-i18n="btnSendSms">Send SMS</span>
+            </button>
+          </div>
+          <div class="bs-actions-grid-2">
+            <button type="button" id="btnBsNextBill" onclick="startNextBillFromSuccess()" class="btn btn-ghost">
+              <span>+</span>
+              <span data-i18n="btnCreateNextBill">Create Next Bill</span>
+            </button>
+            <button type="button" id="btnBsDoneHome" onclick="finishBillSuccessToHome()" class="btn btn-primary">
+              <span>✓</span>
+              <span data-i18n="btnDoneBackHome">Done (Back to Home)</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -4987,6 +5395,47 @@ input[type=number] {
           <button type="submit" id="btnSaveStaffUser" data-i18n="btnSaveUser" class="btn btn-primary">💾 Save User</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- AI SCANNED ITEMS REVIEW & EDIT MODAL -->
+  <div id="aiScanReviewModal" class="modal-backdrop modal-animated hidden" role="dialog" aria-modal="true" aria-labelledby="aiScanModalTitle">
+    <div class="modal modal-lg modal-flex-shell modal-animated-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="aiScanModalTitle" style="margin:0;" data-i18n="aiReviewTitle">✨ Review Scanned Bill / Parchhi</h3>
+          <small id="aiScanReviewCount" style="color:var(--text-muted); font-size:0.78rem;">0 items extracted</small>
+        </div>
+        <button type="button" onclick="closeAiScanReviewModal()" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row" style="margin-bottom:10px;">
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="aiScanDealerName" data-i18n="lblDealerName">Dealer Name</label>
+            <input type="text" id="aiScanDealerName" placeholder="Dealer / Supplier name" />
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="aiScanDealerPhone" data-i18n="lblDealerPhone">Dealer Mobile</label>
+            <input type="tel" id="aiScanDealerPhone" placeholder="10-digit mobile" />
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="aiScanBillDate" data-i18n="lblDate">Date</label>
+            <input type="date" id="aiScanBillDate" />
+          </div>
+        </div>
+
+        <div id="aiScanItemsList" class="ai-scan-review-list"></div>
+
+        <div style="margin-top:10px; text-align:right;">
+          <button type="button" onclick="addEmptyAiScannedRow()" class="btn btn-ghost btn-sm" data-i18n="btnAiAddRow">+ Add Row</button>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" onclick="closeAiScanReviewModal()" data-i18n="btnCancel" class="btn btn-ghost">Cancel</button>
+        <button type="button" id="btnSaveAllScannedStock" onclick="saveAllAiScannedItems()" data-i18n="btnSaveAllScanned" class="btn btn-in">
+          + Save All Scanned Items to Stock
+        </button>
+      </div>
     </div>
   </div>
 
@@ -6467,7 +6916,24 @@ const i18nDict = {
     collectModeLabel: "Payment Mode",
     collectRemainingLabel: "Remaining Balance Due:",
     btnSaveShareWa: "✓ Save & WhatsApp",
-    btnSaveCollection: "✓ Save"
+    btnSaveCollection: "✓ Save",
+    bsPageTitle: "Bill Generated",
+    bsPageSub: "Invoice Ready & Auto-Actions",
+    bsSavedHeading: "Invoice Saved & Stock Updated",
+    bsSavedSub: "Inventory deducted, credit ledger updated & Drive auto-sync triggered.",
+    btnSendBillWa: "Send Bill on WhatsApp",
+    btnPrintDownloadReceipt: "Print / Download Receipt",
+    btnSendSms: "Send SMS",
+    btnCreateNextBill: "Create Next Bill",
+    btnDoneBackHome: "Done (Back to Home)",
+    aiScanTitle: "✨ AI Scan Bill / Parchhi",
+    aiScanSub: "Auto-extract items, qty & rates from wholesale bill or handwritten parchhi",
+    btnAiCamera: "Camera Scan",
+    btnAiGallery: "Upload Photo (Gallery)",
+    aiScanningText: "✨ Reading bill / parchhi with Gemini AI...",
+    aiReviewTitle: "✨ Review Scanned Bill / Parchhi",
+    btnAiAddRow: "+ Add Row",
+    btnSaveAllScanned: "+ Save All Scanned Items to Stock"
   },
   hinglish: {
     appSubtitle: "Wholesale Automation App",
@@ -6768,7 +7234,24 @@ const i18nDict = {
     collectModeLabel: "Payment Mode",
     collectRemainingLabel: "Baki Udhaar:",
     btnSaveShareWa: "✓ Save & WhatsApp",
-    btnSaveCollection: "✓ Save"
+    btnSaveCollection: "✓ Save",
+    bsPageTitle: "Bill Generated",
+    bsPageSub: "Invoice Ready & Auto-Actions",
+    bsSavedHeading: "Bill Save Aur Stock Update Ho Gaya",
+    bsSavedSub: "Stock ghat gaya, udhaar khata update ho gaya & Drive sync chal gaya.",
+    btnSendBillWa: "Send Bill on WhatsApp",
+    btnPrintDownloadReceipt: "Print / Download Receipt",
+    btnSendSms: "Send SMS",
+    btnCreateNextBill: "Create Next Bill",
+    btnDoneBackHome: "Done (Back to Home)",
+    aiScanTitle: "✨ AI Scan Bill / Parchhi",
+    aiScanSub: "Handwritten parchhi ya wholesale bill ki photo se stock auto-bharein",
+    btnAiCamera: "Camera Scan",
+    btnAiGallery: "Upload Photo (Gallery)",
+    aiScanningText: "✨ AI se bill / parchhi padha ja raha hai...",
+    aiReviewTitle: "✨ Review Scanned Bill / Parchhi",
+    btnAiAddRow: "+ Add Row",
+    btnSaveAllScanned: "+ Save All Scanned Items to Stock"
   },
   hindi: {
     appSubtitle: "होलसेल ऑटोमेशन ऐप",
@@ -7069,7 +7552,24 @@ const i18nDict = {
     collectModeLabel: "भुगतान का माध्यम",
     collectRemainingLabel: "शेष बकाया राशि:",
     btnSaveShareWa: "✓ सेव और WhatsApp",
-    btnSaveCollection: "✓ सेव करें"
+    btnSaveCollection: "✓ सेव करें",
+    bsPageTitle: "बिल बन गया",
+    bsPageSub: "रसीद तैयार और त्वरित विकल्प",
+    bsSavedHeading: "बिल सेव और स्टॉक अपडेट हो गया",
+    bsSavedSub: "स्टॉक कम हो गया, खाता अपडेट हुआ और ड्राइव सिंक शुरू हो गया।",
+    btnSendBillWa: "WhatsApp पर बिल भेजें",
+    btnPrintDownloadReceipt: "प्रिंट / डाउनलोड रसीद",
+    btnSendSms: "SMS भेजें",
+    btnCreateNextBill: "नया अगला बिल बनाएं",
+    btnDoneBackHome: "होम पर वापस जाएं",
+    aiScanTitle: "✨ AI बिल / पर्ची स्कैन",
+    aiScanSub: "हाथ की पर्ची या थोक बिल से आइटम, मात्रा और रेट अपने आप निकालें",
+    btnAiCamera: "कैमरा स्कैन",
+    btnAiGallery: "फोटो अपलोड (गैलरी)",
+    aiScanningText: "✨ Gemini AI से बिल / पर्ची पढ़ी जा रही है...",
+    aiReviewTitle: "✨ स्कैन किए गए आइटम जांचें",
+    btnAiAddRow: "+ नई पंक्ति जोड़ें",
+    btnSaveAllScanned: "+ सभी स्कैन आइटम स्टॉक में सेव करें"
   },
   punjabi: {
     appSubtitle: "ਹੋਲਸੇਲ ਆਟੋਮੇਸ਼ਨ ਐਪ",
@@ -7370,7 +7870,24 @@ const i18nDict = {
     collectModeLabel: "ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ",
     collectRemainingLabel: "ਬਾਕੀ ਬਕਾਇਆ:",
     btnSaveShareWa: "✓ ਸੇਵ ਅਤੇ WhatsApp",
-    btnSaveCollection: "✓ ਸੇਵ ਕਰੋ"
+    btnSaveCollection: "✓ ਸੇਵ ਕਰੋ",
+    bsPageTitle: "ਬਿੱਲ ਤਿਆਰ ਹੈ",
+    bsPageSub: "ਰਸੀਦ ਅਤੇ ਤੁਰੰਤ ਐਕਸ਼ਨ",
+    bsSavedHeading: "ਬਿੱਲ ਸੇਵ ਅਤੇ ਸਟਾਕ ਅੱਪਡੇਟ ਹੋ ਗਿਆ",
+    bsSavedSub: "ਸਟਾਕ ਘਟ ਗਿਆ, ਖਾਤਾ ਅੱਪਡੇਟ ਹੋਇਆ ਅਤੇ ਡਰਾਈਵ ਸਿੰਕ ਚਾਲੂ ਹੋ ਗਿਆ।",
+    btnSendBillWa: "WhatsApp ਤੇ ਬਿੱਲ ਭੇਜੋ",
+    btnPrintDownloadReceipt: "ਪ੍ਰਿੰਟ / ਡਾਊਨਲੋਡ ਰਸੀਦ",
+    btnSendSms: "SMS ਭੇਜੋ",
+    btnCreateNextBill: "ਅਗਲਾ ਨਵਾਂ ਬਿੱਲ ਬਣਾਓ",
+    btnDoneBackHome: "ਹੋਮ ਤੇ ਵਾਪਸ ਜਾਓ",
+    aiScanTitle: "✨ AI ਬਿੱਲ / ਪਰਚੀ ਸਕੈਨ",
+    aiScanSub: "ਹੱਥ ਦੀ ਪਰਚੀ ਜਾਂ ਥੋਕ ਬਿੱਲ ਤੋਂ ਆਈਟਮ, ਮਾਤਰਾ ਅਤੇ ਰੇਟ ਆਪਣੇ ਆਪ ਭਰੋ",
+    btnAiCamera: "ਕੈਮਰਾ ਸਕੈਨ",
+    btnAiGallery: "ਫੋਟੋ ਅਪਲੋਡ (ਗੈਲਰੀ)",
+    aiScanningText: "✨ Gemini AI ਨਾਲ ਬਿੱਲ / ਪਰਚੀ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ...",
+    aiReviewTitle: "✨ ਸਕੈਨ ਕੀਤੇ ਆਈਟਮ ਜਾਂਚੋ",
+    btnAiAddRow: "+ ਨਵੀਂ ਲਾਈਨ ਜੋੜੋ",
+    btnSaveAllScanned: "+ ਸਾਰੇ ਸਕੈਨ ਆਈਟਮ ਸਟਾਕ ਵਿੱਚ ਸੇਵ ਕਰੋ"
   }
 };
 
@@ -10474,7 +10991,7 @@ function updateLiveDateTime() {
 }
 updateLiveDateTime();
 
-// ==================== NAVIGATION & SAVE/RENDER ====================
+// ==================== NAVIGATION, 2-STEP BILL FLOW & SAVE/RENDER ====================
 function switchTab(tabId) {
   document.querySelectorAll('.tab-content').forEach((el) => {
     el.classList.add('hidden');
@@ -10496,6 +11013,109 @@ function switchTab(tabId) {
     const el = document.getElementById(id);
     if (el) el.classList.add('active');
   });
+}
+
+function openNewBillPage() {
+  switchTab('tabBilling');
+  closeSlidePage('pageBillSuccess');
+  openSlidePage('pageNewBill');
+  setTimeout(() => {
+    const inp = document.getElementById('billCustName');
+    if (inp) inp.focus();
+  }, 150);
+}
+
+let billCustAcMatches = [];
+let billCustAcIndex = -1;
+let billCustBlurTimer = null;
+
+function hideBillCustAutocomplete() {
+  if (billCustBlurTimer) {
+    clearTimeout(billCustBlurTimer);
+    billCustBlurTimer = null;
+  }
+  billCustAcIndex = -1;
+  const listEl = document.getElementById('billCustAutocompleteList');
+  if (listEl) listEl.classList.add('hidden');
+}
+
+function renderBillCustAutocomplete() {
+  const input = document.getElementById('billCustName');
+  const listEl = document.getElementById('billCustAutocompleteList');
+  if (!input || !listEl) return;
+
+  const q = input.value.trim();
+  const entries = Object.values(customers || {});
+  billCustAcMatches = smartAlphabetSearch(entries, q, (c) => [c.name, c.phone, c.city]);
+  if (!billCustAcMatches.length) {
+    listEl.classList.add('hidden');
+    listEl.innerHTML = '';
+    return;
+  }
+  if (billCustAcIndex >= billCustAcMatches.length) billCustAcIndex = billCustAcMatches.length - 1;
+  listEl.innerHTML = billCustAcMatches
+    .map((c, idx) => {
+      const dueAmt = Number(c.due || 0);
+      return `
+        <button type="button" role="option" class="bill-ac-item${idx === billCustAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); selectBillCustAutocomplete(${idx});" onclick="selectBillCustAutocomplete(${idx});">
+          <span class="bill-ac-name">${escapeHtml(c.name)}<small style="display:block; font-weight:500; color:var(--text-muted);">${escapeHtml([c.phone, c.city].filter(Boolean).join(' • ') || 'Customer')}</small></span>
+          <span class="bill-ac-meta"><span class="bill-ac-qty ${dueAmt > 0 ? 'out' : 'ok'}">₹${dueAmt}</span></span>
+        </button>
+      `;
+    })
+    .join('');
+  listEl.classList.remove('hidden');
+}
+
+function selectBillCustAutocomplete(idx) {
+  const pick = billCustAcMatches[idx];
+  if (!pick) return;
+  const inp = document.getElementById('billCustName');
+  if (inp) inp.value = pick.name;
+  onCustomerSelect();
+  hideBillCustAutocomplete();
+  const itemInp = document.getElementById('billItemSearchInput');
+  if (itemInp) itemInp.focus();
+}
+
+function onBillCustFocus() {
+  scrollInputAboveKeyboard('billCustName');
+  renderBillCustAutocomplete();
+}
+
+function onBillCustInput() {
+  onCustomerSelect();
+  billCustAcIndex = -1;
+  renderBillCustAutocomplete();
+}
+
+function onBillCustBlur() {
+  if (billCustBlurTimer) clearTimeout(billCustBlurTimer);
+  billCustBlurTimer = setTimeout(() => hideBillCustAutocomplete(), 180);
+}
+
+function onBillCustKeydown(e) {
+  const listEl = document.getElementById('billCustAutocompleteList');
+  const isOpen = listEl && !listEl.classList.contains('hidden');
+  if (!isOpen || !billCustAcMatches.length) return;
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    e.stopPropagation();
+    billCustAcIndex = (billCustAcIndex + 1) % billCustAcMatches.length;
+    renderBillCustAutocomplete();
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    e.stopPropagation();
+    billCustAcIndex = billCustAcIndex <= 0 ? billCustAcMatches.length - 1 : billCustAcIndex - 1;
+    renderBillCustAutocomplete();
+  } else if (e.key === 'Enter' && billCustAcIndex >= 0) {
+    e.preventDefault();
+    e.stopPropagation();
+    selectBillCustAutocomplete(billCustAcIndex);
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    hideBillCustAutocomplete();
+  }
 }
 
 function saveAll() {
@@ -10951,6 +11571,308 @@ function addStock() {
   if (!isOwnerMode) updateLiveDateTime();
   showToast(`✓ '${name}': ${qty} PC saved`);
   document.getElementById('newStockName').focus();
+}
+
+function upsertStockEntryRecord({ name, qty, saleRate, buyRate, dealerName, dealerPhone, customDate, customTime, preserveBlankRates = true }) {
+  const cleanName = String(name || '').trim();
+  const q = parseInt(qty, 10);
+  if (!cleanName || isNaN(q) || q <= 0) return false;
+
+  const matchedKey = Object.keys(inventory).find((k) => k.toLowerCase() === cleanName.toLowerCase());
+  const targetKey = matchedKey || cleanName;
+  const sRate = parseFloat(saleRate) || 0;
+  const bRateParsed = parseFloat(buyRate);
+  const bRate = !isNaN(bRateParsed) && bRateParsed >= 0 ? bRateParsed : 0;
+  const dName = String(dealerName || '').trim();
+  const dPhone = String(dealerPhone || '').trim();
+
+  const freshNow = new Date();
+  const defaultDate = getLocalDateKey(freshNow);
+  const defaultTime = freshNow.toTimeString().substring(0, 5);
+  const date = isOwnerMode && customDate ? customDate : defaultDate;
+  const time = isOwnerMode && customTime ? customTime : defaultTime;
+
+  if (!inventory[targetKey]) {
+    inventory[targetKey] = {
+      totalIn: q,
+      sold: 0,
+      saleRate: sRate,
+      buyRate: isOwnerMode ? bRate : 0,
+      dealerName: isOwnerMode ? dName : '',
+      dealerPhone: isOwnerMode ? dPhone : '',
+      date,
+      time,
+    };
+  } else {
+    inventory[targetKey].totalIn += q;
+    if (isOwnerMode) {
+      if (sRate > 0 || !preserveBlankRates) inventory[targetKey].saleRate = sRate;
+      if (!isNaN(bRateParsed) && bRateParsed >= 0) inventory[targetKey].buyRate = bRate;
+      if (dName) inventory[targetKey].dealerName = dName;
+      if (dPhone) inventory[targetKey].dealerPhone = dPhone;
+      inventory[targetKey].date = date;
+      inventory[targetKey].time = time;
+    } else if (inventory[targetKey].saleRate <= 0 && sRate > 0) {
+      inventory[targetKey].saleRate = sRate;
+    }
+  }
+  return true;
+}
+
+// ==================== AI SCAN BILL / PARCHHI ====================
+let aiScannedItemsState = [];
+
+function triggerAiStockScan(source = 'camera') {
+  if (!requirePermission('stockInOut', '🔒 Stock In / Out permission required from Owner!')) return;
+  if (window.location.protocol === 'file:') {
+    showToast('AI Scan requires live server connection. Please use online PWA or manual Add Stock.', true);
+    return;
+  }
+  const inputId = source === 'camera' ? 'aiScanCameraInput' : 'aiScanGalleryInput';
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  input.value = '';
+  input.click();
+}
+
+function compressStockScanImage(file) {
+  return new Promise((resolve, reject) => {
+    if (typeof FileReader === 'undefined') {
+      return reject(new Error('FileReader is not supported on this browser.'));
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read the selected photo.'));
+    reader.onload = () => {
+      const rawDataUrl = String(reader.result || '');
+      if (typeof Image === 'undefined') {
+        return resolve({ dataUrl: rawDataUrl, mimeType: file.type || 'image/jpeg' });
+      }
+      const img = new Image();
+      img.onerror = () => resolve({ dataUrl: rawDataUrl, mimeType: file.type || 'image/jpeg' });
+      img.onload = () => {
+        try {
+          const maxDim = 1400;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const scale = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext?.('2d');
+          if (!ctx) return resolve({ dataUrl: rawDataUrl, mimeType: file.type || 'image/jpeg' });
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve({ dataUrl: canvas.toDataURL('image/jpeg', 0.82), mimeType: 'image/jpeg' });
+        } catch {
+          resolve({ dataUrl: rawDataUrl, mimeType: file.type || 'image/jpeg' });
+        }
+      };
+      img.src = rawDataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleAiStockFileSelected(event) {
+  const file = event?.target?.files?.[0];
+  if (!file) return;
+  if (!requirePermission('stockInOut', '🔒 Stock In / Out permission required from Owner!')) return;
+
+  const loader = document.getElementById('aiScanLoader');
+  const camBtn = document.getElementById('btnAiScanCamera');
+  const galBtn = document.getElementById('btnAiScanGallery');
+  if (loader) loader.classList.remove('hidden');
+  if (camBtn) camBtn.disabled = true;
+  if (galBtn) galBtn.disabled = true;
+
+  try {
+    const { dataUrl, mimeType } = await compressStockScanImage(file);
+    const res = await fetch('/api/ai-scan-stock', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ imageBase64: dataUrl, mimeType }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || `AI Scan failed (${res.status})`);
+    }
+    openAiScanReviewModal(data);
+    showToast(`✓ ${(data.items || []).length} items scanned from bill!`);
+  } catch (err) {
+    showToast(err?.message || 'AI Bill Scan failed. Please try a clearer photo.', true);
+  } finally {
+    if (loader) loader.classList.add('hidden');
+    if (camBtn) camBtn.disabled = false;
+    if (galBtn) galBtn.disabled = false;
+    if (event?.target) event.target.value = '';
+  }
+}
+
+function openAiScanReviewModal(scanResult = {}) {
+  const dealerInput = document.getElementById('aiScanDealerName');
+  const phoneInput = document.getElementById('aiScanDealerPhone');
+  const dateInput = document.getElementById('aiScanBillDate');
+
+  if (dealerInput) dealerInput.value = String(scanResult.dealerName || '').trim();
+  if (phoneInput) phoneInput.value = String(scanResult.dealerMobile || '').trim();
+  if (dateInput) {
+    dateInput.value = /^\d{4}-\d{2}-\d{2}$/.test(String(scanResult.billDate || '').trim())
+      ? String(scanResult.billDate).trim()
+      : getLocalDateKey(new Date());
+  }
+
+  aiScannedItemsState = (Array.isArray(scanResult.items) ? scanResult.items : []).map((it) => ({
+    itemName: String(it.itemName || '').trim(),
+    qty: Math.max(1, parseInt(it.qty || it.quantity || 1, 10) || 1),
+    purchaseRate: Number(it.purchaseRate ?? it.buyRate ?? 0) || 0,
+    suggestedSaleRate: Number(it.suggestedSaleRate ?? it.saleRate ?? 0) || 0,
+  }));
+
+  if (aiScannedItemsState.length === 0) {
+    aiScannedItemsState.push({ itemName: '', qty: 1, purchaseRate: 0, suggestedSaleRate: 0 });
+  }
+
+  renderAiScanItemsList();
+  const modal = document.getElementById('aiScanReviewModal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    setTimeout(() => modal.classList.add('open'), 10);
+  }
+}
+
+function closeAiScanReviewModal() {
+  const modal = document.getElementById('aiScanReviewModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.classList.add('hidden');
+}
+
+function findMatchingInventoryKey(itemName) {
+  const clean = String(itemName || '').trim().toLowerCase();
+  if (!clean) return '';
+  return Object.keys(inventory).find((k) => k.toLowerCase() === clean) || '';
+}
+
+function renderAiScanItemsList() {
+  const listEl = document.getElementById('aiScanItemsList');
+  const countEl = document.getElementById('aiScanReviewCount');
+  if (countEl) {
+    const validCnt = aiScannedItemsState.filter((r) => String(r.itemName || '').trim()).length;
+    countEl.innerText = `${validCnt} ${validCnt === 1 ? 'item' : 'items'} extracted`;
+  }
+  if (!listEl) return;
+
+  listEl.innerHTML = '';
+  if (!aiScannedItemsState.length) {
+    listEl.innerHTML = `<div class="surface-card" style="box-shadow:none; text-align:center; color:var(--text-muted);">No items in list. Click "+ Add Row" to add one.</div>`;
+    return;
+  }
+
+  aiScannedItemsState.forEach((row, idx) => {
+    const matched = findMatchingInventoryKey(row.itemName);
+    const card = document.createElement('div');
+    card.className = 'ai-scan-row-card';
+    card.innerHTML = `
+      <div class="ai-scan-row-top">
+        <div style="flex:1; min-width:0;">
+          <input type="text" value="${escapeHtml(row.itemName)}" placeholder="Item Name *" oninput="updateAiScannedRowField(${idx}, 'itemName', this.value)" />
+        </div>
+        <span class="ai-match-badge ${matched ? 'matched' : 'new'}" id="aiMatchBadge_${idx}">${matched ? '✓ In Stock' : '✨ New Item'}</span>
+        <button type="button" class="btn btn-danger btn-sm" onclick="removeAiScannedRow(${idx})" aria-label="Remove item">✕</button>
+      </div>
+      <div class="ai-scan-row-metrics">
+        <div>
+          <label>Qty (PC)</label>
+          <input type="number" min="1" value="${row.qty}" oninput="updateAiScannedRowField(${idx}, 'qty', this.value)" />
+        </div>
+        <div>
+          <label>Buy Rate (₹)</label>
+          <input type="number" min="0" step="any" value="${row.purchaseRate}" oninput="updateAiScannedRowField(${idx}, 'purchaseRate', this.value)" />
+        </div>
+        <div>
+          <label>Sale Rate (₹)</label>
+          <input type="number" min="0" step="any" value="${row.suggestedSaleRate}" oninput="updateAiScannedRowField(${idx}, 'suggestedSaleRate', this.value)" />
+        </div>
+      </div>
+    `;
+    listEl.appendChild(card);
+  });
+}
+
+function updateAiScannedRowField(idx, field, val) {
+  const row = aiScannedItemsState[idx];
+  if (!row) return;
+  if (field === 'itemName') {
+    row.itemName = String(val || '');
+    const badge = document.getElementById(`aiMatchBadge_${idx}`);
+    if (badge) {
+      const matched = findMatchingInventoryKey(row.itemName);
+      badge.className = `ai-match-badge ${matched ? 'matched' : 'new'}`;
+      badge.innerText = matched ? '✓ In Stock' : '✨ New Item';
+    }
+    const countEl = document.getElementById('aiScanReviewCount');
+    if (countEl) {
+      const validCnt = aiScannedItemsState.filter((r) => String(r.itemName || '').trim()).length;
+      countEl.innerText = `${validCnt} ${validCnt === 1 ? 'item' : 'items'} extracted`;
+    }
+  } else if (field === 'qty') {
+    row.qty = Math.max(0, parseInt(val, 10) || 0);
+  } else if (field === 'purchaseRate') {
+    row.purchaseRate = Math.max(0, parseFloat(val) || 0);
+  } else if (field === 'suggestedSaleRate') {
+    row.suggestedSaleRate = Math.max(0, parseFloat(val) || 0);
+  }
+}
+
+function addEmptyAiScannedRow() {
+  aiScannedItemsState.push({ itemName: '', qty: 1, purchaseRate: 0, suggestedSaleRate: 0 });
+  renderAiScanItemsList();
+}
+
+function removeAiScannedRow(idx) {
+  aiScannedItemsState.splice(idx, 1);
+  renderAiScanItemsList();
+}
+
+function saveAllAiScannedItems() {
+  if (!requirePermission('stockInOut', '🔒 Stock In / Out permission required from Owner!')) return;
+  const dealerName = String(document.getElementById('aiScanDealerName')?.value || '').trim();
+  const dealerPhone = String(document.getElementById('aiScanDealerPhone')?.value || '').trim();
+  const billDate = String(document.getElementById('aiScanBillDate')?.value || '').trim();
+
+  const validRows = aiScannedItemsState.filter((r) => String(r.itemName || '').trim() && Number(r.qty) > 0);
+  if (validRows.length === 0) {
+    alert('Please keep at least one valid item with quantity > 0!');
+    return;
+  }
+
+  let savedCount = 0;
+  validRows.forEach((r) => {
+    const ok = upsertStockEntryRecord({
+      name: r.itemName.trim(),
+      qty: r.qty,
+      saleRate: r.suggestedSaleRate,
+      buyRate: r.purchaseRate,
+      dealerName,
+      dealerPhone,
+      customDate: billDate,
+      customTime: '',
+      preserveBlankRates: true,
+    });
+    if (ok) savedCount += 1;
+  });
+
+  if (savedCount === 0) return;
+  saveAll();
+  if (isOwnerMode && dealerName) {
+    upsertSavedDealer(dealerName, dealerPhone);
+  }
+  closeAiScanReviewModal();
+  showToast(`✓ ${savedCount} scanned items saved to Stock & synced!`);
 }
 
 // ==================== DEALER & STOCK-IN LIVE AUTOCOMPLETE ====================
@@ -12038,11 +12960,13 @@ function generateAndSaveBill() {
   document.getElementById('recentBillBanner').classList.remove('hidden');
   document.getElementById('recentBillSummary').innerText = `${newInvoice.id} • ${newInvoice.customer.name} • ₹${newInvoice.total}`;
 
-  displayInvoiceInWordPad(newInvoice);
+  populateWordpadPrintArea(newInvoice);
+  openBillSuccessPage(newInvoice);
   clearCurrentInvoice();
 }
 
-function displayInvoiceInWordPad(inv) {
+function populateWordpadPrintArea(inv) {
+  if (!inv) return;
   viewingInvoice = inv;
   const shopEl = document.getElementById('wpShopHeading');
   const tagEl = document.getElementById('wpTagline');
@@ -12078,6 +13002,71 @@ function displayInvoiceInWordPad(inv) {
   document.getElementById('wpPaid').innerText = '₹ ' + inv.paid;
   document.getElementById('wpDue').innerText = '₹ ' + inv.due;
   document.getElementById('wpTotalKhataDue').innerText = '₹ ' + inv.customerTotalDue;
+}
+
+function openBillSuccessPage(inv) {
+  if (!inv) return;
+  const shopName = (businessProfile && businessProfile.shopName) ? businessProfile.shopName.toUpperCase() : 'DESI MUNIM';
+  const metaParts = [businessProfile?.phone, businessProfile?.city].filter(Boolean);
+  const el = (id) => document.getElementById(id);
+
+  if (el('bsShopName')) el('bsShopName').innerText = shopName;
+  if (el('bsShopMeta')) el('bsShopMeta').innerText = metaParts.length ? metaParts.join(' • ') : 'Cash & Credit Invoice';
+  if (el('bsBillNo')) el('bsBillNo').innerText = inv.id;
+  if (el('bsCustName')) el('bsCustName').innerText = inv.customer?.name || 'Customer';
+  if (el('bsCustPhone')) el('bsCustPhone').innerText = inv.customer?.phone ? `📞 ${inv.customer.phone}` : 'No mobile';
+  if (el('bsCustCity')) el('bsCustCity').innerText = inv.customer?.address || '—';
+  if (el('bsDateTime')) el('bsDateTime').innerText = `${inv.date || ''} • ${inv.time || ''}`;
+
+  const bsBody = el('bsItemsBody');
+  if (bsBody) {
+    bsBody.innerHTML = inv.items
+      .map(
+        (it, idx) => `
+      <tr>
+        <td>${idx + 1}</td>
+        <td style="font-weight:700;">${escapeHtml(it.item)}</td>
+        <td class="center">${it.qty}</td>
+        <td class="num">₹${it.rate}</td>
+        <td class="num" style="font-weight:700;">₹${it.amount}</td>
+      </tr>`
+      )
+      .join('');
+  }
+
+  if (el('bsGrandTotal')) el('bsGrandTotal').innerText = `₹${inv.total}`;
+  if (el('bsPaid')) el('bsPaid').innerText = `₹${inv.paid}`;
+  if (el('bsBillDue')) el('bsBillDue').innerText = `₹${inv.due}`;
+  if (el('bsTotalAccountDue')) el('bsTotalAccountDue').innerText = `₹${inv.customerTotalDue}`;
+
+  openSlidePage('pageBillSuccess');
+}
+
+function printGeneratedBillFromSuccess() {
+  if (lastGeneratedInvoice) populateWordpadPrintArea(lastGeneratedInvoice);
+  window.print();
+}
+
+function startNextBillFromSuccess() {
+  clearCurrentInvoice();
+  ['billCustName', 'billCustPhone', 'billCustAddress'].forEach((id) => {
+    const node = document.getElementById(id);
+    if (node) node.value = '';
+  });
+  const oldDueEl = document.getElementById('billCustOldDue');
+  if (oldDueEl) oldDueEl.innerText = '₹ 0';
+  closeSlidePage('pageBillSuccess');
+  openNewBillPage();
+}
+
+function finishBillSuccessToHome() {
+  closeSlidePage('pageBillSuccess');
+  closeSlidePage('pageNewBill');
+  switchTab('tabBilling');
+}
+
+function displayInvoiceInWordPad(inv) {
+  populateWordpadPrintArea(inv);
   document.getElementById('billModal').classList.remove('hidden');
 }
 
@@ -12543,7 +13532,7 @@ function newBillForModalCustomer() {
   const name = khataModalCustomerName;
   closeCustomerKhataModal();
   if (!name) return;
-  switchTab('tabBilling');
+  openNewBillPage();
   const inp = document.getElementById('billCustName');
   if (inp) {
     inp.value = name;
@@ -12924,12 +13913,14 @@ document.addEventListener('click', (e) => {
   if (e.target.id === 'stockDetailsModal') closeStockDetailsModal();
   else if (e.target.id === 'collectPaymentModal') closeCollectPaymentModal();
   else if (e.target.id === 'customerKhataModal') closeCustomerKhataModal();
+  else if (e.target.id === 'aiScanReviewModal') closeAiScanReviewModal();
   else if (e.target.classList.contains('modal-backdrop')) e.target.classList.add('hidden');
   if (!e.target?.closest?.('.lock-lang-wrap')) {
     const langMenu = document.getElementById('lockLangMenu');
     if (langMenu) langMenu.classList.add('hidden');
   }
   if (!e.target?.closest?.('.bill-item-ac-wrap')) {
+    hideBillCustAutocomplete();
     hideBillItemAutocomplete();
     hideDealerAutocomplete();
     hideStockInAutocomplete();
