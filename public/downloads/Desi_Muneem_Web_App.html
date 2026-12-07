@@ -9,8 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Desi Munim" />
   <title>Desi Munim — Wholesale Billing, Khata &amp; Stock</title>
-  
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text y='.9em' x='12' font-size='76'>🧾</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG1CZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZG1CZykiLz4KICA8cmVjdCB4PSIxMjQiIHk9IjEwOCIgd2lkdGg9IjI2NCIgaGVpZ2h0PSIyOTYiIHJ4PSIyOCIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTgiLz4KICA8cGF0aCBkPSJNMTc0IDE4OGgxNjRNMTc0IDI0OGgxNjRNMTc0IDMwOGgxMDQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzg0IiBjeT0iMTM2IiByPSI0MiIgZmlsbD0iIzEwYjk4MSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEyIi8+Cjwvc3ZnPgo=" />
   <style>
 :root {
   --bg: #f1f5f9;
@@ -1755,6 +1754,409 @@ input[type=number] {
   flex-shrink: 0;
 }
 
+/* ==================== GOOGLE AUTH GATE & ACCOUNT DISABLED GATE ==================== */
+.auth-gate {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(145deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.auth-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+}
+
+.auth-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.auth-sub {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.byod-highlights {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.byod-item {
+  font-size: 0.82rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.config-notice {
+  background: var(--out-bg);
+  border: 1px solid var(--out-border);
+  color: #9a3412;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  margin-bottom: 12px;
+}
+
+.form-error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  padding: 9px 11px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.btn-google {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.btn-google:hover {
+  background: #f8fafc;
+}
+
+.btn-google:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Header Avatar Image + Syncing / Error Dot + Quick Lock Button */
+.header-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.sheet-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.header-avatar-btn.syncing .header-avatar-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 9px rgba(245, 158, 11, 0.9);
+  animation: pulseSyncDot 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseSyncDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.22); }
+}
+
+.header-avatar-btn.error .header-avatar-dot {
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+  animation: none;
+}
+
+.acct-sync-card.error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.lock-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-top: 6px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==================== ADMIN CUSTOMER DIRECTORY ==================== */
+.badge-pill-count {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: var(--primary);
+  border: 1px solid #bfdbfe;
+}
+
+.admin-tabs-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.admin-tab-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.admin-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.admin-card.is-disabled {
+  border-color: var(--danger-border);
+  background: #fff8f8;
+}
+
+.admin-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.admin-user-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.admin-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.admin-avatar-fallback {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+.admin-card-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.admin-card-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.admin-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.admin-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.admin-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.admin-switch-track {
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.admin-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.admin-switch input:checked + .admin-switch-track {
+  background: var(--in);
+}
+
+.admin-switch input:checked + .admin-switch-track::after {
+  transform: translateX(18px);
+}
+
+.admin-switch-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.admin-address-line {
+  margin: 6px 0;
+  font-size: 0.8rem;
+  color: var(--text);
+  background: var(--surface);
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.admin-meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 6px 0 10px;
+}
+
+.admin-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toast-container {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10000;
+}
+
+.toast {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  border-left: 4px solid var(--in);
+}
+
+.toast.error {
+  border-left-color: var(--danger);
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1933,17 +2335,78 @@ input[type=number] {
   }
 }
 
-</style>
+  </style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
-  <!-- ==================== 1. FULLSCREEN LOCK SCREEN ==================== -->
-  <div id="appLockScreen" class="lock-screen">
+  <!-- ==================== 0. STEP-1: GOOGLE SIGN-IN SCREEN (BYOD) ==================== -->
+  <div class="auth-gate hidden" id="authGate">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG1CZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZG1CZykiLz4KICA8cmVjdCB4PSIxMjQiIHk9IjEwOCIgd2lkdGg9IjI2NCIgaGVpZ2h0PSIyOTYiIHJ4PSIyOCIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTgiLz4KICA8cGF0aCBkPSJNMTc0IDE4OGgxNjRNMTc0IDI0OGgxNjRNMTc0IDMwOGgxMDQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzg0IiBjeT0iMTM2IiByPSI0MiIgZmlsbD0iIzEwYjk4MSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEyIi8+Cjwvc3ZnPgo=" alt="Desi Munim" class="auth-logo" width="56" height="56" />
+        <div>
+          <h1 class="auth-title">Desi Munim</h1>
+          <p class="auth-sub" data-i18n="authSubTitle">Bring Your Own Google Drive — Your billing &amp; khata synced safely</p>
+        </div>
+      </div>
+
+      <div class="byod-highlights">
+        <div class="byod-item">☁️ <strong>Private Google Drive Backup:</strong> Customers, Udhaari Khata, Invoices, Stock &amp; Custom PINs auto-save to your own Google Drive.</div>
+        <div class="byod-item">🔐 <strong>PIN Security (Owner &amp; Staff):</strong> Direct 4-digit PIN lock screen after login with strict per-Gmail isolation.</div>
+        <div class="byod-item">📱 <strong>Android + iOS + Desktop Sync:</strong> Sign in with the same Gmail on any device for live sync.</div>
+      </div>
+
+      <div class="form-error hidden" id="authError"></div>
+      <div class="config-notice hidden" id="authConfigNotice">
+        Server environment variable <code>GOOGLE_CLIENT_ID</code> is not set. Configure <code>GOOGLE_CLIENT_ID</code> to enable Google Sign-In.
+      </div>
+
+      <button type="button" class="btn-google" id="btnGoogleLogin" onclick="startGoogleOAuth('select_account')">
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span id="btnGoogleLoginText">Continue with Google</span>
+      </button>
+
+      <button type="button" class="btn btn-ghost btn-sm hidden" id="btnOfflineFileMode" onclick="enterStandaloneOfflineMode()" style="width:100%; margin-top:10px;">
+        💻 Continue Offline (Local File Mode)
+      </button>
+
+      <div class="auth-footer">
+        <span class="field-hint">100% Private · Free &amp; Instant Cloud Backup</span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="openSupportModal()" data-i18n="btnSupport">Support</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT DISABLED BLOCK SCREEN ==================== -->
+  <div class="auth-gate hidden" id="accountDisabledGate" role="alertdialog" aria-modal="true" aria-labelledby="disabledTitle">
+    <div class="auth-card" style="text-align:center;">
+      <div style="font-size:2.6rem; margin-bottom:10px;">🚫</div>
+      <h1 class="auth-title" id="disabledTitle" style="color:var(--danger); margin-bottom:8px;">Account Band Hai</h1>
+      <p style="margin:0 0 10px; font-size:0.95rem; font-weight:700; color:var(--text);">
+        Aapka account Admin dwara band kiya gaya hai
+      </p>
+      <p class="field-hint" id="disabledEmailText" style="margin:0 0 18px;"></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btnDisabledRecheck" onclick="recheckAccountStatus()">🔄 Status Check Karein</button>
+        <button type="button" class="btn btn-ghost" id="btnDisabledLogout" onclick="instantLogout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. STEP-2: DIRECT PIN LOCK SCREEN ==================== -->
+  <div id="appLockScreen" class="lock-screen hidden">
     <div class="lock-card">
       <div class="lock-brand">
         <div class="lock-logo-badge" aria-hidden="true">🧾</div>
         <h1 class="lock-title">Desi Munim</h1>
         <p data-i18n="appSubtitle" class="lock-subtitle">Wholesale Automation App</p>
+        <div class="lock-user-chip hidden" id="lockScreenUserEmail"></div>
       </div>
 
       <div class="lock-pin-section">
@@ -1971,29 +2434,21 @@ input[type=number] {
         🔓 Unlock App (Enter)
       </button>
 
-      <div class="lock-quick-row">
-        <button type="button" onclick="quickLogin('owner')" data-i18n="btnOwnerQuick" class="btn btn-ghost btn-sm">
-          👑 Owner (1234)
-        </button>
-        <button type="button" onclick="quickLogin('staff')" data-i18n="btnStaffQuick" class="btn btn-ghost btn-sm">
-          🔒 Staff (0000)
-        </button>
-      </div>
-
-      <button type="button" onclick="bypassUnlock()" data-i18n="btnBypass" class="lock-bypass-btn">
-        ⚡ Direct Open (Bypass PIN)
+      <button type="button" id="btnLockSwitchAccount" onclick="instantLogout()" data-i18n="btnSwitchGoogleAccount" class="lock-bypass-btn" style="margin-top:14px; color:var(--text-muted);">
+        Switch Google Account (Logout)
       </button>
     </div>
   </div>
 
   <!-- ==================== 2. MAIN APP SHELL ==================== -->
-  <div class="app-shell" id="appShell">
+  <div class="app-shell hidden" id="appShell">
 
     <!-- Top App Header (Godown Hisaab Dark Navy Bar) -->
     <header class="topbar">
       <div class="topbar-inner">
         <div class="topbar-left">
           <button type="button" class="header-avatar-btn" id="btnAccountProfile" onclick="openAccountSheet()" title="Account &amp; Business Profile" aria-label="Account and Business Profile" aria-expanded="false">
+            <img id="headerAvatarImg" class="header-avatar-img hidden" alt="User profile" referrerpolicy="no-referrer" />
             <span id="headerAvatarFallback" class="brand-logo">DM</span>
             <span class="header-avatar-dot" id="headerDriveDot" aria-hidden="true"></span>
           </button>
@@ -2006,6 +2461,9 @@ input[type=number] {
         </div>
 
         <div class="topbar-right">
+          <button type="button" class="bell-btn" id="btnQuickLockApp" onclick="lockAppNow()" title="Lock App (PIN)" aria-label="Lock App">
+            🔒
+          </button>
           <button type="button" class="bell-btn" id="btnNotificationBell" onclick="openNoticesModal()" title="Notifications &amp; Alerts" aria-label="Notifications">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -2502,10 +2960,11 @@ input[type=number] {
     <div class="sheet-panel">
       <div class="sheet-header">
         <div class="sheet-user-card">
+          <img id="acctUserAvatar" class="sheet-avatar hidden" alt="User avatar" referrerpolicy="no-referrer" />
           <div id="acctUserInitial" class="sheet-initial">DM</div>
           <div class="sheet-user-meta">
             <div id="acctUserName" class="sheet-user-name">Shop Owner</div>
-            <div id="acctUserEmail" class="sheet-user-email">owner@desimunim.local</div>
+            <div id="acctUserEmail" class="sheet-user-email">Google Drive Connected</div>
             <div id="acctUserBusinessMeta" class="sheet-user-biz hidden"></div>
           </div>
         </div>
@@ -2513,28 +2972,36 @@ input[type=number] {
       </div>
 
       <div class="acct-sync-card" id="acctSyncCard">
-        <div class="acct-sync-text" id="acctSyncStatus" data-i18n="syncReadyLabel">✅ Synced Locally</div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="triggerDrawerSyncNow()" data-i18n="btnSyncNow">↻ Sync Now</button>
+        <div class="acct-sync-text" id="acctSyncStatus" data-i18n="syncReadyLabel">☁️ Synced to Google Drive</div>
+        <button type="button" class="btn btn-primary btn-sm" id="btnManualSyncNow" onclick="triggerDrawerSyncNow()" data-i18n="btnSyncNow">↻ Sync Now</button>
       </div>
 
       <div class="sheet-menu-list">
-        <button class="sheet-item" type="button" onclick="closeAccountSheet(); openBusinessProfileModal();">
+        <button class="sheet-item" type="button" id="btnBusinessProfile" onclick="closeAccountSheet(); openBusinessProfileModal();">
           <span class="sheet-item-icon">🏪</span>
           <span class="sheet-item-text">
             <strong data-i18n="menuBusinessProfile">My Business Profile</strong>
-            <small data-i18n="menuBusinessProfileSub">Edit shop name, phone &amp; city</small>
+            <small data-i18n="menuBusinessProfileSub">Edit shop name, address &amp; city</small>
           </span>
         </button>
 
-        <button class="sheet-item" type="button" onclick="closeAccountSheet(); openPhoneSyncModal();">
+        <button class="sheet-item hidden" type="button" id="btnAdminCustomers" onclick="closeAccountSheet(); openAdminModal();">
+          <span class="sheet-item-icon">👥</span>
+          <span class="sheet-item-text">
+            <strong data-i18n="menuAdminCustomers">All Customers (Admin)</strong>
+            <small data-i18n="menuAdminCustomersSub">Customer directory &amp; support messages</small>
+          </span>
+        </button>
+
+        <button class="sheet-item" type="button" id="btnPhoneSync" onclick="closeAccountSheet(); openPhoneSyncModal();">
           <span class="sheet-item-icon">📱</span>
           <span class="sheet-item-text">
             <strong data-i18n="menuPhoneSync">Phone Sync</strong>
-            <small data-i18n="menuPhoneSyncSub">Connect laptop &amp; mobile on Wi-Fi</small>
+            <small data-i18n="menuPhoneSyncSub">Auto-sync across Android &amp; iOS</small>
           </span>
         </button>
 
-        <button class="sheet-item" type="button" onclick="closeAccountSheet(); openChangePinModal();">
+        <button class="sheet-item" type="button" id="btnDrawerChangePin" onclick="closeAccountSheet(); openChangePinModal();">
           <span class="sheet-item-icon">🔑</span>
           <span class="sheet-item-text">
             <strong data-i18n="menuChangePin">Change Security PIN</strong>
@@ -2548,7 +3015,7 @@ input[type=number] {
           <span class="sheet-item-icon">🚪</span>
           <span class="sheet-item-text">
             <strong data-i18n="menuLogout">Logout</strong>
-            <small data-i18n="menuLogoutSub">Lock app immediately</small>
+            <small data-i18n="menuLogoutSub">Sign out from Google account</small>
           </span>
         </button>
       </div>
@@ -2603,7 +3070,7 @@ input[type=number] {
 
         <div class="sheet-divider"></div>
 
-        <button class="sheet-item" type="button" onclick="closeMoreSheet(); openSenderSettings();">
+        <button class="sheet-item" id="btnMoreSenderSettings" type="button" onclick="closeMoreSheet(); openSenderSettings();">
           <span class="sheet-item-icon">📱</span>
           <span class="sheet-item-text">
             <strong data-i18n="menuSenderSettings">WhatsApp &amp; SIM Settings</strong>
@@ -2619,7 +3086,7 @@ input[type=number] {
           </span>
         </button>
 
-        <button class="sheet-item" type="button" onclick="closeMoreSheet(); document.getElementById('restoreBackupInput').click();">
+        <button class="sheet-item" id="btnMoreRestoreBackup" type="button" onclick="closeMoreSheet(); triggerRestoreBackup();">
           <span class="sheet-item-icon">📥</span>
           <span class="sheet-item-text">
             <strong data-i18n="menuRestoreBackup">Restore Backup File</strong>
@@ -2641,6 +3108,14 @@ input[type=number] {
           <span class="sheet-item-text">
             <strong data-i18n="menuSwitchRole">Switch Owner / Staff Mode</strong>
             <small data-i18n="menuSwitchRoleSub">Toggle confidential buy rates &amp; editing</small>
+          </span>
+        </button>
+
+        <button class="sheet-item sheet-logout" id="btnResetAllData" type="button" onclick="closeMoreSheet(); resetAllUserData();">
+          <span class="sheet-item-icon">🗑️</span>
+          <span class="sheet-item-text">
+            <strong data-i18n="menuClearAll">Clear All Data</strong>
+            <small data-i18n="menuClearAllSub">Owner only — reset bills, khata &amp; stock</small>
           </span>
         </button>
       </div>
@@ -2681,7 +3156,7 @@ input[type=number] {
             </div>
             <div class="form-group">
               <label data-i18n="bpEmailLabel" for="bpEmail">Email</label>
-              <input type="email" id="bpEmail" placeholder="owner@shop.com" />
+              <input type="email" id="bpEmail" readonly style="background:var(--surface-alt); color:var(--text-muted);" placeholder="owner@shop.com" />
             </div>
           </div>
           <div class="form-row">
@@ -2695,8 +3170,8 @@ input[type=number] {
             </div>
           </div>
           <div class="form-group">
-            <label data-i18n="bpAddressLabel" for="bpAddress">Shop Address</label>
-            <textarea id="bpAddress" rows="2" placeholder="Shop No., Market Road"></textarea>
+            <label data-i18n="bpAddressLabel" for="bpAddress">Full Shop / Godown Address</label>
+            <textarea id="bpAddress" rows="2" placeholder="Shop No., Market Road, Landmark"></textarea>
           </div>
           <div class="form-row">
             <div class="form-group">
@@ -2704,14 +3179,28 @@ input[type=number] {
               <input type="text" id="bpCity" placeholder="e.g. Jaipur, Rajasthan" />
             </div>
             <div class="form-group">
-              <label data-i18n="bpTaglineLabel" for="bpTagline">Bill Tagline / GST (Optional)</label>
-              <input type="text" id="bpTagline" placeholder="e.g. Wholesale &amp; Supplier" />
+              <label data-i18n="bpBusinessTypeLabel" for="bpBusinessType">Business Type</label>
+              <select id="bpBusinessType">
+                <option value="Wholesaler">Wholesaler</option>
+                <option value="Retailer">Retailer</option>
+                <option value="Distributor">Distributor</option>
+                <option value="Kirana Store">Kirana Store</option>
+                <option value="Other">Other</option>
+              </select>
             </div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="bpTaglineLabel" for="bpTagline">Bill Tagline / GST (Optional)</label>
+            <input type="text" id="bpTagline" placeholder="e.g. Wholesale &amp; Supplier" />
+          </div>
+          <div style="padding-top:8px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-size:0.78rem; color:var(--text-muted);" data-i18n="bpPinManageHint">Customize 4-digit Owner &amp; Staff PINs</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnManagePinsFromProfile" onclick="closeBusinessProfileModal(); openChangePinModal();" data-i18n="menuChangePin">🔑 Change Security PIN</button>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" onclick="closeBusinessProfileModal()" data-i18n="btnCancel" class="btn btn-ghost">Cancel</button>
-          <button type="submit" data-i18n="btnSaveChanges" class="btn btn-primary">💾 Save Changes</button>
+          <button type="submit" id="btnSaveBusinessProfile" data-i18n="btnSaveBusinessProfile" class="btn btn-primary">💾 Save Business Profile</button>
         </div>
       </form>
     </div>
@@ -2995,16 +3484,69 @@ input[type=number] {
           </ul>
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
+        <div class="form-group" style="margin-bottom:14px;">
           <label data-i18n="lblSupportPhone" for="customSupportPhone">Update Shop Support Number</label>
           <div style="display:flex; gap:8px;">
             <input type="tel" id="customSupportPhone" placeholder="Support phone number" />
             <button type="button" onclick="saveSupportPhone()" data-i18n="btnSaveShort" class="btn btn-primary btn-sm">Save</button>
           </div>
         </div>
+
+        <form id="supportTicketForm" onsubmit="event.preventDefault(); submitSupportTicket();" style="border-top:1px solid var(--border); padding-top:12px;">
+          <strong style="font-size:0.84rem; display:block; margin-bottom:8px;" data-i18n="supportTicketHeading">Quick Help / Support Message</strong>
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" id="supportTicketName" placeholder="Your Name *" required />
+            </div>
+            <div class="form-group">
+              <input type="text" id="supportTicketContact" placeholder="Phone / Email" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <textarea id="supportTicketMessage" rows="2" placeholder="Describe your question or issue..." required></textarea>
+          </div>
+          <button type="submit" id="btnSendSupportTicket" class="btn btn-primary btn-sm" style="width:100%;">Send Message</button>
+        </form>
       </div>
       <div class="modal-footer">
         <button type="button" onclick="closeSupportModal()" data-i18n="btnClose" class="btn btn-ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CUSTOMER DIRECTORY MODAL (OWNER ADMIN ONLY) -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal modal-lg modal-flex-shell">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h3 id="adminModalTitle">👥 Owner Admin Directory</h3>
+          <span class="badge-pill-count" id="adminTotalCustomers">0 Users</span>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-tabs-bar">
+          <button type="button" class="admin-tab-btn active" id="tabAdminCustomers" onclick="switchAdminPane('customers')">All Customers</button>
+          <button type="button" class="admin-tab-btn" id="tabAdminSupport" onclick="switchAdminPane('support')">Support Messages (<span id="adminTicketCount">0</span>)</button>
+        </div>
+
+        <div id="adminCustomersPane">
+          <div class="admin-toolbar">
+            <div class="search-input-wrap" style="flex:1; min-width:200px;">
+              <input type="search" id="adminCustomerSearch" placeholder="Search shop, owner, phone, city..." oninput="renderAdminCustomersList()" />
+              <button type="button" class="search-clear-btn hidden" id="btnClearAdminSearch" onclick="document.getElementById('adminCustomerSearch').value=''; renderAdminCustomersList();" aria-label="Clear search">✕</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportCustomersExcel" onclick="exportCustomersExcel()">⬇ Download Customers (Excel)</button>
+          </div>
+          <div class="admin-cards-list" id="adminCustomersList"></div>
+        </div>
+
+        <div id="adminSupportPane" class="hidden">
+          <div class="admin-cards-list" id="adminTicketsList"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" onclick="closeAdminModal()" data-i18n="btnClose" class="btn btn-primary">Close</button>
       </div>
     </div>
   </div>
@@ -3047,7 +3589,395 @@ input[type=number] {
     </div>
   </div>
 
+  <div class="toast-container" id="toastContainer"></div>
+
   <script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.DriveSync = factory();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  const DATA_FILE_NAME = 'desi_munim_data.json';
+  const DRIVE_APPDATA_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+  const GOOGLE_SCOPES = [
+    DRIVE_APPDATA_SCOPE,
+    'https://www.googleapis.com/auth/userinfo.profile',
+    'https://www.googleapis.com/auth/userinfo.email',
+  ].join(' ');
+
+  class DriveAuthError extends Error {
+    constructor(message, status = 401) {
+      super(message);
+      this.status = status;
+    }
+  }
+
+  async function driveFetchJson(url, accessToken, options = {}, fetchFn = fetch) {
+    const res = await fetchFn(url, {
+      ...options,
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        ...(options.headers || {}),
+      },
+    });
+
+    if (res.status === 401) {
+      throw new DriveAuthError('Google Drive session expired. Please sign in again.', 401);
+    }
+
+    const text = await res.text();
+    let parsed = null;
+    try {
+      parsed = text ? JSON.parse(text) : {};
+    } catch {
+      parsed = { raw: text };
+    }
+
+    if (!res.ok) {
+      const msg =
+        parsed?.error?.message ||
+        parsed?.error_description ||
+        `Google Drive error (${res.status})`;
+      throw new Error(msg);
+    }
+
+    return parsed;
+  }
+
+  async function fetchGoogleUserProfile(accessToken, fetchFn = fetch) {
+    const profile = await driveFetchJson(
+      'https://www.googleapis.com/oauth2/v3/userinfo',
+      accessToken,
+      { method: 'GET' },
+      fetchFn
+    );
+    return {
+      sub: profile.sub || profile.email || '',
+      name: profile.name || profile.email || 'Google User',
+      email: profile.email || '',
+      picture: profile.picture || '',
+    };
+  }
+
+  async function findAppDataFile(accessToken, fetchFn = fetch) {
+    const q = encodeURIComponent(`name='${DATA_FILE_NAME}' and trashed=false`);
+    const url = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc&pageSize=5`;
+    const res = await driveFetchJson(url, accessToken, { method: 'GET' }, fetchFn);
+    const files = Array.isArray(res.files) ? res.files : [];
+    return files[0] || null;
+  }
+
+  function normalizeBusinessProfile(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const ownerName = String(raw.ownerName || raw.name || '').trim();
+    const email = String(raw.email || '').trim();
+    const shopName = String(raw.shopName || '').trim();
+    const phone = String(raw.phone || raw.mobile || '').trim();
+    const address = String(raw.address || raw.fullAddress || '').trim();
+    const city = String(raw.city || raw.cityState || '').trim();
+    const businessType = String(raw.businessType || '').trim();
+    const tagline = String(raw.tagline || '').trim();
+    const updatedAt = String(raw.updatedAt || raw.profileUpdatedAt || '').trim();
+    if (!ownerName && !email && !shopName && !phone && !address && !city && !businessType && !tagline) {
+      return null;
+    }
+    return {
+      ownerName,
+      email,
+      shopName,
+      phone,
+      address,
+      city,
+      businessType: businessType || (shopName || phone || address || city ? 'Wholesaler' : ''),
+      tagline,
+      updatedAt,
+    };
+  }
+
+  function hasBusinessDetails(bp) {
+    if (!bp || typeof bp !== 'object') return false;
+    return Boolean(
+      String(bp.shopName || '').trim() ||
+        String(bp.phone || '').trim() ||
+        String(bp.address || '').trim() ||
+        String(bp.city || '').trim()
+    );
+  }
+
+  function mergeBusinessProfiles(localProfile, remoteProfile) {
+    const local = normalizeBusinessProfile(localProfile);
+    const remote = normalizeBusinessProfile(remoteProfile);
+    if (!local) return remote;
+    if (!remote) return local;
+
+    const localHasBiz = hasBusinessDetails(local);
+    const remoteHasBiz = hasBusinessDetails(remote);
+
+    let primary = local;
+    let fallback = remote;
+    if (remoteHasBiz && !localHasBiz) {
+      primary = remote;
+      fallback = local;
+    } else if (remoteHasBiz && localHasBiz) {
+      const localTs = Date.parse(local.updatedAt || '') || 0;
+      const remoteTs = Date.parse(remote.updatedAt || '') || 0;
+      if (remoteTs > localTs) {
+        primary = remote;
+        fallback = local;
+      }
+    }
+
+    const pick = (a, b) => String(a || '').trim() || String(b || '').trim();
+    const pTs = Date.parse(primary.updatedAt || '') || 0;
+    const fTs = Date.parse(fallback.updatedAt || '') || 0;
+    return {
+      ownerName: pick(primary.ownerName, fallback.ownerName),
+      email: pick(primary.email, fallback.email),
+      shopName: pick(primary.shopName, fallback.shopName),
+      phone: pick(primary.phone, fallback.phone),
+      address: pick(primary.address, fallback.address),
+      city: pick(primary.city, fallback.city),
+      businessType: pick(primary.businessType, fallback.businessType) || 'Wholesaler',
+      tagline: pick(primary.tagline, fallback.tagline),
+      updatedAt: pTs >= fTs ? primary.updatedAt || fallback.updatedAt : fallback.updatedAt || primary.updatedAt,
+    };
+  }
+
+  function normalizePins(raw) {
+    if (!raw || typeof raw !== 'object') return { ownerPin: '1234', staffPin: '0000', updatedAt: '' };
+    const cleanPin = (v, fb) => {
+      const s = String(v || '').replace(/[^0-9]/g, '').slice(0, 6);
+      return s.length >= 4 ? s : fb;
+    };
+    return {
+      ownerPin: cleanPin(raw.ownerPin, '1234'),
+      staffPin: cleanPin(raw.staffPin, '0000'),
+      updatedAt: String(raw.updatedAt || ''),
+    };
+  }
+
+  function buildDrivePayload(data) {
+    const payload = {
+      inventory: data?.inventory && typeof data.inventory === 'object' && !Array.isArray(data.inventory) ? data.inventory : {},
+      customers: data?.customers && typeof data.customers === 'object' && !Array.isArray(data.customers) ? data.customers : {},
+      invoices: Array.isArray(data?.invoices) ? data.invoices : [],
+      invoiceSeq: String(data?.invoiceSeq || '1000'),
+      pins: normalizePins(data?.pins),
+      senderConfig: data?.senderConfig && typeof data.senderConfig === 'object' ? data.senderConfig : { defaultWaType: 'ask_everytime', sim1: '', sim2: '' },
+      supportPhone: String(data?.supportPhone || '9876543210'),
+      language: String(data?.language || 'hindi'),
+      updatedAt: data?.updatedAt || new Date().toISOString(),
+    };
+    const bp = normalizeBusinessProfile(data?.businessProfile);
+    if (bp) {
+      payload.businessProfile = bp;
+    }
+    return payload;
+  }
+
+  async function downloadAppDataFile(accessToken, fileId, fetchFn = fetch) {
+    const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`;
+    const data = await driveFetchJson(url, accessToken, { method: 'GET' }, fetchFn);
+    return buildDrivePayload(data);
+  }
+
+  async function createAppDataFile(accessToken, initialData, fetchFn = fetch) {
+    const boundary = `desimunim_boundary_${Date.now()}`;
+    const metadata = {
+      name: DATA_FILE_NAME,
+      parents: ['appDataFolder'],
+      mimeType: 'application/json',
+    };
+    const payload = buildDrivePayload(initialData);
+
+    const body =
+      `--${boundary}\r\n` +
+      `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+      `${JSON.stringify(metadata)}\r\n` +
+      `--${boundary}\r\n` +
+      `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+      `${JSON.stringify(payload)}\r\n` +
+      `--${boundary}--`;
+
+    return driveFetchJson(
+      'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,modifiedTime',
+      accessToken,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': `multipart/related; boundary=${boundary}`,
+        },
+        body,
+      },
+      fetchFn
+    );
+  }
+
+  async function updateAppDataFile(accessToken, fileId, data, fetchFn = fetch) {
+    const payload = buildDrivePayload(data);
+    return driveFetchJson(
+      `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(fileId)}?uploadType=media&fields=id,name,modifiedTime`,
+      accessToken,
+      {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json; charset=UTF-8',
+        },
+        body: JSON.stringify(payload),
+      },
+      fetchFn
+    );
+  }
+
+  async function loadOrCreateAppData(accessToken, fetchFn = fetch) {
+    const existing = await findAppDataFile(accessToken, fetchFn);
+    if (existing && existing.id) {
+      const data = await downloadAppDataFile(accessToken, existing.id, fetchFn);
+      return {
+        fileId: existing.id,
+        modifiedTime: existing.modifiedTime || '',
+        data,
+        created: false,
+      };
+    }
+
+    const emptyData = buildDrivePayload({ updatedAt: new Date().toISOString() });
+    const created = await createAppDataFile(accessToken, emptyData, fetchFn);
+    return {
+      fileId: created.id,
+      modifiedTime: created.modifiedTime || '',
+      data: emptyData,
+      created: true,
+    };
+  }
+
+  function createSyncQueue(saveFn, onStatus) {
+    let inFlight = false;
+    let latestSnapshot = null;
+    let hasPending = false;
+
+    async function flush() {
+      if (inFlight || !hasPending) return;
+      inFlight = true;
+      if (onStatus) onStatus('syncing');
+
+      try {
+        while (hasPending) {
+          const snap = latestSnapshot;
+          hasPending = false;
+          await saveFn(snap);
+        }
+        if (onStatus) onStatus('synced');
+      } catch (err) {
+        hasPending = false;
+        if (onStatus) onStatus('error', err);
+        throw err;
+      } finally {
+        inFlight = false;
+      }
+    }
+
+    return {
+      enqueue(snapshot) {
+        latestSnapshot = snapshot;
+        hasPending = true;
+        return flush();
+      },
+      isSyncing() {
+        return inFlight || hasPending;
+      },
+    };
+  }
+
+  async function withAutoRefresh(getToken, refreshTokenFn, operation) {
+    let token = getToken();
+    try {
+      return await operation(token);
+    } catch (err) {
+      if (err instanceof DriveAuthError && typeof refreshTokenFn === 'function') {
+        const nextToken = await refreshTokenFn();
+        if (nextToken) {
+          return await operation(nextToken);
+        }
+      }
+      throw err;
+    }
+  }
+
+  function createDebouncedSync(syncFn, delayMs = 2000) {
+    let timer = null;
+    let pendingPayload = null;
+
+    function trigger(payload) {
+      pendingPayload = payload;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        timer = null;
+        const snap = pendingPayload;
+        pendingPayload = null;
+        if (snap !== null) syncFn(snap);
+      }, delayMs);
+    }
+
+    function cancel() {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      pendingPayload = null;
+    }
+
+    return { trigger, cancel };
+  }
+
+  return {
+    DATA_FILE_NAME,
+    DRIVE_APPDATA_SCOPE,
+    GOOGLE_SCOPES,
+    DriveAuthError,
+    fetchGoogleUserProfile,
+    findAppDataFile,
+    downloadAppDataFile,
+    createAppDataFile,
+    updateAppDataFile,
+    loadOrCreateAppData,
+    normalizeBusinessProfile,
+    hasBusinessDetails,
+    mergeBusinessProfiles,
+    normalizePins,
+    buildDrivePayload,
+    createSyncQueue,
+    withAutoRefresh,
+    createDebouncedSync,
+  };
+});
+
+  </script>
+  <script>
+const ADMIN_EMAIL = 'pawansaini0064@gmail.com';
+const SESSION_STORAGE_KEY = 'dm_byod_session_v1';
+const USER_PROFILE_KEY = 'dm_user_profile';
+
+const {
+  GOOGLE_SCOPES,
+  DriveAuthError,
+  fetchGoogleUserProfile,
+  findAppDataFile,
+  downloadAppDataFile,
+  loadOrCreateAppData,
+  updateAppDataFile,
+  normalizeBusinessProfile,
+  hasBusinessDetails,
+  mergeBusinessProfiles,
+  normalizePins,
+  buildDrivePayload,
+  createSyncQueue,
+  withAutoRefresh,
+  createDebouncedSync,
+} = window.DriveSync || {};
+
 function getStoredData(key, fallback) {
   try {
     const val = localStorage.getItem(key);
@@ -3074,16 +4004,27 @@ function normalizeLanguageKey(raw) {
   return 'hindi';
 }
 
+function userEmailKey(userOrEmail) {
+  const raw = typeof userOrEmail === 'string' ? userOrEmail : userOrEmail?.email;
+  return String(raw || '').trim().toLowerCase();
+}
+
+function detectDeviceType() {
+  const ua = navigator.userAgent || '';
+  if (/iPad|iPhone|iPod/.test(ua)) return 'iOS';
+  if (/Android/i.test(ua)) return 'Android';
+  return 'Web';
+}
+
 // ==================== STRICT 4-LANGUAGE DICTIONARY ====================
 const i18nDict = {
   english: {
     appSubtitle: "Wholesale Automation App",
+    authSubTitle: "Bring Your Own Google Drive — Your billing & ledger synced safely",
     lockPrompt: "🔐 Enter PIN to Unlock App",
     btnClear: "Clear",
     btnUnlock: "🔓 Unlock App (Enter)",
-    btnOwnerQuick: "👑 Owner (1234)",
-    btnStaffQuick: "🔒 Staff (0000)",
-    btnBypass: "⚡ Direct Open (Bypass PIN)",
+    btnSwitchGoogleAccount: "Switch Google Account (Logout)",
     tabBilling: "New Bill",
     tabHistory: "Bill History",
     tabHistoryShort: "Bills",
@@ -3210,16 +4151,18 @@ const i18nDict = {
     phCustPhone: "Mobile Number *",
     phCustCity: "City / Address",
     phOpeningDue: "Old Balance (Optional)",
-    syncReadyLabel: "✅ Synced Locally",
+    syncReadyLabel: "☁️ Synced to Google Drive",
     btnSyncNow: "↻ Sync Now",
     menuBusinessProfile: "My Business Profile",
-    menuBusinessProfileSub: "Edit shop name, phone & city",
+    menuBusinessProfileSub: "Edit shop name, address & city",
+    menuAdminCustomers: "All Customers (Admin)",
+    menuAdminCustomersSub: "Customer directory & support messages",
     menuPhoneSync: "Phone Sync",
-    menuPhoneSyncSub: "Connect laptop & mobile on Wi-Fi",
+    menuPhoneSyncSub: "Auto-sync across Android & iOS",
     menuChangePin: "Change Security PIN",
     menuChangePinSub: "Update Owner or Staff PIN",
     menuLogout: "Logout",
-    menuLogoutSub: "Lock app immediately",
+    menuLogoutSub: "Sign out from Google account",
     menuToolsHeading: "App Tools & Settings",
     menuLangTitle: "Language",
     menuSenderSettings: "WhatsApp & SIM Settings",
@@ -3232,6 +4175,8 @@ const i18nDict = {
     menuSupportSub: "WhatsApp, Call helpline & keyboard shortcuts",
     menuSwitchRole: "Switch Owner / Staff Mode",
     menuSwitchRoleSub: "Toggle confidential buy rates & editing",
+    menuClearAll: "Clear All Data",
+    menuClearAllSub: "Owner only — reset bills, ledger & stock",
     filtersTitle: "Filters",
     btnClearAll: "Clear All",
     btnApplyFilters: "Apply Filters",
@@ -3240,9 +4185,12 @@ const i18nDict = {
     bpEmailLabel: "Email",
     bpShopLabel: "Shop / Business Name *",
     bpPhoneLabel: "Mobile / WhatsApp *",
-    bpAddressLabel: "Shop Address",
+    bpAddressLabel: "Full Shop / Godown Address",
     bpCityLabel: "City / State",
+    bpBusinessTypeLabel: "Business Type",
     bpTaglineLabel: "Bill Tagline / GST (Optional)",
+    bpPinManageHint: "Customize 4-digit Owner & Staff PINs",
+    btnSaveBusinessProfile: "💾 Save Business Profile",
     senderModalTitle: "📱 WhatsApp & SIM Settings",
     lblDefaultWa: "Default WhatsApp Account",
     dispatchPrompt: "Select which SIM or WhatsApp account to use:",
@@ -3254,9 +4202,10 @@ const i18nDict = {
     shortcutGuideTitle: "⌨️ Fast Billing Keyboard Shortcuts:",
     lblSupportPhone: "Update Shop Support Number",
     btnSaveShort: "Save",
+    supportTicketHeading: "Quick Help / Support Message",
     noticesTitle: "🔔 Notifications & Stock Alerts",
     syncModalTitle: "📱 Phone Sync & Backup Guide",
-    syncDesc: "Run Desi Munim on your laptop and open the LAN link below on your mobile browser on the same Wi-Fi, or transfer your JSON backup file anytime.",
+    syncDesc: "Sign in with the same Google account on Android, iOS, or laptop to auto-sync via Google Drive, or use your Wi-Fi LAN link.",
     btnCollectPay: "💵 Collect",
     btnViewBillRow: "👁️ View",
     lblFilterStatus: "Status",
@@ -3287,12 +4236,11 @@ const i18nDict = {
   },
   hinglish: {
     appSubtitle: "Wholesale Automation App",
+    authSubTitle: "Bring Your Own Google Drive — Aapka hisaab seedha aapke Google Drive mein",
     lockPrompt: "🔐 App Unlock karne ke liye PIN daalein",
     btnClear: "Clear",
     btnUnlock: "🔓 Unlock Karein (Enter)",
-    btnOwnerQuick: "👑 Owner (1234)",
-    btnStaffQuick: "🔒 Staff (0000)",
-    btnBypass: "⚡ Direct Open (Bypass PIN)",
+    btnSwitchGoogleAccount: "Switch Google Account (Logout)",
     tabBilling: "Naya Bill",
     tabHistory: "Bill Record",
     tabHistoryShort: "Bills",
@@ -3419,16 +4367,18 @@ const i18nDict = {
     phCustPhone: "Mobile Number *",
     phCustCity: "City / Pata",
     phOpeningDue: "Purani Udhaari (Optional)",
-    syncReadyLabel: "✅ Local Backup Ready",
+    syncReadyLabel: "☁️ Synced to Google Drive",
     btnSyncNow: "↻ Sync Now",
     menuBusinessProfile: "My Business Profile",
-    menuBusinessProfileSub: "Shop name, mobile aur city edit karein",
+    menuBusinessProfileSub: "Shop name, address aur city edit karein",
+    menuAdminCustomers: "All Customers (Admin)",
+    menuAdminCustomersSub: "Customer directory aur support messages",
     menuPhoneSync: "Phone Sync",
-    menuPhoneSyncSub: "Laptop aur phone Wi-Fi par connect karein",
+    menuPhoneSyncSub: "Android & iOS par auto-sync karein",
     menuChangePin: "Security PIN Badlein",
     menuChangePinSub: "Owner ya Staff PIN update karein",
     menuLogout: "Logout",
-    menuLogoutSub: "App turant lock karein",
+    menuLogoutSub: "Google account se sign out karein",
     menuToolsHeading: "App Tools & Settings",
     menuLangTitle: "Language",
     menuSenderSettings: "WhatsApp & SIM Settings",
@@ -3441,6 +4391,8 @@ const i18nDict = {
     menuSupportSub: "WhatsApp, Call helpline aur shortcuts",
     menuSwitchRole: "Owner / Staff Mode Badlein",
     menuSwitchRoleSub: "Khareed bhav aur editing lock/unlock karein",
+    menuClearAll: "Clear All Data",
+    menuClearAllSub: "Sirf Owner — bills, khata aur stock reset karein",
     filtersTitle: "Filters",
     btnClearAll: "Clear All",
     btnApplyFilters: "Apply Filters",
@@ -3449,9 +4401,12 @@ const i18nDict = {
     bpEmailLabel: "Email",
     bpShopLabel: "Dukaan / Business Name *",
     bpPhoneLabel: "Mobile / WhatsApp *",
-    bpAddressLabel: "Dukaan Ka Pata",
+    bpAddressLabel: "Full Shop / Godown Address",
     bpCityLabel: "City / State",
+    bpBusinessTypeLabel: "Business Type",
     bpTaglineLabel: "Bill Tagline / GST (Optional)",
+    bpPinManageHint: "4-digit Owner aur Staff PIN badlein",
+    btnSaveBusinessProfile: "💾 Save Business Profile",
     senderModalTitle: "📱 WhatsApp & SIM Settings",
     lblDefaultWa: "Default WhatsApp Account",
     dispatchPrompt: "Chunein ki kis SIM ya WhatsApp se bhejna hai:",
@@ -3463,9 +4418,10 @@ const i18nDict = {
     shortcutGuideTitle: "⌨️ Fast Billing Keyboard Shortcuts:",
     lblSupportPhone: "Shop Support Number Update Karein",
     btnSaveShort: "Save",
+    supportTicketHeading: "Quick Help / Support Message",
     noticesTitle: "🔔 Notifications & Stock Alerts",
     syncModalTitle: "📱 Phone Sync & Backup Guide",
-    syncDesc: "Apne laptop par Desi Munim chalayein aur same Wi-Fi par phone ke browser me neeche diya LAN link kholein, ya JSON backup transfer karein.",
+    syncDesc: "Android, iOS ya laptop par ek hi Google account se login karein aur Google Drive live sync payein.",
     btnCollectPay: "💵 Jama",
     btnViewBillRow: "👁️ Dekhein",
     lblFilterStatus: "Status",
@@ -3496,12 +4452,11 @@ const i18nDict = {
   },
   hindi: {
     appSubtitle: "होलसेल ऑटोमेशन ऐप",
+    authSubTitle: "आपका पूरा बिलिंग और खाता डेटा आपके अपने Google Drive में सुरक्षित",
     lockPrompt: "🔐 ऐप अनलॉक करने के लिए पिन डालें",
     btnClear: "साफ",
     btnUnlock: "🔓 ऐप अनलॉक करें (Enter)",
-    btnOwnerQuick: "👑 मालिक (1234)",
-    btnStaffQuick: "🔒 स्टाफ (0000)",
-    btnBypass: "⚡ डायरेक्ट खोलें (बिना पिन के प्रवेश)",
+    btnSwitchGoogleAccount: "Google खाता बदलें (लॉगआउट)",
     tabBilling: "नया बिल",
     tabHistory: "बिल रिकॉर्ड",
     tabHistoryShort: "बिल्स",
@@ -3628,16 +4583,18 @@ const i18nDict = {
     phCustPhone: "मोबाइल नंबर *",
     phCustCity: "शहर / पता",
     phOpeningDue: "पुरानी उधारी (वैकल्पिक)",
-    syncReadyLabel: "✅ लोकल बैकअप सुरक्षित",
+    syncReadyLabel: "☁️ Google Drive से सिंक",
     btnSyncNow: "↻ सिंक करें",
     menuBusinessProfile: "मेरी दुकान प्रोफाइल",
-    menuBusinessProfileSub: "दुकान का नाम, मोबाइल और शहर बदलें",
+    menuBusinessProfileSub: "दुकान का नाम, पता और शहर बदलें",
+    menuAdminCustomers: "सभी ग्राहक (Admin)",
+    menuAdminCustomersSub: "ग्राहक सूची और सहायता संदेश",
     menuPhoneSync: "फोन सिंक",
-    menuPhoneSyncSub: "लैपटॉप और फोन Wi-Fi पर जोड़ें",
+    menuPhoneSyncSub: "Android और iOS पर ऑटो-सिंक",
     menuChangePin: "सुरक्षा पिन बदलें",
     menuChangePinSub: "मालिक या स्टाफ पिन अपडेट करें",
     menuLogout: "लॉगआउट",
-    menuLogoutSub: "ऐप तुरंत लॉक करें",
+    menuLogoutSub: "Google खाते से साइन आउट करें",
     menuToolsHeading: "ऐप टूल्स और सेटिंग्स",
     menuLangTitle: "भाषा (Language)",
     menuSenderSettings: "WhatsApp व सिम सेटिंग्स",
@@ -3650,6 +4607,8 @@ const i18nDict = {
     menuSupportSub: "WhatsApp, कॉल हेल्पलाइन व शॉर्टकट गाइड",
     menuSwitchRole: "मालिक / स्टाफ मोड बदलें",
     menuSwitchRoleSub: "खरीद भाव और एडिटिंग लॉक/अनलॉक करें",
+    menuClearAll: "सारा डेटा साफ़ करें",
+    menuClearAllSub: "केवल मालिक — बिल, खाता और स्टॉक रीसेट करें",
     filtersTitle: "फ़िल्टर",
     btnClearAll: "साफ करें",
     btnApplyFilters: "फ़िल्टर लागू करें",
@@ -3658,9 +4617,12 @@ const i18nDict = {
     bpEmailLabel: "ईमेल",
     bpShopLabel: "दुकान / व्यापार का नाम *",
     bpPhoneLabel: "मोबाइल / WhatsApp *",
-    bpAddressLabel: "दुकान का पता",
+    bpAddressLabel: "दुकान / गोदाम का पूरा पता",
     bpCityLabel: "शहर / राज्य",
+    bpBusinessTypeLabel: "व्यापार का प्रकार",
     bpTaglineLabel: "बिल टैगलाइन / GST (वैकल्पिक)",
+    bpPinManageHint: "4-अंकों का मालिक और स्टाफ पिन बदलें",
+    btnSaveBusinessProfile: "💾 दुकान प्रोफाइल सेव करें",
     senderModalTitle: "📱 WhatsApp और सिम सेटिंग्स",
     lblDefaultWa: "डिफॉल्ट WhatsApp खाता",
     dispatchPrompt: "कृपया चुनें कि किस सिम या WhatsApp से भेजना है:",
@@ -3672,9 +4634,10 @@ const i18nDict = {
     shortcutGuideTitle: "⌨️ तेज़ बिलिंग कीबोर्ड शॉर्टकट:",
     lblSupportPhone: "दुकान सपोर्ट नंबर अपडेट करें",
     btnSaveShort: "सेव",
+    supportTicketHeading: "त्वरित सहायता / संदेश भेजें",
     noticesTitle: "🔔 सूचनाएं और स्टॉक अलर्ट",
     syncModalTitle: "📱 फोन सिंक और बैकअप गाइड",
-    syncDesc: "अपने लैपटॉप पर Desi Munim चलाएं और उसी Wi-Fi पर मोबाइल ब्राउज़र में नीचे दिया LAN लिंक खोलें, या JSON बैकअप फ़ाइल ट्रांसफर करें।",
+    syncDesc: "Android, iOS या लैपटॉप पर एक ही Google खाते से लॉगिन करें और Google Drive पर ऑटो-सिंक पाएं।",
     btnCollectPay: "💵 जमा",
     btnViewBillRow: "👁️ देखें",
     lblFilterStatus: "स्थिति",
@@ -3705,12 +4668,11 @@ const i18nDict = {
   },
   punjabi: {
     appSubtitle: "ਹੋਲਸੇਲ ਆਟੋਮੇਸ਼ਨ ਐਪ",
+    authSubTitle: "ਤੁਹਾਡਾ ਸਾਰਾ ਬਿਲਿੰਗ ਅਤੇ ਖਾਤਾ ਡੇਟਾ ਤੁਹਾਡੇ ਆਪਣੇ Google Drive ਵਿੱਚ ਸੁਰੱਖਿਅਤ",
     lockPrompt: "🔐 ਐਪ ਅਨਲਾਕ ਕਰਨ ਲਈ ਪਿੰਨ ਪਾਓ",
     btnClear: "ਸਾਫ਼",
     btnUnlock: "🔓 ਐਪ ਅਨਲਾਕ ਕਰੋ (Enter)",
-    btnOwnerQuick: "👑 ਮਾਲਕ (1234)",
-    btnStaffQuick: "🔒 ਸਟਾਫ਼ (0000)",
-    btnBypass: "⚡ ਸਿੱਧਾ ਖੋਲ੍ਹੋ (ਬਿਨਾਂ ਪਿੰਨ)",
+    btnSwitchGoogleAccount: "Google ਖਾਤਾ ਬਦਲੋ (ਲੌਗਆਉਟ)",
     tabBilling: "ਨਵਾਂ ਬਿੱਲ",
     tabHistory: "ਬਿੱਲ ਰਿਕਾਰਡ",
     tabHistoryShort: "ਬਿੱਲ",
@@ -3837,16 +4799,18 @@ const i18nDict = {
     phCustPhone: "ਮੋਬਾਈਲ ਨੰਬਰ *",
     phCustCity: "ਸ਼ਹਿਰ / ਪਤਾ",
     phOpeningDue: "ਪੁਰਾਣੀ ਉਧਾਰੀ (ਵਿਕਲਪਿਕ)",
-    syncReadyLabel: "✅ ਲੋਕਲ ਬੈਕਅੱਪ ਸੁਰੱਖਿਅਤ",
+    syncReadyLabel: "☁️ Google Drive ਨਾਲ ਸਿੰਕ",
     btnSyncNow: "↻ ਸਿੰਕ ਕਰੋ",
     menuBusinessProfile: "ਮੇਰੀ ਦੁਕਾਨ ਪ੍ਰੋਫਾਈਲ",
-    menuBusinessProfileSub: "ਦੁਕਾਨ ਦਾ ਨਾਮ, ਮੋਬਾਈਲ ਅਤੇ ਸ਼ਹਿਰ ਬਦਲੋ",
+    menuBusinessProfileSub: "ਦੁਕਾਨ ਦਾ ਨਾਮ, ਪਤਾ ਅਤੇ ਸ਼ਹਿਰ ਬਦਲੋ",
+    menuAdminCustomers: "ਸਾਰੇ ਗਾਹਕ (Admin)",
+    menuAdminCustomersSub: "ਗਾਹਕ ਸੂਚੀ ਅਤੇ ਸਹਾਇਤਾ ਸੁਨੇਹੇ",
     menuPhoneSync: "ਫੋਨ ਸਿੰਕ",
-    menuPhoneSyncSub: "ਲੈਪਟਾਪ ਅਤੇ ਫੋਨ Wi-Fi ਤੇ ਜੋੜੋ",
+    menuPhoneSyncSub: "Android ਅਤੇ iOS ਤੇ ਆਟੋ-ਸਿੰਕ",
     menuChangePin: "ਸੁਰੱਖਿਆ ਪਿੰਨ ਬਦਲੋ",
     menuChangePinSub: "ਮਾਲਕ ਜਾਂ ਸਟਾਫ਼ ਪਿੰਨ ਅੱਪਡੇਟ ਕਰੋ",
     menuLogout: "ਲੌਗਆਉਟ",
-    menuLogoutSub: "ਐਪ ਤੁਰੰਤ ਲਾਕ ਕਰੋ",
+    menuLogoutSub: "Google ਖਾਤੇ ਤੋਂ ਸਾਈਨ ਆਊਟ ਕਰੋ",
     menuToolsHeading: "ਐਪ ਟੂਲ ਅਤੇ ਸੈਟਿੰਗਾਂ",
     menuLangTitle: "ਭਾਸ਼ਾ (Language)",
     menuSenderSettings: "WhatsApp ਅਤੇ SIM ਸੈਟਿੰਗਾਂ",
@@ -3859,6 +4823,8 @@ const i18nDict = {
     menuSupportSub: "WhatsApp, ਕਾਲ ਹੈਲਪਲਾਈਨ ਅਤੇ ਸ਼ਾਰਟਕੱਟ",
     menuSwitchRole: "ਮਾਲਕ / ਸਟਾਫ਼ ਮੋਡ ਬਦਲੋ",
     menuSwitchRoleSub: "ਖਰੀਦ ਰੇਟ ਅਤੇ ਐਡਿਟਿੰਗ ਲਾਕ/ਅਨਲਾਕ ਕਰੋ",
+    menuClearAll: "ਸਾਰਾ ਡੇਟਾ ਸਾਫ਼ ਕਰੋ",
+    menuClearAllSub: "ਸਿਰਫ਼ ਮਾਲਕ — ਬਿੱਲ, ਖਾਤਾ ਅਤੇ ਸਟਾਕ ਰੀਸੈੱਟ ਕਰੋ",
     filtersTitle: "ਫਿਲਟਰ",
     btnClearAll: "ਸਾਫ਼ ਕਰੋ",
     btnApplyFilters: "ਫਿਲਟਰ ਲਾਗੂ ਕਰੋ",
@@ -3867,9 +4833,12 @@ const i18nDict = {
     bpEmailLabel: "ਈਮੇਲ",
     bpShopLabel: "ਦੁਕਾਨ / ਵਪਾਰ ਦਾ ਨਾਮ *",
     bpPhoneLabel: "ਮੋਬਾਈਲ / WhatsApp *",
-    bpAddressLabel: "ਦੁਕਾਨ ਦਾ ਪਤਾ",
+    bpAddressLabel: "ਦੁਕਾਨ / ਗੋਦਾਮ ਦਾ ਪੂਰਾ ਪਤਾ",
     bpCityLabel: "ਸ਼ਹਿਰ / ਰਾਜ",
+    bpBusinessTypeLabel: "ਵਪਾਰ ਦੀ ਕਿਸਮ",
     bpTaglineLabel: "ਬਿੱਲ ਟੈਗਲਾਈਨ / GST (ਵਿਕਲਪਿਕ)",
+    bpPinManageHint: "4-ਅੰਕਾਂ ਦਾ ਮਾਲਕ ਅਤੇ ਸਟਾਫ਼ ਪਿੰਨ ਬਦਲੋ",
+    btnSaveBusinessProfile: "💾 ਦੁਕਾਨ ਪ੍ਰੋਫਾਈਲ ਸੇਵ ਕਰੋ",
     senderModalTitle: "📱 WhatsApp ਅਤੇ SIM ਸੈਟਿੰਗਾਂ",
     lblDefaultWa: "ਡਿਫੌਲਟ WhatsApp ਖਾਤਾ",
     dispatchPrompt: "ਚੁਣੋ ਕਿ ਕਿਸ SIM ਜਾਂ WhatsApp ਤੋਂ ਭੇਜਣਾ ਹੈ:",
@@ -3881,9 +4850,10 @@ const i18nDict = {
     shortcutGuideTitle: "⌨️ ਤੇਜ਼ ਬਿਲਿੰਗ ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ:",
     lblSupportPhone: "ਦੁਕਾਨ ਸਪੋਰਟ ਨੰਬਰ ਅੱਪਡੇਟ ਕਰੋ",
     btnSaveShort: "ਸੇਵ",
+    supportTicketHeading: "ਤੁਰੰਤ ਸਹਾਇਤਾ / ਸੁਨੇਹਾ ਭੇਜੋ",
     noticesTitle: "🔔 ਸੂਚਨਾਵਾਂ ਅਤੇ ਸਟਾਕ ਅਲਰਟ",
     syncModalTitle: "📱 ਫੋਨ ਸਿੰਕ ਅਤੇ ਬੈਕਅੱਪ ਗਾਈਡ",
-    syncDesc: "ਆਪਣੇ ਲੈਪਟਾਪ ਤੇ Desi Munim ਚਲਾਓ ਅਤੇ ਉਸੇ Wi-Fi ਤੇ ਫੋਨ ਦੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤਾ LAN ਲਿੰਕ ਖੋਲ੍ਹੋ, ਜਾਂ JSON ਬੈਕਅੱਪ ਫਾਈਲ ਟ੍ਰਾਂਸਫਰ ਕਰੋ।",
+    syncDesc: "Android, iOS ਜਾਂ ਲੈਪਟਾਪ ਤੇ ਇੱਕੋ Google ਖਾਤੇ ਨਾਲ ਲੌਗਇਨ ਕਰੋ ਅਤੇ Google Drive ਤੇ ਆਟੋ-ਸਿੰਕ ਪਾਓ।",
     btnCollectPay: "💵 ਜਮ੍ਹਾਂ",
     btnViewBillRow: "👁️ ਦੇਖੋ",
     lblFilterStatus: "ਸਥਿਤੀ",
@@ -3928,15 +4898,27 @@ function t(key) {
   return dict[key] || i18nDict.english[key] || key;
 }
 
+function showToast(message, isError = false) {
+  const container = document.getElementById('toastContainer');
+  if (!container) return;
+  const el = document.createElement('div');
+  el.className = `toast${isError ? ' error' : ''}`;
+  el.innerText = String(message || '');
+  container.appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
 function changeLanguage(lang) {
   currentLang = normalizeLanguageKey(lang);
   localStorage.setItem('dm_language', currentLang);
+  persistPerUserMeta();
   updateRoleUI();
   updateRateLockUI();
   renderStockUI();
   renderBillHistoryTable();
   renderCustomerTable();
   applyLanguage();
+  scheduleDriveSync();
 }
 
 function applyLanguage() {
@@ -3958,19 +4940,48 @@ function applyLanguage() {
   });
 }
 
-// ==================== CORE STORAGE & STATE (100% PRESERVED) ====================
-let inventory = getStoredData('dm_inventory_v2', {});
-let customers = getStoredData('wholeseller_customers_adv', {});
-let invoices = getStoredData('wholeseller_invoices', []);
-let businessProfile = getStoredData('dm_business_profile', {
+// ==================== PER-GMAIL ISOLATED STORAGE KEYS ====================
+function activeEmailKey() {
+  return userEmailKey(currentUser) || 'local';
+}
+
+function keyProfile(email) { return `dm_profile_${userEmailKey(email) || 'local'}`; }
+function keyKhata(email) { return `dm_khata_${userEmailKey(email) || 'local'}`; }
+function keyInvoices(email) { return `dm_invoices_${userEmailKey(email) || 'local'}`; }
+function keyInvoiceSeq(email) { return `dm_invoice_seq_${userEmailKey(email) || 'local'}`; }
+function keyStock(email) { return `dm_stock_${userEmailKey(email) || 'local'}`; }
+function keyPins(email) { return `dm_pins_${userEmailKey(email) || 'local'}`; }
+function keyMeta(email) { return `dm_meta_${userEmailKey(email) || 'local'}`; }
+
+// ==================== AUTH, GOOGLE DRIVE SYNC & STATE ====================
+let googleClientId = '';
+let offlineAuthEnabled = false;
+let currentUser = null;
+let accessToken = '';
+let tokenExpiresAt = 0;
+let hasRefreshToken = false;
+let driveFileId = '';
+let driveModifiedTime = '';
+let lastSyncAt = 0;
+let pollTimer = null;
+let refreshPromise = null;
+let adminCustomersData = [];
+let adminTicketsData = [];
+
+let inventory = {};
+let customers = {};
+let invoices = [];
+let businessProfile = {
   ownerName: '',
   email: '',
   shopName: '',
   phone: '',
   address: '',
   city: '',
-  tagline: ''
-});
+  businessType: 'Wholesaler',
+  tagline: '',
+  updatedAt: ''
+};
 let currentInvoiceItems = [];
 let viewingInvoice = null;
 let lastGeneratedInvoice = null;
@@ -3978,135 +4989,832 @@ let lastGeneratedInvoice = null;
 let editingItemIndex = null;
 let isRateLocked = true;
 
-let ownerPin = localStorage.getItem('dm_owner_pin') || '1234';
-let staffPin = localStorage.getItem('dm_staff_pin') || '0000';
+let ownerPin = '1234';
+let staffPin = '0000';
+let pinsUpdatedAt = '';
 let isOwnerMode = false;
 let isAppUnlocked = false;
 
-let senderConfig = getStoredData('dm_sender_config', {
-  defaultWaType: 'ask_everytime',
-  sim1: '',
-  sim2: ''
-});
+let senderConfig = { defaultWaType: 'ask_everytime', sim1: '', sim2: '' };
+let supportPhone = '9876543210';
 
-let supportPhone = localStorage.getItem('dm_support_phone') || '9876543210';
-
-// Filter states (background A-Z search + unified filter bottom sheet)
 const stockFilters = { status: 'ALL', sort: 'nameAsc' };
 const billFilters = { status: 'ALL', datePreset: 'all', fromDate: '', toDate: '', sort: 'newest' };
 const customerFilters = { status: 'ALL', sort: 'nameAsc' };
 let activeFilterTarget = 'stock';
 let draftFilters = {};
 
-// ==================== SMART A-Z ALPHABET SEARCH ====================
-function smartAlphabetSearch(items, query, getFields) {
-  const q = String(query || '').trim().toLowerCase();
-  if (!q) return items;
-  const starts = [];
-  const contains = [];
-  items.forEach((item) => {
-    const fields = getFields(item).map((f) => String(f || '').toLowerCase());
-    const wordPrefix = fields.some((f) => f.startsWith(q) || f.split(/\s+/).some((w) => w.startsWith(q)));
-    if (wordPrefix) starts.push(item);
-    else if (fields.some((f) => f.includes(q))) contains.push(item);
-  });
-  return [...starts, ...contains];
+// ==================== PER-USER LOAD & SAVE ====================
+function loadUserDataFromStorage(email) {
+  const e = userEmailKey(email) || 'local';
+  inventory = getStoredData(keyStock(e), {});
+  customers = getStoredData(keyKhata(e), {});
+  invoices = getStoredData(keyInvoices(e), []);
+  const savedProfile = getStoredData(keyProfile(e), null);
+  businessProfile = (normalizeBusinessProfile && normalizeBusinessProfile(savedProfile)) || {
+    ownerName: currentUser?.name || '',
+    email: currentUser?.email || '',
+    shopName: currentUser?.shopName || '',
+    phone: currentUser?.phone || '',
+    address: currentUser?.address || '',
+    city: currentUser?.city || '',
+    businessType: currentUser?.businessType || 'Wholesaler',
+    tagline: '',
+    updatedAt: ''
+  };
+  const savedPins = getStoredData(keyPins(e), { ownerPin: '1234', staffPin: '0000', updatedAt: '' });
+  const normPins = normalizePins ? normalizePins(savedPins) : savedPins;
+  ownerPin = normPins.ownerPin || '1234';
+  staffPin = normPins.staffPin || '0000';
+  pinsUpdatedAt = normPins.updatedAt || '';
+
+  const meta = getStoredData(keyMeta(e), {});
+  senderConfig = meta.senderConfig || { defaultWaType: 'ask_everytime', sim1: '', sim2: '' };
+  supportPhone = meta.supportPhone || '9876543210';
+  if (meta.language) currentLang = normalizeLanguageKey(meta.language);
+  lastSyncAt = Number(meta.lastSyncAt || 0);
 }
 
-// ==================== DATE PRESET HELPERS ====================
-function getLocalDateKey(d) {
-  const yyyy = d.getFullYear();
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const dd = String(d.getDate()).padStart(2, '0');
-  return `${yyyy}-${mm}-${dd}`;
+function persistPerUserMeta(extra = {}) {
+  const e = activeEmailKey();
+  const prev = getStoredData(keyMeta(e), {});
+  const next = {
+    ...prev,
+    senderConfig,
+    supportPhone,
+    language: currentLang,
+    lastSyncAt,
+    ...extra,
+  };
+  try {
+    localStorage.setItem(keyMeta(e), JSON.stringify(next));
+  } catch {}
 }
 
-function resolveInvoiceDateKey(inv) {
-  if (inv && inv.createdAtIso) return String(inv.createdAtIso).slice(0, 10);
-  if (inv && inv.date) {
-    const raw = String(inv.date).trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
-    const parts = raw.split(/[\/\-]/);
-    if (parts.length === 3) {
-      if (parts[2].length === 4) {
-        return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
+function persistPerUserPins() {
+  const e = activeEmailKey();
+  try {
+    localStorage.setItem(keyPins(e), JSON.stringify({ ownerPin, staffPin, updatedAt: pinsUpdatedAt }));
+  } catch {}
+}
+
+function persistPerUserProfile() {
+  const e = activeEmailKey();
+  try {
+    localStorage.setItem(keyProfile(e), JSON.stringify(businessProfile));
+  } catch {}
+}
+
+function persistPerUserAllData() {
+  const e = activeEmailKey();
+  try {
+    localStorage.setItem(keyStock(e), JSON.stringify(inventory));
+    localStorage.setItem(keyKhata(e), JSON.stringify(customers));
+    localStorage.setItem(keyInvoices(e), JSON.stringify(invoices));
+    persistPerUserProfile();
+    persistPerUserPins();
+    persistPerUserMeta();
+  } catch {}
+}
+
+function buildDriveSnapshot() {
+  const e = activeEmailKey();
+  const seq = localStorage.getItem(keyInvoiceSeq(e)) || '1000';
+  const payload = {
+    inventory,
+    customers,
+    invoices,
+    invoiceSeq: seq,
+    businessProfile,
+    pins: { ownerPin, staffPin, updatedAt: pinsUpdatedAt },
+    senderConfig,
+    supportPhone,
+    language: currentLang,
+    updatedAt: new Date().toISOString(),
+  };
+  return buildDrivePayload ? buildDrivePayload(payload) : payload;
+}
+
+function saveSession() {
+  if (!currentUser || !currentUser.email) return;
+  try {
+    localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(currentUser));
+    localStorage.setItem(
+      SESSION_STORAGE_KEY,
+      JSON.stringify({
+        isLoggedIn: true,
+        userProfile: currentUser,
+        user: currentUser,
+        accessToken: accessToken || '',
+        expiresAt: Number(tokenExpiresAt || 0),
+        driveFileId: driveFileId || '',
+        driveModifiedTime: driveModifiedTime || '',
+      })
+    );
+  } catch {}
+}
+
+function loadStoredSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function loadUserProfile() {
+  try {
+    const raw = localStorage.getItem(USER_PROFILE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function clearStoredSession() {
+  try {
+    localStorage.removeItem(SESSION_STORAGE_KEY);
+    localStorage.removeItem(USER_PROFILE_KEY);
+  } catch {}
+}
+
+// ==================== DRIVE SYNC QUEUE & STATUS ====================
+function fmtSyncTime(ts) {
+  if (!ts) return '';
+  try {
+    return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  } catch {
+    return '';
+  }
+}
+
+function updateDriveStatus(mode, errMsg = '') {
+  const avatarBtn = document.getElementById('btnAccountProfile');
+  const syncCard = document.getElementById('acctSyncCard');
+  const acctStatus = document.getElementById('acctSyncStatus');
+  const modalStatus = document.getElementById('modalSyncStatus');
+
+  if (avatarBtn) avatarBtn.classList.remove('syncing', 'error');
+  if (syncCard) syncCard.classList.remove('error');
+  const timeLabel = fmtSyncTime(lastSyncAt);
+
+  if (mode === 'syncing') {
+    if (avatarBtn) avatarBtn.classList.add('syncing');
+    if (acctStatus) acctStatus.innerText = '🔄 Saving to Google Drive...';
+    if (modalStatus) modalStatus.innerText = '🔄 Saving to Google Drive...';
+  } else if (mode === 'offline') {
+    if (avatarBtn) avatarBtn.classList.add('error');
+    if (syncCard) syncCard.classList.add('error');
+    if (acctStatus) acctStatus.innerText = '📴 Offline · Saved locally';
+    if (modalStatus) modalStatus.innerText = '📴 Offline · Saved locally';
+  } else if (mode === 'error') {
+    if (avatarBtn) avatarBtn.classList.add('error');
+    if (syncCard) syncCard.classList.add('error');
+    if (acctStatus) acctStatus.innerText = `⚠️ ${errMsg || 'Sync paused'}`;
+    if (modalStatus) modalStatus.innerText = `⚠️ ${errMsg || 'Sync paused'}`;
+  } else {
+    if (acctStatus) acctStatus.innerText = timeLabel ? `☁️ Synced • ${timeLabel}` : t('syncReadyLabel');
+    if (modalStatus) modalStatus.innerText = timeLabel ? `☁️ Synced • ${timeLabel}` : t('syncReadyLabel');
+  }
+}
+
+const syncQueue = createSyncQueue
+  ? createSyncQueue(
+      async (snapshot) => {
+        await ensureFreshToken();
+        if (!accessToken || !driveFileId) {
+          const err = new DriveAuthError('Google Drive session missing.');
+          err.revoked = true;
+          throw err;
+        }
+        const res = await withAutoRefresh(
+          () => accessToken,
+          () => refreshAccessTokenSilently(),
+          (tok) => updateAppDataFile(tok, driveFileId, snapshot)
+        );
+        if (res && res.modifiedTime) {
+          driveModifiedTime = res.modifiedTime;
+          saveSession();
+        }
+        lastSyncAt = Date.now();
+        persistPerUserMeta({ pendingSync: false, lastSyncAt });
+      },
+      (status, err) => {
+        if (status === 'syncing') updateDriveStatus('syncing');
+        else if (status === 'synced') updateDriveStatus('synced');
+        else if (status === 'error') {
+          if (!navigator.onLine) {
+            persistPerUserMeta({ pendingSync: true });
+            updateDriveStatus('offline');
+            return;
+          }
+          persistPerUserMeta({ pendingSync: true });
+          updateDriveStatus('error', err?.message || 'Drive sync error');
+        }
       }
+    )
+  : { enqueue: async () => {}, isSyncing: () => false };
+
+const debouncedAutoSync = createDebouncedSync
+  ? createDebouncedSync((snapshot) => {
+      if (!navigator.onLine) {
+        persistPerUserMeta({ pendingSync: true });
+        updateDriveStatus('offline');
+        return;
+      }
+      if (currentUser && !currentUser.isLocalOffline && driveFileId) {
+        syncQueue.enqueue(snapshot).catch(() => {});
+      }
+    }, 2000)
+  : { trigger: () => {}, cancel: () => {} };
+
+function scheduleDriveSync() {
+  if (!currentUser || currentUser.isLocalOffline) return;
+  persistPerUserMeta({ pendingSync: true });
+  if (!navigator.onLine) {
+    updateDriveStatus('offline');
+    return;
+  }
+  updateDriveStatus('syncing');
+  debouncedAutoSync.trigger(buildDriveSnapshot());
+}
+
+// ==================== SMART GIS AUTO-LOADER (SLOW 4G RETRY) ====================
+let gisLoadPromise = null;
+function loadGisScriptWithRetry(maxAttempts = 3) {
+  if (window.google?.accounts?.oauth2) return Promise.resolve(true);
+  if (gisLoadPromise) return gisLoadPromise;
+
+  gisLoadPromise = (async () => {
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const ok = await new Promise((resolve) => {
+        if (window.google?.accounts?.oauth2) return resolve(true);
+        const existing = document.querySelector('script[src*="accounts.google.com/gsi/client"]');
+        if (existing && attempt === 1) {
+          let elapsed = 0;
+          const tmr = setInterval(() => {
+            if (window.google?.accounts?.oauth2) {
+              clearInterval(tmr);
+              resolve(true);
+            } else if ((elapsed += 200) >= 3500) {
+              clearInterval(tmr);
+              resolve(false);
+            }
+          }, 200);
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = `https://accounts.google.com/gsi/client?retry=${attempt}`;
+        s.async = true;
+        s.defer = true;
+        const timeout = setTimeout(() => resolve(false), 5000);
+        s.onload = () => {
+          clearTimeout(timeout);
+          resolve(Boolean(window.google?.accounts?.oauth2));
+        };
+        s.onerror = () => {
+          clearTimeout(timeout);
+          resolve(false);
+        };
+        document.head.appendChild(s);
+      });
+      if (ok) return true;
+    }
+    return false;
+  })();
+
+  return gisLoadPromise.finally(() => {
+    gisLoadPromise = null;
+  });
+}
+
+async function refreshAccessTokenSilently() {
+  if (refreshPromise) return refreshPromise;
+  refreshPromise = (async () => {
+    if (offlineAuthEnabled) {
+      const res = await fetch('/api/auth/refresh', { method: 'POST', cache: 'no-store' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.accessToken) {
+        const err = new DriveAuthError(data.error || 'Token refresh failed', 401);
+        err.revoked = Boolean(data.revoked);
+        throw err;
+      }
+      accessToken = data.accessToken;
+      tokenExpiresAt = Number(data.expiresAt || Date.now() + 3500 * 1000);
+      hasRefreshToken = Boolean(data.hasRefreshToken);
+      saveSession();
+      return accessToken;
+    }
+
+    const gsiReady = googleClientId ? await loadGisScriptWithRetry(2) : false;
+    if (gsiReady && googleClientId) {
+      return new Promise((resolve, reject) => {
+        const client = window.google.accounts.oauth2.initTokenClient({
+          client_id: googleClientId,
+          scope: GOOGLE_SCOPES,
+          callback: (resp) => {
+            if (resp && resp.access_token) {
+              accessToken = resp.access_token;
+              tokenExpiresAt = Date.now() + Number(resp.expires_in || 3500) * 1000;
+              saveSession();
+              resolve(accessToken);
+            } else {
+              const err = new DriveAuthError('Google Drive reconnect required.', 401);
+              err.revoked = true;
+              reject(err);
+            }
+          },
+          error_callback: () => {
+            const err = new DriveAuthError('Google Drive reconnect required.', 401);
+            err.revoked = true;
+            reject(err);
+          },
+        });
+        client.requestAccessToken({ prompt: '', login_hint: currentUser?.email || '' });
+      });
+    }
+    const err = new DriveAuthError('Google Drive reconnect required.', 401);
+    err.revoked = true;
+    throw err;
+  })();
+
+  try {
+    return await refreshPromise;
+  } finally {
+    refreshPromise = null;
+  }
+}
+
+async function ensureFreshToken() {
+  if (!accessToken || Date.now() > Number(tokenExpiresAt || 0) - 120000) {
+    if (offlineAuthEnabled || hasRefreshToken || (currentUser && !currentUser.isLocalOffline)) {
+      await refreshAccessTokenSilently();
     }
   }
-  return '';
+  return accessToken;
 }
 
-function matchesDatePreset(dateKey, preset, fromDate, toDate) {
-  if (!preset || preset === 'all') return true;
-  if (!dateKey) return false;
-  const now = new Date();
-  const todayKey = getLocalDateKey(now);
-  if (preset === 'today') return dateKey === todayKey;
-  if (preset === 'yesterday') {
-    const y = new Date(now);
-    y.setDate(y.getDate() - 1);
-    return dateKey === getLocalDateKey(y);
+// ==================== CUSTOMER SYNC & ADMIN DISABLED GATE ====================
+function showAccountDisabledGate(email) {
+  if (pollTimer) {
+    clearInterval(pollTimer);
+    pollTimer = null;
   }
-  if (preset === 'this_week') {
-    const start = new Date(now);
-    start.setDate(now.getDate() - now.getDay());
-    return dateKey >= getLocalDateKey(start) && dateKey <= todayKey;
-  }
-  if (preset === 'this_month') {
-    return dateKey.slice(0, 7) === todayKey.slice(0, 7);
-  }
-  if (preset === 'last_month') {
-    const lm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-    return dateKey.slice(0, 7) === getLocalDateKey(lm).slice(0, 7);
-  }
-  if (preset === 'custom') {
-    if (fromDate && dateKey < fromDate) return false;
-    if (toDate && dateKey > toDate) return false;
-    return true;
-  }
-  return true;
+  debouncedAutoSync.cancel();
+  closeMoreSheet();
+  closeAccountSheet();
+  document.getElementById('appShell').classList.add('hidden');
+  document.getElementById('appLockScreen').classList.add('hidden');
+  document.getElementById('authGate').classList.add('hidden');
+  document.getElementById('disabledEmailText').innerText = email ? `Account: ${email}` : '';
+  document.getElementById('accountDisabledGate').classList.remove('hidden');
 }
 
-// ==================== LIVE DATE/TIME & SUPPORT ====================
-function updateLiveDateTime() {
-  const now = new Date();
-  const dateEl = document.getElementById('newStockDate');
-  const timeEl = document.getElementById('newStockTime');
-  if (dateEl) dateEl.valueAsDate = now;
-  if (timeEl) timeEl.value = now.toTimeString().substring(0, 5);
-}
-updateLiveDateTime();
-
-function updateSupportLinks() {
-  const digits = (supportPhone || '9876543210').replace(/[^0-9]/g, '');
-  const waNumber = digits.length === 10 ? `91${digits}` : digits;
-  const waLink = document.getElementById('supportWaLink');
-  const callLink = document.getElementById('supportCallLink');
-  if (waLink && waNumber) waLink.href = `https://wa.me/${waNumber}?text=Hello%20Desi%20Munim%20Support`;
-  if (callLink && digits) callLink.href = `tel:${digits}`;
+function hideAccountDisabledGate() {
+  document.getElementById('accountDisabledGate').classList.add('hidden');
 }
 
-function openSupportModal() {
-  document.getElementById('customSupportPhone').value = supportPhone;
+async function syncCustomerToBackend(profile) {
+  if (!profile || !profile.email || profile.isLocalOffline || window.location.protocol === 'file:') return null;
+  try {
+    const res = await fetch('/api/customers/sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: businessProfile.ownerName || profile.name || 'User',
+        email: profile.email,
+        picture: profile.picture || '',
+        photo: profile.picture || '',
+        shopName: businessProfile.shopName || profile.shopName || '',
+        mobile: businessProfile.phone || profile.phone || '',
+        phone: businessProfile.phone || profile.phone || '',
+        fullAddress: businessProfile.address || profile.address || '',
+        address: businessProfile.address || profile.address || '',
+        cityState: businessProfile.city || profile.city || '',
+        city: businessProfile.city || profile.city || '',
+        businessType: businessProfile.businessType || profile.businessType || 'Wholesaler',
+        device: detectDeviceType(),
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.customer) {
+      const custEmail = userEmailKey(data.customer.email);
+      if (custEmail !== ADMIN_EMAIL && (data.customer.status === 'disabled' || data.customer.isActive === false)) {
+        showAccountDisabledGate(data.customer.email);
+        return data.customer;
+      }
+      hideAccountDisabledGate();
+      return data.customer;
+    }
+  } catch {}
+  return null;
+}
+
+async function recheckAccountStatus() {
+  if (!currentUser) return;
+  const result = await syncCustomerToBackend(currentUser);
+  if (result && (result.status === 'disabled' || result.isActive === false)) {
+    showToast('Account is still disabled by Admin.', true);
+  } else if (result && result.status === 'active') {
+    hideAccountDisabledGate();
+    showPinLockScreen();
+    showToast('✓ Account re-activated!');
+  } else {
+    showToast('Unable to check status. Check internet connection.', true);
+  }
+}
+
+// ==================== DRIVE INITIALIZATION & MERGE ====================
+function applyDriveDataLocally(remoteData) {
+  if (!remoteData || typeof remoteData !== 'object') return;
+  const e = activeEmailKey();
+  const hasLocalData =
+    Object.keys(inventory).length > 0 ||
+    Object.keys(customers).length > 0 ||
+    invoices.length > 0;
+  const hasRemoteData =
+    Object.keys(remoteData.inventory || {}).length > 0 ||
+    Object.keys(remoteData.customers || {}).length > 0 ||
+    (remoteData.invoices || []).length > 0;
+
+  if (hasRemoteData || !hasLocalData) {
+    inventory = remoteData.inventory || {};
+    customers = remoteData.customers || {};
+    invoices = Array.isArray(remoteData.invoices) ? remoteData.invoices : [];
+    if (remoteData.invoiceSeq) {
+      localStorage.setItem(keyInvoiceSeq(e), String(remoteData.invoiceSeq));
+    }
+  }
+
+  if (remoteData.businessProfile && mergeBusinessProfiles) {
+    businessProfile = mergeBusinessProfiles(businessProfile, remoteData.businessProfile) || businessProfile;
+    if (currentUser) {
+      currentUser = {
+        ...currentUser,
+        name: businessProfile.ownerName || currentUser.name,
+        shopName: businessProfile.shopName || '',
+        phone: businessProfile.phone || '',
+        address: businessProfile.address || '',
+        city: businessProfile.city || '',
+        businessType: businessProfile.businessType || 'Wholesaler',
+      };
+      saveSession();
+    }
+  }
+
+  if (remoteData.pins && normalizePins) {
+    const remotePins = normalizePins(remoteData.pins);
+    const localTs = Date.parse(pinsUpdatedAt || '') || 0;
+    const remoteTs = Date.parse(remotePins.updatedAt || '') || 0;
+    if (remoteTs >= localTs && (remotePins.ownerPin !== '1234' || remotePins.staffPin !== '0000' || remoteTs > 0)) {
+      ownerPin = remotePins.ownerPin;
+      staffPin = remotePins.staffPin;
+      pinsUpdatedAt = remotePins.updatedAt;
+    }
+  }
+
+  if (remoteData.senderConfig) senderConfig = remoteData.senderConfig;
+  if (remoteData.supportPhone) supportPhone = remoteData.supportPhone;
+  if (remoteData.language) currentLang = normalizeLanguageKey(remoteData.language);
+
+  persistPerUserAllData();
+  renderAll();
+  updateAccountDrawerUI();
   updateSupportLinks();
-  document.getElementById('supportModal').classList.remove('hidden');
 }
 
-function closeSupportModal() {
-  document.getElementById('supportModal').classList.add('hidden');
+async function initializeDriveAfterAuth(profile) {
+  if (!loadOrCreateAppData || !accessToken || profile.isLocalOffline) return;
+  const meta = getStoredData(keyMeta(profile.email), {});
+  const driveRes = await withAutoRefresh(
+    () => accessToken,
+    () => refreshAccessTokenSilently(),
+    (tok) => loadOrCreateAppData(tok)
+  );
+  driveFileId = driveRes.fileId;
+  driveModifiedTime = driveRes.modifiedTime;
+
+  if (meta.pendingSync) {
+    await syncQueue.enqueue(buildDriveSnapshot());
+    saveSession();
+    return;
+  }
+
+  applyDriveDataLocally(driveRes.data);
+  lastSyncAt = Date.now();
+  persistPerUserMeta({ pendingSync: false, lastSyncAt });
+  saveSession();
+  updateDriveStatus('synced');
 }
 
-function saveSupportPhone() {
-  const p = document.getElementById('customSupportPhone').value.trim();
-  if (p) {
-    supportPhone = p;
-    localStorage.setItem('dm_support_phone', p);
-    updateSupportLinks();
-    alert('✅ Support helpline saved!');
+async function syncFromDriveIfChanged() {
+  if (!currentUser || currentUser.isLocalOffline || !driveFileId || syncQueue.isSyncing() || !navigator.onLine) return;
+  try {
+    await ensureFreshToken();
+    if (!accessToken) return;
+    const meta = getStoredData(keyMeta(currentUser.email), {});
+    if (meta.pendingSync) {
+      await syncQueue.enqueue(buildDriveSnapshot());
+      return;
+    }
+    const remoteMeta = await withAutoRefresh(
+      () => accessToken,
+      () => refreshAccessTokenSilently(),
+      (tok) => findAppDataFile(tok)
+    );
+    if (remoteMeta && remoteMeta.id === driveFileId && remoteMeta.modifiedTime && remoteMeta.modifiedTime !== driveModifiedTime) {
+      const remoteData = await withAutoRefresh(
+        () => accessToken,
+        () => refreshAccessTokenSilently(),
+        (tok) => downloadAppDataFile(tok, driveFileId)
+      );
+      driveModifiedTime = remoteMeta.modifiedTime;
+      applyDriveDataLocally(remoteData);
+      lastSyncAt = Date.now();
+      persistPerUserMeta({ pendingSync: false, lastSyncAt });
+      saveSession();
+      updateDriveStatus('synced');
+    }
+  } catch (err) {
+    if (err instanceof DriveAuthError && err.revoked) {
+      updateDriveStatus('error', err.message);
+    }
   }
 }
 
-// ==================== LOCK SCREEN & KEYPAD LOGIC ====================
+// ==================== STEP-1 & STEP-2 FLOW CONTROLLERS ====================
+function showAuthGate(errorMsg = '') {
+  if (pollTimer) {
+    clearInterval(pollTimer);
+    pollTimer = null;
+  }
+  debouncedAutoSync.cancel();
+  closeMoreSheet();
+  closeAccountSheet();
+  currentUser = null;
+  accessToken = '';
+  tokenExpiresAt = 0;
+  hasRefreshToken = false;
+  driveFileId = '';
+  driveModifiedTime = '';
+  isAppUnlocked = false;
+  isOwnerMode = false;
+  isRateLocked = true;
+  inventory = {};
+  customers = {};
+  invoices = [];
+
+  document.getElementById('accountDisabledGate').classList.add('hidden');
+  document.getElementById('appLockScreen').classList.add('hidden');
+  document.getElementById('appShell').classList.add('hidden');
+  document.getElementById('authGate').classList.remove('hidden');
+
+  const isFileProto = window.location.protocol === 'file:';
+  document.getElementById('authConfigNotice').classList.toggle('hidden', Boolean(googleClientId) || isFileProto);
+  const offlineBtn = document.getElementById('btnOfflineFileMode');
+  if (offlineBtn) offlineBtn.classList.toggle('hidden', !isFileProto);
+
+  const errEl = document.getElementById('authError');
+  if (errorMsg) {
+    errEl.innerText = errorMsg;
+    errEl.classList.remove('hidden');
+  } else {
+    errEl.classList.add('hidden');
+  }
+}
+
+function showPinLockScreen() {
+  isAppUnlocked = false;
+  isOwnerMode = false;
+  isRateLocked = true;
+  clearPin();
+  document.getElementById('authGate').classList.add('hidden');
+  document.getElementById('accountDisabledGate').classList.add('hidden');
+  document.getElementById('appShell').classList.add('hidden');
+  const chip = document.getElementById('lockScreenUserEmail');
+  if (chip) {
+    if (currentUser?.email) {
+      chip.innerText = `👤 ${currentUser.email}`;
+      chip.classList.remove('hidden');
+    } else {
+      chip.classList.add('hidden');
+    }
+  }
+  document.getElementById('appLockScreen').classList.remove('hidden');
+  startBackgroundPolling();
+}
+
+function startBackgroundPolling() {
+  if (pollTimer) return;
+  pollTimer = setInterval(() => {
+    if (document.visibilityState === 'visible' && currentUser && !currentUser.isLocalOffline) {
+      syncFromDriveIfChanged();
+      if (navigator.onLine) syncCustomerToBackend(currentUser);
+    }
+  }, 25000);
+}
+
+function enterStandaloneOfflineMode() {
+  currentUser = {
+    name: 'Local User',
+    email: 'local@desimunim.offline',
+    picture: '',
+    isLocalOffline: true,
+  };
+  saveSession();
+  loadUserDataFromStorage(currentUser.email);
+  renderAll();
+  showPinLockScreen();
+}
+
+async function completeGoogleLogin(tokenResponse) {
+  const loginBtn = document.getElementById('btnGoogleLogin');
+  const loginText = document.getElementById('btnGoogleLoginText');
+  try {
+    accessToken = tokenResponse.access_token;
+    tokenExpiresAt = Date.now() + Number(tokenResponse.expires_in || 3500) * 1000;
+    loginText.innerText = 'Connecting Google Drive...';
+
+    const profile = await fetchGoogleUserProfile(accessToken);
+    currentUser = {
+      ...profile,
+      shopName: '',
+      phone: '',
+      address: '',
+      city: '',
+      businessType: 'Wholesaler',
+    };
+    loadUserDataFromStorage(profile.email);
+    saveSession();
+
+    const custRecord = await syncCustomerToBackend(currentUser);
+    if (custRecord && (custRecord.status === 'disabled' || custRecord.isActive === false) && userEmailKey(profile.email) !== ADMIN_EMAIL) {
+      return;
+    }
+
+    await initializeDriveAfterAuth(currentUser);
+    showPinLockScreen();
+    showToast(`✓ Signed in as ${profile.email}`);
+  } catch (err) {
+    showAuthGate(err?.message || 'Google Sign-In failed.');
+  } finally {
+    if (loginBtn) loginBtn.disabled = false;
+    if (loginText) loginText.innerText = 'Continue with Google';
+  }
+}
+
+async function startGoogleOAuth(promptMode = 'select_account', loginHint = '') {
+  const authErr = document.getElementById('authError');
+  if (authErr) authErr.classList.add('hidden');
+
+  if (!googleClientId) {
+    document.getElementById('authConfigNotice').classList.remove('hidden');
+    if (authErr) {
+      authErr.innerText = 'GOOGLE_CLIENT_ID is not configured on the server.';
+      authErr.classList.remove('hidden');
+    }
+    return;
+  }
+
+  if (offlineAuthEnabled) {
+    const loginBtn = document.getElementById('btnGoogleLogin');
+    const loginText = document.getElementById('btnGoogleLoginText');
+    loginBtn.disabled = true;
+    loginText.innerText = 'Opening Google Login...';
+    window.location.href = '/api/auth/google/start';
+    return;
+  }
+
+  const loginBtn = document.getElementById('btnGoogleLogin');
+  const loginText = document.getElementById('btnGoogleLoginText');
+  loginBtn.disabled = true;
+  loginText.innerText = 'Loading Google Sign-In...';
+
+  const gsiReady = await loadGisScriptWithRetry(3);
+  if (!gsiReady || !window.google?.accounts?.oauth2) {
+    loginBtn.disabled = false;
+    loginText.innerText = 'Continue with Google';
+    if (authErr) {
+      authErr.innerText = 'Google Sign-In script failed to load on slow network. Please retry.';
+      authErr.classList.remove('hidden');
+    }
+    return;
+  }
+
+  const client = window.google.accounts.oauth2.initTokenClient({
+    client_id: googleClientId,
+    scope: GOOGLE_SCOPES,
+    callback: (resp) => {
+      if (resp && resp.error) {
+        loginBtn.disabled = false;
+        loginText.innerText = 'Continue with Google';
+        showAuthGate(`Google login cancelled or failed: ${resp.error}`);
+        return;
+      }
+      if (resp && resp.access_token) {
+        completeGoogleLogin(resp);
+      } else {
+        loginBtn.disabled = false;
+        loginText.innerText = 'Continue with Google';
+      }
+    },
+    error_callback: () => {
+      loginBtn.disabled = false;
+      loginText.innerText = 'Continue with Google';
+      showAuthGate('Google popup was blocked or closed. Please try again.');
+    },
+  });
+
+  const reqOpts = { prompt: promptMode };
+  if (loginHint) reqOpts.login_hint = loginHint;
+  client.requestAccessToken(reqOpts);
+}
+
+async function restoreSessionOnBoot() {
+  const params = new URLSearchParams(window.location.search);
+  const authErr = params.get('auth_error');
+  if (authErr && window.location.protocol !== 'file:') {
+    window.history.replaceState({}, '', '/');
+  }
+
+  const savedProfile = loadUserProfile();
+  const stored = loadStoredSession();
+  const storedProfile = savedProfile || stored?.userProfile || stored?.user || null;
+  const hasPersistentLogin = Boolean(
+    storedProfile && storedProfile.email && (savedProfile || stored?.isLoggedIn === true || stored?.accessToken)
+  );
+
+  if (hasPersistentLogin) {
+    currentUser = storedProfile;
+    accessToken = stored?.accessToken || '';
+    tokenExpiresAt = Number(stored?.expiresAt || 0);
+    driveFileId = stored?.driveFileId || '';
+    driveModifiedTime = stored?.driveModifiedTime || '';
+
+    loadUserDataFromStorage(currentUser.email);
+    renderAll();
+    updateAccountDrawerUI();
+    showPinLockScreen();
+    updateDriveStatus(navigator.onLine && !currentUser.isLocalOffline ? 'syncing' : 'offline');
+  }
+
+  if (window.location.protocol !== 'file:') {
+    try {
+      const res = await fetch('/api/config', { cache: 'no-store' });
+      const cfg = await res.json().catch(() => ({}));
+      googleClientId = String(cfg.googleClientId || '').trim();
+      offlineAuthEnabled = Boolean(cfg.offlineAuthEnabled);
+    } catch {
+      googleClientId = '';
+    }
+
+    if (offlineAuthEnabled) {
+      try {
+        const sessRes = await fetch('/api/auth/session', { cache: 'no-store' });
+        const sess = await sessRes.json().catch(() => ({}));
+        if (sess.authenticated && sess.user && sess.accessToken) {
+          accessToken = sess.accessToken;
+          tokenExpiresAt = Number(sess.expiresAt || Date.now() + 3000 * 1000);
+          hasRefreshToken = Boolean(sess.hasRefreshToken);
+          currentUser = sess.user;
+          loadUserDataFromStorage(currentUser.email);
+          saveSession();
+          renderAll();
+          updateAccountDrawerUI();
+          if (!hasPersistentLogin) showPinLockScreen();
+
+          const custRec = await syncCustomerToBackend(currentUser);
+          if (custRec && (custRec.status === 'disabled' || custRec.isActive === false) && userEmailKey(currentUser.email) !== ADMIN_EMAIL) {
+            return;
+          }
+          if (navigator.onLine) {
+            initializeDriveAfterAuth(currentUser).catch((e) => updateDriveStatus('error', e.message));
+          } else {
+            updateDriveStatus('offline');
+          }
+          return;
+        }
+      } catch {}
+    }
+  }
+
+  if (hasPersistentLogin) {
+    if (currentUser.isLocalOffline || !navigator.onLine) {
+      updateDriveStatus('offline');
+      return;
+    }
+    syncCustomerToBackend(currentUser);
+    ensureFreshToken()
+      .then(() => initializeDriveAfterAuth(currentUser))
+      .catch((err) => updateDriveStatus('error', err?.message || 'Tap Sync to reconnect'));
+    return;
+  }
+
+  showAuthGate(authErr || '');
+}
+
+// ==================== LOCK SCREEN & ROLE ACCESS CONTROL ====================
 let enteredLockPin = '';
 
 function pressKey(num) {
@@ -4129,12 +5837,6 @@ function backspacePin() {
   document.getElementById('lockErrorMsg').innerText = '';
 }
 
-function quickLogin(type) {
-  enteredLockPin = type === 'owner' ? ownerPin : staffPin;
-  document.getElementById('loginPinInput').value = enteredLockPin;
-  attemptUnlock();
-}
-
 function attemptUnlock() {
   const pin = enteredLockPin.trim();
   const err = document.getElementById('lockErrorMsg');
@@ -4143,68 +5845,81 @@ function attemptUnlock() {
     isAppUnlocked = true;
     isRateLocked = false;
     document.getElementById('appLockScreen').classList.add('hidden');
+    document.getElementById('appShell').classList.remove('hidden');
     clearPin();
     updateRoleUI();
     updateRateLockUI();
-    renderStockUI();
+    renderAll();
   } else if (pin === staffPin) {
     isOwnerMode = false;
     isAppUnlocked = true;
     isRateLocked = true;
     document.getElementById('appLockScreen').classList.add('hidden');
+    document.getElementById('appShell').classList.remove('hidden');
     clearPin();
     updateRoleUI();
     updateRateLockUI();
-    renderStockUI();
+    renderAll();
   } else {
-    err.innerText = '❌ Invalid PIN (Owner: 1234, Staff: 0000)';
     clearPin();
+    err.innerText = '❌ Invalid PIN. Please try again.';
   }
 }
 
-function bypassUnlock() {
-  isOwnerMode = true;
-  isAppUnlocked = true;
-  isRateLocked = false;
-  document.getElementById('appLockScreen').classList.add('hidden');
-  clearPin();
-  updateRoleUI();
-  updateRateLockUI();
-  renderStockUI();
-}
-
 function lockAppNow() {
-  isAppUnlocked = false;
-  isOwnerMode = false;
-  isRateLocked = true;
-  clearPin();
-  document.getElementById('appLockScreen').classList.remove('hidden');
+  closeAccountSheet();
+  closeMoreSheet();
+  showPinLockScreen();
 }
 
 function instantLogout() {
+  const tokenToRevoke = accessToken;
+  const shouldLogoutServer = offlineAuthEnabled;
+  clearStoredSession();
   closeAccountSheet();
   closeMoreSheet();
-  lockAppNow();
+  showAuthGate();
+  showToast('Logged out.');
+
+  try {
+    if (window.google?.accounts?.id?.disableAutoSelect) {
+      window.google.accounts.id.disableAutoSelect();
+    }
+  } catch {}
+  if (!shouldLogoutServer && tokenToRevoke && window.google?.accounts?.oauth2) {
+    try {
+      window.google.accounts.oauth2.revoke(tokenToRevoke, () => {});
+    } catch {}
+  }
+  if (shouldLogoutServer) {
+    fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+  }
+}
+
+function requireOwnerAccess(msg = '🔒 Owner PIN required for this action!') {
+  if (isOwnerMode) return true;
+  alert(msg);
+  return false;
 }
 
 function toggleOwnerMode() {
   if (isOwnerMode) {
     isOwnerMode = false;
     isRateLocked = true;
-    alert('🔒 Staff Mode active');
+    showToast('🔒 Staff Mode active');
   } else {
     const entered = prompt('👑 Enter Owner PIN:');
     if (entered === ownerPin) {
       isOwnerMode = true;
       isRateLocked = false;
-      alert('✅ Owner Mode active');
+      showToast('✅ Owner Mode active');
     } else if (entered !== null) {
       alert('❌ Wrong PIN!');
     }
   }
   updateRoleUI();
   updateRateLockUI();
-  renderStockUI();
+  renderAll();
 }
 
 function updateRoleUI() {
@@ -4248,6 +5963,13 @@ function updateRoleUI() {
     timeLockBadge.innerText = texts.autoLockBadge;
     updateLiveDateTime();
   }
+
+  // Gate Settings / Reset buttons visually in Staff mode
+  ['btnMoreSenderSettings', 'btnMoreRestoreBackup', 'btnResetAllData', 'btnDrawerChangePin'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.style.opacity = isOwnerMode ? '1' : '0.6';
+  });
+
   updateAccountDrawerUI();
 }
 
@@ -4297,7 +6019,7 @@ function toggleRateLock() {
   }
 }
 
-// ==================== DRAWERS, BUSINESS PROFILE & MODALS ====================
+// ==================== DRAWERS, PROFILE & ADMIN MODAL ====================
 function openAccountSheet() {
   closeMoreSheet();
   updateAccountDrawerUI();
@@ -4338,47 +6060,88 @@ function toggleLangAccordion() {
 }
 
 function updateAccountDrawerUI() {
-  const ownerName = (businessProfile && businessProfile.ownerName) || (isOwnerMode ? 'Owner' : 'Staff');
-  const email = (businessProfile && businessProfile.email) || (isOwnerMode ? 'owner@desimunim.local' : 'staff@desimunim.local');
+  const ownerName = (businessProfile && businessProfile.ownerName) || currentUser?.name || (isOwnerMode ? 'Owner' : 'Staff');
+  const email = currentUser?.email || businessProfile?.email || '';
   const shopName = businessProfile && businessProfile.shopName;
   const initials = ownerName.split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'DM';
+  const pic = currentUser?.picture || '';
 
+  const headerImg = document.getElementById('headerAvatarImg');
   const headerFallback = document.getElementById('headerAvatarFallback');
   if (headerFallback) headerFallback.innerText = initials;
+
+  const acctImg = document.getElementById('acctUserAvatar');
   const acctInit = document.getElementById('acctUserInitial');
   if (acctInit) acctInit.innerText = initials;
+
+  if (pic && headerImg && acctImg) {
+    headerImg.src = pic;
+    headerImg.classList.remove('hidden');
+    headerFallback.classList.add('hidden');
+    acctImg.src = pic;
+    acctImg.classList.remove('hidden');
+    acctInit.classList.add('hidden');
+  } else {
+    if (headerImg) headerImg.classList.add('hidden');
+    if (headerFallback) headerFallback.classList.remove('hidden');
+    if (acctImg) acctImg.classList.add('hidden');
+    if (acctInit) acctInit.classList.remove('hidden');
+  }
+
   const acctName = document.getElementById('acctUserName');
   if (acctName) acctName.innerText = ownerName;
   const acctEmail = document.getElementById('acctUserEmail');
-  if (acctEmail) acctEmail.innerText = email;
+  if (acctEmail) acctEmail.innerText = email || 'Google Drive Connected';
 
   const bizEl = document.getElementById('acctUserBusinessMeta');
   if (bizEl) {
     if (shopName) {
-      bizEl.innerText = `🏪 ${shopName}`;
+      const parts = [shopName, businessProfile?.phone].filter(Boolean);
+      bizEl.innerText = `🏪 ${parts.join(' • ')}`;
       bizEl.classList.remove('hidden');
     } else {
       bizEl.classList.add('hidden');
     }
   }
+
+  const adminBtn = document.getElementById('btnAdminCustomers');
+  if (adminBtn) {
+    adminBtn.classList.toggle('hidden', userEmailKey(currentUser) !== ADMIN_EMAIL);
+  }
 }
 
-function triggerDrawerSyncNow() {
-  saveAll();
-  const statusEl = document.getElementById('acctSyncStatus');
-  if (statusEl) {
-    const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    statusEl.innerText = `✅ Synced at ${timeStr}`;
+async function triggerDrawerSyncNow() {
+  persistPerUserAllData();
+  if (!currentUser || currentUser.isLocalOffline) {
+    updateDriveStatus('offline');
+    showToast('Saved locally.');
+    return;
+  }
+  updateDriveStatus('syncing');
+  try {
+    await ensureFreshToken();
+    if (!driveFileId) {
+      await initializeDriveAfterAuth(currentUser);
+    } else {
+      await syncQueue.enqueue(buildDriveSnapshot());
+    }
+    await syncCustomerToBackend(currentUser);
+    showToast('✓ Synced to Google Drive!');
+  } catch (err) {
+    updateDriveStatus('error', err?.message || 'Sync error');
+    showToast(err?.message || 'Sync error', true);
   }
 }
 
 function openBusinessProfileModal() {
-  document.getElementById('bpOwnerName').value = businessProfile.ownerName || '';
-  document.getElementById('bpEmail').value = businessProfile.email || '';
+  document.getElementById('bpOwnerName').value = businessProfile.ownerName || currentUser?.name || '';
+  document.getElementById('bpEmail').value = currentUser?.email || businessProfile.email || '';
   document.getElementById('bpShopName').value = businessProfile.shopName || '';
   document.getElementById('bpPhone').value = businessProfile.phone || '';
   document.getElementById('bpAddress').value = businessProfile.address || '';
   document.getElementById('bpCity').value = businessProfile.city || '';
+  const typeEl = document.getElementById('bpBusinessType');
+  if (typeEl) typeEl.value = businessProfile.businessType || 'Wholesaler';
   document.getElementById('bpTagline').value = businessProfile.tagline || '';
   document.getElementById('businessProfileModal').classList.remove('hidden');
 }
@@ -4388,21 +6151,243 @@ function closeBusinessProfileModal() {
 }
 
 function saveBusinessProfile() {
+  const savedAt = new Date().toISOString();
   businessProfile = {
     ownerName: document.getElementById('bpOwnerName').value.trim(),
-    email: document.getElementById('bpEmail').value.trim(),
+    email: currentUser?.email || document.getElementById('bpEmail').value.trim(),
     shopName: document.getElementById('bpShopName').value.trim(),
     phone: document.getElementById('bpPhone').value.trim(),
     address: document.getElementById('bpAddress').value.trim(),
     city: document.getElementById('bpCity').value.trim(),
-    tagline: document.getElementById('bpTagline').value.trim()
+    businessType: document.getElementById('bpBusinessType')?.value || 'Wholesaler',
+    tagline: document.getElementById('bpTagline').value.trim(),
+    updatedAt: savedAt,
   };
-  localStorage.setItem('dm_business_profile', JSON.stringify(businessProfile));
+  if (currentUser) {
+    currentUser = {
+      ...currentUser,
+      name: businessProfile.ownerName || currentUser.name,
+      shopName: businessProfile.shopName,
+      phone: businessProfile.phone,
+      address: businessProfile.address,
+      city: businessProfile.city,
+      businessType: businessProfile.businessType,
+      profileUpdatedAt: savedAt,
+    };
+    saveSession();
+  }
+  persistPerUserProfile();
   updateAccountDrawerUI();
   closeBusinessProfileModal();
-  alert('✅ Business profile saved!');
+  syncCustomerToBackend(currentUser);
+  scheduleDriveSync();
+  showToast('✓ Business profile saved!');
 }
 
+// ==================== ADMIN CUSTOMER DIRECTORY ====================
+function closeAdminModal() {
+  document.getElementById('adminModal').classList.add('hidden');
+}
+
+function switchAdminPane(pane) {
+  const isCust = pane === 'customers';
+  document.getElementById('tabAdminCustomers').classList.toggle('active', isCust);
+  document.getElementById('tabAdminSupport').classList.toggle('active', !isCust);
+  document.getElementById('adminCustomersPane').classList.toggle('hidden', !isCust);
+  document.getElementById('adminSupportPane').classList.toggle('hidden', isCust);
+}
+
+async function openAdminModal() {
+  if (userEmailKey(currentUser) !== ADMIN_EMAIL) return;
+  document.getElementById('adminModal').classList.remove('hidden');
+  document.getElementById('adminCustomersList').innerHTML = `<div class="surface-card" style="box-shadow:none;">Loading customers...</div>`;
+  document.getElementById('adminTicketsList').innerHTML = `<div class="surface-card" style="box-shadow:none;">Loading messages...</div>`;
+
+  const headers = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
+  try {
+    const [custRes, tktRes] = await Promise.all([
+      fetch('/api/admin/customers', { headers, cache: 'no-store' }),
+      fetch('/api/admin/support-tickets', { headers, cache: 'no-store' }),
+    ]);
+    const cd = await custRes.json().catch(() => ({}));
+    const td = await tktRes.json().catch(() => ({}));
+    adminCustomersData = Array.isArray(cd.customers) ? cd.customers : [];
+    adminTicketsData = Array.isArray(td.tickets) ? td.tickets : [];
+    renderAdminCustomersList();
+    renderAdminTicketsList();
+  } catch {
+    document.getElementById('adminCustomersList').innerHTML = `<div class="surface-card" style="box-shadow:none;">Failed to load customers.</div>`;
+  }
+}
+
+function renderAdminCustomersList() {
+  const q = (document.getElementById('adminCustomerSearch')?.value || '').trim();
+  const clearBtn = document.getElementById('btnClearAdminSearch');
+  if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+
+  const filtered = smartAlphabetSearch(adminCustomersData, q, (c) => [
+    c.shopName, c.name, c.email, c.mobile || c.phone, c.fullAddress || c.address, c.cityState || c.city, c.businessType
+  ]);
+  document.getElementById('adminTotalCustomers').innerText = `${adminCustomersData.length} Users`;
+
+  const listEl = document.getElementById('adminCustomersList');
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="surface-card" style="box-shadow:none; text-align:center;">No customer records found.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map((c) => {
+    const isDisabled = c.status === 'disabled' || c.isActive === false;
+    const isSelfAdmin = userEmailKey(c.email) === ADMIN_EMAIL;
+    const avatarUrl = c.photo || c.picture || '';
+    const initial = String(c.name || c.email || 'U').trim().charAt(0).toUpperCase();
+    const addr = c.fullAddress || c.address || '';
+    const city = c.cityState || c.city || '—';
+    const phone = c.mobile || c.phone || '';
+    const lastActive = c.lastActiveAt || c.lastActive ? new Date(c.lastActiveAt || c.lastActive).toLocaleString() : '—';
+
+    return `
+      <article class="admin-card${isDisabled ? ' is-disabled' : ''}">
+        <div class="admin-card-head">
+          <div class="admin-user-identity">
+            ${
+              avatarUrl
+                ? `<img src="${escapeHtml(avatarUrl)}" alt="" class="admin-avatar" referrerpolicy="no-referrer" />`
+                : `<div class="admin-avatar-fallback">${escapeHtml(initial)}</div>`
+            }
+            <div style="min-width:0;">
+              <div class="admin-card-title">${escapeHtml(c.shopName || 'Shop Name Pending')}</div>
+              <div class="admin-card-sub">Owner: <strong>${escapeHtml(c.name || '—')}</strong> · ${escapeHtml(c.email)}</div>
+            </div>
+          </div>
+          <div class="admin-status-wrap">
+            <span class="pill ${isDisabled ? 'pill-danger' : 'pill-in'}">${isDisabled ? 'Disabled' : 'Active'}</span>
+            ${
+              !isSelfAdmin
+                ? `<label class="admin-switch">
+                    <input type="checkbox" onchange="toggleCustomerAccountStatus('${escapeHtml(c.email)}', this)" ${!isDisabled ? 'checked' : ''} />
+                    <span class="admin-switch-track"></span>
+                    <span class="admin-switch-label">${isDisabled ? 'Band' : 'Chalu'}</span>
+                  </label>`
+                : '<span class="pill pill-primary">Admin</span>'
+            }
+          </div>
+        </div>
+        ${addr ? `<div class="admin-address-line">🏠 <strong>Address:</strong> ${escapeHtml(addr)}</div>` : ''}
+        <div class="admin-meta-grid">
+          <span>📞 ${escapeHtml(phone || 'Not provided')}</span>
+          <span>📍 ${escapeHtml(city)}</span>
+          <span>🏷️ ${escapeHtml(c.businessType || '—')}</span>
+          <span>📱 ${escapeHtml(c.device || 'Web')} · 🕒 ${escapeHtml(lastActive)}</span>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+async function toggleCustomerAccountStatus(email, checkboxEl) {
+  const nextStatus = checkboxEl.checked ? 'active' : 'disabled';
+  checkboxEl.disabled = true;
+  try {
+    const headers = {
+      'Content-Type': 'application/json',
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    };
+    const res = await fetch(`/api/admin/customers/${encodeURIComponent(email)}/status`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ status: nextStatus }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      checkboxEl.checked = !checkboxEl.checked;
+      showToast(data.error || 'Status update failed.', true);
+      return;
+    }
+    const localCust = adminCustomersData.find((c) => userEmailKey(c.email) === userEmailKey(email));
+    if (localCust) {
+      localCust.status = nextStatus;
+      localCust.isActive = nextStatus !== 'disabled';
+    }
+    renderAdminCustomersList();
+    showToast(nextStatus === 'disabled' ? `🚫 ${email} disabled` : `✓ ${email} activated`);
+  } catch {
+    checkboxEl.checked = !checkboxEl.checked;
+    showToast('Network error updating status.', true);
+  } finally {
+    checkboxEl.disabled = false;
+  }
+}
+
+function renderAdminTicketsList() {
+  document.getElementById('adminTicketCount').innerText = adminTicketsData.length;
+  const listEl = document.getElementById('adminTicketsList');
+  if (!adminTicketsData.length) {
+    listEl.innerHTML = `<div class="surface-card" style="box-shadow:none; text-align:center;">No support messages yet.</div>`;
+    return;
+  }
+  listEl.innerHTML = adminTicketsData.map((tkt) => `
+    <article class="admin-card">
+      <div class="admin-card-head">
+        <div>
+          <div class="admin-card-title">${escapeHtml(tkt.name)}${tkt.shopName ? ` (${escapeHtml(tkt.shopName)})` : ''}</div>
+          <div class="admin-card-sub">${escapeHtml(tkt.phone || tkt.email || '—')} · ${tkt.createdAt ? new Date(tkt.createdAt).toLocaleString() : ''}</div>
+        </div>
+        <span class="pill ${tkt.status === 'resolved' ? 'pill-in' : 'pill-out'}">${tkt.status === 'resolved' ? 'Resolved' : 'Open'}</span>
+      </div>
+      <p style="margin:6px 0 0; font-size:0.84rem;">${escapeHtml(tkt.message)}</p>
+    </article>
+  `).join('');
+}
+
+function exportCustomersExcel() {
+  const header = ['Shop Name', 'Owner Name', 'Email', 'Mobile', 'Address', 'City', 'Business Type', 'Status', 'Last Active'];
+  const csvCell = (v) => {
+    const s = String(v ?? '');
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const lines = [header.join(',')];
+  adminCustomersData.forEach((c) => {
+    lines.push([
+      c.shopName, c.name, c.email, c.mobile || c.phone, c.fullAddress || c.address,
+      c.cityState || c.city, c.businessType, c.status, c.lastActiveAt || c.lastActive
+    ].map(csvCell).join(','));
+  });
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `desi_munim_customers_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+}
+
+async function submitSupportTicket() {
+  const btn = document.getElementById('btnSendSupportTicket');
+  if (btn) btn.disabled = true;
+  try {
+    const res = await fetch('/api/support-ticket', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('supportTicketName').value.trim(),
+        phone: document.getElementById('supportTicketContact').value.trim(),
+        email: currentUser?.email || '',
+        shopName: businessProfile.shopName || '',
+        message: document.getElementById('supportTicketMessage').value.trim(),
+        device: detectDeviceType(),
+      }),
+    });
+    if (!res.ok) throw new Error('Failed to send');
+    document.getElementById('supportTicketMessage').value = '';
+    closeSupportModal();
+    showToast('✓ Support message sent!');
+  } catch {
+    showToast('Could not send message right now.', true);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+// ==================== NOTICES, SYNC & SUPPORT MODALS ====================
 function openNoticesModal() {
   const list = document.getElementById('noticesList');
   list.innerHTML = '';
@@ -4420,10 +6405,7 @@ function openNoticesModal() {
   }
   document.getElementById('noticesModal').classList.remove('hidden');
 }
-
-function closeNoticesModal() {
-  document.getElementById('noticesModal').classList.add('hidden');
-}
+function closeNoticesModal() { document.getElementById('noticesModal').classList.add('hidden'); }
 
 function openPhoneSyncModal() {
   const list = document.getElementById('lanUrlList');
@@ -4453,45 +6435,65 @@ function openPhoneSyncModal() {
       list.innerHTML = `<div class="surface-card" style="box-shadow:none; margin:0; font-size:0.8rem;"><code>${escapeHtml(window.location.origin)}</code></div>`;
     });
 }
+function closePhoneSyncModal() { document.getElementById('syncModal').classList.add('hidden'); }
 
-function closePhoneSyncModal() {
-  document.getElementById('syncModal').classList.add('hidden');
+function updateSupportLinks() {
+  const digits = (supportPhone || '9876543210').replace(/[^0-9]/g, '');
+  const waNumber = digits.length === 10 ? `91${digits}` : digits;
+  const waLink = document.getElementById('supportWaLink');
+  const callLink = document.getElementById('supportCallLink');
+  if (waLink && waNumber) waLink.href = `https://wa.me/${waNumber}?text=Hello%20Desi%20Munim%20Support`;
+  if (callLink && digits) callLink.href = `tel:${digits}`;
+}
+
+function openSupportModal() {
+  document.getElementById('customSupportPhone').value = supportPhone;
+  const n = document.getElementById('supportTicketName');
+  const c = document.getElementById('supportTicketContact');
+  if (n && !n.value) n.value = businessProfile.ownerName || currentUser?.name || '';
+  if (c && !c.value) c.value = businessProfile.phone || currentUser?.email || '';
+  updateSupportLinks();
+  document.getElementById('supportModal').classList.remove('hidden');
+}
+function closeSupportModal() { document.getElementById('supportModal').classList.add('hidden'); }
+function saveSupportPhone() {
+  if (!requireOwnerAccess()) return;
+  const p = document.getElementById('customSupportPhone').value.trim();
+  if (p) {
+    supportPhone = p;
+    persistPerUserMeta();
+    updateSupportLinks();
+    scheduleDriveSync();
+    alert('✅ Support helpline saved!');
+  }
 }
 
 // ==================== SENDER SETTINGS, SMS & WHATSAPP ====================
 function openSenderSettings() {
+  if (!requireOwnerAccess('🔒 Owner Mode required to change SIM/WhatsApp settings!')) return;
   document.getElementById('defaultWaType').value = senderConfig.defaultWaType || 'ask_everytime';
   document.getElementById('senderSim1').value = senderConfig.sim1 || '';
   document.getElementById('senderSim2').value = senderConfig.sim2 || '';
   document.getElementById('senderSettingsModal').classList.remove('hidden');
 }
-function closeSenderSettings() {
-  document.getElementById('senderSettingsModal').classList.add('hidden');
-}
+function closeSenderSettings() { document.getElementById('senderSettingsModal').classList.add('hidden'); }
 function saveSenderSettings() {
+  if (!requireOwnerAccess()) return;
   senderConfig.defaultWaType = document.getElementById('defaultWaType').value;
   senderConfig.sim1 = document.getElementById('senderSim1').value.trim();
   senderConfig.sim2 = document.getElementById('senderSim2').value.trim();
-  localStorage.setItem('dm_sender_config', JSON.stringify(senderConfig));
+  persistPerUserMeta();
   closeSenderSettings();
+  scheduleDriveSync();
   alert('✅ Settings saved!');
 }
-function closeDispatchModal() {
-  document.getElementById('dispatchChooserModal').classList.add('hidden');
-}
-function isMobileDevice() {
-  return /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
-}
-function isAppleDevice() {
-  return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-}
+function closeDispatchModal() { document.getElementById('dispatchChooserModal').classList.add('hidden'); }
+function isMobileDevice() { return /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent); }
+function isAppleDevice() { return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream; }
 
 function shareSMSForInvoice(inv) {
   if (!inv) return;
-  if (!inv.customer.phone || inv.customer.phone === 'N/A') {
-    alert('Customer mobile number is missing!');
-    return;
-  }
+  if (!inv.customer.phone || inv.customer.phone === 'N/A') return alert('Customer mobile number is missing!');
   const cleanPhone = inv.customer.phone.replace(/[^0-9]/g, '').slice(-10);
   const textMsg = `DESI MUNIM: Bill ${inv.id}. Total: Rs.${inv.total}, Paid: Rs.${inv.paid}, Due: Rs.${inv.due}. Total Balance: Rs.${inv.customerTotalDue}. Thank you!`;
   const modal = document.getElementById('dispatchChooserModal');
@@ -4502,8 +6504,8 @@ function shareSMSForInvoice(inv) {
 
   const sim1Label = senderConfig.sim1 ? ` (SIM 1: ${escapeHtml(senderConfig.sim1)})` : ' (SIM 1)';
   const sim2Label = senderConfig.sim2 ? ` (SIM 2: ${escapeHtml(senderConfig.sim2)})` : ' (SIM 2)';
-
   const encoded = encodeURIComponent(textMsg);
+
   optionsDiv.innerHTML += `
     <button type="button" onclick="executeSendSMS('${cleanPhone}', '${encoded}', 'SIM 1')" class="btn btn-ghost" style="width:100%; justify-content:space-between;">
       <span>📱 SIM 1${sim1Label}</span><span>➔</span>
@@ -4596,7 +6598,80 @@ function executeSendWhatsApp(phone, encodedMsg, type) {
   }
 }
 
-// ==================== TAB NAVIGATION ====================
+// ==================== SMART SEARCH & DATE FILTERING ====================
+function smartAlphabetSearch(items, query, getFields) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return items;
+  const starts = [];
+  const contains = [];
+  items.forEach((item) => {
+    const fields = getFields(item).map((f) => String(f || '').toLowerCase());
+    const wordPrefix = fields.some((f) => f.startsWith(q) || f.split(/\s+/).some((w) => w.startsWith(q)));
+    if (wordPrefix) starts.push(item);
+    else if (fields.some((f) => f.includes(q))) contains.push(item);
+  });
+  return [...starts, ...contains];
+}
+
+function getLocalDateKey(d) {
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function resolveInvoiceDateKey(inv) {
+  if (inv && inv.createdAtIso) return String(inv.createdAtIso).slice(0, 10);
+  if (inv && inv.date) {
+    const raw = String(inv.date).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+    const parts = raw.split(/[\/\-]/);
+    if (parts.length === 3 && parts[2].length === 4) {
+      return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
+    }
+  }
+  return '';
+}
+
+function matchesDatePreset(dateKey, preset, fromDate, toDate) {
+  if (!preset || preset === 'all') return true;
+  if (!dateKey) return false;
+  const now = new Date();
+  const todayKey = getLocalDateKey(now);
+  if (preset === 'today') return dateKey === todayKey;
+  if (preset === 'yesterday') {
+    const y = new Date(now);
+    y.setDate(y.getDate() - 1);
+    return dateKey === getLocalDateKey(y);
+  }
+  if (preset === 'this_week') {
+    const start = new Date(now);
+    start.setDate(now.getDate() - now.getDay());
+    return dateKey >= getLocalDateKey(start) && dateKey <= todayKey;
+  }
+  if (preset === 'this_month') return dateKey.slice(0, 7) === todayKey.slice(0, 7);
+  if (preset === 'last_month') {
+    const lm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    return dateKey.slice(0, 7) === getLocalDateKey(lm).slice(0, 7);
+  }
+  if (preset === 'custom') {
+    if (fromDate && dateKey < fromDate) return false;
+    if (toDate && dateKey > toDate) return false;
+    return true;
+  }
+  return true;
+}
+
+function updateLiveDateTime() {
+  const now = new Date();
+  const dateEl = document.getElementById('newStockDate');
+  const timeEl = document.getElementById('newStockTime');
+  if (dateEl) dateEl.valueAsDate = now;
+  if (timeEl) timeEl.value = now.toTimeString().substring(0, 5);
+}
+updateLiveDateTime();
+
+// ==================== NAVIGATION & SAVE/RENDER ====================
 function switchTab(tabId) {
   document.querySelectorAll('.tab-content').forEach((el) => {
     el.classList.add('hidden');
@@ -4607,13 +6682,12 @@ function switchTab(tabId) {
     target.classList.remove('hidden');
     target.classList.add('active');
   }
-
   document.querySelectorAll('.nav-item, .bottom-nav-item').forEach((b) => b.classList.remove('active'));
   const map = {
     tabBilling: ['btnTabBilling', 'bnavBilling'],
     tabHistory: ['btnTabHistory', 'bnavHistory'],
     tabCustomers: ['btnTabCustomers', 'bnavCustomers'],
-    tabStock: ['btnTabStock', 'bnavStock']
+    tabStock: ['btnTabStock', 'bnavStock'],
   };
   (map[tabId] || []).forEach((id) => {
     const el = document.getElementById(id);
@@ -4621,12 +6695,10 @@ function switchTab(tabId) {
   });
 }
 
-// ==================== SAVE & RENDER ALL ====================
 function saveAll() {
-  localStorage.setItem('dm_inventory_v2', JSON.stringify(inventory));
-  localStorage.setItem('wholeseller_customers_adv', JSON.stringify(customers));
-  localStorage.setItem('wholeseller_invoices', JSON.stringify(invoices));
+  persistPerUserAllData();
   renderAll();
+  scheduleDriveSync();
 }
 
 function renderAll() {
@@ -4677,7 +6749,7 @@ function renderDatalists() {
   });
 }
 
-// ==================== STOCK REGISTER + SEARCH + FILTER ====================
+// ==================== STOCK REGISTER ====================
 function onStockSearchInput() {
   const val = document.getElementById('searchStockInput').value;
   document.getElementById('btnClearStockSearch').classList.toggle('hidden', !val);
@@ -4730,7 +6802,6 @@ function renderStockUI() {
     if (bal <= 5) lowItems.push(`${item} (${bal} PC)`);
   });
 
-  // Apply Search + Filter Bottom Sheet
   const query = (document.getElementById('searchStockInput')?.value || '').trim();
   let entries = allKeys.map((item) => ({ item, d: inventory[item], bal: inventory[item].totalIn - inventory[item].sold }));
   if (stockFilters.status === 'IN_STOCK') entries = entries.filter((e) => e.bal > 5);
@@ -4883,13 +6954,15 @@ function addStock() {
     };
   } else {
     inventory[name].totalIn += qty;
-    if (saleRate > 0) inventory[name].saleRate = saleRate;
     if (isOwnerMode) {
+      if (saleRate > 0) inventory[name].saleRate = saleRate;
       if (!isNaN(buyRateInput) && buyRateInput >= 0) inventory[name].buyRate = buyRate;
       if (dealerName) inventory[name].dealerName = dealerName;
       if (dealerPhone) inventory[name].dealerPhone = dealerPhone;
       inventory[name].date = date;
       inventory[name].time = time;
+    } else if (inventory[name].saleRate <= 0 && saleRate > 0) {
+      inventory[name].saleRate = saleRate;
     }
   }
 
@@ -4901,7 +6974,7 @@ function addStock() {
   document.getElementById('newStockDealerName').value = '';
   document.getElementById('newStockDealerPhone').value = '';
   if (!isOwnerMode) updateLiveDateTime();
-  alert(`'${name}': ${qty} PC saved!`);
+  showToast(`✓ '${name}': ${qty} PC saved`);
   document.getElementById('newStockName').focus();
 }
 
@@ -4918,12 +6991,8 @@ function onStockInItemSelect() {
 }
 
 let editingStockKey = null;
-
 function openEditStockModal(itemName) {
-  if (!isOwnerMode) {
-    alert('🔒 Enable Owner Mode to edit stock!');
-    return;
-  }
+  if (!requireOwnerAccess('🔒 Owner Mode required to edit stock!')) return;
   const d = inventory[itemName];
   if (!d) return;
 
@@ -4959,7 +7028,7 @@ function closeEditStockModal() {
 }
 
 function saveEditedStock() {
-  if (!editingStockKey || !inventory[editingStockKey]) return;
+  if (!requireOwnerAccess() || !editingStockKey || !inventory[editingStockKey]) return;
   const oldData = inventory[editingStockKey];
   const newName = document.getElementById('editStockName').value.trim();
   const newTotalIn = parseInt(document.getElementById('editStockTotalIn').value, 10);
@@ -4994,20 +7063,20 @@ function saveEditedStock() {
 
   closeEditStockModal();
   saveAll();
-  alert(`✅ '${newName}' stock updated!`);
+  showToast(`✓ '${newName}' updated!`);
 }
 
 function deleteStockItem() {
-  if (!editingStockKey || !inventory[editingStockKey]) return;
+  if (!requireOwnerAccess() || !editingStockKey || !inventory[editingStockKey]) return;
   const itemName = editingStockKey;
   if (!confirm(`Delete '${itemName}' from stock?`)) return;
   delete inventory[itemName];
   closeEditStockModal();
   saveAll();
-  alert(`🗑️ '${itemName}' deleted!`);
+  showToast(`🗑️ '${itemName}' deleted`);
 }
 
-// ==================== BILLING COUNTER LOGIC (100% PRESERVED) ====================
+// ==================== BILLING COUNTER LOGIC ====================
 function onCustomerSelect() {
   const name = document.getElementById('billCustName').value.trim();
   if (customers[name]) {
@@ -5046,7 +7115,9 @@ function validateItemNameLock() {
 function addItemToCurrentInvoice() {
   const item = document.getElementById('billItemSearchInput').value.trim();
   const qty = parseInt(document.getElementById('billItemQty').value, 10);
-  const rate = parseFloat(document.getElementById('billItemRate').value);
+  const rate = isOwnerMode
+    ? parseFloat(document.getElementById('billItemRate').value)
+    : Number(inventory[item]?.saleRate ?? document.getElementById('billItemRate').value);
 
   if (!item || !inventory[item]) {
     alert('Please select a valid item from stock!');
@@ -5112,6 +7183,7 @@ function cancelItemEdit() {
 }
 
 function removeInvoiceItem(idx) {
+  if (!requireOwnerAccess('🔒 Owner PIN required to delete invoice items!')) return;
   if (editingItemIndex === idx) cancelItemEdit();
   currentInvoiceItems.splice(idx, 1);
   renderCurrentInvoiceTable();
@@ -5137,7 +7209,7 @@ function renderCurrentInvoiceTable() {
           <td class="num" style="font-weight:800;">₹${it.amount}</td>
           <td class="center">
             <button type="button" onclick="editInvoiceItem(${idx})" class="btn btn-ghost btn-sm">✏️</button>
-            <button type="button" onclick="removeInvoiceItem(${idx})" class="btn btn-danger btn-sm">✕</button>
+            ${isOwnerMode ? `<button type="button" onclick="removeInvoiceItem(${idx})" class="btn btn-danger btn-sm">✕</button>` : ''}
           </td>
         </tr>`;
     });
@@ -5164,7 +7236,8 @@ function clearCurrentInvoice() {
 }
 
 function getNextInvoiceId() {
-  let maxSeq = parseInt(localStorage.getItem('dm_invoice_seq') || '1000', 10);
+  const seqKey = keyInvoiceSeq(activeEmailKey());
+  let maxSeq = parseInt(localStorage.getItem(seqKey) || '1000', 10);
   if (isNaN(maxSeq)) maxSeq = 1000;
   invoices.forEach((inv) => {
     const m = /^DM-(\d+)$/.exec(String(inv.id || ''));
@@ -5174,7 +7247,7 @@ function getNextInvoiceId() {
     }
   });
   const nextSeq = maxSeq + 1;
-  localStorage.setItem('dm_invoice_seq', String(nextSeq));
+  localStorage.setItem(seqKey, String(nextSeq));
   return 'DM-' + nextSeq;
 }
 
@@ -5238,7 +7311,7 @@ function displayInvoiceInWordPad(inv) {
   if (shopEl) shopEl.innerText = (businessProfile && businessProfile.shopName) ? businessProfile.shopName.toUpperCase() : 'DESI MUNIM';
   if (tagEl) tagEl.innerText = (businessProfile && businessProfile.tagline) ? businessProfile.tagline : t('memoTagline');
   if (contactEl) {
-    const parts = [businessProfile?.phone, businessProfile?.city].filter(Boolean);
+    const parts = [businessProfile?.phone, businessProfile?.address, businessProfile?.city].filter(Boolean);
     contactEl.innerText = parts.length ? parts.join(' • ') : 'Cash & Credit Memo';
   }
 
@@ -5287,7 +7360,7 @@ function shareRecentSMS() { if (lastGeneratedInvoice) shareSMSForInvoice(lastGen
 function shareWhatsApp() { if (viewingInvoice) shareWhatsAppForInvoice(viewingInvoice); }
 function shareSMS() { if (viewingInvoice) shareSMSForInvoice(viewingInvoice); }
 
-// ==================== CUSTOMER KHATA + SEARCH + FILTER ====================
+// ==================== CUSTOMER KHATA ====================
 function onCustomerSearchInput() {
   const val = document.getElementById('searchCustomerInput').value;
   document.getElementById('btnClearCustomerSearch').classList.toggle('hidden', !val);
@@ -5366,7 +7439,7 @@ function collectCustomerPayment(name) {
   if (!isNaN(pay) && pay > 0) {
     customers[name].due = Math.max(0, due - pay);
     saveAll();
-    alert(`₹${pay} collected! Remaining balance: ₹${customers[name].due}`);
+    showToast(`✓ ₹${pay} collected! Due: ₹${customers[name].due}`);
   }
 }
 
@@ -5383,10 +7456,10 @@ function saveManualCustomer() {
   document.getElementById('newCustPhone').value = '';
   document.getElementById('newCustCity').value = '';
   document.getElementById('newCustOpeningDue').value = '';
-  alert('✅ Customer saved!');
+  showToast('✓ Customer saved!');
 }
 
-// ==================== BILL HISTORY + SEARCH + FILTER ====================
+// ==================== BILL HISTORY ====================
 function onBillSearchInput() {
   const val = document.getElementById('searchBillInput').value;
   document.getElementById('btnClearBillSearch').classList.toggle('hidden', !val);
@@ -5397,9 +7470,7 @@ function clearBillSearch() {
   document.getElementById('btnClearBillSearch').classList.add('hidden');
   renderBillHistoryTable();
 }
-function filterBillHistory() {
-  renderBillHistoryTable();
-}
+function filterBillHistory() { renderBillHistoryTable(); }
 
 function renderBillHistoryTable(overrideList) {
   const tbody = document.getElementById('billHistoryTbody');
@@ -5486,9 +7557,7 @@ function openUnifiedFilterSheet(target) {
   document.getElementById('unifiedFilterSheet').classList.remove('hidden');
 }
 
-function closeUnifiedFilterSheet() {
-  document.getElementById('unifiedFilterSheet').classList.add('hidden');
-}
+function closeUnifiedFilterSheet() { document.getElementById('unifiedFilterSheet').classList.add('hidden'); }
 
 function renderUnifiedFilterBody() {
   const body = document.getElementById('unifiedFilterBody');
@@ -5593,36 +7662,58 @@ function updateFilterBadges() {
   setBadge('btnCustomerFilterOpen', 'customerFilterBadge', 'customerActiveFilterBar', cCount);
 }
 
-// ==================== PIN & BACKUP/RESTORE ====================
+// ==================== PIN SETTINGS, BACKUP & RESET ====================
 function openChangePinModal() {
+  if (!requireOwnerAccess('🔒 Owner Mode required to change PINs!')) return;
+  document.getElementById('inputOldPin').value = '';
+  document.getElementById('inputNewPin').value = '';
+  document.getElementById('inputConfirmPin').value = '';
   document.getElementById('changePinModal').classList.remove('hidden');
 }
-function closeChangePinModal() {
-  document.getElementById('changePinModal').classList.add('hidden');
-}
+function closeChangePinModal() { document.getElementById('changePinModal').classList.add('hidden'); }
+
 function saveNewPin() {
+  if (!requireOwnerAccess()) return;
   const type = document.getElementById('pinTypeSelect').value;
   const oldP = document.getElementById('inputOldPin').value.trim();
   const newP = document.getElementById('inputNewPin').value.trim();
   const confP = document.getElementById('inputConfirmPin').value.trim();
 
   if (oldP !== ownerPin) return alert('Current Owner PIN is incorrect!');
-  if (!newP || newP.length < 4 || newP !== confP) return alert('New PIN must be 4–6 digits and match!');
+  if (!/^\d{4,6}$/.test(newP) || newP !== confP) return alert('New PIN must be 4–6 digits and match!');
 
-  if (type === 'owner') {
-    ownerPin = newP;
-    localStorage.setItem('dm_owner_pin', newP);
-  } else {
-    staffPin = newP;
-    localStorage.setItem('dm_staff_pin', newP);
-  }
+  if (type === 'owner') ownerPin = newP;
+  else staffPin = newP;
+  pinsUpdatedAt = new Date().toISOString();
+  persistPerUserPins();
   closeChangePinModal();
-  alert('✅ PIN updated successfully!');
+  scheduleDriveSync();
+  showToast('✓ PIN updated & synced!');
+}
+
+function triggerRestoreBackup() {
+  if (!requireOwnerAccess('🔒 Owner Mode required to restore backup!')) return;
+  document.getElementById('restoreBackupInput').click();
+}
+
+function resetAllUserData() {
+  if (!requireOwnerAccess('🔒 Owner Mode required to reset data!')) return;
+  if (!confirm('Clear all bills, customer khata, and stock for this account?')) return;
+  inventory = {};
+  customers = {};
+  invoices = [];
+  saveAll();
+  showToast('All data cleared.');
 }
 
 function exportBackupData() {
-  const invoiceSeq = localStorage.getItem('dm_invoice_seq') || '1000';
-  const data = { inventory, customers, invoices, invoiceSeq, businessProfile, ownerPin, staffPin, senderConfig, language: currentLang, supportPhone };
+  const e = activeEmailKey();
+  const invoiceSeq = localStorage.getItem(keyInvoiceSeq(e)) || '1000';
+  const data = {
+    inventory, customers, invoices, invoiceSeq, businessProfile,
+    pins: { ownerPin, staffPin, updatedAt: pinsUpdatedAt },
+    senderConfig, language: currentLang, supportPhone
+  };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -5631,6 +7722,10 @@ function exportBackupData() {
 }
 
 function importBackupData(event) {
+  if (!requireOwnerAccess('🔒 Owner Mode required to restore backup!')) {
+    event.target.value = '';
+    return;
+  }
   const file = event.target.files && event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
@@ -5647,36 +7742,29 @@ function importBackupData(event) {
       if (parsed.customers && typeof parsed.customers === 'object') customers = parsed.customers;
       if (Array.isArray(parsed.invoices)) invoices = parsed.invoices;
       if (parsed.businessProfile && typeof parsed.businessProfile === 'object') {
-        businessProfile = parsed.businessProfile;
-        localStorage.setItem('dm_business_profile', JSON.stringify(businessProfile));
+        businessProfile = normalizeBusinessProfile ? (normalizeBusinessProfile(parsed.businessProfile) || businessProfile) : parsed.businessProfile;
       }
-      if (parsed.ownerPin) {
-        ownerPin = String(parsed.ownerPin);
-        localStorage.setItem('dm_owner_pin', ownerPin);
+      if (parsed.pins && normalizePins) {
+        const p = normalizePins(parsed.pins);
+        ownerPin = p.ownerPin;
+        staffPin = p.staffPin;
+        pinsUpdatedAt = p.updatedAt || new Date().toISOString();
+      } else {
+        if (parsed.ownerPin) ownerPin = String(parsed.ownerPin);
+        if (parsed.staffPin) staffPin = String(parsed.staffPin);
       }
-      if (parsed.staffPin) {
-        staffPin = String(parsed.staffPin);
-        localStorage.setItem('dm_staff_pin', staffPin);
-      }
-      if (parsed.senderConfig && typeof parsed.senderConfig === 'object') {
-        senderConfig = parsed.senderConfig;
-        localStorage.setItem('dm_sender_config', JSON.stringify(senderConfig));
-      }
+      if (parsed.senderConfig && typeof parsed.senderConfig === 'object') senderConfig = parsed.senderConfig;
       if (parsed.supportPhone) {
         supportPhone = String(parsed.supportPhone);
-        localStorage.setItem('dm_support_phone', supportPhone);
         updateSupportLinks();
       }
-      if (parsed.invoiceSeq) localStorage.setItem('dm_invoice_seq', String(parsed.invoiceSeq));
-      if (parsed.language) {
-        currentLang = normalizeLanguageKey(parsed.language);
-        localStorage.setItem('dm_language', currentLang);
-      }
+      if (parsed.invoiceSeq) localStorage.setItem(keyInvoiceSeq(activeEmailKey()), String(parsed.invoiceSeq));
+      if (parsed.language) currentLang = normalizeLanguageKey(parsed.language);
 
       updateRoleUI();
       updateRateLockUI();
       saveAll();
-      alert('✅ Backup restored successfully!');
+      showToast('✓ Backup restored!');
     } catch (err) {
       alert('❌ Failed to read backup: ' + err.message);
     } finally {
@@ -5686,7 +7774,7 @@ function importBackupData(event) {
   reader.readAsText(file);
 }
 
-// ==================== UNIVERSAL KEYBOARD & BACKDROP HANDLERS ====================
+// ==================== KEYBOARD & BACKDROP LISTENERS ====================
 document.addEventListener('click', (e) => {
   if (e.target.id === 'accountSheet') closeAccountSheet();
   if (e.target.id === 'moreSheet') closeMoreSheet();
@@ -5696,7 +7784,7 @@ document.addEventListener('click', (e) => {
 
 window.addEventListener('keydown', function (e) {
   const lockScreen = document.getElementById('appLockScreen');
-  const isLockVisible = !lockScreen.classList.contains('hidden');
+  const isLockVisible = lockScreen && !lockScreen.classList.contains('hidden');
 
   if (isLockVisible) {
     if (e.key >= '0' && e.key <= '9') {
@@ -5778,6 +7866,17 @@ window.addEventListener('keydown', function (e) {
   }
 });
 
+window.addEventListener('online', () => {
+  if (currentUser && !currentUser.isLocalOffline) {
+    syncCustomerToBackend(currentUser);
+    syncFromDriveIfChanged();
+  }
+});
+
+window.addEventListener('offline', () => {
+  if (currentUser) updateDriveStatus('offline');
+});
+
 // ==================== BOOT & SERVICE WORKER ====================
 if ('serviceWorker' in navigator && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
   window.addEventListener('load', () => {
@@ -5788,9 +7887,9 @@ if ('serviceWorker' in navigator && (window.location.protocol === 'http:' || win
 updateSupportLinks();
 updateRoleUI();
 updateRateLockUI();
-saveAll();
 applyLanguage();
+restoreSessionOnBoot();
 
-</script>
+  </script>
 </body>
 </html>
