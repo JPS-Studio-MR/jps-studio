@@ -2176,6 +2176,19 @@ input[type=number] {
   text-align: center;
 }
 
+.auth-tip-banner {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
 .field-hint {
   font-size: 0.78rem;
   color: var(--text-muted);
@@ -3460,18 +3473,21 @@ input[type=number] {
       </div>
 
       <div class="form-error hidden" id="authError"></div>
+      <div class="auth-tip-banner hidden" id="authInAppTip" role="status">
+        Having trouble signing in? Tap the Compass (🧭) or ⋮ menu and choose 'Open in Safari / Chrome'
+      </div>
       <div class="config-notice hidden" id="authConfigNotice">
         Server environment variable <code>GOOGLE_CLIENT_ID</code> is not set. Configure <code>GOOGLE_CLIENT_ID</code> to enable Google Sign-In.
       </div>
 
-      <button type="button" class="btn-google" id="btnGoogleLogin" onclick="startGoogleOAuth('select_account')">
+      <button type="button" class="btn-google" id="btnGoogleLogin" onclick="startGoogleOAuth('select_account')" disabled>
         <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
           <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
           <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
           <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
           <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
         </svg>
-        <span id="btnGoogleLoginText">Continue with Google</span>
+        <span id="btnGoogleLoginText">Loading Google Sign-In...</span>
       </button>
 
       <button type="button" class="btn btn-ghost btn-sm hidden" id="btnOfflineFileMode" onclick="enterStandaloneOfflineMode()" style="width:100%; margin-top:10px;">
@@ -7601,7 +7617,7 @@ async function syncFromDriveIfChanged() {
 }
 
 // ==================== STEP-1 & STEP-2 FLOW CONTROLLERS ====================
-function showAuthGate(errorMsg = '') {
+function showAuthGate(errorMsg = '', options = {}) {
   if (pollTimer) {
     clearInterval(pollTimer);
     pollTimer = null;
@@ -7627,10 +7643,13 @@ function showAuthGate(errorMsg = '') {
   document.getElementById('appShell').classList.add('hidden');
   document.getElementById('authGate').classList.remove('hidden');
 
-  const isFileProto = window.location.protocol === 'file:';
-  document.getElementById('authConfigNotice').classList.toggle('hidden', Boolean(googleClientId) || isFileProto);
-  const offlineBtn = document.getElementById('btnOfflineFileMode');
-  if (offlineBtn) offlineBtn.classList.toggle('hidden', !isFileProto);
+  updateGoogleLoginButtonState();
+
+  const inAppTip = document.getElementById('authInAppTip');
+  if (inAppTip) {
+    const showTip = Boolean(options.showInAppTip || isRestrictedInAppBrowser());
+    inAppTip.classList.toggle('hidden', !showTip);
+  }
 
   const errEl = document.getElementById('authError');
   if (errorMsg) {
@@ -7747,65 +7766,267 @@ async function completeGoogleLogin(tokenResponse) {
   }
 }
 
+let googleConfigLoaded = false;
+let googleConfigPromise = null;
+
+function isValidGoogleClientId(rawId) {
+  const s = String(rawId || '').trim();
+  return Boolean(s && /^[a-z0-9._-]+\.apps\.googleusercontent\.com$/i.test(s));
+}
+
+function isIosDevice() {
+  const ua = String(navigator.userAgent || '');
+  const plat = String(navigator.platform || '');
+  const maxTouch = Number(navigator.maxTouchPoints || 0);
+  return /iPad|iPhone|iPod/i.test(ua) || (plat === 'MacIntel' && maxTouch > 1) || navigator.standalone === true;
+}
+
+function isIosStandalonePwa() {
+  return Boolean(navigator.standalone === true || window.matchMedia?.('(display-mode: standalone)')?.matches);
+}
+
+function isRestrictedInAppBrowser() {
+  const ua = String(navigator.userAgent || '');
+  return /WhatsApp|Instagram|FBAN|FBAV|Line\/|Twitter|Snapchat|MicroMessenger|;\s*wv\)/i.test(ua);
+}
+
+function getCleanRedirectOrigin() {
+  return String(window.location.origin || '').replace(/\/+$/, '');
+}
+
+function updateGoogleLoginButtonState() {
+  const loginBtn = document.getElementById('btnGoogleLogin');
+  const loginText = document.getElementById('btnGoogleLoginText');
+  const configNotice = document.getElementById('authConfigNotice');
+  const offlineBtn = document.getElementById('btnOfflineFileMode');
+  const isFileProto = window.location.protocol === 'file:';
+
+  if (offlineBtn) offlineBtn.classList.toggle('hidden', !isFileProto);
+
+  if (isFileProto) {
+    if (configNotice) configNotice.classList.add('hidden');
+    if (loginBtn) loginBtn.disabled = true;
+    if (loginText) loginText.innerText = 'Continue with Google';
+    return;
+  }
+
+  if (!googleConfigLoaded) {
+    if (configNotice) configNotice.classList.add('hidden');
+    if (loginBtn) loginBtn.disabled = true;
+    if (loginText) loginText.innerText = 'Loading Google Sign-In...';
+    return;
+  }
+
+  const valid = isValidGoogleClientId(googleClientId);
+  if (configNotice) configNotice.classList.toggle('hidden', valid);
+  if (loginBtn) loginBtn.disabled = !valid;
+  if (loginText) loginText.innerText = 'Continue with Google';
+}
+
+async function ensureGoogleConfigLoaded() {
+  if (window.location.protocol === 'file:') {
+    googleConfigLoaded = true;
+    updateGoogleLoginButtonState();
+    return false;
+  }
+  if (googleConfigLoaded && isValidGoogleClientId(googleClientId)) {
+    updateGoogleLoginButtonState();
+    return true;
+  }
+  if (googleConfigPromise) return googleConfigPromise;
+
+  updateGoogleLoginButtonState();
+  googleConfigPromise = (async () => {
+    try {
+      const res = await fetch('/api/config', { cache: 'no-store' });
+      const cfg = await res.json().catch(() => ({}));
+      const trimmed = String(cfg.googleClientId || '').trim();
+      googleClientId = isValidGoogleClientId(trimmed) ? trimmed : '';
+      offlineAuthEnabled = Boolean(cfg.offlineAuthEnabled);
+    } catch {
+      googleClientId = '';
+    } finally {
+      googleConfigLoaded = true;
+      googleConfigPromise = null;
+      updateGoogleLoginButtonState();
+    }
+    return isValidGoogleClientId(googleClientId);
+  })();
+  return googleConfigPromise;
+}
+
+function decodeJwtPayload(token) {
+  try {
+    const parts = String(token || '').split('.');
+    if (parts.length < 2) return null;
+    const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const pad = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+    const jsonStr = typeof atob === 'function' ? atob(pad) : '';
+    return jsonStr ? JSON.parse(jsonStr) : null;
+  } catch {
+    return null;
+  }
+}
+
+function parseOAuthRedirectParams() {
+  const rawHash = String(window.location.hash || '').replace(/^#/, '');
+  const rawSearch = String(window.location.search || '').replace(/^\?/, '');
+  const hashParams = new URLSearchParams(rawHash);
+  const queryParams = new URLSearchParams(rawSearch);
+
+  const pick = (k) => hashParams.get(k) || queryParams.get(k) || '';
+  return {
+    accessToken: pick('access_token'),
+    expiresIn: pick('expires_in'),
+    credential: pick('credential') || pick('id_token'),
+    error: pick('error') || pick('auth_error'),
+    errorDescription: pick('error_description'),
+    hasOAuthPayload: Boolean(
+      hashParams.has('access_token') ||
+        hashParams.has('credential') ||
+        hashParams.has('id_token') ||
+        hashParams.has('error') ||
+        queryParams.has('access_token') ||
+        queryParams.has('credential') ||
+        queryParams.has('auth_error') ||
+        queryParams.has('error')
+    ),
+  };
+}
+
+function buildDirectGoogleRedirectUrl(redirectOrigin, promptMode = 'select_account', loginHint = '') {
+  if (!isValidGoogleClientId(googleClientId) || !redirectOrigin) return '';
+  const params = new URLSearchParams({
+    client_id: googleClientId,
+    redirect_uri: redirectOrigin,
+    response_type: 'token',
+    scope: GOOGLE_SCOPES,
+    include_granted_scopes: 'true',
+    prompt: promptMode || 'select_account',
+  });
+  if (loginHint) params.set('login_hint', loginHint);
+  return `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
+}
+
+function showInAppBrowserGuidance(msg = '') {
+  const tip = document.getElementById('authInAppTip');
+  if (tip) tip.classList.remove('hidden');
+  if (msg) {
+    const authErr = document.getElementById('authError');
+    if (authErr) {
+      authErr.innerText = msg;
+      authErr.classList.remove('hidden');
+    }
+  }
+}
+
+function triggerFallbackOAuthRedirect(promptMode = 'select_account', loginHint = '') {
+  if (!isValidGoogleClientId(googleClientId)) return false;
+  const cleanOrigin = getCleanRedirectOrigin();
+  const redirectUrl = buildDirectGoogleRedirectUrl(cleanOrigin, promptMode, loginHint);
+  if (!redirectUrl) return false;
+  showInAppBrowserGuidance();
+  if (typeof window.location?.assign === 'function') {
+    window.location.assign(redirectUrl);
+  } else {
+    window.location.href = redirectUrl;
+  }
+  return true;
+}
+
 async function startGoogleOAuth(promptMode = 'select_account', loginHint = '') {
   const authErr = document.getElementById('authError');
   if (authErr) authErr.classList.add('hidden');
 
-  if (!googleClientId) {
-    document.getElementById('authConfigNotice').classList.remove('hidden');
+  const loginBtn = document.getElementById('btnGoogleLogin');
+  const loginText = document.getElementById('btnGoogleLoginText');
+  if (loginBtn) loginBtn.disabled = true;
+  if (loginText) loginText.innerText = 'Loading Google Sign-In...';
+
+  const hasValidClient = await ensureGoogleConfigLoaded();
+  if (!hasValidClient || !isValidGoogleClientId(googleClientId)) {
+    const notice = document.getElementById('authConfigNotice');
+    if (notice) notice.classList.remove('hidden');
     if (authErr) {
-      authErr.innerText = 'GOOGLE_CLIENT_ID is not configured on the server.';
+      authErr.innerText = 'GOOGLE_CLIENT_ID is missing or invalid on the server.';
       authErr.classList.remove('hidden');
     }
+    if (loginBtn) loginBtn.disabled = true;
+    if (loginText) loginText.innerText = 'Continue with Google';
     return;
   }
 
   if (offlineAuthEnabled) {
-    const loginBtn = document.getElementById('btnGoogleLogin');
-    const loginText = document.getElementById('btnGoogleLoginText');
-    loginBtn.disabled = true;
-    loginText.innerText = 'Opening Google Login...';
+    if (loginText) loginText.innerText = 'Opening Google Login...';
     window.location.href = '/api/auth/google/start';
     return;
   }
 
-  const loginBtn = document.getElementById('btnGoogleLogin');
-  const loginText = document.getElementById('btnGoogleLoginText');
-  loginBtn.disabled = true;
-  loginText.innerText = 'Loading Google Sign-In...';
+  const useRedirectMode = isIosDevice() || isIosStandalonePwa() || isRestrictedInAppBrowser();
+  if (isRestrictedInAppBrowser()) {
+    showInAppBrowserGuidance();
+  }
 
+  const cleanOrigin = getCleanRedirectOrigin();
   const gsiReady = await loadGisScriptWithRetry(3);
-  if (!gsiReady || !window.google?.accounts?.oauth2) {
-    loginBtn.disabled = false;
-    loginText.innerText = 'Continue with Google';
-    if (authErr) {
-      authErr.innerText = 'Google Sign-In script failed to load on slow network. Please retry.';
-      authErr.classList.remove('hidden');
+
+  if (useRedirectMode) {
+    if (gsiReady && window.google?.accounts?.oauth2) {
+      try {
+        if (loginText) loginText.innerText = 'Redirecting to Google...';
+        const client = window.google.accounts.oauth2.initTokenClient({
+          client_id: googleClientId,
+          scope: GOOGLE_SCOPES,
+          ux_mode: 'redirect',
+          redirect_uri: cleanOrigin,
+          callback: (resp) => {
+            if (resp && resp.access_token) completeGoogleLogin(resp);
+          },
+          error_callback: () => {
+            if (loginBtn) loginBtn.disabled = false;
+            if (loginText) loginText.innerText = 'Continue with Google';
+            showInAppBrowserGuidance('Google Sign-In could not open inside this browser.');
+          },
+        });
+        const reqOpts = { prompt: promptMode };
+        if (loginHint) reqOpts.login_hint = loginHint;
+        client.requestAccessToken(reqOpts);
+        return;
+      } catch {}
     }
+    if (triggerFallbackOAuthRedirect(promptMode, loginHint)) return;
+  }
+
+  if (!gsiReady || !window.google?.accounts?.oauth2) {
+    if (loginBtn) loginBtn.disabled = false;
+    if (loginText) loginText.innerText = 'Continue with Google';
+    showInAppBrowserGuidance('Google Sign-In script failed to load on slow network. Please retry.');
     return;
   }
 
   const client = window.google.accounts.oauth2.initTokenClient({
     client_id: googleClientId,
     scope: GOOGLE_SCOPES,
+    ux_mode: 'popup',
     callback: (resp) => {
       if (resp && resp.error) {
-        loginBtn.disabled = false;
-        loginText.innerText = 'Continue with Google';
-        showAuthGate(`Google login cancelled or failed: ${resp.error}`);
+        if (loginBtn) loginBtn.disabled = false;
+        if (loginText) loginText.innerText = 'Continue with Google';
+        showAuthGate(`Google login cancelled or failed: ${resp.error}`, { showInAppTip: true });
         return;
       }
       if (resp && resp.access_token) {
         completeGoogleLogin(resp);
       } else {
-        loginBtn.disabled = false;
-        loginText.innerText = 'Continue with Google';
+        if (loginBtn) loginBtn.disabled = false;
+        if (loginText) loginText.innerText = 'Continue with Google';
       }
     },
     error_callback: () => {
-      loginBtn.disabled = false;
-      loginText.innerText = 'Continue with Google';
-      showAuthGate('Google popup was blocked or closed. Please try again.');
+      if (loginBtn) loginBtn.disabled = false;
+      if (loginText) loginText.innerText = 'Continue with Google';
+      showInAppBrowserGuidance('Popup was blocked. Redirecting to Google Sign-In...');
+      triggerFallbackOAuthRedirect(promptMode, loginHint);
     },
   });
 
@@ -7815,11 +8036,44 @@ async function startGoogleOAuth(promptMode = 'select_account', loginHint = '') {
 }
 
 async function restoreSessionOnBoot() {
-  const params = new URLSearchParams(window.location.search);
-  const authErr = params.get('auth_error');
-  if (authErr && window.location.protocol !== 'file:') {
-    window.history.replaceState({}, '', '/');
+  const oauthReturn = parseOAuthRedirectParams();
+  if (oauthReturn.hasOAuthPayload && window.location.protocol !== 'file:') {
+    try {
+      window.history.replaceState({}, '', window.location.pathname || '/');
+    } catch {}
   }
+
+  if (oauthReturn.accessToken) {
+    await ensureGoogleConfigLoaded();
+    await completeGoogleLogin({
+      access_token: oauthReturn.accessToken,
+      expires_in: oauthReturn.expiresIn || 3500,
+    });
+    return;
+  }
+
+  if (oauthReturn.credential) {
+    const claims = decodeJwtPayload(oauthReturn.credential);
+    if (claims && claims.email) {
+      currentUser = {
+        email: String(claims.email).trim().toLowerCase(),
+        name: claims.name || String(claims.email).split('@')[0],
+        picture: claims.picture || '',
+      };
+      loadUserDataFromStorage(currentUser.email);
+      saveSession();
+      renderAll();
+      updateAccountDrawerUI();
+      showPinLockScreen();
+      syncCustomerToBackend(currentUser);
+      await ensureGoogleConfigLoaded();
+      return;
+    }
+  }
+
+  const authErr = oauthReturn.error
+    ? `Google login error: ${oauthReturn.errorDescription || oauthReturn.error}`
+    : '';
 
   const savedProfile = loadUserProfile();
   const stored = loadStoredSession();
@@ -7864,44 +8118,35 @@ async function restoreSessionOnBoot() {
     updateDriveStatus(navigator.onLine && !currentUser.isLocalOffline ? 'syncing' : 'offline');
   }
 
-  if (window.location.protocol !== 'file:') {
+  await ensureGoogleConfigLoaded();
+
+  if (window.location.protocol !== 'file:' && offlineAuthEnabled) {
     try {
-      const res = await fetch('/api/config', { cache: 'no-store' });
-      const cfg = await res.json().catch(() => ({}));
-      googleClientId = String(cfg.googleClientId || '').trim();
-      offlineAuthEnabled = Boolean(cfg.offlineAuthEnabled);
-    } catch {
-      googleClientId = '';
-    }
+      const sessRes = await fetch('/api/auth/session', { cache: 'no-store' });
+      const sess = await sessRes.json().catch(() => ({}));
+      if (sess.authenticated && sess.user && sess.accessToken) {
+        accessToken = sess.accessToken;
+        tokenExpiresAt = Number(sess.expiresAt || Date.now() + 3000 * 1000);
+        hasRefreshToken = Boolean(sess.hasRefreshToken);
+        currentUser = sess.user;
+        loadUserDataFromStorage(currentUser.email);
+        saveSession();
+        renderAll();
+        updateAccountDrawerUI();
+        if (!hasPersistentLogin) showPinLockScreen();
 
-    if (offlineAuthEnabled) {
-      try {
-        const sessRes = await fetch('/api/auth/session', { cache: 'no-store' });
-        const sess = await sessRes.json().catch(() => ({}));
-        if (sess.authenticated && sess.user && sess.accessToken) {
-          accessToken = sess.accessToken;
-          tokenExpiresAt = Number(sess.expiresAt || Date.now() + 3000 * 1000);
-          hasRefreshToken = Boolean(sess.hasRefreshToken);
-          currentUser = sess.user;
-          loadUserDataFromStorage(currentUser.email);
-          saveSession();
-          renderAll();
-          updateAccountDrawerUI();
-          if (!hasPersistentLogin) showPinLockScreen();
-
-          const custRec = await syncCustomerToBackend(currentUser);
-          if (custRec && (custRec.status === 'disabled' || custRec.isActive === false) && userEmailKey(currentUser.email) !== ADMIN_EMAIL) {
-            return;
-          }
-          if (navigator.onLine) {
-            initializeDriveAfterAuth(currentUser).catch((e) => updateDriveStatus('error', e.message));
-          } else {
-            updateDriveStatus('offline');
-          }
+        const custRec = await syncCustomerToBackend(currentUser);
+        if (custRec && (custRec.status === 'disabled' || custRec.isActive === false) && userEmailKey(currentUser.email) !== ADMIN_EMAIL) {
           return;
         }
-      } catch {}
-    }
+        if (navigator.onLine) {
+          initializeDriveAfterAuth(currentUser).catch((e) => updateDriveStatus('error', e.message));
+        } else {
+          updateDriveStatus('offline');
+        }
+        return;
+      }
+    } catch {}
   }
 
   if (hasPersistentLogin) {
@@ -7916,7 +8161,7 @@ async function restoreSessionOnBoot() {
     return;
   }
 
-  showAuthGate(authErr || '');
+  showAuthGate(authErr || '', { showInAppTip: Boolean(oauthReturn.error) || isRestrictedInAppBrowser() });
 }
 
 // ==================== LOCK SCREEN & ROLE ACCESS CONTROL ====================
