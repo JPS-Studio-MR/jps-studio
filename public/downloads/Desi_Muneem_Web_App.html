@@ -851,10 +851,10 @@ body {
 /* ==================== CARDS, 2x2 KPI GRID & QUICK ACTIONS ==================== */
 .surface-card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
   padding: 16px;
-  box-shadow: var(--shadow);
+  box-shadow: none;
   margin-bottom: 14px;
 }
 
@@ -866,27 +866,28 @@ body {
 }
 
 .kpi-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
   padding: 14px 15px;
-  box-shadow: var(--shadow);
+  box-shadow: none;
   text-align: left;
   font-family: inherit;
 }
 
 .kpi-label {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 .kpi-value {
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  margin: 5px 0 3px;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
   color: var(--text);
 }
 
@@ -903,16 +904,16 @@ body {
 }
 
 .kpi-meta {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
 }
 
 .home-actions-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 15px;
-  box-shadow: var(--shadow);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: none;
   margin-bottom: 14px;
 }
 
@@ -923,8 +924,9 @@ body {
 }
 
 .action-tile {
-  border: 1px solid transparent;
-  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
   padding: 13px 10px;
   display: flex;
   flex-direction: column;
@@ -933,72 +935,71 @@ body {
   gap: 4px;
   cursor: pointer;
   font-family: inherit;
-  transition: transform 0.08s ease;
+  transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.08s ease;
+}
+
+.action-tile:hover {
+  background: #f8fafc;
 }
 
 .action-tile:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .action-tile-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
-  font-size: 1.25rem;
-  font-weight: 800;
+  background: transparent;
   margin-bottom: 2px;
 }
 
 .action-tile-title {
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .action-tile-sub {
-  font-size: 0.72rem;
-  opacity: 0.85;
+  font-size: 0.71rem;
+  color: var(--text-muted);
 }
 
 .action-in {
-  background: var(--in-bg);
-  border-color: var(--in-border);
-  color: #166534;
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: var(--text);
 }
 .action-in .action-tile-icon {
-  background: var(--in);
-  color: #ffffff;
+  color: #16a34a;
 }
 
 .action-out {
-  background: var(--out-bg);
-  border-color: var(--out-border);
-  color: #9a3412;
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: var(--text);
 }
 .action-out .action-tile-icon {
-  background: var(--out);
-  color: #ffffff;
+  color: #ea580c;
 }
 
 .action-primary {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1e40af;
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: var(--text);
 }
 .action-primary .action-tile-icon {
-  background: var(--primary);
-  color: #ffffff;
+  color: #2563eb;
 }
 
 .action-ai {
-  background: #f5f3ff;
-  border-color: #ddd6fe;
-  color: #5b21b6;
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: var(--text);
 }
 .action-ai .action-tile-icon {
-  background: linear-gradient(135deg, #7c3aed, #2563eb);
-  color: #ffffff;
+  color: #7c3aed;
 }
 
 /* ==================== COMPACT LOW STOCK ALERT BAR & RECENT BILL BAR ==================== */
@@ -1403,9 +1404,9 @@ input[type=number] {
 /* ==================== TABLES & MOBILE CARDS ==================== */
 .table-card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: none;
   overflow-x: auto;
 }
 
@@ -1418,19 +1419,19 @@ input[type=number] {
 .data-table th {
   text-align: left;
   padding: 11px 13px;
-  background: var(--surface-alt);
+  background: #f8fafc;
   color: var(--text-muted);
   font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #e2e8f0;
   white-space: nowrap;
 }
 
 .data-table td {
   padding: 11px 13px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #f1f5f9;
   vertical-align: middle;
 }
 
@@ -3456,14 +3457,17 @@ input[type=number] {
 /* Home Today's Collection Card */
 .kpi-card-collection {
   grid-column: 1 / -1;
-  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
-  border-color: #a7f3d0;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
   cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: none;
+  transition: transform 0.14s ease, border-color 0.14s ease;
 }
 
 .kpi-card-collection:hover {
-  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.14);
+  border-color: #86efac;
+  box-shadow: none;
 }
 
 .kpi-card-collection:active {
@@ -3487,7 +3491,7 @@ input[type=number] {
   white-space: nowrap;
 }
 
-/* Ledger Summary & Segmented Tabs */
+/* Ledger Summary & Paytm Capsule Segmented Tabs */
 .ledger-summary-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3496,26 +3500,26 @@ input[type=number] {
 }
 
 .ledger-stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
   padding: 12px 14px;
   text-align: left;
   display: flex;
   flex-direction: column;
   gap: 3px;
-  box-shadow: var(--shadow);
+  box-shadow: none;
   font-family: inherit;
 }
 
 .ledger-stat-in {
-  background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
-  border-color: #a7f3d0;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
   cursor: pointer;
 }
 
 .ledger-stat-due {
-  background: linear-gradient(135deg, #fff1f2 0%, #ffffff 100%);
+  background: #fff1f2;
   border-color: #fecdd3;
 }
 
@@ -3543,105 +3547,268 @@ input[type=number] {
 
 .ledger-seg-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
-  background: #e2e8f0;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   padding: 4px;
-  border-radius: 12px;
-  margin-bottom: 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
 }
 
 .ledger-seg-btn {
-  border: none;
+  border: 1.5px solid transparent;
   background: transparent;
-  color: var(--text-muted);
+  color: #475569;
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  padding: 9px 8px;
-  border-radius: 9px;
+  padding: 8px 12px;
+  border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  gap: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .ledger-seg-btn.active {
-  background: #ffffff;
-  color: var(--primary);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+  font-weight: 800;
+  box-shadow: none;
 }
 
 .ledger-seg-count {
   background: #dcfce7;
   color: #15803d;
   border-radius: 999px;
-  padding: 1px 6px;
+  padding: 1px 7px;
   font-size: 0.7rem;
   font-weight: 800;
 }
 
-.collections-subhead {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  margin: 4px 0 10px;
+.ledger-filter-chips-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 12px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
+.ledger-filter-chips-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.ledger-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.ledger-chip.active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+.collections-subhead {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+
+/* Edge-to-Edge Flat Paytm Payments List Style */
+.paytm-flat-list,
 .collections-cards-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
 }
 
-.collection-entry-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 4px solid #10b981;
-  border-radius: 14px;
-  padding: 12px 14px;
-  box-shadow: var(--shadow);
+@media (min-width: 769px) {
+  .paytm-flat-list,
+  .collections-cards-list {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 768px) {
+  .paytm-flat-list,
+  .collections-cards-list {
+    margin-left: -12px;
+    margin-right: -12px;
+  }
+}
+
+.paytm-date-strip {
+  background: #eff6ff;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  padding: 8px 14px;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.paytm-row {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #ffffff;
+  padding: 13px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
 }
 
-.collection-entry-top {
+.paytm-row:last-child {
+  border-bottom: none;
+}
+
+.paytm-row:hover {
+  background: #f8fafc;
+}
+
+.paytm-row.row-low {
+  border-left: 3px solid #ea580c;
+  padding-left: 11px;
+}
+
+.paytm-row-left {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
   gap: 10px;
+  min-width: 0;
+  flex: 1;
 }
 
-.collection-amt-badge {
-  background: #dcfce7;
-  color: #15803d;
-  font-weight: 900;
+.paytm-row-icon {
+  flex-shrink: 0;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.paytm-row-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.paytm-row-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.paytm-row-sub {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.paytm-row-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.paytm-amt-block {
+  text-align: right;
+}
+
+.paytm-amt-val {
   font-size: 0.96rem;
-  padding: 4px 10px;
-  border-radius: 999px;
+  font-weight: 800;
   white-space: nowrap;
 }
 
-.collection-entry-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
+.paytm-amt-val.in { color: #16a34a; }
+.paytm-amt-val.due { color: #dc2626; }
+.paytm-amt-val.neutral { color: #0f172a; }
+
+.paytm-amt-sub {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-top: 1px;
 }
 
-.collection-entry-actions {
-  display: flex;
+.paytm-icon-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  border-radius: 8px;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 6px;
-  border-top: 1px dashed var(--border);
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.paytm-icon-btn:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.paytm-icon-btn.wa {
+  color: #16a34a;
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.btn-outline-collect {
+  border: 1px solid #16a34a;
+  background: #ffffff;
+  color: #15803d;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-outline-collect:hover {
+  background: #f0fdf4;
+}
+
+.paytm-empty-row {
+  padding: 20px 14px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .biometric-setup-box {
@@ -4535,32 +4702,56 @@ input[type=number] {
                   <div id="homeTodayCollection" class="kpi-value in">₹0</div>
                   <div class="kpi-meta" id="homeTodayCollectionMeta">0 receipts today • Tap to view →</div>
                 </div>
-                <span class="kpi-tap-pill" aria-hidden="true">Vasooli →</span>
+                <span class="kpi-tap-pill" data-i18n="btnCollectionsPill" aria-hidden="true">Collections →</span>
               </div>
             </button>
           </div>
 
-          <!-- Quick Action Tiles (Godown Hisaab Soft Pastel Style) -->
+          <!-- Quick Action Tiles (Ultra-Clean Minimal Hairline Style) -->
           <div class="home-actions-card">
             <h2 class="section-heading" data-i18n="quickActionsTitle">Quick Actions</h2>
             <div class="home-actions-grid">
               <button type="button" class="action-tile action-primary" id="btnHomeQuickNewBill" onclick="openNewBillPage()">
-                <span class="action-tile-icon">🧾</span>
+                <span class="action-tile-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="8" y1="13" x2="16" y2="13"/>
+                    <line x1="8" y1="17" x2="13" y2="17"/>
+                  </svg>
+                </span>
                 <span class="action-tile-title" data-i18n="qaNewBill">New Bill</span>
                 <span class="action-tile-sub" data-i18n="qaNewBillSub">Create bills &amp; invoices</span>
               </button>
               <button type="button" class="action-tile action-in" onclick="switchTab('tabStock'); document.getElementById('newStockName').focus();">
-                <span class="action-tile-icon">+</span>
+                <span class="action-tile-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <line x1="12" y1="9" x2="12" y2="15"/>
+                    <line x1="9" y1="12" x2="15" y2="12"/>
+                  </svg>
+                </span>
                 <span class="action-tile-title" data-i18n="qaAddStock">Add Stock</span>
                 <span class="action-tile-sub" data-i18n="qaAddStockSub">Record new arrival</span>
               </button>
               <button type="button" class="action-tile action-out" onclick="switchTab('tabCustomers')">
-                <span class="action-tile-icon">💵</span>
+                <span class="action-tile-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="20" height="12" rx="2"/>
+                    <circle cx="12" cy="12" r="2.5"/>
+                    <path d="M6 12h.01M18 12h.01"/>
+                  </svg>
+                </span>
                 <span class="action-tile-title" data-i18n="qaCollectDue">Collect Due</span>
                 <span class="action-tile-sub" data-i18n="qaCollectDueSub">Customer khata ledger</span>
               </button>
               <button type="button" class="action-tile action-ai" onclick="switchTab('tabHistory')">
-                <span class="action-tile-icon">📚</span>
+                <span class="action-tile-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  </svg>
+                </span>
                 <span class="action-tile-title" data-i18n="qaBillRecords">Bill Records</span>
                 <span class="action-tile-sub" data-i18n="qaBillRecordsSub">Print or share bills</span>
               </button>
@@ -4632,7 +4823,7 @@ input[type=number] {
             </table>
           </div>
 
-          <div class="mobile-cards-list mobile-only" id="billHistoryCardsList"></div>
+          <div class="mobile-cards-list mobile-only paytm-flat-list" id="billHistoryCardsList"></div>
         </section>
 
         <!-- ==================== TAB 3: CUSTOMER KHATA ==================== -->
@@ -4640,6 +4831,18 @@ input[type=number] {
           <div class="page-title-bar">
             <h2 data-i18n="khataTitle" class="page-title">👥 Customer Udhaari Ledger</h2>
           </div>
+
+          <div class="ledger-seg-tabs" id="ledgerViewToggle" role="tablist" aria-label="Ledger View">
+            <button type="button" role="tab" aria-selected="true" class="ledger-seg-btn active" id="btnLedgerTabCustomers" data-ledger-view="customers" onclick="setLedgerView('customers')">
+              <span data-i18n="ledgerTabCustomers">Customers</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ledger-seg-btn" id="btnLedgerTabCollections" data-ledger-view="collections" onclick="setLedgerView('all')">
+              <span data-i18n="ledgerTabCollections">Collections</span>
+              <span class="ledger-seg-count" id="ledgerTodayTabCount">0</span>
+            </button>
+          </div>
+
+          <div class="ledger-filter-chips-bar" id="ledgerFilterChipsBar"></div>
 
           <div class="ledger-summary-grid" id="ledgerSummaryGrid">
             <button type="button" class="ledger-stat-card ledger-stat-in" id="btnLedgerTodayCard" onclick="setLedgerView('today')">
@@ -4652,19 +4855,6 @@ input[type=number] {
               <strong class="ledger-stat-val out" id="ledgerTotalMarketDue">₹0</strong>
               <small class="ledger-stat-sub" id="ledgerDueCustomerCount">Total baki udhaar</small>
             </div>
-          </div>
-
-          <div class="ledger-seg-tabs" id="ledgerViewToggle" role="tablist" aria-label="Ledger View">
-            <button type="button" role="tab" aria-selected="true" class="ledger-seg-btn active" id="btnLedgerTabCustomers" data-ledger-view="customers" onclick="setLedgerView('customers')">
-              <span data-i18n="ledgerTabCustomers">Customers</span>
-            </button>
-            <button type="button" role="tab" aria-selected="false" class="ledger-seg-btn" id="btnLedgerTabToday" data-ledger-view="today" onclick="setLedgerView('today')">
-              <span data-i18n="ledgerTabToday">Today's Collections</span>
-              <span class="ledger-seg-count" id="ledgerTodayTabCount">0</span>
-            </button>
-            <button type="button" role="tab" aria-selected="false" class="ledger-seg-btn" id="btnLedgerTabAll" data-ledger-view="all" onclick="setLedgerView('all')">
-              <span data-i18n="ledgerTabAll">All Collections</span>
-            </button>
           </div>
 
           <div class="surface-card" id="addCustomerFormCard">
@@ -4719,12 +4909,12 @@ input[type=number] {
               </table>
             </div>
 
-            <div class="mobile-cards-list mobile-only" id="customerCardsList"></div>
+            <div class="mobile-cards-list mobile-only paytm-flat-list" id="customerCardsList"></div>
           </div>
 
           <div id="collectionsListSection" class="hidden">
             <div id="collectionsSectionHeader" class="collections-subhead"></div>
-            <div class="collections-cards-list" id="collectionsHistoryList"></div>
+            <div class="collections-cards-list paytm-flat-list" id="collectionsHistoryList"></div>
           </div>
         </section>
 
@@ -4860,7 +5050,7 @@ input[type=number] {
             </div>
           </div>
 
-          <div class="mobile-cards-list mobile-only" id="stockCardsList"></div>
+          <div class="mobile-cards-list mobile-only paytm-flat-list" id="stockCardsList"></div>
         </section>
 
       </main>
@@ -5790,7 +5980,7 @@ input[type=number] {
     </div>
   </div>
 
-  <!-- COLLECT PAYMENT (JAMA / VASOOLI) MODAL -->
+  <!-- COLLECT PAYMENT (JAMA / COLLECTIONS) MODAL -->
   <div id="collectPaymentModal" class="modal-backdrop modal-animated hidden" role="dialog" aria-modal="true" aria-labelledby="collectModalTitle">
     <div class="modal modal-sm modal-flex-shell modal-animated-card">
       <div class="modal-header">
@@ -7155,7 +7345,7 @@ const i18nDict = {
     noticesTitle: "🔔 Notifications & Stock Alerts",
     syncModalTitle: "📱 Phone Sync & Backup Guide",
     syncDesc: "Sign in with the same Google account on Android, iOS, or laptop to auto-sync via Google Drive, or use your Wi-Fi LAN link.",
-    btnCollectPay: "💵 Collect",
+    btnCollectPay: "Collect",
     btnViewBillRow: "👁️ View",
     lblFilterStatus: "Status",
     lblFilterDateRange: "Date Range",
@@ -7249,11 +7439,14 @@ const i18nDict = {
     lockMoreOfflineTitle: "Offline Mode Info",
     lockMoreOfflineSub: "Works seamlessly offline on Android, iOS & Desktop — changes auto-sync silently as soon as internet reconnects.",
     statTodayCollection: "Today's Collection",
+    btnCollectionsPill: "Collections →",
     ledgerTodayCollectionLabel: "Today's Collection",
     ledgerTotalDueLabel: "Total Market Due",
     ledgerTabCustomers: "Customers",
+    ledgerTabCollections: "Collections",
     ledgerTabToday: "Today's Collections",
     ledgerTabAll: "All Collections",
+    chipSortShort: "Sort ⌄",
     bioSetupTitle: "Face ID / Device Biometric Unlock",
     btnEnableBio: "Enable Face ID",
     btnDisableBio: "Disable",
@@ -7569,11 +7762,14 @@ const i18nDict = {
     lockMoreOfflineTitle: "Offline Mode Info",
     lockMoreOfflineSub: "Bina internet ke bhi Android, iOS aur Desktop par chalta hai — net aate hi auto-sync ho jaata hai.",
     statTodayCollection: "Aaj Ki Vasooli",
+    btnCollectionsPill: "Collections →",
     ledgerTodayCollectionLabel: "Today's Collection",
     ledgerTotalDueLabel: "Total Market Due",
     ledgerTabCustomers: "Customers",
+    ledgerTabCollections: "Collections",
     ledgerTabToday: "Today's Collections",
     ledgerTabAll: "All Collections",
+    chipSortShort: "Sort ⌄",
     bioSetupTitle: "Face ID / Device Biometric Unlock",
     btnEnableBio: "Enable Face ID",
     btnDisableBio: "Disable",
@@ -7889,11 +8085,14 @@ const i18nDict = {
     lockMoreOfflineTitle: "ऑफलाइन मोड जानकारी",
     lockMoreOfflineSub: "इंटरनेट न होने पर भी फोन और कंप्यूटर पर काम करता है — नेटवर्क आते ही अपने आप सिंक हो जाता है।",
     statTodayCollection: "आज की वसूली",
+    btnCollectionsPill: "कलेक्शन →",
     ledgerTodayCollectionLabel: "आज की वसूली",
     ledgerTotalDueLabel: "कुल बकाया उधारी",
     ledgerTabCustomers: "ग्राहक",
+    ledgerTabCollections: "कलेक्शन",
     ledgerTabToday: "आज की वसूली",
     ledgerTabAll: "सभी वसूली",
+    chipSortShort: "क्रम ⌄",
     bioSetupTitle: "फेस आईडी / बायोमेट्रिक लॉक",
     btnEnableBio: "Face ID चालू करें",
     btnDisableBio: "बंद करें",
@@ -8209,11 +8408,14 @@ const i18nDict = {
     lockMoreOfflineTitle: "ਆਫਲਾਈਨ ਮੋਡ ਜਾਣਕਾਰੀ",
     lockMoreOfflineSub: "ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ Android, iOS ਅਤੇ Desktop ਤੇ ਚੱਲਦਾ ਹੈ — ਨੈੱਟ ਆਉਂਦਿਆਂ ਹੀ ਆਟੋ-ਸਿੰਕ।",
     statTodayCollection: "ਅੱਜ ਦੀ ਵਸੂਲੀ",
+    btnCollectionsPill: "ਕਲੈਕਸ਼ਨ →",
     ledgerTodayCollectionLabel: "ਅੱਜ ਦੀ ਵਸੂਲੀ",
     ledgerTotalDueLabel: "ਕੁੱਲ ਬਾਕੀ ਉਧਾਰੀ",
     ledgerTabCustomers: "ਗਾਹਕ",
+    ledgerTabCollections: "ਕਲੈਕਸ਼ਨ",
     ledgerTabToday: "ਅੱਜ ਦੀ ਵਸੂਲੀ",
     ledgerTabAll: "ਸਾਰੀ ਵਸੂਲੀ",
+    chipSortShort: "ਕ੍ਰਮ ⌄",
     bioSetupTitle: "ਫੇਸ ਆਈਡੀ / ਬਾਇਓਮੈਟ੍ਰਿਕ ਲਾਕ",
     btnEnableBio: "Face ID ਚਾਲੂ ਕਰੋ",
     btnDisableBio: "ਬੰਦ ਕਰੋ",
@@ -8308,6 +8510,7 @@ function applyLanguage() {
   document.querySelectorAll('[data-lock-lang]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.lockLang === currentLang);
   });
+  if (typeof renderLedgerFilterChipsBar === 'function') renderLedgerFilterChipsBar();
 }
 
 // ==================== PER-GMAIL ISOLATED STORAGE KEYS ====================
@@ -11844,6 +12047,37 @@ function smartAlphabetSearch(items, query, getFields) {
   return [...starts, ...contains];
 }
 
+function formatPaytmDateGroupLabel(dateKey) {
+  if (!dateKey) return 'Earlier';
+  const now = new Date();
+  const todayKey = getLocalDateKey(now);
+  const yest = new Date(now);
+  yest.setDate(yest.getDate() - 1);
+  const yestKey = getLocalDateKey(yest);
+
+  const parsed = new Date(`${dateKey}T12:00:00`);
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const shortDate = isNaN(parsed.getTime())
+    ? dateKey
+    : `${String(parsed.getDate()).padStart(2, '0')} ${monthNames[parsed.getMonth()] || ''}`;
+
+  if (dateKey === todayKey) return `Today, ${shortDate}`;
+  if (dateKey === yestKey) return `Yesterday, ${shortDate}`;
+  return isNaN(parsed.getTime()) ? dateKey : `${shortDate} ${parsed.getFullYear()}`;
+}
+
+function appendFlatDateGroupHeader(container, dateKey) {
+  if (!container) return;
+  const hdr = document.createElement('div');
+  hdr.className = 'paytm-date-strip';
+  hdr.innerText = formatPaytmDateGroupLabel(dateKey);
+  container.appendChild(hdr);
+}
+
+const PAYTM_OUTLINE_RECEIPT_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 2 2 3-2 3 2 3-2 2 2V4a2 2 0 0 0-2-2z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="14" y2="12"/></svg>`;
+const PAYTM_WA_SHARE_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+const PAYTM_EDIT_PENCIL_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
+
 function getLocalDateKey(d) {
   const yyyy = d.getFullYear();
   const mm = String(d.getMonth() + 1).padStart(2, '0');
@@ -11852,7 +12086,11 @@ function getLocalDateKey(d) {
 }
 
 function resolveInvoiceDateKey(inv) {
-  if (inv && inv.createdAtIso) return String(inv.createdAtIso).slice(0, 10);
+  if (inv && inv.createdAtIso) {
+    const parsed = new Date(inv.createdAtIso);
+    if (!isNaN(parsed.getTime())) return getLocalDateKey(parsed);
+    return String(inv.createdAtIso).slice(0, 10);
+  }
   if (inv && inv.date) {
     const raw = String(inv.date).trim();
     if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
@@ -12304,7 +12542,7 @@ function renderStockUI() {
     const colSpan = isOwnerMode ? 9 : 4;
     tbody.innerHTML = `<tr><td colspan="${colSpan}" class="center" style="padding:20px; color:var(--text-muted); font-weight:700;">No items found</td></tr>`;
     if (cardsList) {
-      cardsList.innerHTML = `<div class="m-card" style="text-align:center; color:var(--text-muted); font-weight:700;">No items found</div>`;
+      cardsList.innerHTML = `<div class="paytm-empty-row">No items found</div>`;
     }
   }
 
@@ -12319,6 +12557,11 @@ function renderStockUI() {
       : bal <= 5
         ? `<span class="pill pill-out">${texts.stockStatusLow}</span>`
         : `<span class="pill pill-in">${texts.stockStatusOk}</span>`;
+    const statusTextInline = bal <= 0
+      ? `<span style="color:#dc2626; font-weight:700;">${escapeHtml(texts.stockStatusOut)}</span>`
+      : bal <= 5
+        ? `<span style="color:#ea580c; font-weight:700;">${escapeHtml(texts.stockStatusLow)}</span>`
+        : `<span style="color:#16a34a; font-weight:700;">${escapeHtml(texts.stockStatusOk)}</span>`;
 
     if (isOwnerMode) {
       const tr = document.createElement('tr');
@@ -12341,7 +12584,7 @@ function renderStockUI() {
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
       editBtn.className = 'btn btn-ghost btn-sm';
-      editBtn.innerText = texts.btnEdit || '✏️ Edit';
+      editBtn.innerText = texts.btnEdit || 'Edit';
       editBtn.onclick = (ev) => {
         if (ev && ev.stopPropagation) ev.stopPropagation();
         openEditStockModal(item);
@@ -12351,20 +12594,19 @@ function renderStockUI() {
 
       if (cardsList) {
         const card = document.createElement('div');
-        card.className = `m-card stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
+        card.className = `paytm-row stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
         card.innerHTML = `
-          <div class="m-card-top">
-            <div>
-              <div class="m-card-title">${safeItem}</div>
+          <div class="paytm-row-left">
+            <div class="paytm-row-info">
+              <div class="paytm-row-title">${safeItem}</div>
+              <div class="paytm-row-sub">${statusTextInline} • ${escapeHtml(texts.thStockBuyRate)}: ₹${d.buyRate || 0} • ${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}</div>
             </div>
-            ${statusBadge}
           </div>
-          <div class="m-card-stats">
-            <div><div class="m-stat-label">${texts.thStockBuyRate}</div><div class="m-stat-val">₹${d.buyRate || 0}</div></div>
-            <div><div class="m-stat-label">${texts.thStockSaleRate}</div><div class="m-stat-val" style="color:var(--in);">₹${d.saleRate}</div></div>
-            <div><div class="m-stat-label">${texts.thStockBal}</div><div class="m-stat-val">${bal} PC</div></div>
+          <div class="paytm-row-right">
+            <div class="paytm-amt-block">
+              <div class="paytm-amt-val ${bal <= 5 ? 'due' : 'neutral'}">${bal} PC</div>
+            </div>
           </div>
-          <div class="m-card-actions"></div>
         `;
         card.onclick = (ev) => {
           if (ev?.target?.closest?.('button')) return;
@@ -12372,8 +12614,10 @@ function renderStockUI() {
         };
         const mEditBtn = document.createElement('button');
         mEditBtn.type = 'button';
-        mEditBtn.className = 'btn btn-ghost btn-sm';
-        mEditBtn.innerText = texts.btnEdit || '✏️ Edit';
+        mEditBtn.className = 'paytm-icon-btn';
+        mEditBtn.setAttribute('aria-label', 'Edit stock item');
+        mEditBtn.setAttribute('title', 'Edit');
+        mEditBtn.innerHTML = PAYTM_EDIT_PENCIL_SVG;
         mEditBtn.onclick = (ev) => {
           if (ev && ev.stopPropagation) ev.stopPropagation();
           openEditStockModal(item);
@@ -12395,16 +12639,19 @@ function renderStockUI() {
 
       if (cardsList) {
         const card = document.createElement('div');
-        card.className = `m-card stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
+        card.className = `paytm-row stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
         card.innerHTML = `
-          <div class="m-card-top">
-            <div>
-              <div class="m-card-title">${safeItem}</div>
-              <div class="m-card-sub">${texts.thStockSaleRate}: ₹${d.saleRate}</div>
+          <div class="paytm-row-left">
+            <div class="paytm-row-info">
+              <div class="paytm-row-title">${safeItem}</div>
+              <div class="paytm-row-sub">${statusTextInline} • ${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}</div>
             </div>
-            ${statusBadge}
           </div>
-          <div style="margin-top:8px; font-weight:800; font-size:0.86rem;">${texts.thStockInShop}: ${bal} PC</div>
+          <div class="paytm-row-right">
+            <div class="paytm-amt-block">
+              <div class="paytm-amt-val ${bal <= 5 ? 'due' : 'neutral'}">${bal} PC</div>
+            </div>
+          </div>
         `;
         card.onclick = () => openStockDetailsModal(item);
         cardsList.appendChild(card);
@@ -14026,14 +14273,61 @@ function shareSMS() { if (viewingInvoice) shareSMSForInvoice(viewingInvoice); }
 
 // ==================== CUSTOMER KHATA & COLLECTIONS ====================
 let activeLedgerView = 'customers';
+let collectionModeFilter = 'ALL';
 let collectModalCustomerName = '';
 let collectModalMode = 'Cash';
 let khataModalCustomerName = '';
 
+function renderLedgerFilterChipsBar() {
+  const bar = document.getElementById('ledgerFilterChipsBar');
+  if (!bar) return;
+
+  const mkChip = (label, active, onclickCode) =>
+    `<button type="button" class="ledger-chip${active ? ' active' : ''}" onclick="${onclickCode}">${escapeHtml(label)}</button>`;
+
+  if (activeLedgerView === 'customers') {
+    const sortActive = customerFilters.sort !== 'nameAsc';
+    bar.innerHTML = [
+      mkChip(t('fAll'), customerFilters.status === 'ALL', "applyLedgerQuickChip('customers','status','ALL')"),
+      mkChip(t('fHasDue'), customerFilters.status === 'HAS_DUE', "applyLedgerQuickChip('customers','status','HAS_DUE')"),
+      mkChip(t('fSettled'), customerFilters.status === 'SETTLED', "applyLedgerQuickChip('customers','status','SETTLED')"),
+      mkChip(t('chipSortShort'), sortActive, "openUnifiedFilterSheet('customers')"),
+    ].join('');
+  } else {
+    bar.innerHTML = [
+      mkChip(t('ledgerTabAll'), activeLedgerView === 'all' && collectionModeFilter === 'ALL', "applyLedgerQuickChip('collections','scope','all')"),
+      mkChip(t('fToday'), activeLedgerView === 'today', "applyLedgerQuickChip('collections','scope','today')"),
+      mkChip('Cash', collectionModeFilter === 'Cash', "applyLedgerQuickChip('collections','mode','Cash')"),
+      mkChip('UPI', collectionModeFilter === 'UPI', "applyLedgerQuickChip('collections','mode','UPI')"),
+      mkChip('Bank', collectionModeFilter === 'Bank', "applyLedgerQuickChip('collections','mode','Bank')"),
+    ].join('');
+  }
+}
+
+function applyLedgerQuickChip(target, field, value) {
+  if (target === 'customers') {
+    customerFilters[field] = value;
+    renderCustomerTable();
+    return;
+  }
+  if (field === 'scope') {
+    activeLedgerView = value === 'today' ? 'today' : 'all';
+    if (value === 'all') collectionModeFilter = 'ALL';
+  } else if (field === 'mode') {
+    collectionModeFilter = collectionModeFilter === value ? 'ALL' : value;
+  }
+  renderCollectionsHistory();
+}
+
 function setLedgerView(view) {
-  activeLedgerView = ['customers', 'today', 'all'].includes(view) ? view : 'customers';
+  const normalized = view === 'collections' ? 'all' : view;
+  activeLedgerView = ['customers', 'today', 'all'].includes(normalized) ? normalized : 'customers';
+  if (activeLedgerView === 'all') collectionModeFilter = 'ALL';
+
+  const isCollectionsMode = activeLedgerView !== 'customers';
   document.querySelectorAll('[data-ledger-view]').forEach((btn) => {
-    const isMatch = btn.dataset.ledgerView === activeLedgerView;
+    const dv = btn.dataset.ledgerView;
+    const isMatch = dv === activeLedgerView || (isCollectionsMode && dv === 'collections');
     btn.classList.toggle('active', isMatch);
     btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
   });
@@ -14049,6 +14343,7 @@ function setLedgerView(view) {
   if (colSec) colSec.classList.toggle('hidden', isCustomers);
   if (filterBtn) filterBtn.classList.toggle('hidden', !isCustomers);
 
+  renderLedgerFilterChipsBar();
   if (isCustomers) {
     renderCustomerTable();
   } else {
@@ -14071,6 +14366,7 @@ function clearCustomerSearch() {
 
 function renderCollectionsHistory() {
   updateTodayCollectionSummaries();
+  renderLedgerFilterChipsBar();
   const listEl = document.getElementById('collectionsHistoryList');
   const headerEl = document.getElementById('collectionsSectionHeader');
   if (!listEl) return;
@@ -14081,6 +14377,7 @@ function renderCollectionsHistory() {
 
   let list = (Array.isArray(collections) ? collections : []).filter((c) => {
     if (isToday && getCollectionDateKey(c) !== todayKey) return false;
+    if (collectionModeFilter !== 'ALL' && String(c.mode || 'Cash').toLowerCase() !== collectionModeFilter.toLowerCase()) return false;
     return true;
   });
   list = [...list].sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || ''));
@@ -14095,43 +14392,57 @@ function renderCollectionsHistory() {
 
   listEl.innerHTML = '';
   if (list.length === 0) {
-    listEl.innerHTML = `<div class="surface-card" style="text-align:center; color:var(--text-muted); font-size:0.86rem;">${isToday ? 'No collections recorded today yet.' : 'No collection receipts recorded yet.'}</div>`;
+    listEl.innerHTML = `<div class="paytm-empty-row">${isToday ? 'No collections recorded today yet.' : 'No collection receipts recorded yet.'}</div>`;
     return;
   }
 
+  let lastDateKey = null;
   list.forEach((col) => {
-    const card = document.createElement('div');
-    card.className = 'collection-entry-card';
-    card.innerHTML = `
-      <div class="collection-entry-top">
-        <div>
-          <div style="font-weight:800; font-size:0.96rem; color:var(--text);">${escapeHtml(col.customerName)}</div>
-          <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(col.mobile || '-')}${col.city ? ` • ${escapeHtml(col.city)}` : ''}</div>
+    const dateKey = getCollectionDateKey(col) || 'earlier';
+    if (dateKey !== lastDateKey) {
+      appendFlatDateGroupHeader(listEl, getCollectionDateKey(col));
+      lastDateKey = dateKey;
+    }
+
+    const row = document.createElement('div');
+    row.className = 'paytm-row';
+    row.onclick = () => openCustomerKhataModal(col.customerName);
+    const timePrefix = col.time ? `${escapeHtml(col.time)}  ` : '';
+    const subParts = [
+      escapeHtml(col.mode || 'Cash'),
+      `Remaining Due: ₹${col.remainingDue}`,
+    ];
+    if (col.collectedBy) subParts.push(escapeHtml(col.collectedBy));
+
+    row.innerHTML = `
+      <div class="paytm-row-left">
+        <span class="paytm-row-icon">${PAYTM_OUTLINE_RECEIPT_SVG}</span>
+        <div class="paytm-row-info">
+          <div class="paytm-row-title">${timePrefix}${escapeHtml(col.customerName)}</div>
+          <div class="paytm-row-sub">${subParts.join(' • ')}</div>
         </div>
-        <span class="collection-amt-badge">+ ₹${col.amount}</span>
       </div>
-      <div class="collection-entry-meta">
-        <span>🕒 ${escapeHtml(col.time || '')}${!isToday && col.date ? ` • ${escapeHtml(col.date)}` : ''} • ${escapeHtml(col.mode || 'Cash')}${col.collectedBy ? ` • By ${escapeHtml(col.collectedBy)}` : ''}</span>
-        <strong style="color:${col.remainingDue > 0 ? 'var(--danger)' : 'var(--in)'};">Remaining Due: ₹${col.remainingDue}</strong>
+      <div class="paytm-row-right">
+        <div class="paytm-amt-block">
+          <div class="paytm-amt-val in">₹${col.amount}</div>
+        </div>
       </div>
-      <div class="collection-entry-actions"></div>
     `;
-    const actionsEl = card.lastElementChild;
-    const khataBtn = document.createElement('button');
-    khataBtn.type = 'button';
-    khataBtn.className = 'btn btn-ghost btn-sm';
-    khataBtn.innerText = '📒 View Ledger';
-    khataBtn.onclick = () => openCustomerKhataModal(col.customerName);
+
     const waBtn = document.createElement('button');
     waBtn.type = 'button';
-    waBtn.className = 'btn btn-in btn-sm';
-    waBtn.innerText = '💬 WhatsApp Jama Receipt';
-    waBtn.onclick = () => shareWhatsAppCollectionReceipt(col.id);
-    if (actionsEl && typeof actionsEl.appendChild === 'function') {
-      actionsEl.appendChild(khataBtn);
-      actionsEl.appendChild(waBtn);
+    waBtn.className = 'paytm-icon-btn wa';
+    waBtn.setAttribute('aria-label', 'Share receipt on WhatsApp');
+    waBtn.setAttribute('title', 'WhatsApp Jama Receipt');
+    waBtn.innerHTML = PAYTM_WA_SHARE_SVG;
+    waBtn.onclick = (ev) => {
+      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+      shareWhatsAppCollectionReceipt(col.id);
+    };
+    if (row.lastElementChild && typeof row.lastElementChild.appendChild === 'function') {
+      row.lastElementChild.appendChild(waBtn);
     }
-    listEl.appendChild(card);
+    listEl.appendChild(row);
   });
 }
 
@@ -14153,7 +14464,12 @@ function renderCustomerTable() {
     else if (customerFilters.sort === 'highDue') list.sort((a, b) => (b.due || 0) - (a.due || 0));
   }
 
+  if (list.length === 0 && cardsList) {
+    cardsList.innerHTML = `<div class="paytm-empty-row">No customers found</div>`;
+  }
+
   list.forEach((c) => {
+    const dueVal = Number(c.due || 0);
     const tr = document.createElement('tr');
     tr.className = 'customer-row-clickable';
     tr.onclick = () => openCustomerKhataModal(c.name);
@@ -14161,12 +14477,12 @@ function renderCustomerTable() {
       <td style="font-weight:700;">${escapeHtml(c.name)}</td>
       <td style="color:var(--primary);">${escapeHtml(c.phone || '-')}</td>
       <td>${escapeHtml(c.city || '-')}</td>
-      <td class="num" style="font-weight:800; color:${c.due > 0 ? 'var(--danger)' : 'var(--in)'};">₹ ${c.due}</td>
+      <td class="num" style="font-weight:800; color:${dueVal > 0 ? 'var(--danger)' : 'var(--in)'};">₹ ${dueVal}</td>
       <td class="center"></td>
     `;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'btn btn-in btn-sm';
+    btn.className = 'btn-outline-collect';
     btn.innerText = t('btnCollectPay');
     btn.onclick = (ev) => {
       if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
@@ -14177,21 +14493,25 @@ function renderCustomerTable() {
 
     if (cardsList) {
       const card = document.createElement('div');
-      card.className = 'm-card stock-clickable-card';
+      card.className = 'paytm-row customer-row-clickable';
       card.onclick = () => openCustomerKhataModal(c.name);
+      const subMeta = [c.phone || '-', c.city].filter(Boolean).map(escapeHtml).join(' • ');
       card.innerHTML = `
-        <div class="m-card-top">
-          <div>
-            <div class="m-card-title">${escapeHtml(c.name)}</div>
-            <div class="m-card-sub">${escapeHtml(c.phone || '-')} • ${escapeHtml(c.city || '-')}</div>
+        <div class="paytm-row-left">
+          <div class="paytm-row-info">
+            <div class="paytm-row-title">${escapeHtml(c.name)}</div>
+            <div class="paytm-row-sub">${subMeta}</div>
           </div>
-          <span class="pill ${c.due > 0 ? 'pill-danger' : 'pill-in'}">₹ ${c.due}</span>
         </div>
-        <div class="m-card-actions" style="margin-top:10px;"></div>
+        <div class="paytm-row-right">
+          <div class="paytm-amt-block">
+            <div class="paytm-amt-val ${dueVal > 0 ? 'due' : 'in'}">₹${dueVal.toLocaleString('en-IN')}</div>
+          </div>
+        </div>
       `;
       const mBtn = document.createElement('button');
       mBtn.type = 'button';
-      mBtn.className = 'btn btn-in btn-sm';
+      mBtn.className = 'btn-outline-collect';
       mBtn.innerText = t('btnCollectPay');
       mBtn.onclick = (ev) => {
         if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
@@ -14202,6 +14522,7 @@ function renderCustomerTable() {
     }
   });
   updateFilterBadges();
+  renderLedgerFilterChipsBar();
 }
 
 function recordCustomerCollection(name, amount, mode = 'Cash') {
@@ -14544,6 +14865,12 @@ function renderBillHistoryTable(overrideList) {
     }
   }
 
+  if (list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" class="center" style="padding:20px; color:var(--text-muted); font-weight:700;">No bills found</td></tr>`;
+    if (cardsList) cardsList.innerHTML = `<div class="paytm-empty-row">No bills found</div>`;
+  }
+
+  let lastBillDateKey = null;
   list.forEach((inv) => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
@@ -14564,30 +14891,45 @@ function renderBillHistoryTable(overrideList) {
     tbody.appendChild(tr);
 
     if (cardsList) {
-      const card = document.createElement('div');
-      card.className = 'm-card';
-      card.innerHTML = `
-        <div class="m-card-top">
-          <div>
-            <div class="m-card-title">${escapeHtml(inv.customer.name)}</div>
-            <div class="m-card-sub">${escapeHtml(inv.id)} • ${escapeHtml(inv.date)}</div>
+      const invDateKey = resolveInvoiceDateKey(inv) || 'earlier';
+      if (invDateKey !== lastBillDateKey) {
+        appendFlatDateGroupHeader(cardsList, resolveInvoiceDateKey(inv));
+        lastBillDateKey = invDateKey;
+      }
+
+      const row = document.createElement('div');
+      row.className = 'paytm-row';
+      row.onclick = () => displayInvoiceInWordPad(inv);
+      const timeLabel = inv.time ? `${escapeHtml(inv.time)}  ` : '';
+      const dueNote = inv.due > 0 ? `Remaining Due: ₹${inv.due}` : 'Settled';
+      row.innerHTML = `
+        <div class="paytm-row-left">
+          <span class="paytm-row-icon">${PAYTM_OUTLINE_RECEIPT_SVG}</span>
+          <div class="paytm-row-info">
+            <div class="paytm-row-title">${timeLabel}${escapeHtml(inv.customer.name)}</div>
+            <div class="paytm-row-sub">${escapeHtml(inv.id)} • Paid ₹${inv.paid} • ${dueNote}</div>
           </div>
-          <span class="pill ${inv.due > 0 ? 'pill-danger' : 'pill-in'}">₹${inv.total}</span>
         </div>
-        <div class="m-card-stats">
-          <div><div class="m-stat-label">${t('thTotal')}</div><div class="m-stat-val">₹${inv.total}</div></div>
-          <div><div class="m-stat-label">${t('thPaid')}</div><div class="m-stat-val" style="color:var(--in);">₹${inv.paid}</div></div>
-          <div><div class="m-stat-label">${t('thDue')}</div><div class="m-stat-val" style="color:var(--danger);">₹${inv.due}</div></div>
+        <div class="paytm-row-right">
+          <div class="paytm-amt-block">
+            <div class="paytm-amt-val ${inv.due > 0 ? 'due' : 'in'}">₹${inv.total}</div>
+          </div>
         </div>
-        <div class="m-card-actions"></div>
       `;
-      const mBtn = document.createElement('button');
-      mBtn.type = 'button';
-      mBtn.className = 'btn btn-primary btn-sm';
-      mBtn.innerText = t('btnViewBillRow');
-      mBtn.onclick = () => displayInvoiceInWordPad(inv);
-      card.lastElementChild.appendChild(mBtn);
-      cardsList.appendChild(card);
+      const waBtn = document.createElement('button');
+      waBtn.type = 'button';
+      waBtn.className = 'paytm-icon-btn wa';
+      waBtn.setAttribute('aria-label', 'Share bill on WhatsApp');
+      waBtn.setAttribute('title', 'Share Bill on WhatsApp');
+      waBtn.innerHTML = PAYTM_WA_SHARE_SVG;
+      waBtn.onclick = (ev) => {
+        if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+        shareWhatsAppForInvoice(inv);
+      };
+      if (row.lastElementChild && typeof row.lastElementChild.appendChild === 'function') {
+        row.lastElementChild.appendChild(waBtn);
+      }
+      cardsList.appendChild(row);
     }
   });
   updateFilterBadges();
