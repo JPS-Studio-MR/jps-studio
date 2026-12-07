@@ -3450,6 +3450,290 @@ input[type=number] {
   font-weight: 700;
 }
 
+/* Home Today's Collection Card */
+.kpi-card-collection {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+  border-color: #a7f3d0;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.kpi-card-collection:hover {
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.14);
+}
+
+.kpi-card-collection:active {
+  transform: scale(0.99);
+}
+
+.kpi-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kpi-tap-pill {
+  background: #059669;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Ledger Summary & Segmented Tabs */
+.ledger-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ledger-stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: var(--shadow);
+  font-family: inherit;
+}
+
+.ledger-stat-in {
+  background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+  border-color: #a7f3d0;
+  cursor: pointer;
+}
+
+.ledger-stat-due {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffffff 100%);
+  border-color: #fecdd3;
+}
+
+.ledger-stat-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.ledger-stat-val {
+  font-size: 1.32rem;
+  font-weight: 900;
+}
+
+.ledger-stat-val.in { color: var(--in); }
+.ledger-stat-val.out { color: var(--out); }
+
+.ledger-stat-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.ledger-seg-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  background: #e2e8f0;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.ledger-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 9px 8px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ledger-seg-btn.active {
+  background: #ffffff;
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.ledger-seg-count {
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.collections-subhead {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 4px 0 10px;
+}
+
+.collections-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.collection-entry-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid #10b981;
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.collection-entry-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.collection-amt-badge {
+  background: #dcfce7;
+  color: #15803d;
+  font-weight: 900;
+  font-size: 0.96rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.collection-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.collection-entry-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.biometric-setup-box {
+  margin-top: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.biometric-setup-info strong {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.biometric-setup-info small {
+  color: var(--text-muted);
+  font-size: 0.73rem;
+}
+
+.biometric-setup-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.collect-cust-banner {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.collect-mode-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.collect-mode-btn {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 9px 6px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.collect-mode-btn.active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+.ck-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ck-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.ck-entry-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #ffffff;
+}
+
+.ck-entry-card.is-bill { border-left: 4px solid #f59e0b; }
+.ck-entry-card.is-collection { border-left: 4px solid #10b981; background: #f0fdf4; }
+
+.customer-row-clickable {
+  cursor: pointer;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -3548,7 +3832,6 @@ input[type=number] {
           <div class="lock-greeting-row">
             <div>
               <h2 class="lock-greeting-title" id="lockGreetingText">Hi, Shop Owner</h2>
-              <div class="lock-user-chip hidden" id="lockScreenUserEmail" style="margin-top:4px;"></div>
             </div>
             <button type="button" id="btnLockSwitchAccount" onclick="instantLogout()" data-i18n="btnSwitchAccountShort" class="lock-switch-pill">
               Switch Account
@@ -3720,6 +4003,16 @@ input[type=number] {
               <div id="totalMarketDue" class="kpi-value out">₹0</div>
               <div class="kpi-meta" data-i18n="kpiMarketDueSub">Total customer udhaari</div>
             </div>
+            <button type="button" class="kpi-card kpi-card-collection" id="homeTodayCollectionCard" onclick="openTodaysCollectionsFromHome()">
+              <div class="kpi-card-row">
+                <div>
+                  <div class="kpi-label" data-i18n="statTodayCollection">Today's Collection</div>
+                  <div id="homeTodayCollection" class="kpi-value in">₹0</div>
+                  <div class="kpi-meta" id="homeTodayCollectionMeta">0 receipts today • Tap to view →</div>
+                </div>
+                <span class="kpi-tap-pill" aria-hidden="true">Vasooli →</span>
+              </div>
+            </button>
           </div>
 
           <!-- Quick Action Tiles (Godown Hisaab Soft Pastel Style) -->
@@ -3938,7 +4231,33 @@ input[type=number] {
             <h2 data-i18n="khataTitle" class="page-title">👥 Customer Udhaari Ledger</h2>
           </div>
 
-          <div class="surface-card">
+          <div class="ledger-summary-grid" id="ledgerSummaryGrid">
+            <button type="button" class="ledger-stat-card ledger-stat-in" id="btnLedgerTodayCard" onclick="setLedgerView('today')">
+              <span class="ledger-stat-label" data-i18n="ledgerTodayCollectionLabel">Today's Collection</span>
+              <strong class="ledger-stat-val in" id="ledgerTodayCollectionTotal">₹0</strong>
+              <small class="ledger-stat-sub" id="ledgerTodayCollectionCount">0 customers today</small>
+            </button>
+            <div class="ledger-stat-card ledger-stat-due">
+              <span class="ledger-stat-label" data-i18n="ledgerTotalDueLabel">Total Market Due</span>
+              <strong class="ledger-stat-val out" id="ledgerTotalMarketDue">₹0</strong>
+              <small class="ledger-stat-sub" id="ledgerDueCustomerCount">Total baki udhaar</small>
+            </div>
+          </div>
+
+          <div class="ledger-seg-tabs" id="ledgerViewToggle" role="tablist" aria-label="Ledger View">
+            <button type="button" role="tab" aria-selected="true" class="ledger-seg-btn active" id="btnLedgerTabCustomers" data-ledger-view="customers" onclick="setLedgerView('customers')">
+              <span data-i18n="ledgerTabCustomers">Customers</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ledger-seg-btn" id="btnLedgerTabToday" data-ledger-view="today" onclick="setLedgerView('today')">
+              <span data-i18n="ledgerTabToday">Today's Collections</span>
+              <span class="ledger-seg-count" id="ledgerTodayTabCount">0</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ledger-seg-btn" id="btnLedgerTabAll" data-ledger-view="all" onclick="setLedgerView('all')">
+              <span data-i18n="ledgerTabAll">All Collections</span>
+            </button>
+          </div>
+
+          <div class="surface-card" id="addCustomerFormCard">
             <h3 data-i18n="addCustTitle" class="section-heading">➕ Add New Customer Account</h3>
             <div class="customer-add-grid">
               <div class="form-group" style="margin-bottom:0;">
@@ -3959,7 +4278,7 @@ input[type=number] {
             </div>
           </div>
 
-          <div class="unified-search-bar">
+          <div class="unified-search-bar" id="ledgerSearchBar">
             <div class="search-input-wrap">
               <input type="search" id="searchCustomerInput" data-i18n-placeholder="phSearchCustomers" placeholder="Search customer, phone, or city..." oninput="onCustomerSearchInput()" />
               <button type="button" class="search-clear-btn hidden" id="btnClearCustomerSearch" onclick="clearCustomerSearch()" aria-label="Clear search">✕</button>
@@ -3975,24 +4294,31 @@ input[type=number] {
             </button>
           </div>
 
-          <div class="active-filter-strip hidden" id="customerActiveFilterBar"></div>
+          <div id="customersDirectorySection">
+            <div class="active-filter-strip hidden" id="customerActiveFilterBar"></div>
 
-          <div class="table-card desktop-only">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th data-i18n="thCustName">Customer Name</th>
-                  <th data-i18n="thPhone">Mobile</th>
-                  <th data-i18n="thCity">City</th>
-                  <th data-i18n="thTotalDue" class="num">Total Due</th>
-                  <th data-i18n="thAction" class="center">Action</th>
-                </tr>
-              </thead>
-              <tbody id="customerTableBody"></tbody>
-            </table>
+            <div class="table-card desktop-only">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thCustName">Customer Name</th>
+                    <th data-i18n="thPhone">Mobile</th>
+                    <th data-i18n="thCity">City</th>
+                    <th data-i18n="thTotalDue" class="num">Total Due</th>
+                    <th data-i18n="thAction" class="center">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="customerTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="mobile-cards-list mobile-only" id="customerCardsList"></div>
           </div>
 
-          <div class="mobile-cards-list mobile-only" id="customerCardsList"></div>
+          <div id="collectionsListSection" class="hidden">
+            <div id="collectionsSectionHeader" class="collections-subhead"></div>
+            <div class="collections-cards-list" id="collectionsHistoryList"></div>
+          </div>
         </section>
 
         <!-- ==================== TAB 4: ADVANCED STOCK REGISTER ==================== -->
@@ -4752,6 +5078,83 @@ input[type=number] {
     </div>
   </div>
 
+  <!-- COLLECT PAYMENT (JAMA / VASOOLI) MODAL -->
+  <div id="collectPaymentModal" class="modal-backdrop modal-animated hidden" role="dialog" aria-modal="true" aria-labelledby="collectModalTitle">
+    <div class="modal modal-sm modal-flex-shell modal-animated-card">
+      <div class="modal-header">
+        <h3 id="collectModalTitle" data-i18n="collectModalTitle">💵 Collect Payment (Jama)</h3>
+        <button type="button" onclick="closeCollectPaymentModal()" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <form onsubmit="event.preventDefault(); submitCollectPaymentForm();" class="modal-form-flex">
+        <div class="modal-body">
+          <div class="collect-cust-banner">
+            <div>
+              <strong id="collectCustNameDisplay" style="display:block; font-size:0.98rem;">Customer</strong>
+              <small id="collectCustMetaDisplay" style="color:var(--text-muted); font-size:0.78rem;"></small>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:0.72rem; color:var(--text-muted); display:block;" data-i18n="collectCurrDueLabel">Current Due</span>
+              <strong id="collectCurrDueDisplay" style="color:var(--danger); font-size:1.05rem;">₹0</strong>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <label for="collectAmountInput" data-i18n="collectAmountLabel" style="margin-bottom:0;">Amount Received (₹) *</label>
+              <button type="button" class="btn-link" onclick="fillFullDueInCollectModal()" data-i18n="btnFillFullDue">Full Due</button>
+            </div>
+            <input type="number" id="collectAmountInput" min="1" step="any" placeholder="Enter collected amount..." oninput="updateCollectRemainingPreview()" required />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="collectModeLabel">Payment Mode</label>
+            <div class="collect-mode-pills" id="collectModePills">
+              <button type="button" class="collect-mode-btn active" data-pay-mode="Cash" onclick="selectCollectMode('Cash')">💵 Cash</button>
+              <button type="button" class="collect-mode-btn" data-pay-mode="UPI" onclick="selectCollectMode('UPI')">📱 UPI</button>
+              <button type="button" class="collect-mode-btn" data-pay-mode="Bank" onclick="selectCollectMode('Bank')">🏦 Bank</button>
+            </div>
+          </div>
+
+          <div class="old-due-box" style="margin-bottom:0;">
+            <span data-i18n="collectRemainingLabel">Remaining Balance Due:</span>
+            <strong id="collectRemainingPreview" style="color:var(--in);">₹0</strong>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button type="button" onclick="closeCollectPaymentModal()" data-i18n="btnCancel" class="btn btn-ghost">Cancel</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" onclick="submitCollectPaymentForm(true)" class="btn btn-in btn-sm" data-i18n="btnSaveShareWa">✓ Save &amp; WhatsApp</button>
+            <button type="submit" class="btn btn-primary" data-i18n="btnSaveCollection">✓ Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CUSTOMER KHATA COMPLETE HISTORY POPUP -->
+  <div id="customerKhataModal" class="modal-backdrop modal-animated hidden" role="dialog" aria-modal="true" aria-labelledby="ckModalCustName">
+    <div class="modal modal-lg modal-flex-shell modal-animated-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="ckModalCustName" style="margin:0;">Customer Ledger</h3>
+          <small id="ckModalCustSub" style="color:var(--text-muted); font-size:0.78rem;"></small>
+        </div>
+        <button type="button" onclick="closeCustomerKhataModal()" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="ck-summary-strip" id="ckSummaryStrip"></div>
+        <div class="ck-timeline-list" id="ckTimelineList"></div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" onclick="closeCustomerKhataModal()" data-i18n="btnClose" class="btn btn-ghost">Close</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btnCkNewBill" onclick="newBillForModalCustomer()" class="btn btn-ghost btn-sm" data-i18n="qaNewBill">🧾 New Bill</button>
+          <button type="button" id="btnCkCollect" onclick="collectFromCustomerKhataModal()" class="btn btn-in btn-sm" data-i18n="btnCollectPay">💵 Collect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- BILL PRINT / PREVIEW MODAL -->
   <div id="billModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal modal-lg modal-flex-shell">
@@ -4928,6 +5331,16 @@ input[type=number] {
             </span>
             <input type="checkbox" id="toggleAutoLockOnOpen" checked onchange="onToggleAutoLockChanged(this.checked)" style="width:18px; height:18px; accent-color:#2563eb;" />
           </label>
+          <div id="biometricSetupSection" class="biometric-setup-box">
+            <div class="biometric-setup-info">
+              <strong data-i18n="bioSetupTitle">Face ID / Device Biometric Unlock</strong>
+              <small id="biometricStatusText">Not registered on this device (PIN only)</small>
+            </div>
+            <div class="biometric-setup-actions">
+              <button type="button" id="btnEnableBiometric" onclick="registerPlatformBiometric()" class="btn btn-primary btn-sm" data-i18n="btnEnableBio">Enable Face ID</button>
+              <button type="button" id="btnDisableBiometric" onclick="disablePlatformBiometric()" class="btn btn-ghost btn-sm hidden" data-i18n="btnDisableBio">Disable</button>
+            </div>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" onclick="closeChangePinModal()" data-i18n="btnCancel" class="btn btn-ghost">Cancel</button>
@@ -5446,12 +5859,45 @@ input[type=number] {
     return out;
   }
 
+  function normalizeCollections(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    const seen = new Set();
+    const out = [];
+    rawList.forEach((entry, idx) => {
+      if (!entry || typeof entry !== 'object') return;
+      const amount = Number(entry.amount || 0);
+      const customerName = String(entry.customerName || '').trim().slice(0, 120);
+      if (!customerName || !Number.isFinite(amount) || amount <= 0) return;
+      const id = String(entry.id || `COL-${Date.now()}-${idx}`).trim();
+      if (seen.has(id)) return;
+      seen.add(id);
+      out.push({
+        id,
+        customerId: String(entry.customerId || customerName).trim(),
+        customerName,
+        mobile: String(entry.mobile || '').trim().slice(0, 25),
+        city: String(entry.city || '').trim().slice(0, 80),
+        amount,
+        previousDue: Number(entry.previousDue || 0),
+        remainingDue: Math.max(0, Number(entry.remainingDue || 0)),
+        date: String(entry.date || '').trim(),
+        time: String(entry.time || '').trim(),
+        dateKey: String(entry.dateKey || '').trim(),
+        mode: String(entry.mode || 'Cash').trim() || 'Cash',
+        collectedBy: String(entry.collectedBy || 'Owner').trim().slice(0, 60),
+        createdAt: String(entry.createdAt || '').trim(),
+      });
+    });
+    return out;
+  }
+
   function buildDrivePayload(data) {
     const payload = {
       inventory: data?.inventory && typeof data.inventory === 'object' && !Array.isArray(data.inventory) ? data.inventory : {},
       dealers: normalizeDealers(data?.dealers),
       customers: data?.customers && typeof data.customers === 'object' && !Array.isArray(data.customers) ? data.customers : {},
       invoices: Array.isArray(data?.invoices) ? data.invoices : [],
+      collections: normalizeCollections(data?.collections),
       invoiceSeq: String(data?.invoiceSeq || '1000'),
       pins: normalizePins(data?.pins),
       staffUsers: normalizeStaffUsers(data?.staffUsers),
@@ -5644,6 +6090,7 @@ input[type=number] {
     normalizeStaffUsers,
     normalizeStaffRules,
     normalizeDealers,
+    normalizeCollections,
     buildDrivePayload,
     createSyncQueue,
     withAutoRefresh,
@@ -5674,6 +6121,7 @@ const {
   normalizeStaffUsers,
   normalizeStaffRules,
   normalizeDealers,
+  normalizeCollections,
   buildDrivePayload,
   createSyncQueue,
   withAutoRefresh,
@@ -6002,7 +6450,24 @@ const i18nDict = {
     lockMoreSecurityTitle: "Data & Drive Security",
     lockMoreSecuritySub: "100% private per-Gmail storage isolation with automatic encrypted backup to your personal Google Drive appDataFolder.",
     lockMoreOfflineTitle: "Offline Mode Info",
-    lockMoreOfflineSub: "Works seamlessly offline on Android, iOS & Desktop — changes auto-sync silently as soon as internet reconnects."
+    lockMoreOfflineSub: "Works seamlessly offline on Android, iOS & Desktop — changes auto-sync silently as soon as internet reconnects.",
+    statTodayCollection: "Today's Collection",
+    ledgerTodayCollectionLabel: "Today's Collection",
+    ledgerTotalDueLabel: "Total Market Due",
+    ledgerTabCustomers: "Customers",
+    ledgerTabToday: "Today's Collections",
+    ledgerTabAll: "All Collections",
+    bioSetupTitle: "Face ID / Device Biometric Unlock",
+    btnEnableBio: "Enable Face ID",
+    btnDisableBio: "Disable",
+    collectModalTitle: "💵 Collect Payment (Jama)",
+    collectCurrDueLabel: "Current Due",
+    collectAmountLabel: "Amount Received (₹) *",
+    btnFillFullDue: "Full Due",
+    collectModeLabel: "Payment Mode",
+    collectRemainingLabel: "Remaining Balance Due:",
+    btnSaveShareWa: "✓ Save & WhatsApp",
+    btnSaveCollection: "✓ Save"
   },
   hinglish: {
     appSubtitle: "Wholesale Automation App",
@@ -6286,7 +6751,24 @@ const i18nDict = {
     lockMoreSecurityTitle: "Data & Drive Security",
     lockMoreSecuritySub: "Har Gmail ka data 100% alag rehta hai aur aapke khud ke Google Drive mein safe auto-sync hota hai.",
     lockMoreOfflineTitle: "Offline Mode Info",
-    lockMoreOfflineSub: "Bina internet ke bhi Android, iOS aur Desktop par chalta hai — net aate hi auto-sync ho jaata hai."
+    lockMoreOfflineSub: "Bina internet ke bhi Android, iOS aur Desktop par chalta hai — net aate hi auto-sync ho jaata hai.",
+    statTodayCollection: "Aaj Ki Vasooli",
+    ledgerTodayCollectionLabel: "Today's Collection",
+    ledgerTotalDueLabel: "Total Market Due",
+    ledgerTabCustomers: "Customers",
+    ledgerTabToday: "Today's Collections",
+    ledgerTabAll: "All Collections",
+    bioSetupTitle: "Face ID / Device Biometric Unlock",
+    btnEnableBio: "Enable Face ID",
+    btnDisableBio: "Disable",
+    collectModalTitle: "💵 Collect Payment (Jama)",
+    collectCurrDueLabel: "Baki Udhaar",
+    collectAmountLabel: "Jama Rashi (₹) *",
+    btnFillFullDue: "Poora Jama",
+    collectModeLabel: "Payment Mode",
+    collectRemainingLabel: "Baki Udhaar:",
+    btnSaveShareWa: "✓ Save & WhatsApp",
+    btnSaveCollection: "✓ Save"
   },
   hindi: {
     appSubtitle: "होलसेल ऑटोमेशन ऐप",
@@ -6570,7 +7052,24 @@ const i18nDict = {
     lockMoreSecurityTitle: "डेटा और ड्राइव सुरक्षा",
     lockMoreSecuritySub: "हर जीमेल का डेटा 100% सुरक्षित और अलग रहता है और आपके अपने Google Drive में ऑटो-सेव होता है।",
     lockMoreOfflineTitle: "ऑफलाइन मोड जानकारी",
-    lockMoreOfflineSub: "इंटरनेट न होने पर भी फोन और कंप्यूटर पर काम करता है — नेटवर्क आते ही अपने आप सिंक हो जाता है।"
+    lockMoreOfflineSub: "इंटरनेट न होने पर भी फोन और कंप्यूटर पर काम करता है — नेटवर्क आते ही अपने आप सिंक हो जाता है।",
+    statTodayCollection: "आज की वसूली",
+    ledgerTodayCollectionLabel: "आज की वसूली",
+    ledgerTotalDueLabel: "कुल बकाया उधारी",
+    ledgerTabCustomers: "ग्राहक",
+    ledgerTabToday: "आज की वसूली",
+    ledgerTabAll: "सभी वसूली",
+    bioSetupTitle: "फेस आईडी / बायोमेट्रिक लॉक",
+    btnEnableBio: "Face ID चालू करें",
+    btnDisableBio: "बंद करें",
+    collectModalTitle: "💵 पैसा जमा करें",
+    collectCurrDueLabel: "वर्तमान बकाया",
+    collectAmountLabel: "जमा राशि (₹) *",
+    btnFillFullDue: "पूरा बकाया",
+    collectModeLabel: "भुगतान का माध्यम",
+    collectRemainingLabel: "शेष बकाया राशि:",
+    btnSaveShareWa: "✓ सेव और WhatsApp",
+    btnSaveCollection: "✓ सेव करें"
   },
   punjabi: {
     appSubtitle: "ਹੋਲਸੇਲ ਆਟੋਮੇਸ਼ਨ ਐਪ",
@@ -6854,7 +7353,24 @@ const i18nDict = {
     lockMoreSecurityTitle: "ਡੇਟਾ ਅਤੇ ਡਰਾਈਵ ਸੁਰੱਖਿਆ",
     lockMoreSecuritySub: "ਹਰ ਜੀਮੇਲ ਦਾ ਡੇਟਾ 100% ਵੱਖਰਾ ਅਤੇ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੇ Google Drive ਵਿੱਚ ਆਟੋ-ਸਿੰਕ ਹੁੰਦਾ ਹੈ।",
     lockMoreOfflineTitle: "ਆਫਲਾਈਨ ਮੋਡ ਜਾਣਕਾਰੀ",
-    lockMoreOfflineSub: "ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ Android, iOS ਅਤੇ Desktop ਤੇ ਚੱਲਦਾ ਹੈ — ਨੈੱਟ ਆਉਂਦਿਆਂ ਹੀ ਆਟੋ-ਸਿੰਕ।"
+    lockMoreOfflineSub: "ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ Android, iOS ਅਤੇ Desktop ਤੇ ਚੱਲਦਾ ਹੈ — ਨੈੱਟ ਆਉਂਦਿਆਂ ਹੀ ਆਟੋ-ਸਿੰਕ।",
+    statTodayCollection: "ਅੱਜ ਦੀ ਵਸੂਲੀ",
+    ledgerTodayCollectionLabel: "ਅੱਜ ਦੀ ਵਸੂਲੀ",
+    ledgerTotalDueLabel: "ਕੁੱਲ ਬਾਕੀ ਉਧਾਰੀ",
+    ledgerTabCustomers: "ਗਾਹਕ",
+    ledgerTabToday: "ਅੱਜ ਦੀ ਵਸੂਲੀ",
+    ledgerTabAll: "ਸਾਰੀ ਵਸੂਲੀ",
+    bioSetupTitle: "ਫੇਸ ਆਈਡੀ / ਬਾਇਓਮੈਟ੍ਰਿਕ ਲਾਕ",
+    btnEnableBio: "Face ID ਚਾਲੂ ਕਰੋ",
+    btnDisableBio: "ਬੰਦ ਕਰੋ",
+    collectModalTitle: "💵 ਪੈਸੇ ਜਮ੍ਹਾਂ ਕਰੋ",
+    collectCurrDueLabel: "ਮੌਜੂਦਾ ਬਕਾਇਆ",
+    collectAmountLabel: "ਪ੍ਰਾਪਤ ਰਕਮ (₹) *",
+    btnFillFullDue: "ਪੂਰਾ ਬਕਾਇਆ",
+    collectModeLabel: "ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ",
+    collectRemainingLabel: "ਬਾਕੀ ਬਕਾਇਆ:",
+    btnSaveShareWa: "✓ ਸੇਵ ਅਤੇ WhatsApp",
+    btnSaveCollection: "✓ ਸੇਵ ਕਰੋ"
   }
 };
 
@@ -6934,6 +7450,8 @@ function keyInvoices(email) { return `dm_invoices_${userEmailKey(email) || 'loca
 function keyInvoiceSeq(email) { return `dm_invoice_seq_${userEmailKey(email) || 'local'}`; }
 function keyStock(email) { return `dm_stock_${userEmailKey(email) || 'local'}`; }
 function keyDealers(email) { return `dm_dealers_${userEmailKey(email) || 'local'}`; }
+function keyCollections(email) { return `dm_collections_${userEmailKey(email) || 'local'}`; }
+function keyBiometricCred(email) { return `dm_biometric_${userEmailKey(email) || 'local'}`; }
 function keyPins(email) { return `dm_pins_${userEmailKey(email) || 'local'}`; }
 function keyStaffUsers(email) { return `dm_staff_${userEmailKey(email) || 'local'}`; }
 function keyStaffRules(email) { return `dm_staff_rules_${userEmailKey(email) || 'local'}`; }
@@ -6958,6 +7476,7 @@ let inventory = {};
 let savedDealers = {};
 let customers = {};
 let invoices = [];
+let collections = [];
 let businessProfile = {
   ownerName: '',
   email: '',
@@ -7017,6 +7536,8 @@ function loadUserDataFromStorage(email) {
   inventory = getStoredData(keyStock(e), {});
   customers = getStoredData(keyKhata(e), {});
   invoices = getStoredData(keyInvoices(e), []);
+  const storedCols = getStoredData(keyCollections(e), []);
+  collections = normalizeCollections ? normalizeCollections(storedCols) : (Array.isArray(storedCols) ? storedCols : []);
   const savedProfile = getStoredData(keyProfile(e), null);
   businessProfile = (normalizeBusinessProfile && normalizeBusinessProfile(savedProfile)) || {
     ownerName: currentUser?.name || '',
@@ -7101,6 +7622,7 @@ function persistPerUserAllData() {
     localStorage.setItem(keyDealers(e), JSON.stringify(savedDealers));
     localStorage.setItem(keyKhata(e), JSON.stringify(customers));
     localStorage.setItem(keyInvoices(e), JSON.stringify(invoices));
+    localStorage.setItem(keyCollections(e), JSON.stringify(collections));
     persistPerUserProfile();
     persistPerUserPins();
     persistPerUserStaff();
@@ -7116,6 +7638,7 @@ function buildDriveSnapshot() {
     dealers: savedDealers,
     customers,
     invoices,
+    collections,
     invoiceSeq: seq,
     businessProfile,
     pins: { ownerPin, staffPin, updatedAt: pinsUpdatedAt },
@@ -7486,16 +8009,21 @@ function applyDriveDataLocally(remoteData) {
   const hasLocalData =
     Object.keys(inventory).length > 0 ||
     Object.keys(customers).length > 0 ||
-    invoices.length > 0;
+    invoices.length > 0 ||
+    collections.length > 0;
   const hasRemoteData =
     Object.keys(remoteData.inventory || {}).length > 0 ||
     Object.keys(remoteData.customers || {}).length > 0 ||
-    (remoteData.invoices || []).length > 0;
+    (remoteData.invoices || []).length > 0 ||
+    (remoteData.collections || []).length > 0;
 
   if (hasRemoteData || !hasLocalData) {
     inventory = remoteData.inventory || {};
     customers = remoteData.customers || {};
     invoices = Array.isArray(remoteData.invoices) ? remoteData.invoices : [];
+    collections = normalizeCollections
+      ? normalizeCollections(remoteData.collections)
+      : (Array.isArray(remoteData.collections) ? remoteData.collections : []);
     if (remoteData.dealers && normalizeDealers) {
       savedDealers = { ...savedDealers, ...normalizeDealers(remoteData.dealers) };
     }
@@ -7637,6 +8165,7 @@ function showAuthGate(errorMsg = '', options = {}) {
   inventory = {};
   customers = {};
   invoices = [];
+  collections = [];
 
   document.getElementById('accountDisabledGate').classList.add('hidden');
   document.getElementById('appLockScreen').classList.add('hidden');
@@ -7660,6 +8189,56 @@ function showAuthGate(errorMsg = '', options = {}) {
   }
 }
 
+function bufferToBase64Url(buf) {
+  const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToUint8Array(b64u) {
+  const pad = String(b64u || '').replace(/-/g, '+').replace(/_/g, '/');
+  const padded = pad + '='.repeat((4 - (pad.length % 4)) % 4);
+  const bin = atob(padded);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+function getRegisteredBiometric() {
+  const cred = getStoredData(keyBiometricCred(activeEmailKey()), null);
+  if (!cred || cred.enabled !== true || !cred.credentialId) return null;
+  return cred;
+}
+
+function hasRegisteredPlatformBiometric() {
+  return Boolean(
+    typeof window !== 'undefined' &&
+      typeof window.PublicKeyCredential !== 'undefined' &&
+      getRegisteredBiometric()
+  );
+}
+
+function updateBiometricSetupUI() {
+  const statusEl = document.getElementById('biometricStatusText');
+  const enableBtn = document.getElementById('btnEnableBiometric');
+  const disableBtn = document.getElementById('btnDisableBiometric');
+  const sectionEl = document.getElementById('biometricSetupSection');
+  const supported =
+    typeof window !== 'undefined' &&
+    typeof window.PublicKeyCredential !== 'undefined' &&
+    typeof navigator.credentials?.create === 'function';
+  if (sectionEl) sectionEl.classList.toggle('hidden', !supported);
+  const reg = getRegisteredBiometric();
+  if (statusEl) {
+    statusEl.innerText = reg
+      ? 'Face ID / Biometric enabled on this device'
+      : 'Not registered on this device (PIN only)';
+  }
+  if (enableBtn) enableBtn.classList.toggle('hidden', Boolean(reg));
+  if (disableBtn) disableBtn.classList.toggle('hidden', !reg);
+}
+
 function updateLockGreetingUI() {
   const greetEl = document.getElementById('lockGreetingText');
   if (greetEl) {
@@ -7674,8 +8253,7 @@ function updateLockGreetingUI() {
   }
   const bioBtn = document.getElementById('btnBiometricUnlock');
   if (bioBtn) {
-    const hasWebAuthn = typeof window !== 'undefined' && typeof window.PublicKeyCredential !== 'undefined';
-    bioBtn.classList.toggle('hidden', !hasWebAuthn);
+    bioBtn.classList.toggle('hidden', !hasRegisteredPlatformBiometric());
   }
 }
 
@@ -7693,15 +8271,6 @@ function showPinLockScreen() {
   document.getElementById('accountDisabledGate').classList.add('hidden');
   document.getElementById('appShell').classList.add('hidden');
   updateLockGreetingUI();
-  const chip = document.getElementById('lockScreenUserEmail');
-  if (chip) {
-    if (currentUser?.email) {
-      chip.innerText = `👤 ${currentUser.email}`;
-      chip.classList.remove('hidden');
-    } else {
-      chip.classList.add('hidden');
-    }
-  }
   document.getElementById('appLockScreen').classList.remove('hidden');
   applyLanguage();
   startBackgroundPolling();
@@ -8249,9 +8818,8 @@ function selectLockLanguage(lang) {
 function openForgotPinModal() {
   const infoEl = document.getElementById('forgotPinLoggedInInfo');
   if (infoEl) {
-    infoEl.innerText = currentUser?.email
-      ? `Logged-in Account: ${currentUser.email}`
-      : 'Logged-in Account: Local User';
+    const ownerLabel = (businessProfile && businessProfile.ownerName) || currentUser?.name || 'Shop Owner';
+    infoEl.innerText = `Verify registered Gmail for ${ownerLabel} to reset Owner PIN.`;
   }
   const emailInput = document.getElementById('forgotPinConfirmEmail');
   if (emailInput) emailInput.value = '';
@@ -8274,7 +8842,7 @@ function resetOwnerPinViaGmail() {
   const confP = String(document.getElementById('forgotPinConfirmNewPin')?.value || '').trim();
 
   if (!typedEmail || typedEmail !== activeEmail) {
-    alert(`Entered Gmail does not match the currently logged-in account (${activeEmail}).`);
+    alert('Entered Gmail does not match the currently logged-in account.');
     return;
   }
   if (!/^\d{4}$/.test(newP) || newP !== confP) {
@@ -8291,8 +8859,83 @@ function resetOwnerPinViaGmail() {
   showToast('✓ Owner PIN reset! Enter your new PIN to unlock.');
 }
 
+async function registerPlatformBiometric() {
+  if (!requireOwnerAccess('🔒 Owner PIN required to enable Face ID / Biometric!')) return;
+  try {
+    if (typeof window.PublicKeyCredential === 'undefined' || typeof navigator.credentials?.create !== 'function') {
+      showToast('Device Biometric / Face ID is not supported in this browser.', true);
+      return;
+    }
+    const available = await window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?.();
+    if (available === false) {
+      showToast('Face ID / Touch ID platform authenticator not found on this device.', true);
+      return;
+    }
+    const challenge = new Uint8Array(16);
+    const userId = new Uint8Array(16);
+    if (window.crypto?.getRandomValues) {
+      window.crypto.getRandomValues(challenge);
+      window.crypto.getRandomValues(userId);
+    }
+    const rpId = window.location.hostname && window.location.hostname !== 'localhost' ? window.location.hostname : undefined;
+    const cred = await navigator.credentials.create({
+      publicKey: {
+        challenge,
+        rp: rpId ? { name: 'Desi Munim', id: rpId } : { name: 'Desi Munim' },
+        user: {
+          id: userId,
+          name: activeEmailKey() || 'owner',
+          displayName: (businessProfile && businessProfile.ownerName) || currentUser?.name || 'Desi Munim Owner',
+        },
+        pubKeyCredParams: [
+          { type: 'public-key', alg: -7 },
+          { type: 'public-key', alg: -257 },
+        ],
+        authenticatorSelection: {
+          authenticatorAttachment: 'platform',
+          residentKey: 'preferred',
+          userVerification: 'required',
+        },
+        timeout: 60000,
+      },
+    });
+    if (!cred || !cred.rawId) {
+      showToast('Biometric registration was cancelled.', true);
+      return;
+    }
+    localStorage.setItem(
+      keyBiometricCred(activeEmailKey()),
+      JSON.stringify({
+        credentialId: bufferToBase64Url(cred.rawId),
+        enabled: true,
+        registeredAt: new Date().toISOString(),
+      })
+    );
+    updateBiometricSetupUI();
+    updateLockGreetingUI();
+    showToast('✓ Face ID / Biometric registered for this device!');
+  } catch (err) {
+    showToast('Biometric registration cancelled or unavailable on this browser.', true);
+  }
+}
+
+function disablePlatformBiometric() {
+  if (!requireOwnerAccess('🔒 Owner PIN required!')) return;
+  try {
+    localStorage.removeItem(keyBiometricCred(activeEmailKey()));
+  } catch {}
+  updateBiometricSetupUI();
+  updateLockGreetingUI();
+  showToast('Face ID / Biometric disabled for this device.');
+}
+
 async function attemptBiometricUnlock() {
   const errEl = document.getElementById('lockErrorMsg');
+  const reg = getRegisteredBiometric();
+  if (!reg) {
+    updateLockGreetingUI();
+    return;
+  }
   try {
     if (typeof window.PublicKeyCredential === 'undefined' || !navigator.credentials?.get) {
       showToast('Biometric authentication is not available on this browser.', true);
@@ -8310,6 +8953,13 @@ async function attemptBiometricUnlock() {
         challenge,
         timeout: 45000,
         userVerification: 'required',
+        allowCredentials: [
+          {
+            type: 'public-key',
+            id: base64UrlToUint8Array(reg.credentialId),
+            transports: ['internal'],
+          },
+        ],
       },
     });
     finishAppUnlock({
@@ -8834,7 +9484,7 @@ function updateAccountDrawerUI() {
   const acctName = document.getElementById('acctUserName');
   if (acctName) acctName.innerText = ownerName;
   const acctEmail = document.getElementById('acctUserEmail');
-  if (acctEmail) acctEmail.innerText = email || 'Google Drive Connected';
+  if (acctEmail) acctEmail.innerText = shopName ? (businessProfile?.businessType || 'Google Drive Connected') : 'Google Drive Connected';
 
   const bizEl = document.getElementById('acctUserBusinessMeta');
   if (bizEl) {
@@ -8853,7 +9503,7 @@ function updateAccountDrawerUI() {
   }
   const bdSub = document.getElementById('bdHeaderShopSub');
   if (bdSub) {
-    bdSub.innerText = shopName ? `${shopName} • ${email || 'Store Settings'}` : (email || 'Desi Munim Store Settings');
+    bdSub.innerText = shopName || 'Desi Munim Store Settings';
   }
 }
 
@@ -9604,7 +10254,7 @@ function openSupportModal() {
   const n = document.getElementById('supportTicketName');
   const c = document.getElementById('supportTicketContact');
   if (n && !n.value) n.value = businessProfile.ownerName || currentUser?.name || '';
-  if (c && !c.value) c.value = businessProfile.phone || currentUser?.email || '';
+  if (c && !c.value) c.value = businessProfile.phone || '';
   updateSupportLinks();
   document.getElementById('supportModal').classList.remove('hidden');
 }
@@ -9858,29 +10508,87 @@ function renderAll() {
   renderStockUI();
   renderDatalists();
   renderCustomerTable();
+  renderCollectionsHistory();
   renderBillHistoryTable();
   document.getElementById('historyCount').innerText = invoices.length;
   calcMarketDue();
   applyLanguage();
 }
 
+function getCollectionDateKey(col) {
+  if (col && col.dateKey) return col.dateKey;
+  if (col && col.createdAt) {
+    const d = new Date(col.createdAt);
+    if (!isNaN(d.getTime())) return getLocalDateKey(d);
+  }
+  return '';
+}
+
+function getTodayCollectionStats() {
+  const todayKey = getLocalDateKey(new Date());
+  const todays = (Array.isArray(collections) ? collections : []).filter((c) => getCollectionDateKey(c) === todayKey);
+  const totalAmount = todays.reduce((sum, c) => sum + Number(c.amount || 0), 0);
+  const uniqueCustomers = new Set(todays.map((c) => String(c.customerName || '').trim().toLowerCase()).filter(Boolean)).size;
+  return { totalAmount, count: todays.length, uniqueCustomers, entries: todays };
+}
+
+function updateTodayCollectionSummaries() {
+  const { totalAmount, count, uniqueCustomers } = getTodayCollectionStats();
+  const homeVal = document.getElementById('homeTodayCollection');
+  const homeMeta = document.getElementById('homeTodayCollectionMeta');
+  const ledgerVal = document.getElementById('ledgerTodayCollectionTotal');
+  const ledgerCount = document.getElementById('ledgerTodayCollectionCount');
+  const tabCount = document.getElementById('ledgerTodayTabCount');
+
+  if (homeVal) homeVal.innerText = `₹${totalAmount}`;
+  if (homeMeta) {
+    homeMeta.innerText = `${count} ${count === 1 ? 'receipt' : 'receipts'} today • Tap to view →`;
+  }
+  if (ledgerVal) ledgerVal.innerText = `₹${totalAmount}`;
+  if (ledgerCount) {
+    ledgerCount.innerText = `${uniqueCustomers} ${uniqueCustomers === 1 ? 'customer' : 'customers'} (${count} ${count === 1 ? 'entry' : 'entries'})`;
+  }
+  if (tabCount) tabCount.innerText = String(count);
+}
+
+function openTodaysCollectionsFromHome() {
+  switchTab('tabCustomers');
+  setLedgerView('today');
+}
+
 function calcMarketDue() {
+  updateTodayCollectionSummaries();
   const el = document.getElementById('totalMarketDue');
+  const ledgerDueEl = document.getElementById('ledgerTotalMarketDue');
+  const ledgerDueSub = document.getElementById('ledgerDueCustomerCount');
+
   if (!hasPermission('viewReports')) {
-    if (el) {
-      el.innerText = '🔒';
-      el.title = 'Restricted';
-      el.classList.add('locked-kpi-value');
-    }
+    [el, ledgerDueEl].forEach((node) => {
+      if (node) {
+        node.innerText = '🔒';
+        node.title = 'Restricted';
+        node.classList.add('locked-kpi-value');
+      }
+    });
+    if (ledgerDueSub) ledgerDueSub.innerText = '🔒';
     return;
   }
+
   let marketDue = 0;
+  let dueCustCount = 0;
   Object.keys(customers).forEach((c) => {
-    marketDue += customers[c].due || 0;
+    const due = Number(customers[c].due || 0);
+    marketDue += due;
+    if (due > 0) dueCustCount += 1;
   });
-  if (el) {
-    el.innerText = '₹' + marketDue;
-    el.classList.remove('locked-kpi-value');
+  [el, ledgerDueEl].forEach((node) => {
+    if (node) {
+      node.innerText = '₹' + marketDue;
+      node.classList.remove('locked-kpi-value');
+    }
+  });
+  if (ledgerDueSub) {
+    ledgerDueSub.innerText = `${dueCustCount} ${dueCustCount === 1 ? 'customer' : 'customers'} with due`;
   }
 }
 
@@ -11391,16 +12099,115 @@ function shareRecentSMS() { if (lastGeneratedInvoice) shareSMSForInvoice(lastGen
 function shareWhatsApp() { if (viewingInvoice) shareWhatsAppForInvoice(viewingInvoice); }
 function shareSMS() { if (viewingInvoice) shareSMSForInvoice(viewingInvoice); }
 
-// ==================== CUSTOMER KHATA ====================
+// ==================== CUSTOMER KHATA & COLLECTIONS ====================
+let activeLedgerView = 'customers';
+let collectModalCustomerName = '';
+let collectModalMode = 'Cash';
+let khataModalCustomerName = '';
+
+function setLedgerView(view) {
+  activeLedgerView = ['customers', 'today', 'all'].includes(view) ? view : 'customers';
+  document.querySelectorAll('[data-ledger-view]').forEach((btn) => {
+    const isMatch = btn.dataset.ledgerView === activeLedgerView;
+    btn.classList.toggle('active', isMatch);
+    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+  });
+
+  const addCard = document.getElementById('addCustomerFormCard');
+  const custSec = document.getElementById('customersDirectorySection');
+  const colSec = document.getElementById('collectionsListSection');
+  const filterBtn = document.getElementById('btnCustomerFilterOpen');
+
+  const isCustomers = activeLedgerView === 'customers';
+  if (addCard) addCard.classList.toggle('hidden', !isCustomers);
+  if (custSec) custSec.classList.toggle('hidden', !isCustomers);
+  if (colSec) colSec.classList.toggle('hidden', isCustomers);
+  if (filterBtn) filterBtn.classList.toggle('hidden', !isCustomers);
+
+  if (isCustomers) {
+    renderCustomerTable();
+  } else {
+    renderCollectionsHistory();
+  }
+}
+
 function onCustomerSearchInput() {
   const val = document.getElementById('searchCustomerInput').value;
   document.getElementById('btnClearCustomerSearch').classList.toggle('hidden', !val);
-  renderCustomerTable();
+  if (activeLedgerView === 'customers') renderCustomerTable();
+  else renderCollectionsHistory();
 }
 function clearCustomerSearch() {
   document.getElementById('searchCustomerInput').value = '';
   document.getElementById('btnClearCustomerSearch').classList.add('hidden');
-  renderCustomerTable();
+  if (activeLedgerView === 'customers') renderCustomerTable();
+  else renderCollectionsHistory();
+}
+
+function renderCollectionsHistory() {
+  updateTodayCollectionSummaries();
+  const listEl = document.getElementById('collectionsHistoryList');
+  const headerEl = document.getElementById('collectionsSectionHeader');
+  if (!listEl) return;
+
+  const isToday = activeLedgerView === 'today';
+  const todayKey = getLocalDateKey(new Date());
+  const query = (document.getElementById('searchCustomerInput')?.value || '').trim();
+
+  let list = (Array.isArray(collections) ? collections : []).filter((c) => {
+    if (isToday && getCollectionDateKey(c) !== todayKey) return false;
+    return true;
+  });
+  list = [...list].sort((a, b) => Date.parse(b.createdAt || '') - Date.parse(a.createdAt || ''));
+  list = smartAlphabetSearch(list, query, (c) => [c.customerName, c.mobile, c.city, c.mode, c.collectedBy]);
+
+  const totalAmt = list.reduce((s, c) => s + Number(c.amount || 0), 0);
+  if (headerEl) {
+    headerEl.innerText = isToday
+      ? `Today's Collections (${list.length}) • Total: ₹${totalAmt}`
+      : `All Collection Receipts (${list.length}) • Total: ₹${totalAmt}`;
+  }
+
+  listEl.innerHTML = '';
+  if (list.length === 0) {
+    listEl.innerHTML = `<div class="surface-card" style="text-align:center; color:var(--text-muted); font-size:0.86rem;">${isToday ? 'No collections recorded today yet.' : 'No collection receipts recorded yet.'}</div>`;
+    return;
+  }
+
+  list.forEach((col) => {
+    const card = document.createElement('div');
+    card.className = 'collection-entry-card';
+    card.innerHTML = `
+      <div class="collection-entry-top">
+        <div>
+          <div style="font-weight:800; font-size:0.96rem; color:var(--text);">${escapeHtml(col.customerName)}</div>
+          <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(col.mobile || '-')}${col.city ? ` • ${escapeHtml(col.city)}` : ''}</div>
+        </div>
+        <span class="collection-amt-badge">+ ₹${col.amount}</span>
+      </div>
+      <div class="collection-entry-meta">
+        <span>🕒 ${escapeHtml(col.time || '')}${!isToday && col.date ? ` • ${escapeHtml(col.date)}` : ''} • ${escapeHtml(col.mode || 'Cash')}${col.collectedBy ? ` • By ${escapeHtml(col.collectedBy)}` : ''}</span>
+        <strong style="color:${col.remainingDue > 0 ? 'var(--danger)' : 'var(--in)'};">Remaining Due: ₹${col.remainingDue}</strong>
+      </div>
+      <div class="collection-entry-actions"></div>
+    `;
+    const actionsEl = card.lastElementChild;
+    const khataBtn = document.createElement('button');
+    khataBtn.type = 'button';
+    khataBtn.className = 'btn btn-ghost btn-sm';
+    khataBtn.innerText = '📒 View Ledger';
+    khataBtn.onclick = () => openCustomerKhataModal(col.customerName);
+    const waBtn = document.createElement('button');
+    waBtn.type = 'button';
+    waBtn.className = 'btn btn-in btn-sm';
+    waBtn.innerText = '💬 WhatsApp Jama Receipt';
+    waBtn.onclick = () => shareWhatsAppCollectionReceipt(col.id);
+    if (actionsEl && typeof actionsEl.appendChild === 'function') {
+      actionsEl.appendChild(khataBtn);
+      actionsEl.appendChild(waBtn);
+    }
+    listEl.appendChild(card);
+  });
 }
 
 function renderCustomerTable() {
@@ -11423,6 +12230,8 @@ function renderCustomerTable() {
 
   list.forEach((c) => {
     const tr = document.createElement('tr');
+    tr.className = 'customer-row-clickable';
+    tr.onclick = () => openCustomerKhataModal(c.name);
     tr.innerHTML = `
       <td style="font-weight:700;">${escapeHtml(c.name)}</td>
       <td style="color:var(--primary);">${escapeHtml(c.phone || '-')}</td>
@@ -11434,13 +12243,17 @@ function renderCustomerTable() {
     btn.type = 'button';
     btn.className = 'btn btn-in btn-sm';
     btn.innerText = t('btnCollectPay');
-    btn.onclick = () => collectCustomerPayment(c.name);
+    btn.onclick = (ev) => {
+      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+      collectCustomerPayment(c.name);
+    };
     tr.lastElementChild.appendChild(btn);
     tbody.appendChild(tr);
 
     if (cardsList) {
       const card = document.createElement('div');
-      card.className = 'm-card';
+      card.className = 'm-card stock-clickable-card';
+      card.onclick = () => openCustomerKhataModal(c.name);
       card.innerHTML = `
         <div class="m-card-top">
           <div>
@@ -11455,7 +12268,10 @@ function renderCustomerTable() {
       mBtn.type = 'button';
       mBtn.className = 'btn btn-in btn-sm';
       mBtn.innerText = t('btnCollectPay');
-      mBtn.onclick = () => collectCustomerPayment(c.name);
+      mBtn.onclick = (ev) => {
+        if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+        collectCustomerPayment(c.name);
+      };
       card.lastElementChild.appendChild(mBtn);
       cardsList.appendChild(card);
     }
@@ -11463,16 +12279,282 @@ function renderCustomerTable() {
   updateFilterBadges();
 }
 
-function collectCustomerPayment(name) {
-  if (!requirePermission('addUdhaar', '🔒 Add Udhaar / Jama permission required from Owner!')) return;
-  const due = customers[name]?.due || 0;
-  if (due <= 0) return alert('No balance due!');
-  const pay = parseFloat(prompt(`'${name}' Balance Due: ₹${due}\nEnter collected amount:`));
-  if (!isNaN(pay) && pay > 0) {
-    customers[name].due = Math.max(0, due - pay);
-    saveAll();
-    showToast(`✓ ₹${pay} collected! Due: ₹${customers[name].due}`);
+function recordCustomerCollection(name, amount, mode = 'Cash') {
+  if (!requirePermission('addUdhaar', '🔒 Add Udhaar / Jama permission required from Owner!')) return null;
+  const cust = customers[name];
+  if (!cust) {
+    alert('Customer not found!');
+    return null;
   }
+  const previousDue = Number(cust.due || 0);
+  const pay = Number(amount);
+  if (isNaN(pay) || pay <= 0) {
+    alert('Please enter a valid collected amount!');
+    return null;
+  }
+  const remainingDue = Math.max(0, previousDue - pay);
+  const now = new Date();
+  const entry = {
+    id: `COL-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+    customerId: name,
+    customerName: cust.name || name,
+    mobile: cust.phone || '',
+    city: cust.city || '',
+    amount: pay,
+    previousDue,
+    remainingDue,
+    date: now.toLocaleDateString('en-IN'),
+    time: now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }),
+    dateKey: getLocalDateKey(now),
+    mode: String(mode || 'Cash'),
+    collectedBy: isOwnerMode
+      ? ((businessProfile && businessProfile.ownerName) || currentUser?.name || 'Owner')
+      : (activeStaffUser?.name || 'Staff'),
+    createdAt: now.toISOString(),
+  };
+  cust.due = remainingDue;
+  collections.unshift(entry);
+  saveAll();
+  if (khataModalCustomerName === name) {
+    const modal = document.getElementById('customerKhataModal');
+    if (modal && !modal.classList.contains('hidden')) openCustomerKhataModal(name);
+  }
+  showToast(`✓ ₹${pay} collected (${entry.mode})! Remaining Due: ₹${remainingDue}`);
+  return entry;
+}
+
+function collectCustomerPayment(name, directAmount = null, directMode = 'Cash') {
+  if (!requirePermission('addUdhaar', '🔒 Add Udhaar / Jama permission required from Owner!')) return;
+  const due = Number(customers[name]?.due || 0);
+  if (due <= 0) return alert('No balance due!');
+  if (typeof directAmount === 'number' && !isNaN(directAmount) && directAmount > 0) {
+    return recordCustomerCollection(name, directAmount, directMode);
+  }
+  openCollectPaymentModal(name);
+}
+
+function openCollectPaymentModal(name) {
+  const cust = customers[name];
+  if (!cust) return;
+  collectModalCustomerName = name;
+  collectModalMode = 'Cash';
+  document.getElementById('collectCustNameDisplay').innerText = cust.name || name;
+  document.getElementById('collectCustMetaDisplay').innerText = [cust.phone, cust.city].filter(Boolean).join(' • ') || 'Customer Account';
+  document.getElementById('collectCurrDueDisplay').innerText = `₹${cust.due || 0}`;
+  const amtInput = document.getElementById('collectAmountInput');
+  amtInput.value = '';
+  selectCollectMode('Cash');
+  updateCollectRemainingPreview();
+
+  const modal = document.getElementById('collectPaymentModal');
+  modal.classList.remove('hidden');
+  setTimeout(() => {
+    modal.classList.add('open');
+    amtInput.focus();
+  }, 10);
+}
+
+function closeCollectPaymentModal() {
+  const modal = document.getElementById('collectPaymentModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.classList.add('hidden');
+  collectModalCustomerName = '';
+}
+
+function selectCollectMode(mode) {
+  collectModalMode = ['Cash', 'UPI', 'Bank'].includes(mode) ? mode : 'Cash';
+  document.querySelectorAll('[data-pay-mode]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.payMode === collectModalMode);
+  });
+}
+
+function fillFullDueInCollectModal() {
+  const cust = customers[collectModalCustomerName];
+  if (!cust) return;
+  document.getElementById('collectAmountInput').value = String(cust.due || 0);
+  updateCollectRemainingPreview();
+}
+
+function updateCollectRemainingPreview() {
+  const cust = customers[collectModalCustomerName];
+  const due = Number(cust?.due || 0);
+  const pay = parseFloat(document.getElementById('collectAmountInput')?.value || '0') || 0;
+  const rem = Math.max(0, due - Math.max(0, pay));
+  const preview = document.getElementById('collectRemainingPreview');
+  if (preview) preview.innerText = `₹${rem}`;
+}
+
+function submitCollectPaymentForm(andShareWa = false) {
+  if (!collectModalCustomerName) return;
+  const pay = parseFloat(document.getElementById('collectAmountInput')?.value || '');
+  const entry = recordCustomerCollection(collectModalCustomerName, pay, collectModalMode);
+  if (!entry) return;
+  closeCollectPaymentModal();
+  if (andShareWa) {
+    shareWhatsAppCollectionReceipt(entry.id);
+  }
+}
+
+function shareWhatsAppCollectionReceipt(collectionId) {
+  const col = (Array.isArray(collections) ? collections : []).find((c) => c.id === collectionId);
+  if (!col) return;
+  const cleanPhone = col.mobile ? String(col.mobile).replace(/[^0-9]/g, '').slice(-10) : '';
+  const shopHeader = (businessProfile && businessProfile.shopName) ? businessProfile.shopName.toUpperCase() : 'DESI MUNIM';
+  let msg = `*${shopHeader} - JAMA RECEIPT*\n`;
+  msg += `Receipt ID: ${col.id}\n`;
+  msg += `Customer: ${col.customerName}\n`;
+  msg += `Date: ${col.date} (${col.time})\n`;
+  msg += `---------------------------\n`;
+  msg += `Previous Due: ₹${col.previousDue}\n`;
+  msg += `*Amount Received (${col.mode}): ₹${col.amount}*\n`;
+  msg += `*Remaining Balance Due: ₹${col.remainingDue}*\n`;
+  msg += `Thank you for your payment!`;
+
+  const encodedMsg = encodeURIComponent(msg);
+  if (senderConfig.defaultWaType && senderConfig.defaultWaType !== 'ask_everytime') {
+    executeSendWhatsApp(cleanPhone, encodedMsg, senderConfig.defaultWaType);
+    return;
+  }
+  const modal = document.getElementById('dispatchChooserModal');
+  const title = document.getElementById('dispatchChooserTitle');
+  const optionsDiv = document.getElementById('dispatchChooserOptions');
+  title.innerText = '💬 Send Jama Receipt on WhatsApp';
+  optionsDiv.innerHTML = `
+    <button type="button" onclick="executeSendWhatsApp('${cleanPhone}', '${encodedMsg}', 'business')" class="btn btn-in" style="width:100%; justify-content:space-between;">
+      <span>🏢 WhatsApp Business</span><span>➔</span>
+    </button>
+    <button type="button" onclick="executeSendWhatsApp('${cleanPhone}', '${encodedMsg}', 'personal')" class="btn btn-primary" style="width:100%; justify-content:space-between;">
+      <span>👤 Personal WhatsApp</span><span>➔</span>
+    </button>
+    <button type="button" onclick="executeSendWhatsApp('${cleanPhone}', '${encodedMsg}', 'web')" class="btn btn-ghost" style="width:100%; justify-content:space-between;">
+      <span>💻 WhatsApp Web</span><span>➔</span>
+    </button>
+  `;
+  modal.classList.remove('hidden');
+}
+
+function openCustomerKhataModal(name) {
+  const cust = customers[name];
+  if (!cust) return;
+  khataModalCustomerName = name;
+  document.getElementById('ckModalCustName').innerText = `📒 ${cust.name}`;
+  document.getElementById('ckModalCustSub').innerText = [cust.phone, cust.city].filter(Boolean).join(' • ') || 'Customer Account';
+
+  const custInvoices = (Array.isArray(invoices) ? invoices : []).filter(
+    (inv) => String(inv.customer?.name || '').trim().toLowerCase() === name.trim().toLowerCase()
+  );
+  const custCollections = (Array.isArray(collections) ? collections : []).filter(
+    (col) => String(col.customerName || '').trim().toLowerCase() === name.trim().toLowerCase()
+  );
+  const totalBilled = custInvoices.reduce((s, inv) => s + Number(inv.total || 0), 0);
+  const totalCollected = custCollections.reduce((s, col) => s + Number(col.amount || 0), 0);
+
+  document.getElementById('ckSummaryStrip').innerHTML = `
+    <div class="sd-metric-box">
+      <div class="sd-metric-label">Total Bills (${custInvoices.length})</div>
+      <div class="sd-metric-val">₹${totalBilled}</div>
+    </div>
+    <div class="sd-metric-box">
+      <div class="sd-metric-label">Collected (${custCollections.length})</div>
+      <div class="sd-metric-val" style="color:var(--in);">₹${totalCollected}</div>
+    </div>
+    <div class="sd-metric-box">
+      <div class="sd-metric-label">Balance Due</div>
+      <div class="sd-metric-val" style="color:${cust.due > 0 ? 'var(--danger)' : 'var(--in)'};">₹${cust.due || 0}</div>
+    </div>
+  `;
+
+  const events = [
+    ...custInvoices.map((inv, idx) => ({
+      kind: 'bill',
+      ts: Date.parse(inv.createdAt || '') || (Date.now() - idx * 1000 - 100000),
+      inv,
+    })),
+    ...custCollections.map((col, idx) => ({
+      kind: 'collection',
+      ts: Date.parse(col.createdAt || '') || (Date.now() - idx * 1000),
+      col,
+    })),
+  ].sort((a, b) => b.ts - a.ts);
+
+  const timelineEl = document.getElementById('ckTimelineList');
+  timelineEl.innerHTML = '';
+  if (events.length === 0) {
+    timelineEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:0.86rem;">No bills or payment collections recorded for this customer yet.</div>`;
+  } else {
+    events.forEach((ev) => {
+      const row = document.createElement('div');
+      if (ev.kind === 'collection') {
+        const c = ev.col;
+        row.className = 'ck-entry-card is-collection';
+        row.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="color:var(--in);">💵 Payment Collected (${escapeHtml(c.mode || 'Cash')})</strong>
+            <strong style="color:var(--in);">+ ₹${c.amount}</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; font-size:0.76rem; color:var(--text-muted);">
+            <span>${escapeHtml(c.date || '')} • ${escapeHtml(c.time || '')}</span>
+            <span>Remaining Due: <strong>₹${c.remainingDue}</strong></span>
+          </div>
+          <div style="margin-top:6px; text-align:right;"></div>
+        `;
+        const waWrap = row.lastElementChild;
+        const waBtn = document.createElement('button');
+        waBtn.type = 'button';
+        waBtn.className = 'btn btn-in btn-sm';
+        waBtn.innerText = '💬 WhatsApp Jama Receipt';
+        waBtn.onclick = () => shareWhatsAppCollectionReceipt(c.id);
+        if (waWrap && typeof waWrap.appendChild === 'function') waWrap.appendChild(waBtn);
+      } else {
+        const inv = ev.inv;
+        row.className = 'ck-entry-card is-bill';
+        row.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>🧾 Bill #${escapeHtml(inv.id)}</strong>
+            <strong>Total: ₹${inv.total}</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; font-size:0.76rem; color:var(--text-muted);">
+            <span>${escapeHtml(inv.date || '')} • ${escapeHtml(inv.time || '')}</span>
+            <span>Paid: ₹${inv.paid || 0} • <strong style="color:${inv.due > 0 ? 'var(--danger)' : 'var(--in)'};">Due: ₹${inv.due || 0}</strong></span>
+          </div>
+        `;
+      }
+      timelineEl.appendChild(row);
+    });
+  }
+
+  const collectBtn = document.getElementById('btnCkCollect');
+  if (collectBtn) collectBtn.disabled = Number(cust.due || 0) <= 0;
+
+  const modal = document.getElementById('customerKhataModal');
+  modal.classList.remove('hidden');
+  setTimeout(() => modal.classList.add('open'), 10);
+}
+
+function closeCustomerKhataModal() {
+  const modal = document.getElementById('customerKhataModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.classList.add('hidden');
+}
+
+function newBillForModalCustomer() {
+  const name = khataModalCustomerName;
+  closeCustomerKhataModal();
+  if (!name) return;
+  switchTab('tabBilling');
+  const inp = document.getElementById('billCustName');
+  if (inp) {
+    inp.value = name;
+    onCustomerSelect();
+  }
+}
+
+function collectFromCustomerKhataModal() {
+  const name = khataModalCustomerName;
+  closeCustomerKhataModal();
+  if (name) collectCustomerPayment(name);
 }
 
 function saveManualCustomer() {
@@ -11711,6 +12793,7 @@ function openChangePinModal() {
   document.getElementById('inputConfirmPin').value = '';
   const autoCb = document.getElementById('toggleAutoLockOnOpen');
   if (autoCb) autoCb.checked = Boolean(autoLockOnOpen);
+  updateBiometricSetupUI();
   document.getElementById('changePinModal').classList.remove('hidden');
 }
 function closeChangePinModal() { document.getElementById('changePinModal').classList.add('hidden'); }
@@ -11746,6 +12829,7 @@ function resetAllUserData() {
   savedDealers = {};
   customers = {};
   invoices = [];
+  collections = [];
   saveAll();
   showToast('All data cleared.');
 }
@@ -11754,7 +12838,7 @@ function exportBackupData() {
   const e = activeEmailKey();
   const invoiceSeq = localStorage.getItem(keyInvoiceSeq(e)) || '1000';
   const data = {
-    inventory, dealers: savedDealers, customers, invoices, invoiceSeq, businessProfile,
+    inventory, dealers: savedDealers, customers, invoices, collections, invoiceSeq, businessProfile,
     pins: { ownerPin, staffPin, updatedAt: pinsUpdatedAt },
     staffUsers, staffRules, autoLockOnOpen,
     senderConfig, language: currentLang, supportPhone
@@ -11788,6 +12872,9 @@ function importBackupData(event) {
       rebuildSavedDealersFromInventory();
       if (parsed.customers && typeof parsed.customers === 'object') customers = parsed.customers;
       if (Array.isArray(parsed.invoices)) invoices = parsed.invoices;
+      if (Array.isArray(parsed.collections)) {
+        collections = normalizeCollections ? normalizeCollections(parsed.collections) : parsed.collections;
+      }
       if (parsed.businessProfile && typeof parsed.businessProfile === 'object') {
         businessProfile = normalizeBusinessProfile ? (normalizeBusinessProfile(parsed.businessProfile) || businessProfile) : parsed.businessProfile;
       }
@@ -11835,6 +12922,8 @@ document.addEventListener('click', (e) => {
   if (e.target.id === 'lockMoreSheet') closeLockMoreSheet();
   if (e.target.id === 'unifiedFilterSheet') closeUnifiedFilterSheet();
   if (e.target.id === 'stockDetailsModal') closeStockDetailsModal();
+  else if (e.target.id === 'collectPaymentModal') closeCollectPaymentModal();
+  else if (e.target.id === 'customerKhataModal') closeCustomerKhataModal();
   else if (e.target.classList.contains('modal-backdrop')) e.target.classList.add('hidden');
   if (!e.target?.closest?.('.lock-lang-wrap')) {
     const langMenu = document.getElementById('lockLangMenu');
