@@ -4000,6 +4000,261 @@ input[type=number] {
   margin-bottom: 2px;
 }
 
+/* Live Online Green Dot & Admin Stats/Filter Pills */
+@keyframes pulseGreenDot {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.admin-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.admin-live-pill.online {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-live-pill.offline {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.admin-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.admin-live-dot.online {
+  background: #22c55e;
+  animation: pulseGreenDot 1.6s infinite;
+}
+
+.admin-live-dot.offline {
+  background: #94a3b8;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.admin-stat-pill {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 8px 10px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.admin-stat-pill strong {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.admin-stat-pill.active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+.admin-stat-pill.online.active {
+  background: #ecfdf5;
+  border-color: #16a34a;
+  color: #166534;
+}
+
+/* Admin Ad Manager */
+.admin-ad-form-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.admin-ad-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.admin-ad-form-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.admin-ad-preview-img {
+  max-width: 100%;
+  max-height: 120px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+
+.admin-ad-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-ad-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.admin-ad-thumb {
+  width: 68px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* Customer Promo Banner Carousel */
+.promo-banner-wrap {
+  margin-bottom: 14px;
+}
+
+.promo-banner-wrap.lock-promo-wrap {
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+.promo-viewport {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.promo-track {
+  display: flex;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.promo-slide-card {
+  min-width: 100%;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+}
+
+.promo-slide-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.promo-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.promo-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.promo-desc {
+  margin: 3px 0 0;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  line-height: 1.3;
+}
+
+.promo-cta-btn {
+  background: #ffffff;
+  color: #0f172a;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.promo-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.promo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.promo-dot.active {
+  width: 18px;
+  background: #2563eb;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -4140,6 +4395,7 @@ input[type=number] {
           <button type="button" onclick="pressKey('0')" class="key-btn">0</button>
           <button type="button" onclick="backspacePin()" class="key-btn key-btn-back" aria-label="Backspace">⌫</button>
         </div>
+        <div id="lockPromoContainer" class="promo-banner-wrap lock-promo-wrap hidden" aria-label="Promotions"></div>
       </div>
 
       <nav class="lock-bottom-nav" aria-label="Lock Screen Options">
@@ -4307,6 +4563,9 @@ input[type=number] {
               </button>
             </div>
           </div>
+
+          <!-- Home Screen Promotional Ads Banner -->
+          <div id="homePromoContainer" class="promo-banner-wrap hidden" aria-label="Promotions"></div>
 
           <!-- Compact Low Stock Alert Banner -->
           <div id="lowStockBanner" class="alert-banner hidden" onclick="switchTab('tabStock')" role="button" tabindex="0">
@@ -5868,11 +6127,30 @@ input[type=number] {
       </div>
       <div class="modal-body">
         <div class="admin-tabs-bar">
-          <button type="button" class="admin-tab-btn active" id="tabAdminCustomers" onclick="switchAdminPane('customers')">All Customers</button>
-          <button type="button" class="admin-tab-btn" id="tabAdminSupport" onclick="switchAdminPane('support')">Support Messages (<span id="adminTicketCount">0</span>)</button>
+          <button type="button" class="admin-tab-btn active" id="tabAdminCustomers" onclick="switchAdminPane('customers')">Customers</button>
+          <button type="button" class="admin-tab-btn" id="tabAdminAds" onclick="switchAdminPane('ads')">📢 Advertisements (<span id="adminAdsCount">0</span>)</button>
+          <button type="button" class="admin-tab-btn" id="tabAdminSupport" onclick="switchAdminPane('support')">Support (<span id="adminTicketCount">0</span>)</button>
         </div>
 
         <div id="adminCustomersPane">
+          <div class="admin-stats-grid" id="adminCustomerStats">
+            <button type="button" class="admin-stat-pill active" id="adminFilterAll" onclick="setAdminCustomerFilter('all')">
+              <span>Total</span>
+              <strong id="statAdminTotal">0</strong>
+            </button>
+            <button type="button" class="admin-stat-pill online" id="adminFilterOnline" onclick="setAdminCustomerFilter('online')">
+              <span>🟢 Online Now</span>
+              <strong id="statAdminOnline">0</strong>
+            </button>
+            <button type="button" class="admin-stat-pill active-acc" id="adminFilterActive" onclick="setAdminCustomerFilter('active')">
+              <span>Chalu</span>
+              <strong id="statAdminActive">0</strong>
+            </button>
+            <button type="button" class="admin-stat-pill disabled-acc" id="adminFilterDisabled" onclick="setAdminCustomerFilter('disabled')">
+              <span>Band</span>
+              <strong id="statAdminDisabled">0</strong>
+            </button>
+          </div>
           <div class="admin-toolbar">
             <div class="search-input-wrap" style="flex:1; min-width:200px;">
               <input type="search" id="adminCustomerSearch" placeholder="Search shop, owner, phone, city..." oninput="renderAdminCustomersList()" />
@@ -5881,6 +6159,70 @@ input[type=number] {
             <button type="button" class="btn btn-primary btn-sm" id="btnExportCustomersExcel" onclick="exportCustomersExcel()">⬇ Download Customers (Excel)</button>
           </div>
           <div class="admin-cards-list" id="adminCustomersList"></div>
+        </div>
+
+        <div id="adminAdsPane" class="hidden">
+          <form id="adminAdForm" onsubmit="event.preventDefault(); saveAdminAd();" class="admin-ad-form-card">
+            <input type="hidden" id="adEditId" />
+            <div class="admin-ad-form-head">
+              <strong id="adminAdFormHeading">➕ Create / Publish Promo Banner</strong>
+              <button type="button" id="btnCancelEditAd" onclick="resetAdminAdForm()" class="btn btn-ghost btn-sm hidden">Cancel Edit</button>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adTitleInput">Headline / Title *</label>
+                <input type="text" id="adTitleInput" placeholder="e.g. Festive Sugar Offer — ₹50 Off" required />
+              </div>
+              <div class="form-group">
+                <label for="adPlacementSelect">Placement</label>
+                <select id="adPlacementSelect">
+                  <option value="both">Home &amp; Lock Screen (Both)</option>
+                  <option value="home">Home Screen Only</option>
+                  <option value="lock">Lock Screen Only</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="adDescInput">Short Offer Description</label>
+              <input type="text" id="adDescInput" placeholder="e.g. Order 10+ bags today &amp; get free transport" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adCtaInput">Action Button Text</label>
+                <input type="text" id="adCtaInput" placeholder="e.g. Order Now / WhatsApp Us" />
+              </div>
+              <div class="form-group">
+                <label for="adTargetUrlInput">Target Link / WhatsApp URL</label>
+                <input type="text" id="adTargetUrlInput" placeholder="https://wa.me/91... or website link" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="adImageUrlInput">Ad Image URL or Upload Photo</label>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input type="text" id="adImageUrlInput" placeholder="https://... or upload below" oninput="previewAdminAdImage(this.value)" style="flex:1; min-width:180px;" />
+                <input type="file" id="adImageFileInput" accept="image/*" class="hidden" onchange="handleAdminAdPhotoUpload(event)" />
+                <button type="button" id="btnUploadAdPhoto" onclick="document.getElementById('adImageFileInput').click()" class="btn btn-ghost btn-sm">📷 Upload Photo</button>
+              </div>
+              <div id="adImagePreviewWrap" class="hidden" style="margin-top:8px;">
+                <img id="adImagePreview" alt="Ad preview" class="admin-ad-preview-img" />
+              </div>
+            </div>
+            <div class="admin-ad-form-foot">
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:700; cursor:pointer;">
+                  <input type="checkbox" id="adActiveCheckbox" checked style="width:16px; height:16px; accent-color:#16a34a;" />
+                  <span>Active (ON)</span>
+                </label>
+                <div style="display:inline-flex; align-items:center; gap:6px;">
+                  <label for="adPriorityInput" style="font-size:0.78rem; color:var(--text-muted); margin:0;">Priority:</label>
+                  <input type="number" id="adPriorityInput" value="0" style="width:72px; padding:5px 8px;" />
+                </div>
+              </div>
+              <button type="submit" id="btnSaveAdminAd" class="btn btn-primary btn-sm">💾 Save Advertisement</button>
+            </div>
+          </form>
+
+          <div class="admin-cards-list" id="adminAdsList" style="margin-top:12px;"></div>
         </div>
 
         <div id="adminSupportPane" class="hidden">
@@ -7988,6 +8330,15 @@ let pollTimer = null;
 let refreshPromise = null;
 let adminCustomersData = [];
 let adminTicketsData = [];
+let adminAdsData = [];
+let adminCustomerFilter = 'all';
+let adminAutoRefreshTimer = null;
+let presenceHeartbeatTimer = null;
+let publicAdsList = [];
+const promoCarouselState = {
+  home: { idx: 0, timer: null, count: 0 },
+  lock: { idx: 0, timer: null, count: 0 },
+};
 
 let inventory = {};
 let savedDealers = {};
@@ -8451,6 +8802,7 @@ async function ensureFreshToken() {
 
 // ==================== CUSTOMER SYNC & ADMIN DISABLED GATE ====================
 function showAccountDisabledGate(email) {
+  stopPresenceHeartbeat();
   if (pollTimer) {
     clearInterval(pollTimer);
     pollTimer = null;
@@ -8469,7 +8821,56 @@ function hideAccountDisabledGate() {
   document.getElementById('accountDisabledGate').classList.add('hidden');
 }
 
-async function syncCustomerToBackend(profile) {
+function stopPresenceHeartbeat() {
+  if (presenceHeartbeatTimer) {
+    clearInterval(presenceHeartbeatTimer);
+    presenceHeartbeatTimer = null;
+  }
+}
+
+function sendCustomerPresence(eventType = 'heartbeat', useBeacon = false) {
+  if (!currentUser || !currentUser.email || currentUser.isLocalOffline || window.location.protocol === 'file:') return;
+  const payload = {
+    email: currentUser.email,
+    event: eventType,
+    isOnline: eventType !== 'offline',
+    device: detectDeviceType(),
+  };
+  const bodyStr = JSON.stringify(payload);
+
+  if (useBeacon && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function' && typeof Blob !== 'undefined') {
+    try {
+      const ok = navigator.sendBeacon('/api/customers/presence', new Blob([bodyStr], { type: 'application/json' }));
+      if (ok) return;
+    } catch {}
+  }
+
+  try {
+    fetch('/api/customers/presence', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: bodyStr,
+      keepalive: Boolean(useBeacon),
+    }).catch(() => {});
+  } catch {}
+}
+
+function startPresenceHeartbeat() {
+  if (presenceHeartbeatTimer) return;
+  presenceHeartbeatTimer = setInterval(() => {
+    if (
+      document.visibilityState === 'visible' &&
+      currentUser &&
+      currentUser.email &&
+      !currentUser.isLocalOffline &&
+      navigator.onLine
+    ) {
+      sendCustomerPresence('heartbeat', false);
+    }
+  }, 30000);
+}
+
+async function syncCustomerToBackend(profile, eventType = '') {
   if (!profile || !profile.email || profile.isLocalOffline || window.location.protocol === 'file:') return null;
   try {
     const res = await fetch('/api/customers/sync', {
@@ -8489,6 +8890,7 @@ async function syncCustomerToBackend(profile) {
         city: businessProfile.city || profile.city || '',
         businessType: businessProfile.businessType || profile.businessType || 'Wholesaler',
         device: detectDeviceType(),
+        ...(eventType ? { event: eventType, isOnline: eventType !== 'offline' } : {}),
       }),
     });
     const data = await res.json().catch(() => ({}));
@@ -8790,10 +9192,12 @@ function showPinLockScreen() {
   updateLockGreetingUI();
   document.getElementById('appLockScreen').classList.remove('hidden');
   applyLanguage();
+  renderAllPromoBanners();
   startBackgroundPolling();
 }
 
 function startBackgroundPolling() {
+  startPresenceHeartbeat();
   if (pollTimer) return;
   pollTimer = setInterval(() => {
     if (document.visibilityState === 'visible' && currentUser && !currentUser.isLocalOffline) {
@@ -8836,13 +9240,15 @@ async function completeGoogleLogin(tokenResponse) {
     loadUserDataFromStorage(profile.email);
     saveSession();
 
-    const custRecord = await syncCustomerToBackend(currentUser);
+    const custRecord = await syncCustomerToBackend(currentUser, 'login');
     if (custRecord && (custRecord.status === 'disabled' || custRecord.isActive === false) && userEmailKey(profile.email) !== ADMIN_EMAIL) {
       return;
     }
 
+    startPresenceHeartbeat();
     await initializeDriveAfterAuth(currentUser);
     showPinLockScreen();
+    loadPublicAds();
     showToast(`✓ Signed in as ${profile.email}`);
   } catch (err) {
     showAuthGate(err?.message || 'Google Sign-In failed.');
@@ -9151,8 +9557,10 @@ async function restoreSessionOnBoot() {
       renderAll();
       updateAccountDrawerUI();
       showPinLockScreen();
-      syncCustomerToBackend(currentUser);
+      syncCustomerToBackend(currentUser, 'login');
+      startPresenceHeartbeat();
       await ensureGoogleConfigLoaded();
+      loadPublicAds();
       return;
     }
   }
@@ -9198,6 +9606,8 @@ async function restoreSessionOnBoot() {
       updateRoleUI();
       updateRateLockUI();
       renderAll();
+      sendCustomerPresence('login');
+      startPresenceHeartbeat();
     } else {
       showPinLockScreen();
     }
@@ -9547,6 +9957,9 @@ function finishAppUnlock({ ownerMode, staffUser, perms }) {
   updateRoleUI();
   updateRateLockUI();
   renderAll();
+  sendCustomerPresence('login');
+  startPresenceHeartbeat();
+  loadPublicAds();
   triggerBackgroundAutoSyncCheck();
   if (!isOwnerMode && activeStaffUser && activeStaffUser.name) {
     showToast(`✓ Unlocked as ${activeStaffUser.name} (${activeStaffUser.role})`);
@@ -9607,6 +10020,8 @@ function lockAppNow() {
 function instantLogout() {
   const tokenToRevoke = accessToken;
   const shouldLogoutServer = offlineAuthEnabled;
+  sendCustomerPresence('offline', false);
+  stopPresenceHeartbeat();
   clearStoredSession();
   closeAllSlidePages();
   closeAccountSheet();
@@ -10504,17 +10919,104 @@ function saveBusinessProfile() {
   showToast('✓ Business profile saved!');
 }
 
-// ==================== ADMIN CUSTOMER DIRECTORY ====================
+// ==================== ADMIN CUSTOMER DIRECTORY, LIVE PRESENCE & ADS MANAGER ====================
 function closeAdminModal() {
   document.getElementById('adminModal').classList.add('hidden');
+  if (adminAutoRefreshTimer) {
+    clearInterval(adminAutoRefreshTimer);
+    adminAutoRefreshTimer = null;
+  }
 }
 
 function switchAdminPane(pane) {
   const isCust = pane === 'customers';
-  document.getElementById('tabAdminCustomers').classList.toggle('active', isCust);
-  document.getElementById('tabAdminSupport').classList.toggle('active', !isCust);
-  document.getElementById('adminCustomersPane').classList.toggle('hidden', !isCust);
-  document.getElementById('adminSupportPane').classList.toggle('hidden', isCust);
+  const isAds = pane === 'ads';
+  const isSup = pane === 'support';
+  document.getElementById('tabAdminCustomers')?.classList.toggle('active', isCust);
+  document.getElementById('tabAdminAds')?.classList.toggle('active', isAds);
+  document.getElementById('tabAdminSupport')?.classList.toggle('active', isSup);
+  document.getElementById('adminCustomersPane')?.classList.toggle('hidden', !isCust);
+  document.getElementById('adminAdsPane')?.classList.toggle('hidden', !isAds);
+  document.getElementById('adminSupportPane')?.classList.toggle('hidden', !isSup);
+}
+
+function isCustomerLiveOnline(c) {
+  if (!c || c.isOnline !== true) return false;
+  const seenIso = c.lastSeenAt || c.lastActiveAt || c.lastActive;
+  const seenMs = Date.parse(seenIso || '');
+  if (!Number.isFinite(seenMs) || seenMs <= 0) return false;
+  return (Date.now() - seenMs) <= 90000;
+}
+
+function formatAdminDateTime(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '—';
+  try {
+    return d.toLocaleString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+  } catch {
+    return d.toISOString();
+  }
+}
+
+function formatRelativeSeen(iso) {
+  if (!iso) return '—';
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms) || ms <= 0) return '—';
+  const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+  if (diffSec < 60) return 'Just now';
+  const mins = Math.floor(diffSec / 60);
+  if (mins < 60) return `${mins} ${mins === 1 ? 'min' : 'mins'} ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs} ${hrs === 1 ? 'hr' : 'hrs'} ago`;
+  const days = Math.floor(hrs / 24);
+  return `${days} ${days === 1 ? 'day' : 'days'} ago`;
+}
+
+function setAdminCustomerFilter(filterKey) {
+  adminCustomerFilter = ['all', 'online', 'active', 'disabled'].includes(filterKey) ? filterKey : 'all';
+  const map = {
+    all: 'adminFilterAll',
+    online: 'adminFilterOnline',
+    active: 'adminFilterActive',
+    disabled: 'adminFilterDisabled',
+  };
+  Object.entries(map).forEach(([k, id]) => {
+    document.getElementById(id)?.classList.toggle('active', k === adminCustomerFilter);
+  });
+  renderAdminCustomersList();
+}
+
+async function refreshAdminDashboardData(silent = false) {
+  if (userEmailKey(currentUser) !== ADMIN_EMAIL) return;
+  const headers = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
+  try {
+    const [custRes, adsRes, tktRes] = await Promise.all([
+      fetch('/api/admin/customers', { headers, cache: 'no-store' }),
+      fetch('/api/admin/ads', { headers, cache: 'no-store' }),
+      fetch('/api/admin/support-tickets', { headers, cache: 'no-store' }),
+    ]);
+    const cd = await custRes.json().catch(() => ({}));
+    const adD = await adsRes.json().catch(() => ({}));
+    const td = await tktRes.json().catch(() => ({}));
+    if (Array.isArray(cd.customers)) adminCustomersData = cd.customers;
+    if (Array.isArray(adD.ads)) adminAdsData = adD.ads;
+    if (Array.isArray(td.tickets)) adminTicketsData = td.tickets;
+    renderAdminCustomersList();
+    renderAdminAdsList();
+    renderAdminTicketsList();
+  } catch {
+    if (!silent) {
+      document.getElementById('adminCustomersList').innerHTML = `<div class="surface-card" style="box-shadow:none;">Failed to load customers.</div>`;
+    }
+  }
 }
 
 async function openAdminModal() {
@@ -10523,21 +11025,14 @@ async function openAdminModal() {
   document.getElementById('adminCustomersList').innerHTML = `<div class="surface-card" style="box-shadow:none;">Loading customers...</div>`;
   document.getElementById('adminTicketsList').innerHTML = `<div class="surface-card" style="box-shadow:none;">Loading messages...</div>`;
 
-  const headers = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
-  try {
-    const [custRes, tktRes] = await Promise.all([
-      fetch('/api/admin/customers', { headers, cache: 'no-store' }),
-      fetch('/api/admin/support-tickets', { headers, cache: 'no-store' }),
-    ]);
-    const cd = await custRes.json().catch(() => ({}));
-    const td = await tktRes.json().catch(() => ({}));
-    adminCustomersData = Array.isArray(cd.customers) ? cd.customers : [];
-    adminTicketsData = Array.isArray(td.tickets) ? td.tickets : [];
-    renderAdminCustomersList();
-    renderAdminTicketsList();
-  } catch {
-    document.getElementById('adminCustomersList').innerHTML = `<div class="surface-card" style="box-shadow:none;">Failed to load customers.</div>`;
-  }
+  await refreshAdminDashboardData(false);
+  if (adminAutoRefreshTimer) clearInterval(adminAutoRefreshTimer);
+  adminAutoRefreshTimer = setInterval(() => {
+    const modal = document.getElementById('adminModal');
+    if (modal && !modal.classList.contains('hidden')) {
+      refreshAdminDashboardData(true);
+    }
+  }, 15000);
 }
 
 function renderAdminCustomersList() {
@@ -10545,10 +11040,30 @@ function renderAdminCustomersList() {
   const clearBtn = document.getElementById('btnClearAdminSearch');
   if (clearBtn) clearBtn.classList.toggle('hidden', !q);
 
-  const filtered = smartAlphabetSearch(adminCustomersData, q, (c) => [
+  const totalCount = adminCustomersData.length;
+  const onlineCount = adminCustomersData.filter((c) => isCustomerLiveOnline(c)).length;
+  const disabledCount = adminCustomersData.filter((c) => c.status === 'disabled' || c.isActive === false).length;
+  const activeCount = totalCount - disabledCount;
+
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = String(val); };
+  setTxt('statAdminTotal', totalCount);
+  setTxt('statAdminOnline', onlineCount);
+  setTxt('statAdminActive', activeCount);
+  setTxt('statAdminDisabled', disabledCount);
+  document.getElementById('adminTotalCustomers').innerText = `${totalCount} Users`;
+
+  let baseList = adminCustomersData;
+  if (adminCustomerFilter === 'online') {
+    baseList = baseList.filter((c) => isCustomerLiveOnline(c));
+  } else if (adminCustomerFilter === 'active') {
+    baseList = baseList.filter((c) => c.status !== 'disabled' && c.isActive !== false);
+  } else if (adminCustomerFilter === 'disabled') {
+    baseList = baseList.filter((c) => c.status === 'disabled' || c.isActive === false);
+  }
+
+  const filtered = smartAlphabetSearch(baseList, q, (c) => [
     c.shopName, c.name, c.email, c.mobile || c.phone, c.fullAddress || c.address, c.cityState || c.city, c.businessType
   ]);
-  document.getElementById('adminTotalCustomers').innerText = `${adminCustomersData.length} Users`;
 
   const listEl = document.getElementById('adminCustomersList');
   if (!filtered.length) {
@@ -10558,13 +11073,16 @@ function renderAdminCustomersList() {
 
   listEl.innerHTML = filtered.map((c) => {
     const isDisabled = c.status === 'disabled' || c.isActive === false;
+    const isLive = isCustomerLiveOnline(c);
     const isSelfAdmin = userEmailKey(c.email) === ADMIN_EMAIL;
     const avatarUrl = c.photo || c.picture || '';
     const initial = String(c.name || c.email || 'U').trim().charAt(0).toUpperCase();
     const addr = c.fullAddress || c.address || '';
     const city = c.cityState || c.city || '—';
     const phone = c.mobile || c.phone || '';
-    const lastActive = c.lastActiveAt || c.lastActive ? new Date(c.lastActiveAt || c.lastActive).toLocaleString() : '—';
+    const lastLoginTxt = formatAdminDateTime(c.lastLoginAt || c.lastActiveAt || c.lastActive);
+    const lastSeenIso = c.lastSeenAt || c.lastActiveAt || c.lastActive;
+    const lastSeenTxt = isLive ? 'Just now' : formatRelativeSeen(lastSeenIso);
 
     return `
       <article class="admin-card${isDisabled ? ' is-disabled' : ''}">
@@ -10576,7 +11094,13 @@ function renderAdminCustomersList() {
                 : `<div class="admin-avatar-fallback">${escapeHtml(initial)}</div>`
             }
             <div style="min-width:0;">
-              <div class="admin-card-title">${escapeHtml(c.shopName || 'Shop Name Pending')}</div>
+              <div class="admin-card-title">
+                ${escapeHtml(c.shopName || 'Shop Name Pending')}
+                <span class="admin-live-pill ${isLive ? 'online' : 'offline'}" style="margin-left:6px; vertical-align:middle;">
+                  <span class="admin-live-dot ${isLive ? 'online' : 'offline'}"></span>
+                  <span>${isLive ? 'Online' : 'Offline'}</span>
+                </span>
+              </div>
               <div class="admin-card-sub">Owner: <strong>${escapeHtml(c.name || '—')}</strong> · ${escapeHtml(c.email)}</div>
             </div>
           </div>
@@ -10597,12 +11121,362 @@ function renderAdminCustomersList() {
         <div class="admin-meta-grid">
           <span>📞 ${escapeHtml(phone || 'Not provided')}</span>
           <span>📍 ${escapeHtml(city)}</span>
-          <span>🏷️ ${escapeHtml(c.businessType || '—')}</span>
-          <span>📱 ${escapeHtml(c.device || 'Web')} · 🕒 ${escapeHtml(lastActive)}</span>
+          <span>🏷️ ${escapeHtml(c.businessType || '—')} · 📱 ${escapeHtml(c.device || 'Web')}</span>
+          <span>🔐 <strong>Last Login:</strong> ${escapeHtml(lastLoginTxt)} · 👁️ <strong>Last Seen:</strong> ${escapeHtml(lastSeenTxt)}</span>
         </div>
       </article>
     `;
   }).join('');
+}
+
+function previewAdminAdImage(url) {
+  const wrap = document.getElementById('adImagePreviewWrap');
+  const img = document.getElementById('adImagePreview');
+  const clean = String(url || '').trim();
+  if (!wrap || !img) return;
+  if (!clean) {
+    wrap.classList.add('hidden');
+    img.src = '';
+  } else {
+    img.src = clean;
+    wrap.classList.remove('hidden');
+  }
+}
+
+async function handleAdminAdPhotoUpload(event) {
+  const file = event?.target?.files?.[0];
+  if (!file) return;
+  try {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const rawUrl = String(reader.result || '');
+      if (typeof Image === 'undefined') {
+        document.getElementById('adImageUrlInput').value = rawUrl;
+        previewAdminAdImage(rawUrl);
+        return;
+      }
+      const img = new Image();
+      img.onerror = () => {
+        document.getElementById('adImageUrlInput').value = rawUrl;
+        previewAdminAdImage(rawUrl);
+      };
+      img.onload = () => {
+        try {
+          const maxDim = 900;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const scale = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext?.('2d');
+          const finalUrl = ctx
+            ? (ctx.drawImage(img, 0, 0, width, height), canvas.toDataURL('image/jpeg', 0.78))
+            : rawUrl;
+          document.getElementById('adImageUrlInput').value = finalUrl;
+          previewAdminAdImage(finalUrl);
+        } catch {
+          document.getElementById('adImageUrlInput').value = rawUrl;
+          previewAdminAdImage(rawUrl);
+        }
+      };
+      img.src = rawUrl;
+    };
+    reader.readAsDataURL(file);
+  } finally {
+    if (event?.target) event.target.value = '';
+  }
+}
+
+function resetAdminAdForm() {
+  document.getElementById('adEditId').value = '';
+  document.getElementById('adTitleInput').value = '';
+  document.getElementById('adDescInput').value = '';
+  document.getElementById('adCtaInput').value = '';
+  document.getElementById('adTargetUrlInput').value = '';
+  document.getElementById('adImageUrlInput').value = '';
+  document.getElementById('adPlacementSelect').value = 'both';
+  document.getElementById('adPriorityInput').value = '0';
+  document.getElementById('adActiveCheckbox').checked = true;
+  document.getElementById('adminAdFormHeading').innerText = '➕ Create / Publish Promo Banner';
+  document.getElementById('btnCancelEditAd').classList.add('hidden');
+  previewAdminAdImage('');
+}
+
+function editAdminAd(adId) {
+  const ad = adminAdsData.find((a) => a.id === adId);
+  if (!ad) return;
+  document.getElementById('adEditId').value = ad.id;
+  document.getElementById('adTitleInput').value = ad.title || '';
+  document.getElementById('adDescInput').value = ad.description || '';
+  document.getElementById('adCtaInput').value = ad.ctaText || '';
+  document.getElementById('adTargetUrlInput').value = ad.targetUrl || '';
+  document.getElementById('adImageUrlInput').value = ad.imageUrl || '';
+  document.getElementById('adPlacementSelect').value = ad.placement || 'both';
+  document.getElementById('adPriorityInput').value = String(ad.priority || 0);
+  document.getElementById('adActiveCheckbox').checked = Boolean(ad.isActive);
+  document.getElementById('adminAdFormHeading').innerText = '✏️ Edit Advertisement';
+  document.getElementById('btnCancelEditAd').classList.remove('hidden');
+  previewAdminAdImage(ad.imageUrl || '');
+}
+
+async function saveAdminAd() {
+  if (userEmailKey(currentUser) !== ADMIN_EMAIL) return;
+  const editId = document.getElementById('adEditId').value.trim();
+  const payload = {
+    title: document.getElementById('adTitleInput').value.trim(),
+    description: document.getElementById('adDescInput').value.trim(),
+    ctaText: document.getElementById('adCtaInput').value.trim() || 'Learn More',
+    targetUrl: document.getElementById('adTargetUrlInput').value.trim(),
+    imageUrl: document.getElementById('adImageUrlInput').value.trim(),
+    placement: document.getElementById('adPlacementSelect').value,
+    priority: Number(document.getElementById('adPriorityInput').value || 0),
+    isActive: Boolean(document.getElementById('adActiveCheckbox').checked),
+  };
+  if (!payload.title) {
+    alert('Headline / Title is required!');
+    return;
+  }
+  const btn = document.getElementById('btnSaveAdminAd');
+  if (btn) btn.disabled = true;
+  try {
+    const headers = {
+      'Content-Type': 'application/json',
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    };
+    const url = editId ? `/api/admin/ads/${encodeURIComponent(editId)}` : '/api/admin/ads';
+    const method = editId ? 'PATCH' : 'POST';
+    const res = await fetch(url, { method, headers, body: JSON.stringify(payload) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Failed to save advertisement');
+    if (editId) {
+      const idx = adminAdsData.findIndex((a) => a.id === editId);
+      if (idx !== -1) adminAdsData[idx] = data.ad;
+    } else {
+      adminAdsData.unshift(data.ad);
+    }
+    resetAdminAdForm();
+    renderAdminAdsList();
+    await loadPublicAds();
+    showToast('✓ Advertisement saved!');
+  } catch (err) {
+    showToast(err?.message || 'Failed to save ad', true);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function toggleAdminAdStatus(adId, isActive) {
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+  };
+  try {
+    const res = await fetch(`/api/admin/ads/${encodeURIComponent(adId)}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ isActive: Boolean(isActive) }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Failed to update ad status');
+    const idx = adminAdsData.findIndex((a) => a.id === adId);
+    if (idx !== -1) adminAdsData[idx] = data.ad;
+    renderAdminAdsList();
+    await loadPublicAds();
+    showToast(data.ad.isActive ? '✓ Ad activated (ON)' : 'Ad paused (OFF)');
+  } catch (err) {
+    showToast(err?.message || 'Could not update ad status', true);
+  }
+}
+
+async function deleteAdminAd(adId) {
+  if (!confirm('Delete this advertisement permanently?')) return;
+  const headers = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
+  try {
+    const res = await fetch(`/api/admin/ads/${encodeURIComponent(adId)}`, {
+      method: 'DELETE',
+      headers,
+    });
+    if (!res.ok) throw new Error('Failed to delete advertisement');
+    adminAdsData = adminAdsData.filter((a) => a.id !== adId);
+    renderAdminAdsList();
+    await loadPublicAds();
+    showToast('🗑️ Advertisement deleted');
+  } catch (err) {
+    showToast(err?.message || 'Could not delete advertisement', true);
+  }
+}
+
+function renderAdminAdsList() {
+  const countEl = document.getElementById('adminAdsCount');
+  if (countEl) countEl.innerText = String(adminAdsData.length);
+  const listEl = document.getElementById('adminAdsList');
+  if (!listEl) return;
+  if (!adminAdsData.length) {
+    listEl.innerHTML = `<div class="surface-card" style="box-shadow:none; text-align:center; color:var(--text-muted);">No advertisements published yet.</div>`;
+    return;
+  }
+
+  const placeLabel = { both: 'Home & Lock', home: 'Home Screen', lock: 'Lock Screen' };
+  listEl.innerHTML = adminAdsData
+    .map((ad) => {
+      const escId = escapeHtml(ad.id).replace(/'/g, '&#39;');
+      return `
+        <article class="admin-ad-card">
+          <div class="admin-ad-row">
+            ${ad.imageUrl ? `<img src="${escapeHtml(ad.imageUrl)}" alt="" class="admin-ad-thumb" />` : ''}
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <strong style="font-size:0.94rem;">${escapeHtml(ad.title)}</strong>
+                <span class="pill ${ad.isActive ? 'pill-in' : 'pill-danger'}">${ad.isActive ? 'ON' : 'OFF'}</span>
+              </div>
+              ${ad.description ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(ad.description)}</div>` : ''}
+              <div style="font-size:0.74rem; color:var(--primary); margin-top:4px;">
+                📍 ${escapeHtml(placeLabel[ad.placement] || 'Both')} · CTA: <strong>${escapeHtml(ad.ctaText || 'Learn More')}</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:6px; border-top:1px dashed var(--border);">
+            <label class="admin-switch">
+              <input type="checkbox" onchange="toggleAdminAdStatus('${escId}', this.checked)" ${ad.isActive ? 'checked' : ''} />
+              <span class="admin-switch-track"></span>
+              <span class="admin-switch-label">${ad.isActive ? 'Active' : 'Paused'}</span>
+            </label>
+            <div style="display:flex; gap:6px;">
+              <button type="button" onclick="editAdminAd('${escId}')" class="btn btn-ghost btn-sm">✏️ Edit</button>
+              <button type="button" onclick="deleteAdminAd('${escId}')" class="btn btn-danger btn-sm">🗑️ Delete</button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+// ==================== CUSTOMER PROMO BANNER CAROUSEL ====================
+async function loadPublicAds() {
+  if (window.location.protocol === 'file:') {
+    publicAdsList = [];
+    renderAllPromoBanners();
+    return;
+  }
+  try {
+    const res = await fetch('/api/ads', { cache: 'no-store' });
+    const data = await res.json().catch(() => ({}));
+    publicAdsList = Array.isArray(data.ads) ? data.ads : [];
+  } catch {
+    // preserve existing cached list on transient failure
+  }
+  renderAllPromoBanners();
+}
+
+function renderAllPromoBanners() {
+  renderPromoSlot('home', 'homePromoContainer');
+  renderPromoSlot('lock', 'lockPromoContainer');
+}
+
+function slidePromoTo(slot, idx) {
+  const st = promoCarouselState[slot];
+  if (!st || st.count <= 0) return;
+  st.idx = ((idx % st.count) + st.count) % st.count;
+  const track = document.getElementById(`promoTrack_${slot}`);
+  if (track) track.style.transform = `translateX(-${st.idx * 100}%)`;
+  const dotsWrap = document.getElementById(`promoDots_${slot}`);
+  if (dotsWrap && dotsWrap.children) {
+    Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === st.idx));
+  }
+}
+
+function openPromoTarget(rawUrl) {
+  const url = String(rawUrl || '').trim();
+  if (!url) return;
+  if (/^(whatsapp:|tel:|mailto:)/i.test(url)) {
+    window.location.href = url;
+  } else {
+    window.open(url, '_blank', 'noopener');
+  }
+}
+
+function renderPromoSlot(slot, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const st = promoCarouselState[slot];
+  if (st.timer) {
+    clearInterval(st.timer);
+    st.timer = null;
+  }
+
+  const slotAds = (Array.isArray(publicAdsList) ? publicAdsList : []).filter(
+    (ad) => ad && ad.isActive !== false && (ad.placement === 'both' || ad.placement === slot)
+  );
+  st.count = slotAds.length;
+  st.idx = 0;
+
+  if (slotAds.length === 0) {
+    container.innerHTML = '';
+    container.classList.add('hidden');
+    return;
+  }
+
+  const slidesHtml = slotAds
+    .map((ad) => {
+      const escUrl = escapeHtml(ad.targetUrl || '').replace(/'/g, '&#39;');
+      return `
+        <div class="promo-slide-card">
+          <div class="promo-slide-left">
+            ${ad.imageUrl ? `<img src="${escapeHtml(ad.imageUrl)}" alt="" class="promo-img" />` : ''}
+            <div style="min-width:0;">
+              <p class="promo-title">${escapeHtml(ad.title)}</p>
+              ${ad.description ? `<p class="promo-desc">${escapeHtml(ad.description)}</p>` : ''}
+            </div>
+          </div>
+          ${
+            ad.targetUrl
+              ? `<button type="button" class="promo-cta-btn" onclick="openPromoTarget('${escUrl}')">${escapeHtml(ad.ctaText || 'Open')}</button>`
+              : `<span class="promo-cta-btn" style="cursor:default;">${escapeHtml(ad.ctaText || 'Offer')}</span>`
+          }
+        </div>
+      `;
+    })
+    .join('');
+
+  const dotsHtml =
+    slotAds.length > 1
+      ? `<div class="promo-dots" id="promoDots_${slot}">${slotAds
+          .map(
+            (_a, i) =>
+              `<button type="button" class="promo-dot${i === 0 ? ' active' : ''}" onclick="slidePromoTo('${slot}', ${i})" aria-label="Slide ${i + 1}"></button>`
+          )
+          .join('')}</div>`
+      : '';
+
+  container.innerHTML = `
+    <div class="promo-viewport" id="promoViewport_${slot}">
+      <div class="promo-track" id="promoTrack_${slot}">${slidesHtml}</div>
+    </div>
+    ${dotsHtml}
+  `;
+  container.classList.remove('hidden');
+
+  if (slotAds.length > 1) {
+    let startX = 0;
+    const vp = document.getElementById(`promoViewport_${slot}`);
+    if (vp && typeof vp.addEventListener === 'function') {
+      vp.addEventListener('touchstart', (e) => { startX = e.touches?.[0]?.clientX || 0; }, { passive: true });
+      vp.addEventListener('touchend', (e) => {
+        const endX = e.changedTouches?.[0]?.clientX || 0;
+        if (Math.abs(endX - startX) > 36) {
+          slidePromoTo(slot, st.idx + (endX < startX ? 1 : -1));
+        }
+      });
+    }
+    st.timer = setInterval(() => {
+      slidePromoTo(slot, st.idx + 1);
+    }, 5000);
+  }
 }
 
 async function toggleCustomerAccountStatus(email, checkboxEl) {
@@ -14024,19 +14898,36 @@ window.addEventListener('keydown', function (e) {
 
 window.addEventListener('online', () => {
   if (currentUser && !currentUser.isLocalOffline) {
-    syncCustomerToBackend(currentUser);
+    syncCustomerToBackend(currentUser, 'heartbeat');
     triggerBackgroundAutoSyncCheck();
   }
+  loadPublicAds();
 });
 
 window.addEventListener('focus', () => {
   if (isAppUnlocked) triggerBackgroundAutoSyncCheck();
+  if (currentUser && !currentUser.isLocalOffline && document.visibilityState === 'visible') {
+    sendCustomerPresence('heartbeat', false);
+  }
 });
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && isAppUnlocked) {
-    triggerBackgroundAutoSyncCheck();
+  if (document.visibilityState === 'visible') {
+    if (isAppUnlocked) triggerBackgroundAutoSyncCheck();
+    if (currentUser && !currentUser.isLocalOffline && navigator.onLine) {
+      sendCustomerPresence('heartbeat', false);
+    }
+  } else if (document.visibilityState === 'hidden') {
+    sendCustomerPresence('offline', true);
   }
+});
+
+window.addEventListener('pagehide', () => {
+  sendCustomerPresence('offline', true);
+});
+
+window.addEventListener('beforeunload', () => {
+  sendCustomerPresence('offline', true);
 });
 
 window.addEventListener('offline', () => {
@@ -14054,6 +14945,7 @@ updateSupportLinks();
 updateRoleUI();
 updateRateLockUI();
 applyLanguage();
+loadPublicAds();
 restoreSessionOnBoot();
 
   </script>
