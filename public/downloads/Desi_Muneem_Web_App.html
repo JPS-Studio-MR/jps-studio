@@ -2626,6 +2626,9 @@ input[type=number] {
     background: #eff6ff;
   }
   .bnav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 1.15rem;
     line-height: 1.1;
   }
@@ -4603,11 +4606,8 @@ input[type=number] {
               <button type="button" class="search-clear-btn hidden" id="btnClearBillSearch" onclick="clearBillSearch()" aria-label="Clear search">✕</button>
             </div>
             <button type="button" class="filter-pill-icon-btn" id="btnBillFilterOpen" onclick="openUnifiedFilterSheet('bills')" aria-label="Filters" title="Filters">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <line x1="3" y1="8" x2="21" y2="8"/>
-                <line x1="15" y1="5" x2="15" y2="11"/>
-                <line x1="3" y1="16" x2="21" y2="16"/>
-                <line x1="9" y1="13" x2="9" y2="19"/>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
               </svg>
               <span class="filter-count-badge hidden" id="billFilterBadge">0</span>
             </button>
@@ -4694,11 +4694,8 @@ input[type=number] {
               <button type="button" class="search-clear-btn hidden" id="btnClearCustomerSearch" onclick="clearCustomerSearch()" aria-label="Clear search">✕</button>
             </div>
             <button type="button" class="filter-pill-icon-btn" id="btnCustomerFilterOpen" onclick="openUnifiedFilterSheet('customers')" aria-label="Filters" title="Filters">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <line x1="3" y1="8" x2="21" y2="8"/>
-                <line x1="15" y1="5" x2="15" y2="11"/>
-                <line x1="3" y1="16" x2="21" y2="16"/>
-                <line x1="9" y1="13" x2="9" y2="19"/>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
               </svg>
               <span class="filter-count-badge hidden" id="customerFilterBadge">0</span>
             </button>
@@ -4837,7 +4834,9 @@ input[type=number] {
               <button type="button" class="search-clear-btn hidden" id="btnClearStockSearch" onclick="clearStockSearch()" aria-label="Clear search">✕</button>
             </div>
             <button type="button" class="filter-pill-icon-btn" id="btnStockFilterOpen" onclick="openUnifiedFilterSheet('stock')" aria-label="Filters" title="Filters">
-              <span style="font-size:1.1rem; line-height:1;" aria-hidden="true">⊞</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+              </svg>
               <span class="filter-count-badge hidden" id="stockFilterBadge">0</span>
             </button>
           </div>
@@ -4869,9 +4868,14 @@ input[type=number] {
 
     <!-- Fixed 4-Tab Mobile Bottom Navigation Bar -->
     <nav class="mobile-bottom-nav" aria-label="Bottom Navigation">
-      <button class="bottom-nav-item active" onclick="openNewBillPage()" id="bnavBilling" type="button">
-        <span class="bnav-icon">🧾</span>
-        <span class="bnav-label" data-i18n="tabBilling">New Bill</span>
+      <button class="bottom-nav-item active" onclick="goHomeScreen()" id="bnavBilling" type="button">
+        <span class="bnav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+            <polyline points="9 21 9 13 15 13 15 21"/>
+          </svg>
+        </span>
+        <span class="bnav-label" data-i18n="tabHome">Home</span>
       </button>
       <button class="bottom-nav-item" onclick="switchTab('tabHistory')" id="bnavHistory" type="button">
         <span class="bnav-icon">📚</span>
@@ -6967,6 +6971,7 @@ const i18nDict = {
     btnUnlock: "Unlock App",
     btnSwitchGoogleAccount: "Switch Google Account (Logout)",
     tabBilling: "New Bill",
+    tabHome: "Home",
     tabHistory: "Bill History",
     tabHistoryShort: "Bills",
     tabCustomers: "Credit Ledger",
@@ -7170,6 +7175,7 @@ const i18nDict = {
     fLastMonth: "Last Month",
     fCustom: "Custom",
     fNewest: "Newest First",
+    fRecent: "Recently Added",
     fOldest: "Oldest First",
     fNameAZ: "Name (A → Z)",
     fNameZA: "Name (Z → A)",
@@ -7285,6 +7291,7 @@ const i18nDict = {
     btnUnlock: "🔓 Unlock Karein (Enter)",
     btnSwitchGoogleAccount: "Switch Google Account (Logout)",
     tabBilling: "Naya Bill",
+    tabHome: "Home",
     tabHistory: "Bill Record",
     tabHistoryShort: "Bills",
     tabCustomers: "Udhaari Khata",
@@ -7488,6 +7495,7 @@ const i18nDict = {
     fLastMonth: "Pichhle Mahine",
     fCustom: "Custom",
     fNewest: "Sabse Naya Pehle",
+    fRecent: "Recently Added",
     fOldest: "Purana Pehle",
     fNameAZ: "Naam (A → Z)",
     fNameZA: "Naam (Z → A)",
@@ -7603,6 +7611,7 @@ const i18nDict = {
     btnUnlock: "🔓 ऐप अनलॉक करें (Enter)",
     btnSwitchGoogleAccount: "Google खाता बदलें (लॉगआउट)",
     tabBilling: "नया बिल",
+    tabHome: "होम",
     tabHistory: "बिल रिकॉर्ड",
     tabHistoryShort: "बिल्स",
     tabCustomers: "उधारी बहीखाता",
@@ -7806,6 +7815,7 @@ const i18nDict = {
     fLastMonth: "पिछले महीने",
     fCustom: "कस्टम",
     fNewest: "सबसे नया पहले",
+    fRecent: "हाल ही में जोड़ा",
     fOldest: "पुराना पहले",
     fNameAZ: "नाम (A → Z)",
     fNameZA: "नाम (Z → A)",
@@ -7921,6 +7931,7 @@ const i18nDict = {
     btnUnlock: "🔓 ਐਪ ਅਨਲਾਕ ਕਰੋ (Enter)",
     btnSwitchGoogleAccount: "Google ਖਾਤਾ ਬਦਲੋ (ਲੌਗਆਉਟ)",
     tabBilling: "ਨਵਾਂ ਬਿੱਲ",
+    tabHome: "ਹੋਮ",
     tabHistory: "ਬਿੱਲ ਰਿਕਾਰਡ",
     tabHistoryShort: "ਬਿੱਲ",
     tabCustomers: "ਉਧਾਰ ਖਾਤਾ",
@@ -8124,6 +8135,7 @@ const i18nDict = {
     fLastMonth: "ਪਿਛਲੇ ਮਹੀਨੇ",
     fCustom: "ਕਸਟਮ",
     fNewest: "ਸਭ ਤੋਂ ਨਵਾਂ ਪਹਿਲਾਂ",
+    fRecent: "ਤਾਜ਼ਾ ਜੋੜਿਆ",
     fOldest: "ਪੁਰਾਣਾ ਪਹਿਲਾਂ",
     fNameAZ: "ਨਾਮ (A → Z)",
     fNameZA: "ਨਾਮ (Z → A)",
@@ -8392,9 +8404,34 @@ let isAppUnlocked = false;
 let senderConfig = { defaultWaType: 'ask_everytime', sim1: '', sim2: '' };
 let supportPhone = '9876543210';
 
-const stockFilters = { status: 'ALL', sort: 'nameAsc' };
+const stockFilters = { status: 'ALL', sort: 'recent' };
 const billFilters = { status: 'ALL', datePreset: 'all', fromDate: '', toDate: '', sort: 'newest' };
 const customerFilters = { status: 'ALL', sort: 'nameAsc' };
+
+let lastStockTimestampMs = 0;
+function getStockItemTimestampMs(d) {
+  if (!d || typeof d !== 'object') return 0;
+  const isoMs = Date.parse(d.updatedAt || d.createdAt || '');
+  if (Number.isFinite(isoMs) && isoMs > 0) return isoMs;
+  if (d.date) {
+    const dtMs = Date.parse(`${d.date}T${d.time || '00:00'}`);
+    if (Number.isFinite(dtMs) && dtMs > 0) return dtMs;
+  }
+  return 0;
+}
+
+function getNextStockOrderIso() {
+  let maxIsoMs = 0;
+  if (typeof inventory === 'object' && inventory) {
+    Object.values(inventory).forEach((entry) => {
+      const isoMs = Date.parse((entry && (entry.updatedAt || entry.createdAt)) || '');
+      if (Number.isFinite(isoMs) && isoMs > maxIsoMs) maxIsoMs = isoMs;
+    });
+  }
+  const nextMs = Math.max(Date.now(), lastStockTimestampMs + 1, maxIsoMs + 1);
+  lastStockTimestampMs = nextMs;
+  return new Date(nextMs).toISOString();
+}
 let activeFilterTarget = 'stock';
 let draftFilters = {};
 
@@ -11889,6 +11926,13 @@ function switchTab(tabId) {
   });
 }
 
+function goHomeScreen() {
+  if (typeof closeAllSlidePages === 'function') closeAllSlidePages();
+  if (typeof closeAccountSheet === 'function') closeAccountSheet();
+  if (typeof closeMoreSheet === 'function') closeMoreSheet();
+  switchTab('tabBilling');
+}
+
 function openNewBillPage() {
   switchTab('tabBilling');
   closeSlidePage('pageBillSuccess');
@@ -12224,7 +12268,12 @@ function renderStockUI() {
   entries = rankAndFilterStockEntries(entries, query, isOwnerMode);
 
   if (!query) {
-    if (stockFilters.sort === 'nameAsc') entries.sort((a, b) => a.item.localeCompare(b.item));
+    if (stockFilters.sort === 'recent') {
+      entries.sort((a, b) => {
+        const diff = getStockItemTimestampMs(b.d) - getStockItemTimestampMs(a.d);
+        return diff !== 0 ? diff : a.item.localeCompare(b.item);
+      });
+    } else if (stockFilters.sort === 'nameAsc') entries.sort((a, b) => a.item.localeCompare(b.item));
     else if (stockFilters.sort === 'nameDesc') entries.sort((a, b) => b.item.localeCompare(a.item));
     else if (stockFilters.sort === 'lowHigh') entries.sort((a, b) => a.bal - b.bal);
     else if (stockFilters.sort === 'highLow') entries.sort((a, b) => b.bal - a.bal);
@@ -12232,7 +12281,7 @@ function renderStockUI() {
 
   const statusBar = document.getElementById('stockSearchStatus');
   if (statusBar) {
-    const hasFilter = Boolean(query) || stockFilters.status !== 'ALL' || stockFilters.sort !== 'nameAsc';
+    const hasFilter = Boolean(query) || stockFilters.status !== 'ALL' || stockFilters.sort !== 'recent';
     if (hasFilter) {
       statusBar.classList.remove('hidden');
       statusBar.classList.toggle('empty', entries.length === 0);
@@ -12398,6 +12447,7 @@ function addStock() {
   }
 
   const freshNow = new Date();
+  const actionIso = getNextStockOrderIso();
   const defaultDate = freshNow.toISOString().split('T')[0];
   const defaultTime = freshNow.toTimeString().substring(0, 5);
   const customDate = document.getElementById('newStockDate').value;
@@ -12414,10 +12464,14 @@ function addStock() {
       dealerName: isOwnerMode ? dealerName : '',
       dealerPhone: isOwnerMode ? dealerPhone : '',
       date,
-      time
+      time,
+      createdAt: actionIso,
+      updatedAt: actionIso
     };
   } else {
     inventory[name].totalIn += qty;
+    if (!inventory[name].createdAt) inventory[name].createdAt = actionIso;
+    inventory[name].updatedAt = actionIso;
     if (isOwnerMode) {
       if (saleRate > 0) inventory[name].saleRate = saleRate;
       if (!isNaN(buyRateInput) && buyRateInput >= 0) inventory[name].buyRate = buyRate;
@@ -12461,6 +12515,7 @@ function upsertStockEntryRecord({ name, qty, saleRate, buyRate, dealerName, deal
   const dPhone = String(dealerPhone || '').trim();
 
   const freshNow = new Date();
+  const actionIso = getNextStockOrderIso();
   const defaultDate = getLocalDateKey(freshNow);
   const defaultTime = freshNow.toTimeString().substring(0, 5);
   const date = isOwnerMode && customDate ? customDate : defaultDate;
@@ -12476,9 +12531,13 @@ function upsertStockEntryRecord({ name, qty, saleRate, buyRate, dealerName, deal
       dealerPhone: isOwnerMode ? dPhone : '',
       date,
       time,
+      createdAt: actionIso,
+      updatedAt: actionIso,
     };
   } else {
     inventory[targetKey].totalIn += q;
+    if (!inventory[targetKey].createdAt) inventory[targetKey].createdAt = actionIso;
+    inventory[targetKey].updatedAt = actionIso;
     if (isOwnerMode) {
       if (sRate > 0 || !preserveBlankRates) inventory[targetKey].saleRate = sRate;
       if (!isNaN(bRateParsed) && bRateParsed >= 0) inventory[targetKey].buyRate = bRate;
@@ -13352,6 +13411,7 @@ function saveEditedStock() {
   }
   if (isNaN(newSaleRate) || newSaleRate < 0) return alert('Enter a valid Sale Rate!');
 
+  const actionIso = getNextStockOrderIso();
   const updatedEntry = {
     ...oldData,
     totalIn: newTotalIn,
@@ -13360,7 +13420,9 @@ function saveEditedStock() {
     dealerName: isOwnerMode ? newDealerName : (oldData.dealerName || ''),
     dealerPhone: isOwnerMode ? newDealerPhone : (oldData.dealerPhone || ''),
     date: newDate || oldData.date || '',
-    time: newTime || oldData.time || ''
+    time: newTime || oldData.time || '',
+    createdAt: oldData.createdAt || actionIso,
+    updatedAt: actionIso
   };
 
   if (newName !== editingStockKey) delete inventory[editingStockKey];
@@ -14556,7 +14618,7 @@ function renderUnifiedFilterBody() {
       ${chip('status', 'ALL', t('fAll'))}${chip('status', 'IN_STOCK', t('fInStock'))}${chip('status', 'LOW', t('fLowStock'))}${chip('status', 'OUT', t('fOutOfStock'))}
     </div></div>`;
     html += `<div class="uf-section"><div class="uf-section-label">${escapeHtml(t('lblFilterSortBy'))}</div><div class="uf-chip-grid">
-      ${chip('sort', 'nameAsc', t('fNameAZ'))}${chip('sort', 'nameDesc', t('fNameZA'))}${chip('sort', 'lowHigh', t('fStockLowHigh'))}${chip('sort', 'highLow', t('fStockHighLow'))}
+      ${chip('sort', 'recent', t('fRecent'))}${chip('sort', 'nameAsc', t('fNameAZ'))}${chip('sort', 'lowHigh', t('fStockLowHigh'))}${chip('sort', 'highLow', t('fStockHighLow'))}
     </div></div>`;
   } else if (activeFilterTarget === 'bills') {
     html += `<div class="uf-section"><div class="uf-section-label">${escapeHtml(t('lblFilterStatus'))}</div><div class="uf-chip-grid">
@@ -14593,7 +14655,7 @@ function setDraftFilter(field, val) {
 
 function clearTargetFiltersFromSheet() {
   if (activeFilterTarget === 'stock') {
-    Object.assign(stockFilters, { status: 'ALL', sort: 'nameAsc' });
+    Object.assign(stockFilters, { status: 'ALL', sort: 'recent' });
     renderStockUI();
   } else if (activeFilterTarget === 'bills') {
     Object.assign(billFilters, { status: 'ALL', datePreset: 'all', fromDate: '', toDate: '', sort: 'newest' });
@@ -14620,7 +14682,7 @@ function applyUnifiedFilters() {
 }
 
 function updateFilterBadges() {
-  const sCount = (stockFilters.status !== 'ALL' ? 1 : 0) + (stockFilters.sort !== 'nameAsc' ? 1 : 0);
+  const sCount = (stockFilters.status !== 'ALL' ? 1 : 0) + (stockFilters.sort !== 'recent' ? 1 : 0);
   const bCount = (billFilters.status !== 'ALL' ? 1 : 0) + (billFilters.datePreset !== 'all' ? 1 : 0) + (billFilters.sort !== 'newest' ? 1 : 0);
   const cCount = (customerFilters.status !== 'ALL' ? 1 : 0) + (customerFilters.sort !== 'nameAsc' ? 1 : 0);
 
