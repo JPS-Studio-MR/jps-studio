@@ -2963,6 +2963,125 @@ input[type=number] {
   }
 }
 
+/* ==================== BILL ITEM AUTOCOMPLETE & STOCK SEARCH STATUS ==================== */
+.bill-item-ac-wrap {
+  position: relative;
+}
+
+.bill-ac-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  max-height: 210px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border: 1.5px solid #2563eb;
+  border-radius: 12px;
+  margin-top: 4px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+}
+
+.bill-ac-item {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: #0f172a;
+}
+
+.bill-ac-item:last-child {
+  border-bottom: none;
+}
+
+.bill-ac-item:hover,
+.bill-ac-item.active {
+  background: #eff6ff;
+}
+
+.bill-ac-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bill-ac-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.bill-ac-rate {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #16a34a;
+}
+
+.bill-ac-qty {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.bill-ac-qty.ok {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.bill-ac-qty.low {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.bill-ac-qty.out {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.bill-ac-manual {
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 0.86rem;
+  background: #f8fafc;
+}
+
+.stock-search-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -4px 0 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.stock-search-status.empty {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #9a3412;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -3264,8 +3383,10 @@ input[type=number] {
                   <label data-i18n="lblItemName" for="billItemSearchInput">Item Name (Alphabet Search)</label>
                   <span id="itemEditNotice" data-i18n="badgeItemLock" class="mini-badge">🔒 Locked</span>
                 </div>
-                <input type="text" id="billItemSearchInput" list="inventoryDatalist" oninput="onBillItemSearchChange()" onblur="validateItemNameLock()" placeholder="Type letter..." class="fast-nav" />
-                <datalist id="inventoryDatalist"></datalist>
+                <div class="bill-item-ac-wrap">
+                  <input type="text" id="billItemSearchInput" name="dm_bill_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="onBillItemSearchFocus()" oninput="onBillItemSearchChange()" onblur="onBillItemSearchBlur()" onkeydown="onBillItemSearchKeydown(event)" placeholder="Type letter..." class="fast-nav" />
+                  <div id="billItemAutocompleteList" class="bill-ac-dropdown hidden" role="listbox"></div>
+                </div>
               </div>
 
               <div class="form-group">
@@ -3521,20 +3642,16 @@ input[type=number] {
 
           <div class="unified-search-bar">
             <div class="search-input-wrap">
-              <input type="search" id="searchStockInput" data-i18n-placeholder="phSearchStock" placeholder="Search item or dealer (A-Z)..." oninput="onStockSearchInput()" />
+              <input type="search" id="searchStockInput" name="dm_stock_register_search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="phSearchStock" placeholder="Search item or dealer (A-Z)..." oninput="onStockSearchInput()" />
               <button type="button" class="search-clear-btn hidden" id="btnClearStockSearch" onclick="clearStockSearch()" aria-label="Clear search">✕</button>
             </div>
             <button type="button" class="filter-pill-icon-btn" id="btnStockFilterOpen" onclick="openUnifiedFilterSheet('stock')" aria-label="Filters" title="Filters">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <line x1="3" y1="8" x2="21" y2="8"/>
-                <line x1="15" y1="5" x2="15" y2="11"/>
-                <line x1="3" y1="16" x2="21" y2="16"/>
-                <line x1="9" y1="13" x2="9" y2="19"/>
-              </svg>
+              <span style="font-size:1.1rem; line-height:1;" aria-hidden="true">⊞</span>
               <span class="filter-count-badge hidden" id="stockFilterBadge">0</span>
             </button>
           </div>
 
+          <div id="stockSearchStatus" class="stock-search-status hidden"></div>
           <div class="active-filter-strip hidden" id="stockActiveFilterBar"></div>
 
           <div class="surface-card" style="padding:0; overflow:hidden;">
@@ -5110,7 +5227,7 @@ const i18nDict = {
     btnSaveStock: "+ Save Stock",
     stockLiveTitle: "📋 Live Shop Stock Register",
     stockStaffNotice: "Staff View: Buy rates and dealer info are hidden.",
-    stockOwnerNotice: "👑 Owner View: Buy rates and dealer details are visible.",
+    stockOwnerNotice: "👑 Owner View: Full buy rates & dealer info visible",
     stockOwnerBadge: "👑 Owner Entry Mode (Date, Dealer & Rate Editable)",
     autoLockBadge: "🔒 Auto-Lock",
     unlockedBadge: "🔓 Unlocked",
@@ -8571,35 +8688,75 @@ function calcMarketDue() {
 
 function renderDatalists() {
   const stockInList = document.getElementById('stockInItemDatalist');
-  stockInList.innerHTML = '';
-  Object.keys(inventory).sort().forEach((it) => {
-    const opt = document.createElement('option');
-    opt.value = it;
-    stockInList.appendChild(opt);
-  });
+  if (stockInList) {
+    stockInList.innerHTML = '';
+    Object.keys(inventory).sort().forEach((it) => {
+      const opt = document.createElement('option');
+      opt.value = it;
+      stockInList.appendChild(opt);
+    });
+  }
 
   const invList = document.getElementById('inventoryDatalist');
-  invList.innerHTML = '';
-  Object.keys(inventory).sort().forEach((item) => {
-    const bal = inventory[item].totalIn - inventory[item].sold;
-    const opt = document.createElement('option');
-    opt.value = item;
-    opt.label = `Stock: ${bal} PC | Rate: ₹${inventory[item].saleRate}`;
-    invList.appendChild(opt);
-  });
+  if (invList) {
+    invList.innerHTML = '';
+    Object.keys(inventory).sort().forEach((item) => {
+      const bal = inventory[item].totalIn - inventory[item].sold;
+      const opt = document.createElement('option');
+      opt.value = item;
+      opt.label = `Stock: ${bal} PC | Rate: ₹${inventory[item].saleRate}`;
+      invList.appendChild(opt);
+    });
+  }
 
   const custList = document.getElementById('customerList');
-  custList.innerHTML = '';
-  Object.keys(customers).sort().forEach((cName) => {
-    const c = customers[cName];
-    const opt = document.createElement('option');
-    opt.value = cName;
-    opt.label = `Due: ₹${c.due || 0} | ${c.phone || ''}`;
-    custList.appendChild(opt);
-  });
+  if (custList) {
+    custList.innerHTML = '';
+    Object.keys(customers).sort().forEach((cName) => {
+      const c = customers[cName];
+      const opt = document.createElement('option');
+      opt.value = cName;
+      opt.label = `Due: ₹${c.due || 0} | ${c.phone || ''}`;
+      custList.appendChild(opt);
+    });
+  }
 }
 
 // ==================== STOCK REGISTER ====================
+function rankAndFilterStockEntries(entries, query, includeDealer) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return entries;
+
+  const tier1Starts = [];
+  const tier2Contains = [];
+  const tier3Dealer = [];
+
+  entries.forEach((e) => {
+    const itemLower = String(e.item || '').toLowerCase();
+    if (itemLower.startsWith(q)) {
+      tier1Starts.push(e);
+      return;
+    }
+    const wordStarts = itemLower.split(/\s+/).some((w) => w.startsWith(q));
+    if (wordStarts || itemLower.includes(q)) {
+      tier2Contains.push(e);
+      return;
+    }
+    if (includeDealer) {
+      const dealerNameLower = String(e.d?.dealerName || '').toLowerCase();
+      const dealerPhoneLower = String(e.d?.dealerPhone || '').toLowerCase();
+      if (dealerNameLower.includes(q) || dealerPhoneLower.includes(q)) {
+        tier3Dealer.push(e);
+      }
+    }
+  });
+
+  tier1Starts.sort((a, b) => a.item.localeCompare(b.item));
+  tier2Contains.sort((a, b) => a.item.localeCompare(b.item));
+  tier3Dealer.sort((a, b) => a.item.localeCompare(b.item));
+  return [...tier1Starts, ...tier2Contains, ...tier3Dealer];
+}
+
 function onStockSearchInput() {
   const val = document.getElementById('searchStockInput').value;
   document.getElementById('btnClearStockSearch').classList.toggle('hidden', !val);
@@ -8618,6 +8775,10 @@ function renderStockUI() {
   const tbody = document.getElementById('stockTableBody');
   const cardsList = document.getElementById('stockCardsList');
   const texts = i18nDict[currentLang] || i18nDict.english;
+  const viewNoticeEl = document.getElementById('stockViewNotice');
+  if (viewNoticeEl) {
+    viewNoticeEl.innerText = isOwnerMode ? texts.stockOwnerNotice : texts.stockStaffNotice;
+  }
   tbody.innerHTML = '';
   if (cardsList) cardsList.innerHTML = '';
 
@@ -8658,13 +8819,42 @@ function renderStockUI() {
   else if (stockFilters.status === 'LOW') entries = entries.filter((e) => e.bal > 0 && e.bal <= 5);
   else if (stockFilters.status === 'OUT') entries = entries.filter((e) => e.bal <= 0);
 
-  entries = smartAlphabetSearch(entries, query, (e) => [e.item, isOwnerMode ? e.d.dealerName : '']);
+  entries = rankAndFilterStockEntries(entries, query, isOwnerMode);
 
   if (!query) {
     if (stockFilters.sort === 'nameAsc') entries.sort((a, b) => a.item.localeCompare(b.item));
     else if (stockFilters.sort === 'nameDesc') entries.sort((a, b) => b.item.localeCompare(a.item));
     else if (stockFilters.sort === 'lowHigh') entries.sort((a, b) => a.bal - b.bal);
     else if (stockFilters.sort === 'highLow') entries.sort((a, b) => b.bal - a.bal);
+  }
+
+  const statusBar = document.getElementById('stockSearchStatus');
+  if (statusBar) {
+    const hasFilter = Boolean(query) || stockFilters.status !== 'ALL' || stockFilters.sort !== 'nameAsc';
+    if (hasFilter) {
+      statusBar.classList.remove('hidden');
+      statusBar.classList.toggle('empty', entries.length === 0);
+      if (entries.length === 0) {
+        statusBar.innerText = query ? `No items found matching "${query}"` : 'No items found';
+      } else {
+        const noun = entries.length === 1 ? 'item' : 'items';
+        statusBar.innerText = query
+          ? `Showing ${entries.length} ${noun} matching "${query}"`
+          : `Showing ${entries.length} ${noun}`;
+      }
+    } else {
+      statusBar.classList.add('hidden');
+      statusBar.classList.remove('empty');
+      statusBar.innerText = '';
+    }
+  }
+
+  if (entries.length === 0) {
+    const colSpan = isOwnerMode ? 9 : 4;
+    tbody.innerHTML = `<tr><td colspan="${colSpan}" class="center" style="padding:20px; color:var(--text-muted); font-weight:700;">No items found</td></tr>`;
+    if (cardsList) {
+      cardsList.innerHTML = `<div class="m-card" style="text-align:center; color:var(--text-muted); font-weight:700;">No items found</div>`;
+    }
   }
 
   entries.forEach(({ item, d, bal }) => {
@@ -8945,10 +9135,219 @@ function onCustomerSelect() {
   }
 }
 
+let billAcMatches = [];
+let billAcIndex = -1;
+let billAcHasManualOption = false;
+let billAcBlurTimer = null;
+let manualBillItemName = '';
+
+function getRankedBillAutocompleteItems(query) {
+  const q = String(query || '').trim().toLowerCase();
+  const keys = Object.keys(inventory);
+  if (!q) {
+    return keys
+      .sort((a, b) => a.localeCompare(b))
+      .map((item) => ({ item, d: inventory[item], bal: (inventory[item].totalIn || 0) - (inventory[item].sold || 0) }));
+  }
+
+  const starts = [];
+  const contains = [];
+  keys.forEach((item) => {
+    const lower = item.toLowerCase();
+    const row = { item, d: inventory[item], bal: (inventory[item].totalIn || 0) - (inventory[item].sold || 0) };
+    if (lower.startsWith(q)) {
+      starts.push(row);
+    } else if (lower.split(/\s+/).some((w) => w.startsWith(q)) || lower.includes(q)) {
+      contains.push(row);
+    }
+  });
+  starts.sort((a, b) => a.item.localeCompare(b.item));
+  contains.sort((a, b) => a.item.localeCompare(b.item));
+  return [...starts, ...contains];
+}
+
+function hideBillItemAutocomplete() {
+  if (billAcBlurTimer) {
+    clearTimeout(billAcBlurTimer);
+    billAcBlurTimer = null;
+  }
+  billAcIndex = -1;
+  const listEl = document.getElementById('billItemAutocompleteList');
+  if (listEl) listEl.classList.add('hidden');
+}
+
+function renderBillItemAutocomplete() {
+  const input = document.getElementById('billItemSearchInput');
+  const listEl = document.getElementById('billItemAutocompleteList');
+  if (!input || !listEl) return;
+
+  const rawQuery = input.value.trim();
+  const lowerQuery = rawQuery.toLowerCase();
+  billAcMatches = getRankedBillAutocompleteItems(rawQuery);
+  const hasExact = Boolean(rawQuery && Object.keys(inventory).some((k) => k.toLowerCase() === lowerQuery));
+  billAcHasManualOption = Boolean(rawQuery && !hasExact);
+
+  const totalRows = billAcMatches.length + (billAcHasManualOption ? 1 : 0);
+  if (totalRows === 0) {
+    listEl.innerHTML = `<div class="bill-ac-item" style="color:var(--text-muted); cursor:default;">No stock items added yet.</div>`;
+    listEl.classList.remove('hidden');
+    return;
+  }
+
+  if (billAcIndex >= totalRows) billAcIndex = totalRows - 1;
+  let html = billAcMatches
+    .map(({ item, d, bal }, idx) => {
+      const qtyCls = bal <= 0 ? 'out' : (bal <= 5 ? 'low' : 'ok');
+      const escapedItem = escapeHtml(item);
+      return `
+        <button type="button" role="option" data-ac-idx="${idx}" class="bill-ac-item${idx === billAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); selectBillAutocompleteItem(${idx});" onclick="selectBillAutocompleteItem(${idx});">
+          <span class="bill-ac-name">${escapedItem}</span>
+          <span class="bill-ac-meta">
+            <span class="bill-ac-rate">₹${d.saleRate ?? 0}</span>
+            <span class="bill-ac-qty ${qtyCls}">${bal} PC</span>
+          </span>
+        </button>
+      `;
+    })
+    .join('');
+
+  if (billAcHasManualOption) {
+    const manualIdx = billAcMatches.length;
+    html += `
+      <button type="button" role="option" data-ac-idx="${manualIdx}" class="bill-ac-item bill-ac-manual${manualIdx === billAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); selectManualBillItem();" onclick="selectManualBillItem();">
+        <span>+ Use new item: "${escapeHtml(rawQuery)}"</span>
+      </button>
+    `;
+  }
+
+  listEl.innerHTML = html;
+  listEl.classList.remove('hidden');
+}
+
+function selectBillAutocompleteItem(idx) {
+  const chosen = billAcMatches[idx];
+  if (!chosen) return;
+  const input = document.getElementById('billItemSearchInput');
+  const rateInput = document.getElementById('billItemRate');
+  const qtyInput = document.getElementById('billItemQty');
+  if (input) input.value = chosen.item;
+  if (rateInput) rateInput.value = chosen.d.saleRate ?? '';
+  manualBillItemName = '';
+  if (!isOwnerMode && !hasPermission('editRates')) {
+    isRateLocked = true;
+    updateRateLockUI();
+  }
+  hideBillItemAutocomplete();
+  if (qtyInput) {
+    qtyInput.focus();
+    if (qtyInput.select) qtyInput.select();
+  }
+}
+
+function selectManualBillItem(explicitName) {
+  const input = document.getElementById('billItemSearchInput');
+  const name = String(explicitName ?? input?.value ?? '').trim();
+  if (!name) return;
+  if (input) input.value = name;
+  manualBillItemName = name;
+  isRateLocked = false;
+  updateRateLockUI();
+  hideBillItemAutocomplete();
+  const qtyInput = document.getElementById('billItemQty');
+  if (qtyInput) {
+    qtyInput.focus();
+    if (qtyInput.select) qtyInput.select();
+  }
+}
+
+function scrollBillInputAboveKeyboard() {
+  const input = document.getElementById('billItemSearchInput');
+  if (!input) return;
+  try {
+    if (typeof input.scrollIntoView === 'function') {
+      input.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  } catch {}
+}
+
+function onBillItemSearchFocus() {
+  if (billAcBlurTimer) {
+    clearTimeout(billAcBlurTimer);
+    billAcBlurTimer = null;
+  }
+  scrollBillInputAboveKeyboard();
+  billAcIndex = -1;
+  renderBillItemAutocomplete();
+}
+
 function onBillItemSearchChange() {
   const val = document.getElementById('billItemSearchInput').value.trim();
-  if (inventory[val]) {
-    document.getElementById('billItemRate').value = inventory[val].saleRate || '';
+  const exactKey = Object.keys(inventory).find((k) => k.toLowerCase() === val.toLowerCase());
+  if (exactKey && inventory[exactKey]) {
+    document.getElementById('billItemRate').value = inventory[exactKey].saleRate ?? '';
+    manualBillItemName = '';
+  }
+  billAcIndex = 0;
+  renderBillItemAutocomplete();
+}
+
+function onBillItemSearchBlur() {
+  if (billAcBlurTimer) clearTimeout(billAcBlurTimer);
+  billAcBlurTimer = setTimeout(() => {
+    hideBillItemAutocomplete();
+  }, 160);
+}
+
+function onBillItemSearchKeydown(e) {
+  const listEl = document.getElementById('billItemAutocompleteList');
+  const isOpen = listEl && !listEl.classList.contains('hidden');
+  const totalRows = billAcMatches.length + (billAcHasManualOption ? 1 : 0);
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isOpen) {
+      renderBillItemAutocomplete();
+      return;
+    }
+    if (totalRows > 0) {
+      billAcIndex = (billAcIndex + 1) % totalRows;
+      renderBillItemAutocomplete();
+    }
+    return;
+  }
+
+  if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isOpen && totalRows > 0) {
+      billAcIndex = (billAcIndex - 1 + totalRows) % totalRows;
+      renderBillItemAutocomplete();
+    }
+    return;
+  }
+
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isOpen && totalRows > 0) {
+      const targetIdx = billAcIndex >= 0 ? billAcIndex : 0;
+      if (targetIdx < billAcMatches.length) {
+        selectBillAutocompleteItem(targetIdx);
+      } else if (billAcHasManualOption) {
+        selectManualBillItem();
+      }
+    } else {
+      const qtyInput = document.getElementById('billItemQty');
+      if (qtyInput) qtyInput.focus();
+    }
+    return;
+  }
+
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    e.stopPropagation();
+    hideBillItemAutocomplete();
   }
 }
 
@@ -8956,30 +9355,33 @@ function validateItemNameLock() {
   const input = document.getElementById('billItemSearchInput');
   const val = input.value.trim();
   if (!val) return;
-  if (!inventory[val]) {
-    const match = Object.keys(inventory).find((k) => k.toLowerCase() === val.toLowerCase());
-    if (match) {
-      input.value = match;
-      document.getElementById('billItemRate').value = inventory[match].saleRate || '';
-    } else {
-      alert(`⚠️ '${val}' is not in stock. Please choose an existing item.`);
-      input.value = '';
-      document.getElementById('billItemRate').value = '';
-    }
+  const match = Object.keys(inventory).find((k) => k.toLowerCase() === val.toLowerCase());
+  if (match) {
+    input.value = match;
+    document.getElementById('billItemRate').value = inventory[match].saleRate ?? '';
   }
 }
 
 function addItemToCurrentInvoice() {
   if (!requirePermission('createBills', '🔒 Create Bills / Memo permission required from Owner!')) return;
-  const item = document.getElementById('billItemSearchInput').value.trim();
+  const rawItem = document.getElementById('billItemSearchInput').value.trim();
+  const matchedKey = Object.keys(inventory).find((k) => k.toLowerCase() === rawItem.toLowerCase());
+  const item = matchedKey || rawItem;
+  const inStock = Boolean(matchedKey && inventory[matchedKey]);
   const qty = parseInt(document.getElementById('billItemQty').value, 10);
-  const canCustomRate = isOwnerMode || (hasPermission('editRates') && !isRateLocked);
+  const canCustomRate = !inStock || isOwnerMode || (hasPermission('editRates') && !isRateLocked);
   const rate = canCustomRate
     ? parseFloat(document.getElementById('billItemRate').value)
     : Number(inventory[item]?.saleRate ?? document.getElementById('billItemRate').value);
 
-  if (!item || !inventory[item]) {
-    alert('Please select a valid item from stock!');
+  if (!item) {
+    alert('Please select or enter an item name!');
+    document.getElementById('billItemSearchInput').focus();
+    return;
+  }
+  const rateValRaw = document.getElementById('billItemRate').value.trim();
+  if (!inStock && manualBillItemName !== item && rateValRaw === '') {
+    alert('Please select a stock item or choose "+ Use new item" and enter rate!');
     document.getElementById('billItemSearchInput').focus();
     return;
   }
@@ -8987,10 +9389,12 @@ function addItemToCurrentInvoice() {
     alert('Please enter valid quantity and rate!');
     return;
   }
-  const bal = inventory[item].totalIn - inventory[item].sold;
-  if (qty > bal) {
-    alert(`Only ${bal} PC available for '${item}'!`);
-    return;
+  if (inStock) {
+    const bal = inventory[item].totalIn - inventory[item].sold;
+    if (qty > bal) {
+      alert(`Only ${bal} PC available for '${item}'!`);
+      return;
+    }
   }
 
   if (editingItemIndex !== null) {
@@ -9004,6 +9408,8 @@ function addItemToCurrentInvoice() {
     currentInvoiceItems.push({ item, qty, rate, amount: qty * rate });
   }
 
+  manualBillItemName = '';
+  hideBillItemAutocomplete();
   renderCurrentInvoiceTable();
   document.getElementById('billItemSearchInput').value = '';
   document.getElementById('billItemQty').value = '';
@@ -9660,6 +10066,7 @@ document.addEventListener('click', (e) => {
   if (e.target.id === 'moreSheet') closeMoreSheet();
   if (e.target.id === 'unifiedFilterSheet') closeUnifiedFilterSheet();
   if (e.target.classList.contains('modal-backdrop')) e.target.classList.add('hidden');
+  if (!e.target?.closest?.('.bill-item-ac-wrap')) hideBillItemAutocomplete();
 });
 
 window.addEventListener('keydown', function (e) {
@@ -9697,7 +10104,7 @@ window.addEventListener('keydown', function (e) {
   }
 
   const activeEl = document.activeElement;
-  if (!activeEl || !activeEl.classList.contains('fast-nav')) return;
+  if (!activeEl || !activeEl.classList.contains('fast-nav') || activeEl.id === 'billItemSearchInput') return;
 
   const navElements = Array.from(document.querySelectorAll('.fast-nav:not(:disabled):not([readonly])')).filter((el) => el.offsetParent !== null);
   const index = navElements.indexOf(activeEl);
