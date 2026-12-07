@@ -460,7 +460,7 @@ function computeAppStats(app) {
     avgRating,
     canLaunch: Boolean(app.webUrl || isHtmlBundle),
     launchUrl: app.webUrl || (isHtmlBundle ? `/apps-live/${encodeURIComponent(app.id)}` : null),
-    downloadUrl: app.storedFileName ? `/api/download/${encodeURIComponent(app.id)}` : null,
+    downloadUrl: app.downloadUrl || (app.storedFileName ? `/api/download/${encodeURIComponent(app.id)}` : null),
     iconUrl: app.iconPath ? `/uploads/icons/${encodeURIComponent(app.iconPath)}` : null,
   };
 }
@@ -636,7 +636,7 @@ async function handleApi(req, res, url) {
       apps = apps.filter((a) => a.category === category);
     }
     if (platform && platform !== 'All') {
-      apps = apps.filter((a) => a.platform === platform);
+      apps = apps.filter((a) => a.platform === platform || (Array.isArray(a.platforms) && a.platforms.includes(platform)));
     }
     if (search) {
       apps = apps.filter((a) =>

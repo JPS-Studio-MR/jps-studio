@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jps-studio-shell-v1';
+const CACHE_NAME = 'jps-studio-shell-v2';
 const SHELL_ASSETS = ['/', '/styles.css', '/app.js', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

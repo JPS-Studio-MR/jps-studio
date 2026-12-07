@@ -198,7 +198,11 @@ function renderGrid() {
         </div>
         <p class="app-card-tagline">${escapeHtml(app.tagline || app.description || 'Ready to download and use.')}</p>
         <div class="app-card-badges">
-          <span class="badge badge-platform">${escapeHtml(app.platform)}</span>
+          ${
+            Array.isArray(app.platforms) && app.platforms.length
+              ? app.platforms.map((p) => `<span class="badge badge-platform">${escapeHtml(p)}</span>`).join('')
+              : `<span class="badge badge-platform">${escapeHtml(app.platform)}</span>`
+          }
           <span class="badge">${escapeHtml(app.category)}</span>
           <span class="badge">${formatBytes(app.fileSize)}</span>
         </div>
@@ -210,12 +214,12 @@ function renderGrid() {
           <div style="display:flex; gap:8px;">
             ${
               app.canLaunch
-                ? `<a href="${escapeHtml(app.launchUrl)}" target="_blank" rel="noopener" class="btn ${app.downloadUrl ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="event.stopPropagation()">${app.downloadUrl ? 'Use' : 'Launch ↗'}</a>`
+                ? `<a href="${escapeHtml(app.launchUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="event.stopPropagation()">Launch ↗️</a>`
                 : ''
             }
             ${
               app.downloadUrl
-                ? `<button class="btn btn-primary btn-sm" data-download-id="${escapeHtml(app.id)}" onclick="event.stopPropagation()">Download</button>`
+                ? `<button class="btn ${app.canLaunch ? 'btn-secondary' : 'btn-primary'} btn-sm" data-download-id="${escapeHtml(app.id)}" onclick="event.stopPropagation()">Download</button>`
                 : ''
             }
           </div>
@@ -227,9 +231,15 @@ function renderGrid() {
 }
 
 function triggerDownload(appId) {
+  const app = state.apps.find((a) => a.id === appId);
   const link = document.createElement('a');
-  link.href = `/api/download/${encodeURIComponent(appId)}`;
-  link.download = '';
+  if (app && app.downloadUrl && app.downloadUrl.startsWith('/downloads/')) {
+    link.href = app.downloadUrl;
+    link.download = app.fileName || app.downloadUrl.split('/').pop() || 'download';
+  } else {
+    link.href = `/api/download/${encodeURIComponent(appId)}`;
+    link.download = '';
+  }
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -289,7 +299,7 @@ function renderModal(app) {
     <div class="meta-grid">
       <div class="meta-box">
         <div class="meta-label">Platform</div>
-        <div class="meta-value">${escapeHtml(app.platform)}</div>
+        <div class="meta-value">${escapeHtml(Array.isArray(app.platforms) && app.platforms.length ? app.platforms.join(', ') : app.platform)}</div>
       </div>
       <div class="meta-box">
         <div class="meta-label">Version</div>

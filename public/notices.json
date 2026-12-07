@@ -1,0 +1,30 @@
+{
+  "supportWhatsapp": "919991118548",
+  "supportEmail": "pawansaini0064@gmail.com",
+  "apps": [
+    {
+      "id": "app-desi-munim",
+      "name": "Desi Munim",
+      "version": "v1.0.0",
+      "category": "Business",
+      "platforms": ["Web App", "Android", "iOS"],
+      "description": "Smart Khata, Udhaar & Hisaab Book — Live PWA + Offline Download",
+      "launchUrl": "https://desimuneem.onrender.com",
+      "downloadUrl": "/downloads/Desi_Muneem_Web_App.html"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "desi-munim-live-v1",
+      "title": "Desi Munim Live on JPS Studio! 🧾",
+      "message": "Smart Khata, Udhaar & Hisaab Book — Live PWA + Offline Download. Launch live at desimuneem.onrender.com or download Desi_Muneem_Web_App.html for offline use.",
+      "date": "2026-12-07",
+      "category": "Business",
+      "platforms": ["Web App", "Android", "iOS"],
+      "version": "v1.0.0",
+      "actionLabel": "Launch ↗️",
+      "actionUrl": "https://desimuneem.onrender.com",
+      "downloadUrl": "/downloads/Desi_Muneem_Web_App.html"
+    }
+  ]
+}

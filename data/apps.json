@@ -1,5 +1,35 @@
 [
   {
+    "id": "app-desi-munim",
+    "name": "Desi Munim",
+    "tagline": "Smart Khata, Udhaar & Hisaab Book — Live PWA + Offline Download",
+    "description": "Smart Khata, Udhaar & Hisaab Book — Live PWA + Offline Download",
+    "developer": "JPS Studio",
+    "category": "Business",
+    "platform": "Web App",
+    "platforms": [
+      "Web App",
+      "Android",
+      "iOS"
+    ],
+    "version": "1.0.0",
+    "changelog": "Live PWA on desimuneem.onrender.com with offline standalone HTML download.",
+    "status": "published",
+    "featured": false,
+    "accentColor": "#2563eb",
+    "iconPath": "app-desi-munim.svg",
+    "fileName": "Desi_Muneem_Web_App.html",
+    "storedFileName": null,
+    "fileSize": 213887,
+    "sha256": null,
+    "webUrl": "https://desimuneem.onrender.com",
+    "downloadUrl": "/downloads/Desi_Muneem_Web_App.html",
+    "downloads": 0,
+    "reviews": [],
+    "createdAt": "2026-12-07T00:35:00.000Z",
+    "updatedAt": "2026-12-07T00:35:00.000Z"
+  },
+  {
     "id": "app-godown-hisaab",
     "name": "Godown Hisaab",
     "tagline": "Smart Inventory & Stock Manager (Maal Aaya, Maal Bika & Live Stock)",
