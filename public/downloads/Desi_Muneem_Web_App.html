@@ -3097,6 +3097,120 @@ input[type=number] {
   color: #9a3412;
 }
 
+/* ==================== ICON-ONLY LOCK BADGES & STOCK DETAILS MODAL ==================== */
+.mini-badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 2px 7px;
+  font-size: 0.84rem;
+  line-height: 1;
+}
+
+.stock-clickable-card {
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.stock-clickable-card:hover {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.stock-clickable-card:active {
+  transform: scale(0.99);
+}
+
+.modal-animated {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.26s ease;
+}
+
+.modal-animated.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-animated .modal-animated-card {
+  transform: scale(0.92) translateY(16px);
+  opacity: 0;
+  transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.modal-animated.open .modal-animated-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.sd-top-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.sd-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sd-metric-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.sd-metric-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.sd-metric-val {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 3px;
+  word-break: break-word;
+}
+
+.sd-dealer-box {
+  margin-top: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sd-restricted-box {
+  margin-top: 10px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -3396,7 +3510,7 @@ input[type=number] {
               <div class="form-group">
                 <div class="label-row">
                   <label data-i18n="lblItemName" for="billItemSearchInput">Item Name (Alphabet Search)</label>
-                  <span id="itemEditNotice" data-i18n="badgeItemLock" class="mini-badge">🔒 Locked</span>
+                  <span id="itemEditNotice" data-i18n="badgeItemLock" class="mini-badge mini-badge-icon" title="Locked" aria-label="Locked">🔒</span>
                 </div>
                 <div class="bill-item-ac-wrap">
                   <input type="text" id="billItemSearchInput" name="dm_bill_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="onBillItemSearchFocus()" oninput="onBillItemSearchChange()" onblur="onBillItemSearchBlur()" onkeydown="onBillItemSearchKeydown(event)" placeholder="Type letter..." class="fast-nav" />
@@ -3412,8 +3526,8 @@ input[type=number] {
               <div class="form-group">
                 <div class="label-row">
                   <label data-i18n="lblRate" for="billItemRate">Rate / PC (₹)</label>
-                  <button type="button" onclick="toggleRateLock()" id="btnRateLock" class="mini-badge locked">
-                    <span id="rateLockIcon">🔒</span> <span id="rateLockText" data-i18n="rateLockedText">Locked</span>
+                  <button type="button" onclick="toggleRateLock()" id="btnRateLock" class="mini-badge mini-badge-icon locked" title="Locked" aria-label="Toggle rate lock">
+                    <span id="rateLockIcon">🔒</span>
                   </button>
                 </div>
                 <input type="number" id="billItemRate" placeholder="Rate" class="fast-nav" />
@@ -3596,7 +3710,7 @@ input[type=number] {
           <div class="surface-card">
             <div class="card-header-row">
               <h3 data-i18n="stockInTitle" class="section-heading" style="margin:0;">📦 New Stock Entry</h3>
-              <span id="stockFormBadge" data-i18n="stockLockBadge" class="mini-badge">🔒 Staff Mode (Date &amp; Time Locked)</span>
+              <span id="stockFormBadge" data-i18n="stockLockBadge" class="mini-badge mini-badge-icon" title="Locked" aria-label="Locked">🔒</span>
             </div>
 
             <div class="stock-entry-grid">
@@ -3621,7 +3735,7 @@ input[type=number] {
               <div class="form-group" style="margin-bottom:0;">
                 <div class="label-row">
                   <label data-i18n="lblDate" for="newStockDate">Date</label>
-                  <span id="dateLockBadge" class="mini-badge">🔒 Auto-Lock</span>
+                  <span id="dateLockBadge" class="mini-badge mini-badge-icon" title="Locked" aria-label="Locked">🔒</span>
                 </div>
                 <input type="date" id="newStockDate" class="locked-field" readonly />
               </div>
@@ -3647,7 +3761,7 @@ input[type=number] {
               <div class="form-group" style="margin-bottom:0;">
                 <div class="label-row">
                   <label data-i18n="lblTime" for="newStockTime">Time</label>
-                  <span id="timeLockBadge" class="mini-badge">🔒 Auto-Lock</span>
+                  <span id="timeLockBadge" class="mini-badge mini-badge-icon" title="Locked" aria-label="Locked">🔒</span>
                 </div>
                 <input type="time" id="newStockTime" class="locked-field" readonly />
               </div>
@@ -3677,7 +3791,7 @@ input[type=number] {
           <div class="surface-card" style="padding:0; overflow:hidden;">
             <div style="padding:12px 16px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <strong data-i18n="stockLiveTitle" style="font-size:0.9rem;">📋 Live Shop Stock Register</strong>
-              <span id="stockViewNotice" data-i18n="stockStaffNotice" style="font-size:0.76rem; color:var(--text-muted);">Staff View: Buy rates and dealer info are hidden.</span>
+              <span id="stockViewNotice" data-i18n="stockStaffNotice" class="mini-badge mini-badge-icon" title="Buy rates and dealer info are hidden" aria-label="Buy rates and dealer info are hidden">🔒</span>
             </div>
 
             <div class="desktop-only" style="overflow-x:auto;">
@@ -4253,6 +4367,21 @@ input[type=number] {
           <button type="submit" id="btnSaveStaffUser" data-i18n="btnSaveUser" class="btn btn-primary">💾 Save User</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- STOCK DETAILS POPUP MODAL -->
+  <div id="stockDetailsModal" class="modal-backdrop modal-animated hidden" role="dialog" aria-modal="true" aria-labelledby="sdItemTitle">
+    <div class="modal modal-flex-shell modal-animated-card">
+      <div class="modal-header">
+        <h3 id="sdItemTitle">📦 Stock Details</h3>
+        <button type="button" onclick="closeStockDetailsModal()" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="stockDetailsBody"></div>
+      <div class="modal-footer">
+        <button type="button" onclick="closeStockDetailsModal()" data-i18n="btnClose" class="btn btn-ghost">Close</button>
+        <button type="button" id="btnStockDetailsEdit" onclick="openEditFromStockDetails()" data-i18n="btnEditStockModal" class="btn btn-primary">✏️ Edit Stock</button>
+      </div>
     </div>
   </div>
 
@@ -5224,14 +5353,15 @@ const i18nDict = {
     lblCustAddress: "City / Address",
     lblOldDue: "Old Balance Due:",
     lblItemName: "Item Name (Alphabet Search)",
-    badgeItemLock: "🔒 Locked",
+    badgeItemLock: "🔒",
     lblQty: "Quantity (PC)",
     lblRate: "Rate / PC (₹)",
-    rateLockedText: "Locked",
-    rateUnlockedText: "Unlocked",
+    rateLockedText: "🔒",
+    rateUnlockedText: "🔓",
     btnAddItem: "+ Add Item",
     btnCancel: "Cancel",
     btnClose: "Close",
+    btnEditStockModal: "✏️ Edit Stock",
     thItem: "Item Description",
     thQty: "Qty (PC)",
     thRate: "Rate (₹)",
@@ -5259,7 +5389,7 @@ const i18nDict = {
     thCity: "City",
     thTotalDue: "Total Due",
     stockInTitle: "📦 New Stock Entry",
-    stockLockBadge: "🔒 Staff Mode (Date & Time Locked)",
+    stockLockBadge: "🔒",
     lblStockItemName: "Item Name (Search) *",
     lblStockQty: "Quantity Received *",
     lblStockSaleRate: "Sale Rate / PC (₹) *",
@@ -5271,11 +5401,11 @@ const i18nDict = {
     stockNavHint: "Save new stock arrival",
     btnSaveStock: "+ Save Stock",
     stockLiveTitle: "📋 Live Shop Stock Register",
-    stockStaffNotice: "Staff View: Buy rates and dealer info are hidden.",
-    stockOwnerNotice: "👑 Owner View: Full buy rates & dealer info visible",
-    stockOwnerBadge: "👑 Owner Entry Mode (Date, Dealer & Rate Editable)",
-    autoLockBadge: "🔒 Auto-Lock",
-    unlockedBadge: "🔓 Unlocked",
+    stockStaffNotice: "🔒",
+    stockOwnerNotice: "🔓",
+    stockOwnerBadge: "🔓",
+    autoLockBadge: "🔒",
+    unlockedBadge: "🔓",
     lowStockPrefix: "Low Stock Alert:",
     stockStatusLow: "Low Stock",
     stockStatusOk: "Available",
@@ -5484,14 +5614,15 @@ const i18nDict = {
     lblCustAddress: "City / Pata",
     lblOldDue: "Purani Baki Udhaari:",
     lblItemName: "Item Ka Naam (Alphabet Search)",
-    badgeItemLock: "🔒 Locked",
+    badgeItemLock: "🔒",
     lblQty: "Matra (Qty PC)",
     lblRate: "Rate / PC (₹)",
-    rateLockedText: "Locked",
-    rateUnlockedText: "Unlocked",
+    rateLockedText: "🔒",
+    rateUnlockedText: "🔓",
     btnAddItem: "+ Jodein (Enter)",
     btnCancel: "Cancel",
     btnClose: "Band Karein",
+    btnEditStockModal: "✏️ Edit Stock",
     thItem: "Item Description",
     thQty: "Qty (PC)",
     thRate: "Rate (₹)",
@@ -5519,7 +5650,7 @@ const i18nDict = {
     thCity: "City",
     thTotalDue: "Total Bakaya",
     stockInTitle: "📦 Naya Stock Aawak",
-    stockLockBadge: "🔒 Staff Mode (Date & Time Auto-Lock)",
+    stockLockBadge: "🔒",
     lblStockItemName: "Item Ka Naam *",
     lblStockQty: "Kitne Piece Aaye? *",
     lblStockSaleRate: "Bikri Rate / PC (₹) *",
@@ -5531,11 +5662,11 @@ const i18nDict = {
     stockNavHint: "💡 Arrows se aage-peeche jayein; Rate par Enter dabate hi stock save!",
     btnSaveStock: "+ Stock Save Karein (Enter)",
     stockLiveTitle: "📋 Live Shop Stock Register",
-    stockStaffNotice: "Staff View: Khareed bhav aur dealer details safe chhupe hain.",
-    stockOwnerNotice: "👑 Owner View: Khareed bhav aur dealer details dikh rahe hain.",
-    stockOwnerBadge: "👑 Owner Entry Mode (Date, Dealer & Rate Editable)",
-    autoLockBadge: "🔒 Auto-Lock",
-    unlockedBadge: "🔓 Unlocked",
+    stockStaffNotice: "🔒",
+    stockOwnerNotice: "🔓",
+    stockOwnerBadge: "🔓",
+    autoLockBadge: "🔒",
+    unlockedBadge: "🔓",
     lowStockPrefix: "Low Stock Alert:",
     stockStatusLow: "Kam Stock",
     stockStatusOk: "Uplabdh",
@@ -5744,14 +5875,15 @@ const i18nDict = {
     lblCustAddress: "शहर / पता",
     lblOldDue: "पुरानी बाकी उधारी:",
     lblItemName: "सामान का नाम (अक्षर से खोजें)",
-    badgeItemLock: "🔒 नाम लॉक",
+    badgeItemLock: "🔒",
     lblQty: "मात्रा (Qty PC)",
     lblRate: "रेट / PC (₹)",
-    rateLockedText: "लॉक्ड",
-    rateUnlockedText: "अनलॉक",
+    rateLockedText: "🔒",
+    rateUnlockedText: "🔓",
     btnAddItem: "+ जोड़ें (Enter)",
     btnCancel: "रद्द",
     btnClose: "बंद करें",
+    btnEditStockModal: "✏️ स्टॉक एडिट करें",
     thItem: "सामान का विवरण",
     thQty: "मात्रा (PC)",
     thRate: "रेट / PC",
@@ -5779,7 +5911,7 @@ const i18nDict = {
     thCity: "शहर",
     thTotalDue: "कुल बाकी उधारी",
     stockInTitle: "📦 नया माल आवक",
-    stockLockBadge: "🔒 स्टाफ मोड (तारीख व समय ऑटो-लॉक)",
+    stockLockBadge: "🔒",
     lblStockItemName: "सामान का नाम *",
     lblStockQty: "कितने पीस आए? *",
     lblStockSaleRate: "बिक्री रेट / PC (₹) *",
@@ -5791,11 +5923,11 @@ const i18nDict = {
     stockNavHint: "💡 तीर (← → ↑ ↓) से कॉलम बदलें, बिक्री रेट पर Enter दबाते ही स्टॉक सुरक्षित!",
     btnSaveStock: "+ स्टॉक सुरक्षित करें (Enter)",
     stockLiveTitle: "📋 दुकान का लाइव स्टॉक रजिस्टर",
-    stockStaffNotice: "स्टाफ व्यू: खरीद भाव व डीलर डिटेल सुरक्षित छिपे हैं।",
-    stockOwnerNotice: "👑 मालिक व्यू: खरीद भाव व डीलर विवरण उपलब्ध हैं।",
-    stockOwnerBadge: "👑 मालिक एंट्री मोड (तारीख, डीलर व भाव संपादन योग्य)",
-    autoLockBadge: "🔒 ऑटो-लॉक",
-    unlockedBadge: "🔓 अनलॉक",
+    stockStaffNotice: "🔒",
+    stockOwnerNotice: "🔓",
+    stockOwnerBadge: "🔓",
+    autoLockBadge: "🔒",
+    unlockedBadge: "🔓",
     lowStockPrefix: "कम स्टॉक अलर्ट:",
     stockStatusLow: "कम स्टॉक",
     stockStatusOk: "उपलब्ध",
@@ -6004,14 +6136,15 @@ const i18nDict = {
     lblCustAddress: "ਸ਼ਹਿਰ / ਪਤਾ",
     lblOldDue: "ਪੁਰਾਣੀ ਬਾਕੀ ਉਧਾਰੀ:",
     lblItemName: "ਸਾਮਾਨ ਦਾ ਨਾਮ (ਅੱਖਰ ਖੋਜ)",
-    badgeItemLock: "🔒 ਲਾਕ",
+    badgeItemLock: "🔒",
     lblQty: "ਮਾਤਰਾ (Qty PC)",
     lblRate: "ਰੇਟ / PC (₹)",
-    rateLockedText: "ਲਾਕ",
-    rateUnlockedText: "ਅਨਲਾਕ",
+    rateLockedText: "🔒",
+    rateUnlockedText: "🔓",
     btnAddItem: "+ ਜੋੜੋ (Enter)",
     btnCancel: "ਰੱਦ",
     btnClose: "ਬੰਦ ਕਰੋ",
+    btnEditStockModal: "✏️ ਸਟਾਕ ਐਡਿਟ ਕਰੋ",
     thItem: "ਸਾਮਾਨ ਦਾ ਵੇਰਵਾ",
     thQty: "ਮਾਤਰਾ (PC)",
     thRate: "ਰੇਟ / PC",
@@ -6039,7 +6172,7 @@ const i18nDict = {
     thCity: "ਸ਼ਹਿਰ",
     thTotalDue: "ਕੁੱਲ ਬਾਕੀ ਉਧਾਰੀ",
     stockInTitle: "📦 ਨਵਾਂ ਸਟਾਕ ਆਮਦ",
-    stockLockBadge: "🔒 ਸਟਾਫ਼ ਮੋਡ (ਤਾਰੀਖ ਅਤੇ ਸਮਾਂ ਆਟੋ-ਲਾਕ)",
+    stockLockBadge: "🔒",
     lblStockItemName: "ਸਾਮਾਨ ਦਾ ਨਾਮ *",
     lblStockQty: "ਕਿੰਨੇ ਪੀਸ ਆਏ? *",
     lblStockSaleRate: "ਵਿਕਰੀ ਰੇਟ / PC (₹) *",
@@ -6051,11 +6184,11 @@ const i18nDict = {
     stockNavHint: "💡 ਤੀਰ (← → ↑ ↓) ਨਾਲ ਅੱਗੇ-ਪਿੱਛੇ ਜਾਓ; ਵਿਕਰੀ ਰੇਟ ਤੇ Enter ਦਬਾਉਂਦੇ ਹੀ ਸਟਾਕ ਸੇਵ!",
     btnSaveStock: "+ ਸਟਾਕ ਸੇਵ ਕਰੋ (Enter)",
     stockLiveTitle: "📋 ਦੁਕਾਨ ਦਾ ਲਾਈਵ ਸਟਾਕ ਰਜਿਸਟਰ",
-    stockStaffNotice: "ਸਟਾਫ਼ ਵਿਊ: ਖਰੀਦ ਰੇਟ ਅਤੇ ਡੀਲਰ ਵੇਰਵੇ ਲੁਕੇ ਹਨ।",
-    stockOwnerNotice: "👑 ਮਾਲਕ ਵਿਊ: ਖਰੀਦ ਰੇਟ ਅਤੇ ਡੀਲਰ ਵੇਰਵੇ ਦਿਖ ਰਹੇ ਹਨ।",
-    stockOwnerBadge: "👑 ਮਾਲਕ ਐਂਟਰੀ ਮੋਡ (ਤਾਰੀਖ, ਡੀਲਰ ਅਤੇ ਰੇਟ ਐਡਿਟਯੋਗ)",
-    autoLockBadge: "🔒 ਆਟੋ-ਲਾਕ",
-    unlockedBadge: "🔓 ਅਨਲਾਕ",
+    stockStaffNotice: "🔒",
+    stockOwnerNotice: "🔓",
+    stockOwnerBadge: "🔓",
+    autoLockBadge: "🔒",
+    unlockedBadge: "🔓",
     lowStockPrefix: "ਘੱਟ ਸਟਾਕ ਅਲਰਟ:",
     stockStatusLow: "ਘੱਟ ਸਟਾਕ",
     stockStatusOk: "ਉਪਲਬਧ",
@@ -7448,15 +7581,27 @@ function updateRoleUI() {
       btn.className = 'role-icon-btn owner';
       btn.title = texts.ownerModeText || 'Owner Mode';
     }
-    notice.innerText = texts.stockOwnerNotice;
-    formBadge.innerText = texts.stockOwnerBadge;
+    if (notice) {
+      notice.innerText = '🔓';
+      notice.title = 'Buy rates & dealer details visible';
+      notice.setAttribute('aria-label', 'Unlocked');
+    }
+    if (formBadge) {
+      formBadge.innerText = '🔓';
+      formBadge.title = 'Unlocked';
+      formBadge.setAttribute('aria-label', 'Unlocked');
+    }
     confidentialFields.forEach((el) => el.classList.remove('hidden'));
     dateInput.readOnly = false;
     timeInput.readOnly = false;
     dateInput.className = 'fast-nav';
     timeInput.className = 'fast-nav';
-    dateLockBadge.innerText = texts.unlockedBadge;
-    timeLockBadge.innerText = texts.unlockedBadge;
+    dateLockBadge.innerText = '🔓';
+    dateLockBadge.title = 'Unlocked';
+    dateLockBadge.setAttribute('aria-label', 'Unlocked');
+    timeLockBadge.innerText = '🔓';
+    timeLockBadge.title = 'Unlocked';
+    timeLockBadge.setAttribute('aria-label', 'Unlocked');
   } else {
     const hasNamedStaff = Boolean(activeStaffUser && activeStaffUser.name && activeStaffUser.id !== 'default_staff');
     if (icon) icon.innerText = '👤';
@@ -7469,15 +7614,27 @@ function updateRoleUI() {
       btn.className = 'role-icon-btn';
       btn.title = hasNamedStaff ? `${activeStaffUser.name} (${texts.staffModeText})` : (texts.staffModeText || 'Staff Mode');
     }
-    notice.innerText = texts.stockStaffNotice;
-    formBadge.innerText = texts.stockLockBadge;
+    if (notice) {
+      notice.innerText = '🔒';
+      notice.title = 'Buy rates & dealer details hidden';
+      notice.setAttribute('aria-label', 'Locked');
+    }
+    if (formBadge) {
+      formBadge.innerText = '🔒';
+      formBadge.title = 'Locked';
+      formBadge.setAttribute('aria-label', 'Locked');
+    }
     confidentialFields.forEach((el) => el.classList.add('hidden'));
     dateInput.readOnly = true;
     timeInput.readOnly = true;
     dateInput.className = 'locked-field';
     timeInput.className = 'locked-field';
-    dateLockBadge.innerText = texts.autoLockBadge;
-    timeLockBadge.innerText = texts.autoLockBadge;
+    dateLockBadge.innerText = '🔒';
+    dateLockBadge.title = 'Locked';
+    dateLockBadge.setAttribute('aria-label', 'Locked');
+    timeLockBadge.innerText = '🔒';
+    timeLockBadge.title = 'Locked';
+    timeLockBadge.setAttribute('aria-label', 'Locked');
     updateLiveDateTime();
   }
 
@@ -7507,20 +7664,27 @@ function updateRateLockUI() {
   const lockIcon = document.getElementById('rateLockIcon');
   const lockText = document.getElementById('rateLockText');
   const lockBtn = document.getElementById('btnRateLock');
-  const texts = i18nDict[currentLang] || i18nDict.english;
 
   if (isRateLocked) {
     rateInput.readOnly = true;
     rateInput.className = 'fast-nav locked-field';
-    lockIcon.innerText = '🔒';
-    lockText.innerText = texts.rateLockedText;
-    lockBtn.className = 'mini-badge locked';
+    if (lockIcon) lockIcon.innerText = '🔒';
+    if (lockText) lockText.innerText = '';
+    if (lockBtn) {
+      lockBtn.className = 'mini-badge mini-badge-icon locked';
+      lockBtn.title = 'Locked';
+      lockBtn.setAttribute('aria-label', 'Locked');
+    }
   } else {
     rateInput.readOnly = false;
     rateInput.className = 'fast-nav';
-    lockIcon.innerText = '🔓';
-    lockText.innerText = texts.rateUnlockedText;
-    lockBtn.className = 'mini-badge unlocked';
+    if (lockIcon) lockIcon.innerText = '🔓';
+    if (lockText) lockText.innerText = '';
+    if (lockBtn) {
+      lockBtn.className = 'mini-badge mini-badge-icon unlocked';
+      lockBtn.title = 'Unlocked';
+      lockBtn.setAttribute('aria-label', 'Unlocked');
+    }
   }
 }
 
@@ -7589,19 +7753,39 @@ function closeMoreSheet() {
 
 function loadSampleDataForTesting(opts = {}) {
   if (!opts.skipConfirm) {
-    if (!confirm('Load demo stock items, customers & sample bills for testing? Existing records with different names will be kept.')) {
+    if (!confirm('Load 22+ demo Kirana stock items, 12 customers & 12 sample bills for testing? Existing records with different names will be kept.')) {
       return false;
     }
   }
-  const today = new Date().toISOString().split('T')[0];
-  const nowTime = new Date().toTimeString().substring(0, 5);
+  const daysAgoStr = (offsetDays) => {
+    const d = new Date();
+    d.setDate(d.getDate() - offsetDays);
+    return getLocalDateKey(d);
+  };
 
   const demoStock = {
-    'Sugar 50kg Bag': { totalIn: 40, sold: 6, saleRate: 2150, buyRate: 1980, dealerName: 'Mahalaxmi Sugar Mills', dealerPhone: '9876501001', date: today, time: nowTime },
-    'Basmati Rice 25kg': { totalIn: 30, sold: 4, saleRate: 2400, buyRate: 2180, dealerName: 'Shree Annapurna Foods', dealerPhone: '9876501002', date: today, time: nowTime },
-    'Mustard Oil 15L Tin': { totalIn: 25, sold: 3, saleRate: 2350, buyRate: 2150, dealerName: 'Kisan Agro Oils', dealerPhone: '9876501003', date: today, time: nowTime },
-    'Toor Dal 30kg': { totalIn: 20, sold: 2, saleRate: 3600, buyRate: 3320, dealerName: 'Jain Pulses Hub', dealerPhone: '9876501004', date: today, time: nowTime },
-    'Wheat Flour 50kg': { totalIn: 50, sold: 8, saleRate: 1650, buyRate: 1500, dealerName: 'Patel Roller Mills', dealerPhone: '9876501005', date: today, time: nowTime },
+    'Sugar 50kg Bag': { totalIn: 48, sold: 10, saleRate: 2150, buyRate: 1980, dealerName: 'Mahalaxmi Sugar Mills', dealerPhone: '9876501001', date: daysAgoStr(0), time: '09:30' },
+    'Basmati Rice 25kg': { totalIn: 36, sold: 8, saleRate: 2450, buyRate: 2210, dealerName: 'Shree Annapurna Foods', dealerPhone: '9829102002', date: daysAgoStr(0), time: '10:15' },
+    'Mustard Oil 15L Tin': { totalIn: 28, sold: 6, saleRate: 2380, buyRate: 2160, dealerName: 'Kisan Agro Oils', dealerPhone: '9414203003', date: daysAgoStr(1), time: '11:05' },
+    'Wheat Flour 50kg': { totalIn: 55, sold: 14, saleRate: 1680, buyRate: 1520, dealerName: 'Patel Roller Mills', dealerPhone: '9782304004', date: daysAgoStr(1), time: '12:20' },
+    'Toor Dal 30kg': { totalIn: 24, sold: 5, saleRate: 3650, buyRate: 3340, dealerName: 'Jain Pulses Hub', dealerPhone: '9928405005', date: daysAgoStr(2), time: '09:45' },
+    'Kabuli Chana 25kg': { totalIn: 22, sold: 4, saleRate: 2950, buyRate: 2680, dealerName: 'Jain Pulses Hub', dealerPhone: '9928405005', date: daysAgoStr(2), time: '14:10' },
+    'Moong Dal 30kg': { totalIn: 26, sold: 7, saleRate: 3180, buyRate: 2890, dealerName: 'Jain Pulses Hub', dealerPhone: '9928405005', date: daysAgoStr(2), time: '16:30' },
+    'Tata Tea Gold 1kg': { totalIn: 35, sold: 9, saleRate: 540, buyRate: 485, dealerName: 'Parvati Wholesale Distributors', dealerPhone: '9828506006', date: daysAgoStr(3), time: '10:40' },
+    'Parle-G Carton': { totalIn: 20, sold: 16, saleRate: 560, buyRate: 505, dealerName: 'Parvati Wholesale Distributors', dealerPhone: '9828506006', date: daysAgoStr(3), time: '13:15' },
+    'Match Box Bundle': { totalIn: 18, sold: 15, saleRate: 120, buyRate: 92, dealerName: 'Shiv Traders & Agencies', dealerPhone: '9660607007', date: daysAgoStr(3), time: '15:50' },
+    'Surf Excel 4kg': { totalIn: 30, sold: 7, saleRate: 520, buyRate: 465, dealerName: 'Parvati Wholesale Distributors', dealerPhone: '9828506006', date: daysAgoStr(4), time: '11:25' },
+    'Desi Ghee 15kg Tin': { totalIn: 10, sold: 8, saleRate: 8400, buyRate: 7850, dealerName: 'Kisan Agro Oils', dealerPhone: '9414203003', date: daysAgoStr(4), time: '14:40' },
+    'Jeera 10kg': { totalIn: 16, sold: 3, saleRate: 3250, buyRate: 2950, dealerName: 'Rajasthan Spices Co.', dealerPhone: '9887708008', date: daysAgoStr(4), time: '17:05' },
+    'Haldi Powder 10kg': { totalIn: 20, sold: 4, saleRate: 1850, buyRate: 1620, dealerName: 'Rajasthan Spices Co.', dealerPhone: '9887708008', date: daysAgoStr(5), time: '09:50' },
+    'Red Chilli Powder 10kg': { totalIn: 15, sold: 10, saleRate: 2450, buyRate: 2180, dealerName: 'Rajasthan Spices Co.', dealerPhone: '9887708008', date: daysAgoStr(5), time: '12:00' },
+    'Refined Soybean Oil 15L': { totalIn: 32, sold: 9, saleRate: 1980, buyRate: 1810, dealerName: 'Kisan Agro Oils', dealerPhone: '9414203003', date: daysAgoStr(5), time: '15:20' },
+    'Besan 35kg': { totalIn: 25, sold: 6, saleRate: 2850, buyRate: 2590, dealerName: 'Patel Roller Mills', dealerPhone: '9782304004', date: daysAgoStr(6), time: '10:05' },
+    'Poha 25kg': { totalIn: 28, sold: 5, saleRate: 1420, buyRate: 1260, dealerName: 'Shree Annapurna Foods', dealerPhone: '9829102002', date: daysAgoStr(6), time: '11:45' },
+    'Rajma Chitra 25kg': { totalIn: 18, sold: 3, saleRate: 3150, buyRate: 2860, dealerName: 'Jain Pulses Hub', dealerPhone: '9928405005', date: daysAgoStr(6), time: '13:30' },
+    'Sooji 30kg': { totalIn: 24, sold: 6, saleRate: 1350, buyRate: 1210, dealerName: 'Patel Roller Mills', dealerPhone: '9782304004', date: daysAgoStr(6), time: '15:10' },
+    'Salt 25kg Bag': { totalIn: 45, sold: 12, saleRate: 480, buyRate: 410, dealerName: 'Mahalaxmi Sugar Mills', dealerPhone: '9876501001', date: daysAgoStr(6), time: '16:40' },
+    'Bikaji Bhujia Carton': { totalIn: 22, sold: 8, saleRate: 1920, buyRate: 1710, dealerName: 'Shiv Traders & Agencies', dealerPhone: '9660607007', date: daysAgoStr(6), time: '18:00' },
   };
   Object.keys(demoStock).forEach((k) => {
     if (!inventory[k]) inventory[k] = demoStock[k];
@@ -7611,47 +7795,62 @@ function loadSampleDataForTesting(opts = {}) {
     'Ramesh Kirana Store': { name: 'Ramesh Kirana Store', phone: '9876543210', city: 'Jaipur', due: 2500 },
     'Balaji Supermart': { name: 'Balaji Supermart', phone: '9829012345', city: 'Ajmer', due: 4800 },
     'Shree Ganesh Traders': { name: 'Shree Ganesh Traders', phone: '9414098765', city: 'Kota', due: 0 },
+    'Maa Ambey Provision': { name: 'Maa Ambey Provision', phone: '9928112233', city: 'Alwar', due: 3250 },
+    'Gupta General Store': { name: 'Gupta General Store', phone: '9782445566', city: 'Sikar', due: 1650 },
+    'Khandelwal Mart': { name: 'Khandelwal Mart', phone: '9660778899', city: 'Bikaner', due: 7200 },
+    'Verma Brothers Kirana': { name: 'Verma Brothers Kirana', phone: '9828334455', city: 'Udaipur', due: 0 },
+    'Laxmi Departmental Store': { name: 'Laxmi Departmental Store', phone: '9413667788', city: 'Jodhpur', due: 5400 },
+    'Navrang Wholesale Mart': { name: 'Navrang Wholesale Mart', phone: '9887990011', city: 'Bhilwara', due: 2100 },
+    'Om Sai Mini Mart': { name: 'Om Sai Mini Mart', phone: '9799223344', city: 'Tonk', due: 1150 },
+    'Agarwal Kirana Emporium': { name: 'Agarwal Kirana Emporium', phone: '9460556677', city: 'Dausa', due: 3900 },
+    'Saini Super Bazar': { name: 'Saini Super Bazar', phone: '9950889900', city: 'Pali', due: 0 },
   };
   Object.keys(demoCustomers).forEach((c) => {
     if (!customers[c]) customers[c] = demoCustomers[c];
   });
 
-  const demoInvoices = [
-    {
-      id: getNextInvoiceId(),
-      date: today,
-      time: nowTime,
-      customer: { name: 'Ramesh Kirana Store', phone: '9876543210', city: 'Jaipur' },
-      items: [
-        { item: 'Sugar 50kg Bag', qty: 2, rate: 2150, amount: 4300 },
-        { item: 'Mustard Oil 15L Tin', qty: 1, rate: 2350, amount: 2350 },
-      ],
-      total: 6650,
-      paid: 4150,
-      due: 2500,
-      customerTotalDue: customers['Ramesh Kirana Store']?.due || 2500,
-    },
-    {
-      id: getNextInvoiceId(),
-      date: today,
-      time: nowTime,
-      customer: { name: 'Balaji Supermart', phone: '9829012345', city: 'Ajmer' },
-      items: [
-        { item: 'Basmati Rice 25kg', qty: 2, rate: 2400, amount: 4800 },
-      ],
-      total: 4800,
-      paid: 0,
-      due: 4800,
-      customerTotalDue: customers['Balaji Supermart']?.due || 4800,
-    },
+  const billTemplates = [
+    { daysAgo: 0, time: '10:15', cust: 'Ramesh Kirana Store', items: [['Sugar 50kg Bag', 2], ['Mustard Oil 15L Tin', 1]], paidRatio: 0.62 },
+    { daysAgo: 0, time: '12:40', cust: 'Shree Ganesh Traders', items: [['Basmati Rice 25kg', 2], ['Tata Tea Gold 1kg', 4]], paidRatio: 1 },
+    { daysAgo: 1, time: '11:20', cust: 'Balaji Supermart', items: [['Basmati Rice 25kg', 2]], paidRatio: 0 },
+    { daysAgo: 1, time: '16:05', cust: 'Maa Ambey Provision', items: [['Wheat Flour 50kg', 3], ['Toor Dal 30kg', 1]], paidRatio: 0.63 },
+    { daysAgo: 2, time: '10:50', cust: 'Gupta General Store', items: [['Surf Excel 4kg', 5], ['Parle-G Carton', 2]], paidRatio: 0.55 },
+    { daysAgo: 2, time: '17:30', cust: 'Khandelwal Mart', items: [['Desi Ghee 15kg Tin', 1], ['Refined Soybean Oil 15L', 2]], paidRatio: 0.42 },
+    { daysAgo: 3, time: '13:10', cust: 'Verma Brothers Kirana', items: [['Moong Dal 30kg', 1], ['Salt 25kg Bag', 3]], paidRatio: 1 },
+    { daysAgo: 4, time: '11:45', cust: 'Laxmi Departmental Store', items: [['Kabuli Chana 25kg', 2], ['Jeera 10kg', 1]], paidRatio: 0.41 },
+    { daysAgo: 4, time: '18:15', cust: 'Navrang Wholesale Mart', items: [['Besan 35kg', 2], ['Haldi Powder 10kg', 1]], paidRatio: 0.72 },
+    { daysAgo: 5, time: '14:25', cust: 'Om Sai Mini Mart', items: [['Poha 25kg', 2], ['Match Box Bundle', 3]], paidRatio: 0.64 },
+    { daysAgo: 6, time: '12:00', cust: 'Agarwal Kirana Emporium', items: [['Rajma Chitra 25kg', 2], ['Sooji 30kg', 2]], paidRatio: 0.57 },
+    { daysAgo: 6, time: '17:45', cust: 'Saini Super Bazar', items: [['Bikaji Bhujia Carton', 3], ['Red Chilli Powder 10kg', 1]], paidRatio: 1 },
   ];
-  demoInvoices.forEach((inv) => {
-    invoices.unshift(inv);
+
+  billTemplates.forEach((tpl) => {
+    const cust = customers[tpl.cust] || demoCustomers[tpl.cust];
+    const dStr = daysAgoStr(tpl.daysAgo);
+    const items = tpl.items.map(([itemName, qty]) => {
+      const rate = (inventory[itemName] || demoStock[itemName])?.saleRate || 500;
+      return { item: itemName, qty, rate, amount: qty * rate };
+    });
+    const total = items.reduce((s, it) => s + it.amount, 0);
+    const paid = Math.round((total * tpl.paidRatio) / 10) * 10;
+    const due = Math.max(0, total - paid);
+    invoices.push({
+      id: getNextInvoiceId(),
+      date: dStr,
+      time: tpl.time,
+      createdAtIso: `${dStr}T${tpl.time}:00.000Z`,
+      customer: { name: cust.name, phone: cust.phone, city: cust.city },
+      items,
+      total,
+      paid,
+      due,
+      customerTotalDue: cust.due || due,
+    });
   });
 
   rebuildSavedDealersFromInventory();
   saveAll();
-  showToast('✓ Sample stock, customers & bills loaded!');
+  showToast('✓ 22 Stock Items, 12 Customers & 12 Bills loaded!');
   return true;
 }
 
@@ -8729,7 +8928,8 @@ function calcMarketDue() {
   const el = document.getElementById('totalMarketDue');
   if (!hasPermission('viewReports')) {
     if (el) {
-      el.innerText = '🔒 Locked';
+      el.innerText = '🔒';
+      el.title = 'Restricted';
       el.classList.add('locked-kpi-value');
     }
     return;
@@ -8835,7 +9035,9 @@ function renderStockUI() {
   const texts = i18nDict[currentLang] || i18nDict.english;
   const viewNoticeEl = document.getElementById('stockViewNotice');
   if (viewNoticeEl) {
-    viewNoticeEl.innerText = isOwnerMode ? texts.stockOwnerNotice : texts.stockStaffNotice;
+    viewNoticeEl.innerText = isOwnerMode ? '🔓' : '🔒';
+    viewNoticeEl.title = isOwnerMode ? 'Buy rates & dealer details visible' : 'Buy rates & dealer details hidden';
+    viewNoticeEl.setAttribute('aria-label', isOwnerMode ? 'Unlocked' : 'Locked');
   }
   tbody.innerHTML = '';
   if (cardsList) cardsList.innerHTML = '';
@@ -8929,6 +9131,7 @@ function renderStockUI() {
 
     if (isOwnerMode) {
       const tr = document.createElement('tr');
+      tr.style.cursor = 'pointer';
       tr.innerHTML = `
         <td style="font-weight:700;">${safeItem}</td>
         <td style="color:var(--text-muted);">${escapeHtml(dateTimeStr)}</td>
@@ -8940,22 +9143,28 @@ function renderStockUI() {
         <td class="center" style="font-weight:800; color:${bal <= 5 ? 'var(--danger)' : 'var(--in)'};">${bal}</td>
         <td class="center"></td>
       `;
+      tr.onclick = (ev) => {
+        if (ev?.target?.closest?.('button')) return;
+        openStockDetailsModal(item);
+      };
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
       editBtn.className = 'btn btn-ghost btn-sm';
       editBtn.innerText = texts.btnEdit || '✏️ Edit';
-      editBtn.onclick = () => openEditStockModal(item);
+      editBtn.onclick = (ev) => {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        openEditStockModal(item);
+      };
       tr.lastElementChild.appendChild(editBtn);
       tbody.appendChild(tr);
 
       if (cardsList) {
         const card = document.createElement('div');
-        card.className = `m-card${bal <= 5 ? ' row-low' : ''}`;
+        card.className = `m-card stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
         card.innerHTML = `
           <div class="m-card-top">
             <div>
               <div class="m-card-title">${safeItem}</div>
-              <div class="m-card-sub">${dealerStr} • ${escapeHtml(dateTimeStr)}</div>
             </div>
             ${statusBadge}
           </div>
@@ -8966,34 +9175,48 @@ function renderStockUI() {
           </div>
           <div class="m-card-actions"></div>
         `;
+        card.onclick = (ev) => {
+          if (ev?.target?.closest?.('button')) return;
+          openStockDetailsModal(item);
+        };
         const mEditBtn = document.createElement('button');
         mEditBtn.type = 'button';
         mEditBtn.className = 'btn btn-ghost btn-sm';
         mEditBtn.innerText = texts.btnEdit || '✏️ Edit';
-        mEditBtn.onclick = () => openEditStockModal(item);
+        mEditBtn.onclick = (ev) => {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          openEditStockModal(item);
+        };
         card.lastElementChild.appendChild(mEditBtn);
         cardsList.appendChild(card);
       }
     } else {
-      tbody.innerHTML += `
-        <tr>
-          <td style="font-weight:700;">${safeItem}</td>
-          <td class="num" style="font-weight:800; color:var(--in);">₹${d.saleRate}</td>
-          <td class="center" style="font-weight:800;">${bal} PC</td>
-          <td class="center">${statusBadge}</td>
-        </tr>`;
+      const tr = document.createElement('tr');
+      tr.style.cursor = 'pointer';
+      tr.innerHTML = `
+        <td style="font-weight:700;">${safeItem}</td>
+        <td class="num" style="font-weight:800; color:var(--in);">₹${d.saleRate}</td>
+        <td class="center" style="font-weight:800;">${bal} PC</td>
+        <td class="center">${statusBadge}</td>
+      `;
+      tr.onclick = () => openStockDetailsModal(item);
+      tbody.appendChild(tr);
+
       if (cardsList) {
-        cardsList.innerHTML += `
-          <div class="m-card${bal <= 5 ? ' row-low' : ''}">
-            <div class="m-card-top">
-              <div>
-                <div class="m-card-title">${safeItem}</div>
-                <div class="m-card-sub">${texts.thStockSaleRate}: ₹${d.saleRate}</div>
-              </div>
-              ${statusBadge}
+        const card = document.createElement('div');
+        card.className = `m-card stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
+        card.innerHTML = `
+          <div class="m-card-top">
+            <div>
+              <div class="m-card-title">${safeItem}</div>
+              <div class="m-card-sub">${texts.thStockSaleRate}: ₹${d.saleRate}</div>
             </div>
-            <div style="margin-top:8px; font-weight:800; font-size:0.86rem;">${texts.thStockInShop}: ${bal} PC</div>
-          </div>`;
+            ${statusBadge}
+          </div>
+          <div style="margin-top:8px; font-weight:800; font-size:0.86rem;">${texts.thStockInShop}: ${bal} PC</div>
+        `;
+        card.onclick = () => openStockDetailsModal(item);
+        cardsList.appendChild(card);
       }
     }
   });
@@ -9487,6 +9710,141 @@ function onStockInItemKeydown(e) {
   }
 }
 
+let viewingStockItemKey = null;
+
+function openStockDetailsModal(itemName) {
+  const d = inventory[itemName];
+  if (!d) return;
+  viewingStockItemKey = itemName;
+
+  const texts = i18nDict[currentLang] || i18nDict.english;
+  const bal = (d.totalIn || 0) - (d.sold || 0);
+  const saleRate = Number(d.saleRate || 0);
+  const buyRate = Number(d.buyRate || 0);
+  const profitPerPc = saleRate - buyRate;
+  const totalSaleVal = Math.max(0, bal) * saleRate;
+  const totalBuyVal = Math.max(0, bal) * buyRate;
+
+  const statusBadge = bal <= 0
+    ? `<span class="pill pill-danger">${texts.stockStatusOut}</span>`
+    : bal <= 5
+      ? `<span class="pill pill-out">${texts.stockStatusLow}</span>`
+      : `<span class="pill pill-in">${texts.stockStatusOk}</span>`;
+
+  document.getElementById('sdItemTitle').innerText = `📦 ${itemName}`;
+  const bodyEl = document.getElementById('stockDetailsBody');
+  if (bodyEl) {
+    let html = `
+      <div class="sd-top-banner">
+        <div>
+          <div style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">STOCK STATUS</div>
+          <div style="font-size:1.05rem; font-weight:800; color:var(--text);">${escapeHtml(itemName)}</div>
+        </div>
+        ${statusBadge}
+      </div>
+
+      <div class="sd-details-grid">
+        <div class="sd-metric-box">
+          <div class="sd-metric-label">Sale Rate / PC</div>
+          <div class="sd-metric-val" style="color:var(--in);">₹${saleRate}</div>
+        </div>
+        <div class="sd-metric-box">
+          <div class="sd-metric-label">Available Balance</div>
+          <div class="sd-metric-val" style="color:${bal <= 5 ? 'var(--danger)' : 'var(--primary)'};">${bal} PC</div>
+        </div>
+        <div class="sd-metric-box">
+          <div class="sd-metric-label">Entry Date</div>
+          <div class="sd-metric-val">${escapeHtml(d.date || '-')}</div>
+        </div>
+        <div class="sd-metric-box">
+          <div class="sd-metric-label">Entry Time</div>
+          <div class="sd-metric-val">${escapeHtml(d.time || '-')}</div>
+        </div>
+    `;
+
+    if (isOwnerMode) {
+      html += `
+        <div class="sd-metric-box">
+          <div class="sd-metric-label">Purchase (Buy) Rate</div>
+          <div class="sd-metric-val" style="color:var(--primary);">₹${buyRate}</div>
+        </div>
+        <div class="sd-metric-box">
+          <div class="sd-metric-label">Profit Margin / PC</div>
+          <div class="sd-metric-val" style="color:${profitPerPc >= 0 ? 'var(--in)' : 'var(--danger)'};">₹${profitPerPc}</div>
+        </div>
+        <div class="sd-metric-box">
+          <div class="sd-metric-label">Total In / Sold</div>
+          <div class="sd-metric-val">${d.totalIn || 0} / ${d.sold || 0} PC</div>
+        </div>
+        <div class="sd-metric-box">
+          <div class="sd-metric-label">Total Stock Value</div>
+          <div class="sd-metric-val">₹${totalSaleVal} <small style="display:block; font-size:0.7rem; color:var(--text-muted); font-weight:600;">Cost: ₹${totalBuyVal}</small></div>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="sd-metric-box">
+          <div class="sd-metric-label">Total Stock Value</div>
+          <div class="sd-metric-val">₹${totalSaleVal}</div>
+        </div>
+        <div class="sd-metric-box">
+          <div class="sd-metric-label">Total Billed</div>
+          <div class="sd-metric-val">${d.sold || 0} PC</div>
+        </div>
+      `;
+    }
+
+    html += `</div>`;
+
+    if (isOwnerMode) {
+      const dName = d.dealerName || 'Not specified';
+      const dPhone = d.dealerPhone ? String(d.dealerPhone).trim() : '';
+      const cleanTel = dPhone.replace(/[^0-9+]/g, '');
+      html += `
+        <div class="sd-dealer-box">
+          <div style="min-width:0;">
+            <div style="font-size:0.72rem; font-weight:700; color:#1e40af; text-transform:uppercase;">Dealer Information</div>
+            <div style="font-size:0.95rem; font-weight:800; color:var(--text);">${escapeHtml(dName)}</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(dPhone || 'No mobile saved')}</div>
+          </div>
+          ${cleanTel ? `<a href="tel:${escapeHtml(cleanTel)}" class="btn btn-primary btn-sm" style="text-decoration:none;">📞 Call</a>` : ''}
+        </div>
+      `;
+    } else {
+      html += `<div class="sd-restricted-box">🔒 Purchase rate, profit margin &amp; dealer details are restricted to Owner PIN.</div>`;
+    }
+
+    bodyEl.innerHTML = html;
+  }
+
+  const editBtn = document.getElementById('btnStockDetailsEdit');
+  if (editBtn) {
+    editBtn.classList.toggle('hidden', !isOwnerMode && !hasPermission('editRates'));
+  }
+
+  const modal = document.getElementById('stockDetailsModal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    modal.classList.add('open');
+  }
+}
+
+function closeStockDetailsModal() {
+  const modal = document.getElementById('stockDetailsModal');
+  if (modal) {
+    modal.classList.remove('open');
+    setTimeout(() => {
+      if (!modal.classList.contains('open')) modal.classList.add('hidden');
+    }, 260);
+  }
+}
+
+function openEditFromStockDetails() {
+  const target = viewingStockItemKey;
+  closeStockDetailsModal();
+  if (target) openEditStockModal(target);
+}
+
 let editingStockKey = null;
 function openEditStockModal(itemName) {
   if (!isOwnerMode && !hasPermission('editRates') && !hasPermission('deleteEntries')) {
@@ -9890,7 +10248,11 @@ function editInvoiceItem(idx) {
   document.getElementById('itemEntryRowContainer').classList.add('editing');
   document.getElementById('btnAddItemBtn').innerText = '💾 Update';
   document.getElementById('btnCancelEdit').classList.remove('hidden');
-  document.getElementById('itemEditNotice').innerText = '✏️ Editing';
+  const noticeEl = document.getElementById('itemEditNotice');
+  if (noticeEl) {
+    noticeEl.innerText = '✏️';
+    noticeEl.title = 'Editing';
+  }
   document.getElementById('billItemQty').focus();
   document.getElementById('billItemQty').select();
 }
@@ -9903,7 +10265,11 @@ function cancelItemEdit() {
   document.getElementById('itemEntryRowContainer').classList.remove('editing');
   document.getElementById('btnAddItemBtn').innerText = t('btnAddItem');
   document.getElementById('btnCancelEdit').classList.add('hidden');
-  document.getElementById('itemEditNotice').innerText = t('badgeItemLock');
+  const noticeEl = document.getElementById('itemEditNotice');
+  if (noticeEl) {
+    noticeEl.innerText = t('badgeItemLock');
+    noticeEl.title = 'Locked';
+  }
 }
 
 function removeInvoiceItem(idx) {
@@ -10527,7 +10893,8 @@ document.addEventListener('click', (e) => {
   if (e.target.id === 'accountSheet') closeAccountSheet();
   if (e.target.id === 'moreSheet') closeMoreSheet();
   if (e.target.id === 'unifiedFilterSheet') closeUnifiedFilterSheet();
-  if (e.target.classList.contains('modal-backdrop')) e.target.classList.add('hidden');
+  if (e.target.id === 'stockDetailsModal') closeStockDetailsModal();
+  else if (e.target.classList.contains('modal-backdrop')) e.target.classList.add('hidden');
   if (!e.target?.closest?.('.bill-item-ac-wrap')) {
     hideBillItemAutocomplete();
     hideDealerAutocomplete();
@@ -10561,6 +10928,7 @@ window.addEventListener('keydown', function (e) {
     closeAccountSheet();
     closeMoreSheet();
     closeUnifiedFilterSheet();
+    closeStockDetailsModal();
     if (anyModalOpen) {
       document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
     } else if (slidePageStack.length > 0) {
