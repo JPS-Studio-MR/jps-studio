@@ -70,102 +70,272 @@ body {
   overflow-x: hidden;
 }
 
-/* ==================== LOCK SCREEN (GODOWN HISAAB NAVY THEME) ==================== */
+/* ==================== LOCK SCREEN (AXIS OPEN NATIVE EDGE-TO-EDGE LIGHT UI) ==================== */
 .lock-screen {
   position: fixed;
   inset: 0;
   z-index: 9998;
-  background: linear-gradient(145deg, #0f172a 0%, #1e293b 58%, #1d4ed8 100%);
-  display: grid;
-  place-items: center;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
-  overflow-y: auto;
-}
-
-.lock-card {
-  width: 100%;
-  max-width: 390px;
-  background: var(--surface);
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  padding: 22px 20px;
-  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
-  text-align: center;
-}
-
-.lock-brand {
+  background: #f8fafc;
+  color: #0f172a;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lock-shell {
+  width: 100%;
+  max-width: 460px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0 36px rgba(15, 23, 42, 0.06);
+}
+
+.lock-topbar {
+  position: relative;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 14px;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.lock-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
 .lock-logo-badge {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
   background: linear-gradient(135deg, #0f172a, #2563eb);
   color: #ffffff;
   display: grid;
   place-items: center;
-  font-size: 1.75rem;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+.lock-brand-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .lock-title {
-  margin: 4px 0 0;
-  font-size: 1.45rem;
+  margin: 0;
+  font-size: 1.12rem;
   font-weight: 800;
-  color: var(--text);
+  color: #0f172a;
   letter-spacing: -0.02em;
 }
 
-.lock-subtitle {
-  margin: 0;
+.lock-ver-pill {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.lock-lang-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.lock-lang-btn {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+  border-radius: 999px;
+  padding: 6px 11px;
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lock-lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  min-width: 148px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.lock-lang-opt {
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lock-lang-opt:last-child {
+  border-bottom: none;
+}
+
+.lock-lang-opt.active {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.lock-main-body {
+  flex: 1 1 auto;
+  padding: 18px 20px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lock-greeting-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.lock-greeting-title {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.lock-switch-pill {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lock-switch-pill:hover {
+  border-color: #cbd5e1;
+  color: #0f172a;
 }
 
 .lock-pin-section {
-  border-top: 1px solid var(--border);
-  padding-top: 14px;
-  margin-bottom: 12px;
+  text-align: center;
+  padding: 6px 0 8px;
 }
 
 .lock-prompt {
-  margin: 0 0 8px;
-  font-size: 0.84rem;
+  margin: 0 0 14px;
+  font-size: 0.92rem;
   font-weight: 700;
-  color: var(--text);
+  color: #334155;
 }
 
-.lock-pin-input {
-  width: 100%;
-  text-align: center;
-  letter-spacing: 0.65em;
-  font-size: 1.5rem;
+.lock-pin-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.pin-box {
+  width: 56px;
+  height: 58px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
   font-weight: 800;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: var(--surface-alt);
-  color: var(--primary);
-  border: 1.5px solid #cbd5e1;
-  outline: none;
-  cursor: default;
+  color: #0f172a;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
 }
 
-.lock-pin-input:focus {
-  border-color: var(--primary);
+.pin-box.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.pin-box.filled {
+  border-color: #2563eb;
+  background: #ffffff;
+  color: #2563eb;
+}
+
+.lock-pin-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.lock-forgot-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-family: inherit;
+}
+
+.lock-bio-btn {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .lock-error {
-  min-height: 18px;
-  margin: 6px 0 0;
-  font-size: 0.78rem;
+  min-height: 20px;
+  margin: 6px 0 4px;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--danger);
 }
@@ -173,25 +343,25 @@ body {
 .lock-keypad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin: 10px 0 6px;
 }
 
 .key-btn {
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
-  color: var(--text);
-  font-size: 1.2rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 1.28rem;
   font-weight: 800;
-  padding: 12px 0;
-  border-radius: 12px;
+  padding: 13px 0;
+  border-radius: 14px;
   cursor: pointer;
   font-family: inherit;
   transition: background-color 0.12s ease, transform 0.08s ease;
 }
 
 .key-btn:hover {
-  background: #e2e8f0;
+  background: #f1f5f9;
 }
 
 .key-btn:active {
@@ -201,9 +371,9 @@ body {
 }
 
 .key-btn-clear {
-  background: var(--danger-bg);
+  background: #fef2f2;
   color: var(--danger);
-  border-color: var(--danger-border);
+  border-color: #fecaca;
   font-size: 0.86rem;
 }
 
@@ -213,23 +383,79 @@ body {
   border-color: #bfdbfe;
 }
 
-.lock-quick-row {
+.lock-bottom-nav {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  flex-shrink: 0;
 }
 
-.lock-bypass-btn {
-  margin-top: 10px;
-  background: none;
+.lock-bnav-btn {
   border: none;
-  color: var(--primary);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-decoration: underline;
-  cursor: pointer;
+  background: transparent;
+  color: #475569;
+  padding: 6px 4px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
   font-family: inherit;
+  cursor: pointer;
+}
+
+.lock-bnav-btn:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.lock-bnav-icon {
+  font-size: 1.15rem;
+  line-height: 1.1;
+}
+
+.lock-bnav-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+#lockMoreSheet {
+  z-index: 9999;
+}
+
+.guide-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.guide-step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.86rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.lock-more-info-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 /* ==================== TOP APP HEADER ==================== */
@@ -3275,44 +3501,96 @@ input[type=number] {
     </div>
   </div>
 
-  <!-- ==================== 1. STEP-2: DIRECT PIN LOCK SCREEN ==================== -->
+  <!-- ==================== 1. STEP-2: EDGE-TO-EDGE AXIS OPEN STYLE PIN LOCK SCREEN ==================== -->
   <div id="appLockScreen" class="lock-screen hidden">
-    <div class="lock-card">
-      <div class="lock-brand">
-        <div class="lock-logo-badge" aria-hidden="true">🧾</div>
-        <h1 class="lock-title">Desi Munim</h1>
-        <p data-i18n="appSubtitle" class="lock-subtitle">Wholesale Automation App</p>
-        <div class="lock-user-chip hidden" id="lockScreenUserEmail"></div>
+    <div class="lock-shell">
+      <header class="lock-topbar">
+        <div class="lock-brand-left">
+          <div class="lock-logo-badge" aria-hidden="true">🧾</div>
+          <div class="lock-brand-name-wrap">
+            <h1 class="lock-title">Desi Munim</h1>
+            <span class="lock-ver-pill">v2.0</span>
+          </div>
+        </div>
+        <div class="lock-lang-wrap">
+          <button type="button" id="btnLockLangDropdown" class="lock-lang-btn" onclick="toggleLockLangMenu()" aria-expanded="false" aria-haspopup="true">
+            <span aria-hidden="true">🌐</span>
+            <span id="lockLangLabel">English</span>
+            <span aria-hidden="true">⌄</span>
+          </button>
+          <div id="lockLangMenu" class="lock-lang-menu hidden" role="menu">
+            <button type="button" class="lock-lang-opt" data-lock-lang="english" onclick="selectLockLanguage('english')"><span>English</span><span>✓</span></button>
+            <button type="button" class="lock-lang-opt" data-lock-lang="hinglish" onclick="selectLockLanguage('hinglish')"><span>Hinglish</span><span>✓</span></button>
+            <button type="button" class="lock-lang-opt" data-lock-lang="hindi" onclick="selectLockLanguage('hindi')"><span>हिंदी</span><span>✓</span></button>
+            <button type="button" class="lock-lang-opt" data-lock-lang="punjabi" onclick="selectLockLanguage('punjabi')"><span>ਪੰਜਾਬੀ</span><span>✓</span></button>
+          </div>
+        </div>
+      </header>
+
+      <div class="lock-main-body">
+        <div>
+          <div class="lock-greeting-row">
+            <div>
+              <h2 class="lock-greeting-title" id="lockGreetingText">Hi, Shop Owner</h2>
+              <div class="lock-user-chip hidden" id="lockScreenUserEmail" style="margin-top:4px;"></div>
+            </div>
+            <button type="button" id="btnLockSwitchAccount" onclick="instantLogout()" data-i18n="btnSwitchAccountShort" class="lock-switch-pill">
+              Switch Account
+            </button>
+          </div>
+
+          <div class="lock-pin-section">
+            <p data-i18n="lockPrompt" class="lock-prompt">Enter PIN to unlock app</p>
+            <input type="hidden" id="loginPinInput" />
+            <div class="lock-pin-boxes" id="pinDotBoxes" aria-label="4-digit PIN entry">
+              <div class="pin-box active" id="pinBox0"></div>
+              <div class="pin-box" id="pinBox1"></div>
+              <div class="pin-box" id="pinBox2"></div>
+              <div class="pin-box" id="pinBox3"></div>
+            </div>
+            <p id="lockErrorMsg" class="lock-error"></p>
+            <div class="lock-pin-links">
+              <button type="button" id="btnForgotPinLink" onclick="openForgotPinModal()" data-i18n="btnForgotPin" class="lock-forgot-btn">
+                Forgot PIN?
+              </button>
+              <button type="button" id="btnBiometricUnlock" onclick="attemptBiometricUnlock()" class="lock-bio-btn hidden">
+                <span aria-hidden="true">🧬</span>
+                <span data-i18n="btnBiometricUnlock">Use Biometric / Face ID</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lock-keypad">
+          <button type="button" onclick="pressKey('1')" class="key-btn">1</button>
+          <button type="button" onclick="pressKey('2')" class="key-btn">2</button>
+          <button type="button" onclick="pressKey('3')" class="key-btn">3</button>
+          <button type="button" onclick="pressKey('4')" class="key-btn">4</button>
+          <button type="button" onclick="pressKey('5')" class="key-btn">5</button>
+          <button type="button" onclick="pressKey('6')" class="key-btn">6</button>
+          <button type="button" onclick="pressKey('7')" class="key-btn">7</button>
+          <button type="button" onclick="pressKey('8')" class="key-btn">8</button>
+          <button type="button" onclick="pressKey('9')" class="key-btn">9</button>
+          <button type="button" onclick="clearPin()" data-i18n="btnClear" class="key-btn key-btn-clear">Clear</button>
+          <button type="button" onclick="pressKey('0')" class="key-btn">0</button>
+          <button type="button" onclick="backspacePin()" class="key-btn key-btn-back" aria-label="Backspace">⌫</button>
+        </div>
       </div>
 
-      <div class="lock-pin-section">
-        <p data-i18n="lockPrompt" class="lock-prompt">Enter PIN to unlock app</p>
-        <input type="password" id="loginPinInput" maxlength="6" readonly placeholder="• • • •" class="lock-pin-input" />
-        <p id="lockErrorMsg" class="lock-error"></p>
-      </div>
-
-      <div class="lock-keypad">
-        <button type="button" onclick="pressKey('1')" class="key-btn">1</button>
-        <button type="button" onclick="pressKey('2')" class="key-btn">2</button>
-        <button type="button" onclick="pressKey('3')" class="key-btn">3</button>
-        <button type="button" onclick="pressKey('4')" class="key-btn">4</button>
-        <button type="button" onclick="pressKey('5')" class="key-btn">5</button>
-        <button type="button" onclick="pressKey('6')" class="key-btn">6</button>
-        <button type="button" onclick="pressKey('7')" class="key-btn">7</button>
-        <button type="button" onclick="pressKey('8')" class="key-btn">8</button>
-        <button type="button" onclick="pressKey('9')" class="key-btn">9</button>
-        <button type="button" onclick="clearPin()" data-i18n="btnClear" class="key-btn key-btn-clear">Clear</button>
-        <button type="button" onclick="pressKey('0')" class="key-btn">0</button>
-        <button type="button" onclick="backspacePin()" class="key-btn key-btn-back" aria-label="Backspace">⌫</button>
-      </div>
-
-      <button type="button" onclick="attemptUnlock()" data-i18n="btnUnlock" class="btn btn-primary" style="width:100%; padding:11px 16px;">
-        Unlock App
-      </button>
-
-      <button type="button" id="btnLockSwitchAccount" onclick="instantLogout()" data-i18n="btnSwitchGoogleAccount" class="lock-bypass-btn" style="margin-top:14px; color:var(--text-muted);">
-        Switch Google Account (Logout)
-      </button>
+      <nav class="lock-bottom-nav" aria-label="Lock Screen Options">
+        <button type="button" id="btnLockBottomSupport" onclick="openSupportModal()" class="lock-bnav-btn">
+          <span class="lock-bnav-icon" aria-hidden="true">🎧</span>
+          <span class="lock-bnav-label" data-i18n="btnSupport">Support</span>
+        </button>
+        <button type="button" id="btnLockBottomGuide" onclick="openAppGuideModal()" class="lock-bnav-btn">
+          <span class="lock-bnav-icon" aria-hidden="true">📖</span>
+          <span class="lock-bnav-label" data-i18n="btnAppGuide">App Guide</span>
+        </button>
+        <button type="button" id="btnLockBottomMore" onclick="openLockMoreSheet()" class="lock-bnav-btn">
+          <span class="lock-bnav-icon" aria-hidden="true">•••</span>
+          <span class="lock-bnav-label" data-i18n="btnLockMore">More</span>
+        </button>
+      </nav>
     </div>
   </div>
 
@@ -4780,6 +5058,126 @@ input[type=number] {
     </div>
   </div>
 
+  <!-- FORGOT PIN (GMAIL VERIFICATION RESET) MODAL -->
+  <div id="forgotPinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="forgotPinTitle">
+    <div class="modal modal-sm modal-flex-shell">
+      <div class="modal-header">
+        <h3 id="forgotPinTitle" data-i18n="forgotPinModalTitle">🔐 Reset Owner PIN</h3>
+        <button type="button" onclick="closeForgotPinModal()" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <form onsubmit="event.preventDefault(); resetOwnerPinViaGmail();" class="modal-form-flex">
+        <div class="modal-body">
+          <div class="acct-sync-card" style="margin-bottom:12px;">
+            <div class="acct-sync-text" id="forgotPinLoggedInInfo">Logged-in Account: —</div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="lblConfirmGmailReset" for="forgotPinConfirmEmail">Confirm Logged-in Gmail Address *</label>
+            <input type="email" id="forgotPinConfirmEmail" placeholder="Enter your logged-in Gmail" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lblNewOwnerPinReset" for="forgotPinNewPin">New 4-Digit Owner PIN *</label>
+            <input type="password" id="forgotPinNewPin" maxlength="4" pattern="[0-9]{4}" placeholder="Enter 4-digit PIN" required />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label data-i18n="lblConfirmNewOwnerPinReset" for="forgotPinConfirmNewPin">Confirm New Owner PIN *</label>
+            <input type="password" id="forgotPinConfirmNewPin" maxlength="4" pattern="[0-9]{4}" placeholder="Re-enter 4-digit PIN" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="closeForgotPinModal()" data-i18n="btnCancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="btnResetPinConfirm" data-i18n="btnResetPinSubmit" class="btn btn-primary">✓ Verify &amp; Reset PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP GUIDE (3-STEP VISUAL GUIDE) MODAL -->
+  <div id="appGuideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="appGuideTitle">
+    <div class="modal modal-flex-shell">
+      <div class="modal-header">
+        <h3 id="appGuideTitle" data-i18n="appGuideModalTitle">📖 How Desi Munim Works</h3>
+        <button type="button" onclick="closeAppGuideModal()" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="guide-step-card">
+            <div class="guide-step-num">1</div>
+            <div>
+              <strong style="display:block; font-size:0.94rem; margin-bottom:2px;" data-i18n="guideStep1Title">🧾 Fast Billing &amp; Invoices</strong>
+              <small style="color:var(--text-muted); font-size:0.8rem;" data-i18n="guideStep1Sub">Search items by letter, auto-fill sale rates, generate WordPad receipts and share directly via WhatsApp or SMS.</small>
+            </div>
+          </div>
+          <div class="guide-step-card">
+            <div class="guide-step-num">2</div>
+            <div>
+              <strong style="display:block; font-size:0.94rem; margin-bottom:2px;" data-i18n="guideStep2Title">👥 Customer Udhaari &amp; Khata</strong>
+              <small style="color:var(--text-muted); font-size:0.8rem;" data-i18n="guideStep2Sub">Partial payments auto-add remaining due to customer credit ledger with one-tap payment collection.</small>
+            </div>
+          </div>
+          <div class="guide-step-card">
+            <div class="guide-step-num">3</div>
+            <div>
+              <strong style="display:block; font-size:0.94rem; margin-bottom:2px;" data-i18n="guideStep3Title">📦 Live Stock &amp; Google Drive Sync</strong>
+              <small style="color:var(--text-muted); font-size:0.8rem;" data-i18n="guideStep3Sub">Track incoming stock, saved dealers, low-stock alerts, and automatic private backup in your own Google Drive.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" onclick="closeAppGuideModal()" data-i18n="btnClose" class="btn btn-primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCK SCREEN MORE (RIGHT-TO-LEFT SLIDE-IN) DRAWER -->
+  <div class="sheet-backdrop sheet-right" id="lockMoreSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="More Options">
+    <div class="sheet-panel">
+      <div class="sheet-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="modal-close" onclick="closeLockMoreSheet()" type="button" aria-label="Back">←</button>
+          <div class="sheet-tools-title" data-i18n="btnLockMore">More</div>
+        </div>
+        <button class="modal-close" onclick="closeLockMoreSheet()" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="sheet-menu-list" style="gap:10px;">
+        <div class="lock-more-info-card">
+          <span style="font-size:1.35rem;" aria-hidden="true">🧾</span>
+          <div>
+            <strong style="display:block; font-size:0.92rem;" data-i18n="lockMoreProductTitle">Product Info</strong>
+            <small style="color:var(--text-muted); font-size:0.78rem;" data-i18n="lockMoreProductSub">Desi Munim v2.0 — Smart Wholesale Billing, Udhaari Khata &amp; Inventory Manager with Owner &amp; Staff PINs.</small>
+          </div>
+        </div>
+
+        <div class="lock-more-info-card">
+          <span style="font-size:1.35rem;" aria-hidden="true">☁️</span>
+          <div>
+            <strong style="display:block; font-size:0.92rem;" data-i18n="lockMoreSecurityTitle">Data &amp; Drive Security</strong>
+            <small style="color:var(--text-muted); font-size:0.78rem;" data-i18n="lockMoreSecuritySub">100% private per-Gmail storage isolation with automatic encrypted backup to your personal Google Drive appDataFolder.</small>
+          </div>
+        </div>
+
+        <div class="lock-more-info-card">
+          <span style="font-size:1.35rem;" aria-hidden="true">📴</span>
+          <div>
+            <strong style="display:block; font-size:0.92rem;" data-i18n="lockMoreOfflineTitle">Offline Mode Info</strong>
+            <small style="color:var(--text-muted); font-size:0.78rem;" data-i18n="lockMoreOfflineSub">Works seamlessly offline on Android, iOS &amp; Desktop — changes auto-sync silently as soon as internet reconnects.</small>
+          </div>
+        </div>
+
+        <div class="sheet-divider"></div>
+
+        <button class="sheet-item sheet-logout" type="button" id="btnLockMoreSwitchAccount" onclick="closeLockMoreSheet(); instantLogout();">
+          <span class="sheet-item-icon">🔄</span>
+          <span class="sheet-item-text">
+            <strong data-i18n="btnSwitchGoogleAccount">Switch Google Account (Logout)</strong>
+            <small data-i18n="menuLogoutSub">Sign out from Google account</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
@@ -5565,7 +5963,30 @@ const i18nDict = {
     permEditRates: "Edit Item Rates",
     permDeleteEntries: "Delete Entries",
     permViewReports: "View Profit & Reports",
-    btnSaveUser: "💾 Save User"
+    btnSaveUser: "💾 Save User",
+    btnSwitchAccountShort: "Switch Account",
+    btnForgotPin: "Forgot PIN?",
+    btnBiometricUnlock: "Use Biometric / Face ID",
+    btnAppGuide: "App Guide",
+    btnLockMore: "More",
+    forgotPinModalTitle: "🔐 Reset Owner PIN",
+    lblConfirmGmailReset: "Confirm Logged-in Gmail Address *",
+    lblNewOwnerPinReset: "New 4-Digit Owner PIN *",
+    lblConfirmNewOwnerPinReset: "Confirm New Owner PIN *",
+    btnResetPinSubmit: "✓ Verify & Reset PIN",
+    appGuideModalTitle: "📖 How Desi Munim Works",
+    guideStep1Title: "🧾 Fast Billing & Invoices",
+    guideStep1Sub: "Search items by letter, auto-fill sale rates, generate receipts and share directly via WhatsApp or SMS.",
+    guideStep2Title: "👥 Customer Credit & Ledger",
+    guideStep2Sub: "Partial payments automatically add remaining due to the customer ledger with one-tap collection.",
+    guideStep3Title: "📦 Live Stock & Google Drive Sync",
+    guideStep3Sub: "Track incoming stock, saved dealers, low-stock alerts, and automatic private backup in your own Google Drive.",
+    lockMoreProductTitle: "Product Info",
+    lockMoreProductSub: "Desi Munim v2.0 — Smart Wholesale Billing, Ledger & Inventory Manager with Owner & Staff PINs.",
+    lockMoreSecurityTitle: "Data & Drive Security",
+    lockMoreSecuritySub: "100% private per-Gmail storage isolation with automatic encrypted backup to your personal Google Drive appDataFolder.",
+    lockMoreOfflineTitle: "Offline Mode Info",
+    lockMoreOfflineSub: "Works seamlessly offline on Android, iOS & Desktop — changes auto-sync silently as soon as internet reconnects."
   },
   hinglish: {
     appSubtitle: "Wholesale Automation App",
@@ -5826,7 +6247,30 @@ const i18nDict = {
     permEditRates: "Edit Item Rates",
     permDeleteEntries: "Delete Entries",
     permViewReports: "View Profit & Reports",
-    btnSaveUser: "💾 Save User"
+    btnSaveUser: "💾 Save User",
+    btnSwitchAccountShort: "Switch Account",
+    btnForgotPin: "Forgot PIN?",
+    btnBiometricUnlock: "Use Biometric / Face ID",
+    btnAppGuide: "App Guide",
+    btnLockMore: "More",
+    forgotPinModalTitle: "🔐 Owner PIN Reset Karein",
+    lblConfirmGmailReset: "Apna Logged-in Gmail Confirm Karein *",
+    lblNewOwnerPinReset: "Naya 4-Digit Owner PIN *",
+    lblConfirmNewOwnerPinReset: "Naya Owner PIN Confirm Karein *",
+    btnResetPinSubmit: "✓ Verify & Reset PIN",
+    appGuideModalTitle: "📖 Desi Munim Kaise Kaam Karta Hai",
+    guideStep1Title: "🧾 Fast Billing & Invoices",
+    guideStep1Sub: "Alphabet se item search karein, rate auto-fill hoga, bill banayein aur WhatsApp/SMS par bhejein.",
+    guideStep2Title: "👥 Customer Udhaari & Khata",
+    guideStep2Sub: "Adha payment lene par baki udhaari apne aap khata me jud jaati hai, ek click me vasooli karein.",
+    guideStep3Title: "📦 Live Stock & Google Drive Sync",
+    guideStep3Sub: "Naya stock, dealer details, kam stock alert aur automatic Google Drive backup paayein.",
+    lockMoreProductTitle: "Product Info",
+    lockMoreProductSub: "Desi Munim v2.0 — Smart Wholesale Billing, Udhaari Khata & Inventory Manager with Owner & Staff PINs.",
+    lockMoreSecurityTitle: "Data & Drive Security",
+    lockMoreSecuritySub: "Har Gmail ka data 100% alag rehta hai aur aapke khud ke Google Drive mein safe auto-sync hota hai.",
+    lockMoreOfflineTitle: "Offline Mode Info",
+    lockMoreOfflineSub: "Bina internet ke bhi Android, iOS aur Desktop par chalta hai — net aate hi auto-sync ho jaata hai."
   },
   hindi: {
     appSubtitle: "होलसेल ऑटोमेशन ऐप",
@@ -6087,7 +6531,30 @@ const i18nDict = {
     permEditRates: "आइटम रेट बदलें",
     permDeleteEntries: "एंट्री डिलीट करें",
     permViewReports: "मुनाफा और रिपोर्ट देखें",
-    btnSaveUser: "💾 उपयोगकर्ता सेव करें"
+    btnSaveUser: "💾 उपयोगकर्ता सेव करें",
+    btnSwitchAccountShort: "खाता बदलें",
+    btnForgotPin: "पिन भूल गए?",
+    btnBiometricUnlock: "बायोमेट्रिक / फेस आईडी से खोलें",
+    btnAppGuide: "ऐप गाइड",
+    btnLockMore: "अधिक",
+    forgotPinModalTitle: "🔐 मालिक पिन रीसेट करें",
+    lblConfirmGmailReset: "अपना लॉगिन जीमेल दर्ज करें *",
+    lblNewOwnerPinReset: "नया 4-अंकों का मालिक पिन *",
+    lblConfirmNewOwnerPinReset: "नया मालिक पिन कन्फर्म करें *",
+    btnResetPinSubmit: "✓ सत्यापित करें और पिन बदलें",
+    appGuideModalTitle: "📖 देसी मुनीम कैसे काम करता है",
+    guideStep1Title: "🧾 तेज़ बिलिंग और रसीद",
+    guideStep1Sub: "अक्षरों से सामान खोजें, रेट अपने आप भरेगा, बिल बनाएं और सीधे WhatsApp या SMS से भेजें।",
+    guideStep2Title: "👥 ग्राहक उधारी और बहीखाता",
+    guideStep2Sub: "आंशिक भुगतान पर बकाया राशि अपने आप ग्राहक के खाते में जुड़ जाती है।",
+    guideStep3Title: "📦 लाइव स्टॉक और Google Drive सिंक",
+    guideStep3Sub: "स्टॉक आवक, डीलर विवरण, कम स्टॉक अलर्ट और अपने Google Drive में ऑटो बैकअप पाएं।",
+    lockMoreProductTitle: "उत्पाद जानकारी",
+    lockMoreProductSub: "देसी मुनीम v2.0 — मालिक और स्टाफ पिन के साथ स्मार्ट होलसेल बिलिंग, बहीखाता और स्टॉक ऐप।",
+    lockMoreSecurityTitle: "डेटा और ड्राइव सुरक्षा",
+    lockMoreSecuritySub: "हर जीमेल का डेटा 100% सुरक्षित और अलग रहता है और आपके अपने Google Drive में ऑटो-सेव होता है।",
+    lockMoreOfflineTitle: "ऑफलाइन मोड जानकारी",
+    lockMoreOfflineSub: "इंटरनेट न होने पर भी फोन और कंप्यूटर पर काम करता है — नेटवर्क आते ही अपने आप सिंक हो जाता है।"
   },
   punjabi: {
     appSubtitle: "ਹੋਲਸੇਲ ਆਟੋਮੇਸ਼ਨ ਐਪ",
@@ -6348,7 +6815,30 @@ const i18nDict = {
     permEditRates: "ਆਈਟਮ ਰੇਟ ਬਦਲੋ",
     permDeleteEntries: "ਐਂਟਰੀ ਡਿਲੀਟ ਕਰੋ",
     permViewReports: "ਮੁਨਾਫਾ ਅਤੇ ਰਿਪੋਰਟਾਂ ਦੇਖੋ",
-    btnSaveUser: "💾 ਉਪਭੋਗਤਾ ਸੇਵ ਕਰੋ"
+    btnSaveUser: "💾 ਉਪਭੋਗਤਾ ਸੇਵ ਕਰੋ",
+    btnSwitchAccountShort: "ਖਾਤਾ ਬਦਲੋ",
+    btnForgotPin: "ਪਿੰਨ ਭੁੱਲ ਗਏ?",
+    btnBiometricUnlock: "ਬਾਇਓਮੈਟ੍ਰਿਕ / ਫੇਸ ਆਈਡੀ",
+    btnAppGuide: "ਐਪ ਗਾਈਡ",
+    btnLockMore: "ਹੋਰ",
+    forgotPinModalTitle: "🔐 ਮਾਲਕ ਪਿੰਨ ਰੀਸੈਟ ਕਰੋ",
+    lblConfirmGmailReset: "ਆਪਣਾ ਲੌਗਇਨ ਜੀਮੇਲ ਦਰਜ ਕਰੋ *",
+    lblNewOwnerPinReset: "ਨਵਾਂ 4-ਅੰਕਾਂ ਦਾ ਮਾਲਕ ਪਿੰਨ *",
+    lblConfirmNewOwnerPinReset: "ਨਵਾਂ ਮਾਲਕ ਪਿੰਨ ਪੁਸ਼ਟੀ ਕਰੋ *",
+    btnResetPinSubmit: "✓ ਪੁਸ਼ਟੀ ਕਰੋ ਅਤੇ ਪਿੰਨ ਬਦਲੋ",
+    appGuideModalTitle: "📖 ਦੇਸੀ ਮੁਨੀਮ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ",
+    guideStep1Title: "🧾 ਤੇਜ਼ ਬਿਲਿੰਗ ਅਤੇ ਰਸੀਦਾਂ",
+    guideStep1Sub: "ਅੱਖਰਾਂ ਨਾਲ ਸਾਮਾਨ ਖੋਜੋ, ਰੇਟ ਆਟੋ-ਭਰੇਗਾ, ਬਿੱਲ ਬਣਾਓ ਅਤੇ WhatsApp ਜਾਂ SMS ਤੇ ਭੇਜੋ।",
+    guideStep2Title: "👥 ਗਾਹਕ ਉਧਾਰ ਅਤੇ ਖਾਤਾ",
+    guideStep2Sub: "ਅਧੂਰੀ ਅਦਾਇਗੀ ਤੇ ਬਾਕੀ ਰਕਮ ਆਪਣੇ ਆਪ ਗਾਹਕ ਦੇ ਖਾਤੇ ਵਿੱਚ ਜੁੜ ਜਾਂਦੀ ਹੈ।",
+    guideStep3Title: "📦 ਲਾਈਵ ਸਟਾਕ ਅਤੇ Google Drive ਸਿੰਕ",
+    guideStep3Sub: "ਸਟਾਕ ਆਮਦ, ਡੀਲਰ ਵੇਰਵੇ, ਘੱਟ ਸਟਾਕ ਅਲਰਟ ਅਤੇ ਆਪਣੇ Google Drive ਵਿੱਚ ਆਟੋ ਬੈਕਅੱਪ ਪਾਓ।",
+    lockMoreProductTitle: "ਉਤਪਾਦ ਜਾਣਕਾਰੀ",
+    lockMoreProductSub: "ਦੇਸੀ ਮੁਨੀਮ v2.0 — ਮਾਲਕ ਅਤੇ ਸਟਾਫ ਪਿੰਨ ਸਮੇਤ ਸਮਾਰਟ ਹੋਲਸੇਲ ਬਿਲਿੰਗ, ਖਾਤਾ ਅਤੇ ਸਟਾਕ ਮੈਨੇਜਰ।",
+    lockMoreSecurityTitle: "ਡੇਟਾ ਅਤੇ ਡਰਾਈਵ ਸੁਰੱਖਿਆ",
+    lockMoreSecuritySub: "ਹਰ ਜੀਮੇਲ ਦਾ ਡੇਟਾ 100% ਵੱਖਰਾ ਅਤੇ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੇ Google Drive ਵਿੱਚ ਆਟੋ-ਸਿੰਕ ਹੁੰਦਾ ਹੈ।",
+    lockMoreOfflineTitle: "ਆਫਲਾਈਨ ਮੋਡ ਜਾਣਕਾਰੀ",
+    lockMoreOfflineSub: "ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ Android, iOS ਅਤੇ Desktop ਤੇ ਚੱਲਦਾ ਹੈ — ਨੈੱਟ ਆਉਂਦਿਆਂ ਹੀ ਆਟੋ-ਸਿੰਕ।"
   }
 };
 
@@ -6407,8 +6897,13 @@ function applyLanguage() {
   }
   const sheetLangVal = document.getElementById('sheetLangValue');
   if (sheetLangVal) sheetLangVal.innerText = LANG_LABELS[currentLang] || 'English';
+  const lockLangLabel = document.getElementById('lockLangLabel');
+  if (lockLangLabel) lockLangLabel.innerText = LANG_LABELS[currentLang] || 'English';
   document.querySelectorAll('[data-lang-pick]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.langPick === currentLang);
+  });
+  document.querySelectorAll('[data-lock-lang]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.lockLang === currentLang);
   });
 }
 
@@ -7146,14 +7641,39 @@ function showAuthGate(errorMsg = '') {
   }
 }
 
+function updateLockGreetingUI() {
+  const greetEl = document.getElementById('lockGreetingText');
+  if (greetEl) {
+    const emailPrefix = currentUser?.email ? String(currentUser.email).split('@')[0] : '';
+    const display =
+      (businessProfile && businessProfile.ownerName) ||
+      (businessProfile && businessProfile.shopName) ||
+      currentUser?.name ||
+      emailPrefix ||
+      'Shop Owner';
+    greetEl.innerText = `Hi, ${display}`;
+  }
+  const bioBtn = document.getElementById('btnBiometricUnlock');
+  if (bioBtn) {
+    const hasWebAuthn = typeof window !== 'undefined' && typeof window.PublicKeyCredential !== 'undefined';
+    bioBtn.classList.toggle('hidden', !hasWebAuthn);
+  }
+}
+
 function showPinLockScreen() {
   isAppUnlocked = false;
   isOwnerMode = false;
   isRateLocked = true;
   clearPin();
+  closeLockMoreSheet();
+  closeForgotPinModal();
+  closeAppGuideModal();
+  const langMenu = document.getElementById('lockLangMenu');
+  if (langMenu) langMenu.classList.add('hidden');
   document.getElementById('authGate').classList.add('hidden');
   document.getElementById('accountDisabledGate').classList.add('hidden');
   document.getElementById('appShell').classList.add('hidden');
+  updateLockGreetingUI();
   const chip = document.getElementById('lockScreenUserEmail');
   if (chip) {
     if (currentUser?.email) {
@@ -7164,6 +7684,7 @@ function showPinLockScreen() {
     }
   }
   document.getElementById('appLockScreen').classList.remove('hidden');
+  applyLanguage();
   startBackgroundPolling();
 }
 
@@ -7400,25 +7921,186 @@ async function restoreSessionOnBoot() {
 
 // ==================== LOCK SCREEN & ROLE ACCESS CONTROL ====================
 let enteredLockPin = '';
+let autoUnlockTimer = null;
+
+function renderPinBoxes() {
+  for (let i = 0; i < 4; i++) {
+    const box = document.getElementById(`pinBox${i}`);
+    if (!box) continue;
+    const isFilled = i < enteredLockPin.length;
+    const isActive = !isFilled && i === enteredLockPin.length;
+    box.innerText = isFilled ? '●' : '';
+    box.classList.toggle('filled', isFilled);
+    box.classList.toggle('active', isActive);
+  }
+}
+
+function cancelPendingAutoUnlock() {
+  if (autoUnlockTimer) {
+    clearTimeout(autoUnlockTimer);
+    autoUnlockTimer = null;
+  }
+}
 
 function pressKey(num) {
-  if (enteredLockPin.length < 6) {
+  const maxLen = Math.max(4, String(ownerPin || '').length);
+  if (enteredLockPin.length < maxLen) {
     enteredLockPin += num;
     document.getElementById('loginPinInput').value = enteredLockPin;
     document.getElementById('lockErrorMsg').innerText = '';
+    renderPinBoxes();
+
+    const len = enteredLockPin.length;
+    const matchedStaffAt4 =
+      len === 4 &&
+      Array.isArray(staffUsers) &&
+      staffUsers.some((u) => u.pin === enteredLockPin);
+    const shouldAutoSubmit =
+      (len === 4 && (String(ownerPin || '').length <= 4 || matchedStaffAt4 || enteredLockPin === staffPin)) ||
+      (len > 4 && len === String(ownerPin || '').length);
+
+    if (shouldAutoSubmit) {
+      cancelPendingAutoUnlock();
+      autoUnlockTimer = setTimeout(() => {
+        autoUnlockTimer = null;
+        if (!isAppUnlocked) attemptUnlock();
+      }, 150);
+    }
   }
 }
 
 function clearPin() {
+  cancelPendingAutoUnlock();
   enteredLockPin = '';
   document.getElementById('loginPinInput').value = '';
   document.getElementById('lockErrorMsg').innerText = '';
+  renderPinBoxes();
 }
 
 function backspacePin() {
+  cancelPendingAutoUnlock();
   enteredLockPin = enteredLockPin.slice(0, -1);
   document.getElementById('loginPinInput').value = enteredLockPin;
   document.getElementById('lockErrorMsg').innerText = '';
+  renderPinBoxes();
+}
+
+function toggleLockLangMenu() {
+  const menu = document.getElementById('lockLangMenu');
+  const btn = document.getElementById('btnLockLangDropdown');
+  if (!menu) return;
+  const isNowHidden = menu.classList.toggle('hidden');
+  if (btn) btn.setAttribute('aria-expanded', isNowHidden ? 'false' : 'true');
+}
+
+function selectLockLanguage(lang) {
+  changeLanguage(lang);
+  const menu = document.getElementById('lockLangMenu');
+  const btn = document.getElementById('btnLockLangDropdown');
+  if (menu) menu.classList.add('hidden');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function openForgotPinModal() {
+  const infoEl = document.getElementById('forgotPinLoggedInInfo');
+  if (infoEl) {
+    infoEl.innerText = currentUser?.email
+      ? `Logged-in Account: ${currentUser.email}`
+      : 'Logged-in Account: Local User';
+  }
+  const emailInput = document.getElementById('forgotPinConfirmEmail');
+  if (emailInput) emailInput.value = '';
+  const newPinEl = document.getElementById('forgotPinNewPin');
+  if (newPinEl) newPinEl.value = '';
+  const confEl = document.getElementById('forgotPinConfirmNewPin');
+  if (confEl) confEl.value = '';
+  document.getElementById('forgotPinModal').classList.remove('hidden');
+}
+
+function closeForgotPinModal() {
+  const el = document.getElementById('forgotPinModal');
+  if (el) el.classList.add('hidden');
+}
+
+function resetOwnerPinViaGmail() {
+  const typedEmail = String(document.getElementById('forgotPinConfirmEmail')?.value || '').trim().toLowerCase();
+  const activeEmail = userEmailKey(currentUser) || 'local@desimunim.offline';
+  const newP = String(document.getElementById('forgotPinNewPin')?.value || '').trim();
+  const confP = String(document.getElementById('forgotPinConfirmNewPin')?.value || '').trim();
+
+  if (!typedEmail || typedEmail !== activeEmail) {
+    alert(`Entered Gmail does not match the currently logged-in account (${activeEmail}).`);
+    return;
+  }
+  if (!/^\d{4}$/.test(newP) || newP !== confP) {
+    alert('New Owner PIN must be 4 digits and match!');
+    return;
+  }
+
+  ownerPin = newP;
+  pinsUpdatedAt = new Date().toISOString();
+  persistPerUserPins();
+  closeForgotPinModal();
+  clearPin();
+  scheduleDriveSync();
+  showToast('✓ Owner PIN reset! Enter your new PIN to unlock.');
+}
+
+async function attemptBiometricUnlock() {
+  const errEl = document.getElementById('lockErrorMsg');
+  try {
+    if (typeof window.PublicKeyCredential === 'undefined' || !navigator.credentials?.get) {
+      showToast('Biometric authentication is not available on this browser.', true);
+      return;
+    }
+    const available = await window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?.();
+    if (available === false) {
+      showToast('No device Biometric / Face ID authenticator detected.', true);
+      return;
+    }
+    const challenge = new Uint8Array(16);
+    if (window.crypto?.getRandomValues) window.crypto.getRandomValues(challenge);
+    await navigator.credentials.get({
+      publicKey: {
+        challenge,
+        timeout: 45000,
+        userVerification: 'required',
+      },
+    });
+    finishAppUnlock({
+      ownerMode: true,
+      staffUser: null,
+      perms: { createBills: true, addUdhaar: true, stockInOut: true, editRates: true, deleteEntries: true, viewReports: true },
+    });
+  } catch (err) {
+    if (errEl) errEl.innerText = 'Biometric unlock cancelled. Enter 4-digit PIN.';
+  }
+}
+
+function openAppGuideModal() {
+  const el = document.getElementById('appGuideModal');
+  if (el) el.classList.remove('hidden');
+}
+
+function closeAppGuideModal() {
+  const el = document.getElementById('appGuideModal');
+  if (el) el.classList.add('hidden');
+}
+
+function openLockMoreSheet() {
+  const el = document.getElementById('lockMoreSheet');
+  if (el) {
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+  }
+}
+
+function closeLockMoreSheet() {
+  const el = document.getElementById('lockMoreSheet');
+  if (el) {
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+  }
 }
 
 function hasPermission(permKey) {
@@ -7460,8 +8142,11 @@ function finishAppUnlock({ ownerMode, staffUser, perms }) {
 }
 
 function attemptUnlock() {
+  cancelPendingAutoUnlock();
+  if (isAppUnlocked) return;
   const pin = enteredLockPin.trim();
   const err = document.getElementById('lockErrorMsg');
+  if (!pin) return;
   if (pin === ownerPin) {
     finishAppUnlock({
       ownerMode: true,
@@ -7503,6 +8188,7 @@ function lockAppNow() {
   closeAllSlidePages();
   closeAccountSheet();
   closeMoreSheet();
+  closeLockMoreSheet();
   showPinLockScreen();
 }
 
@@ -7513,6 +8199,9 @@ function instantLogout() {
   closeAllSlidePages();
   closeAccountSheet();
   closeMoreSheet();
+  closeLockMoreSheet();
+  closeForgotPinModal();
+  closeAppGuideModal();
   showAuthGate();
   showToast('Logged out.');
 
@@ -10898,9 +11587,14 @@ function importBackupData(event) {
 document.addEventListener('click', (e) => {
   if (e.target.id === 'accountSheet') closeAccountSheet();
   if (e.target.id === 'moreSheet') closeMoreSheet();
+  if (e.target.id === 'lockMoreSheet') closeLockMoreSheet();
   if (e.target.id === 'unifiedFilterSheet') closeUnifiedFilterSheet();
   if (e.target.id === 'stockDetailsModal') closeStockDetailsModal();
   else if (e.target.classList.contains('modal-backdrop')) e.target.classList.add('hidden');
+  if (!e.target?.closest?.('.lock-lang-wrap')) {
+    const langMenu = document.getElementById('lockLangMenu');
+    if (langMenu) langMenu.classList.add('hidden');
+  }
   if (!e.target?.closest?.('.bill-item-ac-wrap')) {
     hideBillItemAutocomplete();
     hideDealerAutocomplete();
@@ -10911,8 +11605,10 @@ document.addEventListener('click', (e) => {
 window.addEventListener('keydown', function (e) {
   const lockScreen = document.getElementById('appLockScreen');
   const isLockVisible = lockScreen && !lockScreen.classList.contains('hidden');
+  const anyModalOpenNow = Array.from(document.querySelectorAll('.modal-backdrop')).some((m) => !m.classList.contains('hidden'));
+  const isLockMoreOpen = document.getElementById('lockMoreSheet')?.classList.contains('open');
 
-  if (isLockVisible) {
+  if (isLockVisible && !anyModalOpenNow && !isLockMoreOpen) {
     if (e.key >= '0' && e.key <= '9') {
       e.preventDefault();
       pressKey(e.key);
@@ -10933,8 +11629,11 @@ window.addEventListener('keydown', function (e) {
     const anyModalOpen = Array.from(document.querySelectorAll('.modal-backdrop')).some((m) => !m.classList.contains('hidden'));
     closeAccountSheet();
     closeMoreSheet();
+    closeLockMoreSheet();
     closeUnifiedFilterSheet();
     closeStockDetailsModal();
+    const langMenu = document.getElementById('lockLangMenu');
+    if (langMenu) langMenu.classList.add('hidden');
     if (anyModalOpen) {
       document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
     } else if (slidePageStack.length > 0) {
