@@ -9111,14 +9111,15 @@ function t(key) {
   return dict[key] || i18nDict.english[key] || key;
 }
 
-function showToast(message, isError = false) {
+function showToast(message, isError = false, durationMs) {
   const container = document.getElementById('toastContainer');
   if (!container) return;
   const el = document.createElement('div');
   el.className = `toast${isError ? ' error' : ''}`;
   el.innerText = String(message || '');
   container.appendChild(el);
-  setTimeout(() => el.remove(), 3500);
+  const ttl = typeof durationMs === 'number' ? durationMs : (isError ? 6000 : 3500);
+  setTimeout(() => el.remove(), ttl);
 }
 
 function changeLanguage(lang) {
@@ -13822,12 +13823,12 @@ function compressStockScanImage(file) {
       img.onerror = () => resolve({ dataUrl: rawDataUrl, mimeType: file.type || 'image/jpeg' });
       img.onload = () => {
         try {
-          const maxDim = 1400;
+          const maxWidth = 1280;
           let { width, height } = img;
-          if (width > maxDim || height > maxDim) {
-            const scale = Math.min(maxDim / width, maxDim / height);
-            width = Math.round(width * scale);
-            height = Math.round(height * scale);
+          if (width > maxWidth || height > maxWidth) {
+            const scale = Math.min(maxWidth / width, maxWidth / height);
+            width = Math.max(1, Math.round(width * scale));
+            height = Math.max(1, Math.round(height * scale));
           }
           const canvas = document.createElement('canvas');
           canvas.width = width;
@@ -13869,7 +13870,11 @@ async function handleAiStockFileSelected(event) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error(data.error || 'Unable to scan this bill right now. Please try a clearer photo or retry shortly.');
+      let msg = String(data.error || `AI Scan failed (HTTP ${res.status}).`);
+      if (data.details && !msg.includes(String(data.details))) {
+        msg += ` (${data.details})`;
+      }
+      throw new Error(msg);
     }
     openAiScanReviewModal(data);
     showToast(`✓ ${(data.items || []).length} items scanned from bill!`);
@@ -13878,7 +13883,7 @@ async function handleAiStockFileSelected(event) {
     const friendlyErr = (!rawErr || /failed to fetch|networkerror/i.test(rawErr))
       ? 'Network error during AI Bill Scan. Please check your internet connection and try again.'
       : rawErr;
-    showToast(friendlyErr, true);
+    showToast(friendlyErr, true, 6500);
   } finally {
     if (loader) loader.classList.add('hidden');
     if (camBtn) camBtn.disabled = false;
@@ -13900,15 +13905,22 @@ function openAiScanReviewModal(scanResult = {}) {
       : getLocalDateKey(new Date());
   }
 
-  aiScannedItemsState = (Array.isArray(scanResult.items) ? scanResult.items : []).map((it) => ({
-    itemName: String(it.itemName || '').trim(),
-    qty: Math.max(1, parseInt(it.qty || it.quantity || 1, 10) || 1),
-    purchaseRate: Number(it.purchaseRate ?? it.buyRate ?? 0) || 0,
-    suggestedSaleRate: Number(it.suggestedSaleRate ?? it.saleRate ?? 0) || 0,
-  }));
+  aiScannedItemsState = (Array.isArray(scanResult.items) ? scanResult.items : []).map((it) => {
+    const itemName = String(it.itemName || '').trim();
+    const matchedKey = findMatchingInventoryKey(itemName);
+    const existingSaleRate = matchedKey ? Number(inventory[matchedKey]?.saleRate || 0) : 0;
+    const explicitRate = Number(it.saleRate ?? it.suggestedSaleRate ?? 0) || 0;
+    const resolvedSaleRate = existingSaleRate > 0 ? existingSaleRate : (explicitRate > 0 ? explicitRate : '');
+    return {
+      itemName,
+      qty: Math.max(1, parseInt(it.qty || it.quantity || 1, 10) || 1),
+      purchaseRate: Number(it.purchaseRate ?? it.buyRate ?? 0) || 0,
+      saleRate: resolvedSaleRate,
+    };
+  });
 
   if (aiScannedItemsState.length === 0) {
-    aiScannedItemsState.push({ itemName: '', qty: 1, purchaseRate: 0, suggestedSaleRate: 0 });
+    aiScannedItemsState.push({ itemName: '', qty: 1, purchaseRate: 0, saleRate: '' });
   }
 
   renderAiScanItemsList();
@@ -13949,6 +13961,7 @@ function renderAiScanItemsList() {
 
   aiScannedItemsState.forEach((row, idx) => {
     const matched = findMatchingInventoryKey(row.itemName);
+    const saleRateVal = (row.saleRate !== '' && row.saleRate !== null && row.saleRate !== undefined) ? row.saleRate : '';
     const card = document.createElement('div');
     card.className = 'ai-scan-row-card';
     card.innerHTML = `
@@ -13965,12 +13978,12 @@ function renderAiScanItemsList() {
           <input type="number" min="1" value="${row.qty}" oninput="updateAiScannedRowField(${idx}, 'qty', this.value)" />
         </div>
         <div>
-          <label>Buy Rate (₹)</label>
+          <label>Purchase Rate / PC (₹)</label>
           <input type="number" min="0" step="any" value="${row.purchaseRate}" oninput="updateAiScannedRowField(${idx}, 'purchaseRate', this.value)" />
         </div>
         <div>
-          <label>Sale Rate (₹)</label>
-          <input type="number" min="0" step="any" value="${row.suggestedSaleRate}" oninput="updateAiScannedRowField(${idx}, 'suggestedSaleRate', this.value)" />
+          <label>Sale Rate / PC (₹)</label>
+          <input type="number" min="0" step="any" id="aiSaleRateInput_${idx}" value="${saleRateVal}" placeholder="Sale Rate (₹)" oninput="updateAiScannedRowField(${idx}, 'saleRate', this.value)" />
         </div>
       </div>
     `;
@@ -13983,11 +13996,19 @@ function updateAiScannedRowField(idx, field, val) {
   if (!row) return;
   if (field === 'itemName') {
     row.itemName = String(val || '');
+    const matched = findMatchingInventoryKey(row.itemName);
     const badge = document.getElementById(`aiMatchBadge_${idx}`);
     if (badge) {
-      const matched = findMatchingInventoryKey(row.itemName);
       badge.className = `ai-match-badge ${matched ? 'matched' : 'new'}`;
       badge.innerText = matched ? '✓ In Stock' : '✨ New Item';
+    }
+    if (matched && (row.saleRate === '' || row.saleRate === null || row.saleRate === undefined)) {
+      const invRate = Number(inventory[matched]?.saleRate || 0);
+      if (invRate > 0) {
+        row.saleRate = invRate;
+        const srInput = document.getElementById(`aiSaleRateInput_${idx}`);
+        if (srInput) srInput.value = String(invRate);
+      }
     }
     const countEl = document.getElementById('aiScanReviewCount');
     if (countEl) {
@@ -13998,13 +14019,14 @@ function updateAiScannedRowField(idx, field, val) {
     row.qty = Math.max(0, parseInt(val, 10) || 0);
   } else if (field === 'purchaseRate') {
     row.purchaseRate = Math.max(0, parseFloat(val) || 0);
-  } else if (field === 'suggestedSaleRate') {
-    row.suggestedSaleRate = Math.max(0, parseFloat(val) || 0);
+  } else if (field === 'saleRate' || field === 'suggestedSaleRate') {
+    const clean = String(val ?? '').trim();
+    row.saleRate = clean === '' ? '' : Math.max(0, parseFloat(clean) || 0);
   }
 }
 
 function addEmptyAiScannedRow() {
-  aiScannedItemsState.push({ itemName: '', qty: 1, purchaseRate: 0, suggestedSaleRate: 0 });
+  aiScannedItemsState.push({ itemName: '', qty: 1, purchaseRate: 0, saleRate: '' });
   renderAiScanItemsList();
 }
 
@@ -14030,7 +14052,7 @@ function saveAllAiScannedItems() {
     const ok = upsertStockEntryRecord({
       name: r.itemName.trim(),
       qty: r.qty,
-      saleRate: r.suggestedSaleRate,
+      saleRate: Number(r.saleRate) || 0,
       buyRate: r.purchaseRate,
       dealerName,
       dealerPhone,
