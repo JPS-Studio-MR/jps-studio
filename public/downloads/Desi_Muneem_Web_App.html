@@ -13479,12 +13479,16 @@ async function handleAiStockFileSelected(event) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error(data.error || `AI Scan failed (${res.status})`);
+      throw new Error(data.error || 'Unable to scan this bill right now. Please try a clearer photo or retry shortly.');
     }
     openAiScanReviewModal(data);
     showToast(`✓ ${(data.items || []).length} items scanned from bill!`);
   } catch (err) {
-    showToast(err?.message || 'AI Bill Scan failed. Please try a clearer photo.', true);
+    const rawErr = String(err?.message || '').trim();
+    const friendlyErr = (!rawErr || /failed to fetch|networkerror/i.test(rawErr))
+      ? 'Network error during AI Bill Scan. Please check your internet connection and try again.'
+      : rawErr;
+    showToast(friendlyErr, true);
   } finally {
     if (loader) loader.classList.add('hidden');
     if (camBtn) camBtn.disabled = false;
