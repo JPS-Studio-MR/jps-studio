@@ -5128,6 +5128,58 @@ input[type=number] {
   font-weight: 700;
 }
 
+.drawer-legal-footer {
+  margin-top: 10px;
+  padding: 10px 6px 4px;
+  border-top: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: #64748B;
+}
+
+.drawer-legal-link {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2563EB;
+  cursor: pointer;
+}
+
+.legal-row-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.legal-row-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #0F172A;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.legal-row-btn:hover {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -5977,6 +6029,12 @@ input[type=number] {
             <small data-i18n="menuLogoutSub">Sign out from Google account</small>
           </span>
         </button>
+
+        <div class="drawer-legal-footer" id="drawerLegalFooter">
+          <button type="button" class="drawer-legal-link" id="btnDrawerPrivacy" onclick="openLegalPage('privacy')">Privacy Policy</button>
+          <span aria-hidden="true">•</span>
+          <button type="button" class="drawer-legal-link" id="btnDrawerTerms" onclick="openLegalPage('terms')">Terms &amp; Conditions</button>
+        </div>
       </div>
     </div>
   </div>
@@ -7406,6 +7464,28 @@ input[type=number] {
           <span class="sheet-chevron" aria-hidden="true">›</span>
         </button>
 
+        <button class="sheet-item sheet-item-chevron" type="button" id="btnLockMorePrivacy" onclick="openLegalPage('privacy')" style="border:1px solid #e2e8f0; border-radius:12px;">
+          <span class="sheet-item-left">
+            <span class="sheet-item-icon">🔒</span>
+            <span class="sheet-item-text">
+              <strong>Privacy Policy</strong>
+              <small>Google Sign-In, Drive Backup &amp; Data Protection</small>
+            </span>
+          </span>
+          <span class="sheet-chevron" aria-hidden="true">›</span>
+        </button>
+
+        <button class="sheet-item sheet-item-chevron" type="button" id="btnLockMoreTerms" onclick="openLegalPage('terms')" style="border:1px solid #e2e8f0; border-radius:12px;">
+          <span class="sheet-item-left">
+            <span class="sheet-item-icon">📜</span>
+            <span class="sheet-item-text">
+              <strong>Terms &amp; Conditions</strong>
+              <small>Usage, Staff PINs, Backups &amp; Jurisdiction</small>
+            </span>
+          </span>
+          <span class="sheet-chevron" aria-hidden="true">›</span>
+        </button>
+
         <div class="lock-more-info-card">
           <span style="font-size:1.35rem;" aria-hidden="true">🧾</span>
           <div>
@@ -7472,9 +7552,38 @@ input[type=number] {
           <li>☁️ <strong>Automatic Google Drive Backup:</strong> Your bills, stock, and ledger automatically sync to your personal Google Drive so you never lose a single entry—even if you change your phone.</li>
           <li>🌐 <strong>English &amp; Hindi Support:</strong> Use the app comfortably in English or Hindi anytime.</li>
         </ul>
+
+        <div class="legal-row-links">
+          <button type="button" class="legal-row-btn" id="btnAboutMorePrivacy" onclick="openLegalPage('privacy')">
+            <span>🔒 Privacy Policy</span>
+            <span aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="legal-row-btn" id="btnAboutMoreTerms" onclick="openLegalPage('terms')">
+            <span>📜 Terms &amp; Conditions</span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" onclick="closeAboutDesiMuneemSheet()" class="btn btn-primary" style="width:100%;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-APP LEGAL READER MODAL (PRIVACY POLICY & TERMS) -->
+  <div id="legalDocModal" class="modal-backdrop about-dm-backdrop hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="legalDocTitle">
+    <div class="modal modal-flex-shell about-dm-modal">
+      <div class="modal-header about-dm-header">
+        <div>
+          <h3 id="legalDocTitle" style="margin:0; font-size:1.1rem; font-weight:800; color:#0F172A;">Privacy Policy</h3>
+          <p id="legalDocSub" class="about-dm-sub">Desi Muneem - Billing &amp; Khata · JPS Studio</p>
+        </div>
+        <button type="button" onclick="closeLegalModal()" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body about-dm-body" id="legalDocBody"></div>
+      <div class="modal-footer" style="justify-content:space-between; gap:8px;">
+        <a id="legalDocExternalLink" href="/privacy-policy" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" style="text-decoration:none;">Open Page ↗</a>
+        <button type="button" onclick="closeLegalModal()" class="btn btn-primary btn-sm">Close</button>
       </div>
     </div>
   </div>
@@ -17375,6 +17484,69 @@ function closeAboutDesiMuneemSheet() {
   if (!el) return;
   el.classList.add('hidden');
   el.setAttribute('aria-hidden', 'true');
+}
+
+function openLegalPage(docType = 'privacy') {
+  const isTerms = docType === 'terms';
+  const titleEl = document.getElementById('legalDocTitle');
+  const subEl = document.getElementById('legalDocSub');
+  const bodyEl = document.getElementById('legalDocBody');
+  const extLink = document.getElementById('legalDocExternalLink');
+  const modal = document.getElementById('legalDocModal');
+  if (!modal || !bodyEl) {
+    if (window.location?.protocol !== 'file:') {
+      window.open(isTerms ? '/terms' : '/privacy-policy', '_blank', 'noopener');
+    }
+    return;
+  }
+
+  if (titleEl) titleEl.innerText = isTerms ? '📜 Terms & Conditions' : '🔒 Privacy Policy';
+  if (subEl) subEl.innerText = 'Desi Muneem - Billing & Khata · JPS Studio (Panipat, Haryana, India)';
+  if (extLink) {
+    const isFile = window.location?.protocol === 'file:';
+    extLink.href = isTerms ? '/terms' : '/privacy-policy';
+    extLink.classList.toggle('hidden', isFile);
+  }
+
+  bodyEl.innerHTML = isTerms
+    ? `
+      <p class="about-dm-intro"><strong>Effective Date:</strong> December 8, 2026 · <strong>Publisher:</strong> JPS Studio (Panipat, Haryana, India)</p>
+      <h4 class="about-dm-features-title">1. Use of Service</h4>
+      <p class="about-dm-intro">Desi Muneem provides digital invoicing, inventory/stock tracking, AI purchase bill scanning, and customer credit (udhaar/collections) tools for retailers, wholesalers, and distributors.</p>
+      <h4 class="about-dm-features-title">2. Merchant &amp; Tax Responsibility</h4>
+      <p class="about-dm-intro">The Shop Owner is solely responsible for verifying invoice accuracy, rates, AI-scanned entries, and applicable GST/tax compliance under Indian law.</p>
+      <h4 class="about-dm-features-title">3. Owner &amp; Staff PIN Management</h4>
+      <p class="about-dm-intro">The Shop Owner controls staff access permissions (Bills, Udhaar, Stock, Rates, Reports) and is solely responsible for safeguarding 4-digit Owner and Staff PINs.</p>
+      <h4 class="about-dm-features-title">4. Backups &amp; Availability</h4>
+      <p class="about-dm-intro">Always keep Google Drive Auto-Sync enabled. JPS Studio is not liable for data loss caused by local browser cache clearing or device loss when Drive backup is disabled.</p>
+      <h4 class="about-dm-features-title">5. Governing Law &amp; Jurisdiction</h4>
+      <p class="about-dm-intro">Governed by the laws of India, with exclusive jurisdiction of the courts in <strong>Panipat, Haryana, India</strong>. Support: pawansaini0064@gmail.com</p>
+    `
+    : `
+      <p class="about-dm-intro"><strong>Effective Date:</strong> December 8, 2026 · <strong>App:</strong> Desi Muneem - Billing &amp; Khata (JPS Studio, Panipat, Haryana, India)</p>
+      <h4 class="about-dm-features-title">1. Google Sign-In &amp; Profile Data</h4>
+      <p class="about-dm-intro">Collects basic Google profile information (name, email address, profile photo) solely to identify your shop account and enable multi-device synchronization.</p>
+      <h4 class="about-dm-features-title">2. Google Drive Storage (drive.file Scope)</h4>
+      <p class="about-dm-intro">Shop bills, customer credit ledger, and stock records are backed up to your personal Google Drive. Desi Muneem accesses only app-created backup files and never unrelated personal files.</p>
+      <h4 class="about-dm-features-title">3. AI Bill &amp; Parchhi Scanner</h4>
+      <p class="about-dm-intro">Uploaded bill/parchhi images are processed securely via Google Gemini AI strictly to extract items, quantities, and purchase rates, and are never used for third-party advertising.</p>
+      <h4 class="about-dm-features-title">4. Multi-User Staff &amp; Cloud Sync</h4>
+      <p class="about-dm-intro">Staff roles, permissions, and shop sync entries are securely stored in Google Firebase/Firestore for live sync and Owner Google Drive consolidation.</p>
+      <h4 class="about-dm-features-title">5. User Rights &amp; Data Deletion</h4>
+      <p class="about-dm-intro">You may revoke Google Sign-In or Drive permissions anytime in your Google Account settings, or email <a href="mailto:pawansaini0064@gmail.com">pawansaini0064@gmail.com</a> to request account/data deletion.</p>
+    `;
+
+  modal.classList.remove('hidden');
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeLegalModal() {
+  const modal = document.getElementById('legalDocModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.classList.add('hidden');
+  modal.setAttribute('aria-hidden', 'true');
 }
 
 let pullToRefreshActive = false;
