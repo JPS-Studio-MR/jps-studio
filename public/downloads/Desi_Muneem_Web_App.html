@@ -4948,6 +4948,93 @@ input[type=number] {
   background: #F1F5F9;
 }
 
+/* ==================== MULTI-DEVICE STAFF LOGIN & AUDIT BADGES ==================== */
+.staff-login-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 12px;
+  color: #64748B;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.staff-login-divider::before,
+.staff-login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #E2E8F0;
+}
+
+.staff-login-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.staff-login-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.staff-login-badge {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.staff-login-sub {
+  font-size: 0.7rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.badge-staff-id {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.btn-share-login {
+  appearance: none;
+  border: 1px solid #BBF7D0;
+  background: #F0FDF4;
+  color: #15803D;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-share-login:hover {
+  background: #DCFCE7;
+}
+
+.created-by-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -4987,6 +5074,27 @@ input[type=number] {
         </svg>
         <span id="btnGoogleLoginText">Loading Google Sign-In...</span>
       </button>
+
+      <div class="staff-login-divider"><span>OR STAFF LOGIN</span></div>
+
+      <div class="staff-login-card" id="staffLoginCard">
+        <div class="staff-login-head">
+          <span class="staff-login-badge">👥 Staff Login</span>
+          <span class="staff-login-sub">Mobile, Gmail ID or Staff ID</span>
+        </div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label for="staffLoginIdentifier" style="font-size:0.75rem;">Mobile Number, Gmail ID, or Staff ID</label>
+          <input type="text" id="staffLoginIdentifier" autocomplete="username" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="e.g. 9876543210, staff@gmail.com, or STF-101" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('staffLoginPin').focus();}" />
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="staffLoginPin" style="font-size:0.75rem;">4-Digit Staff PIN</label>
+          <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" enterkeyhint="go" id="staffLoginPin" placeholder="••••" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)" onkeydown="if(event.key==='Enter'){event.preventDefault();loginWithStaffCredentials();}" />
+        </div>
+        <div class="form-error hidden" id="staffLoginError" style="margin-bottom:8px;"></div>
+        <button type="button" id="btnStaffLogin" class="btn btn-primary" style="width:100%;" onclick="loginWithStaffCredentials()">
+          Login as Staff →
+        </button>
+      </div>
 
       <button type="button" class="btn btn-ghost btn-sm hidden" id="btnOfflineFileMode" onclick="enterStandaloneOfflineMode()" style="width:100%; margin-top:10px;">
         💻 Continue Offline (Local File Mode)
@@ -5182,16 +5290,16 @@ input[type=number] {
         </nav>
 
         <div class="sidebar-quick">
-          <button class="btn btn-primary sidebar-btn" onclick="openNewBillPage()" type="button">
+          <button class="btn btn-primary sidebar-btn" id="btnSidebarNewBill" onclick="openNewBillPage()" type="button">
             🧾 <span data-i18n="qaNewBill">New Bill</span>
           </button>
-          <button class="btn btn-in sidebar-btn" onclick="switchTab('tabStock'); document.getElementById('newStockName').focus();" type="button">
+          <button class="btn btn-in sidebar-btn" id="btnSidebarAddStock" onclick="switchTab('tabStock'); document.getElementById('newStockName').focus();" type="button">
             + <span data-i18n="qaAddStock">Add Stock</span>
           </button>
-          <button class="btn btn-ghost sidebar-btn" onclick="openSenderSettings()" type="button">
+          <button class="btn btn-ghost sidebar-btn" id="btnSidebarSender" onclick="openSenderSettings()" type="button">
             📱 <span data-i18n="btnSender">SIM/WA</span>
           </button>
-          <button class="btn btn-ghost sidebar-btn" onclick="exportBackupData()" type="button">
+          <button class="btn btn-ghost sidebar-btn" id="btnSidebarBackup" onclick="exportBackupData()" type="button">
             💾 <span data-i18n="btnBackup">Backup</span>
           </button>
         </div>
@@ -5271,7 +5379,7 @@ input[type=number] {
                 <span class="action-tile-title" data-i18n="qaNewBill">New Bill</span>
                 <span class="action-tile-sub" data-i18n="qaNewBillSub">Create bills &amp; invoices</span>
               </button>
-              <button type="button" class="action-tile action-in" onclick="switchTab('tabStock'); document.getElementById('newStockName').focus();">
+              <button type="button" class="action-tile action-in" id="btnHomeQuickAddStock" onclick="switchTab('tabStock'); document.getElementById('newStockName').focus();">
                 <span class="action-tile-icon" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
@@ -5282,7 +5390,7 @@ input[type=number] {
                 <span class="action-tile-title" data-i18n="qaAddStock">Add Stock</span>
                 <span class="action-tile-sub" data-i18n="qaAddStockSub">Record new arrival</span>
               </button>
-              <button type="button" class="action-tile action-out" onclick="switchTab('tabCustomers')">
+              <button type="button" class="action-tile action-out" id="btnHomeQuickCollectDue" onclick="switchTab('tabCustomers')">
                 <span class="action-tile-icon" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="6" width="20" height="12" rx="2"/>
@@ -5293,7 +5401,7 @@ input[type=number] {
                 <span class="action-tile-title" data-i18n="qaCollectDue">Collect Due</span>
                 <span class="action-tile-sub" data-i18n="qaCollectDueSub">Customer khata ledger</span>
               </button>
-              <button type="button" class="action-tile action-ai" onclick="switchTab('tabHistory')">
+              <button type="button" class="action-tile action-ai" id="btnHomeQuickBillHistory" onclick="switchTab('tabHistory')">
                 <span class="action-tile-icon" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -5911,6 +6019,7 @@ input[type=number] {
             </div>
             <div style="text-align:right; font-size:0.78rem; color:var(--text-muted);">
               <div id="bsDateTime">—</div>
+              <div id="bsCreatedBy" class="created-by-pill hidden" style="margin-top:4px;"></div>
             </div>
           </div>
 
@@ -6689,6 +6798,7 @@ input[type=number] {
             <div style="text-align:right;">
               <p style="margin:2px 0;"><strong>Date:</strong> <span id="wpDate"></span></p>
               <p style="margin:2px 0;"><strong>Time:</strong> <span id="wpTime"></span></p>
+              <p id="wpCreatedByLine" class="hidden" style="margin:2px 0;"><strong>Created By:</strong> <span id="wpCreatedBy"></span></p>
             </div>
           </div>
 
@@ -7428,6 +7538,12 @@ input[type=number] {
   function normalizeStaffUsers(rawList) {
     if (!Array.isArray(rawList)) return [];
     const seenIds = new Set();
+    const usedStaffNums = new Set();
+    rawList.forEach((u) => {
+      const m = /^STF-(\d+)$/i.exec(String(u?.staffId || '').trim());
+      if (m) usedStaffNums.add(parseInt(m[1], 10));
+    });
+    let nextStaffNum = 101;
     return rawList
       .filter((u) => u && typeof u === 'object')
       .map((u, idx) => {
@@ -7437,11 +7553,18 @@ input[type=number] {
         let id = String(u.id || `staff_${idx + 1}`).trim().slice(0, 60);
         while (seenIds.has(id)) id += '_1';
         seenIds.add(id);
+        let staffId = String(u.staffId || '').trim().toUpperCase();
+        if (!/^STF-\d+$/.test(staffId)) {
+          while (usedStaffNums.has(nextStaffNum)) nextStaffNum += 1;
+          staffId = `STF-${nextStaffNum}`;
+          usedStaffNums.add(nextStaffNum);
+        }
         const allowedRoles = ['Manager', 'Billing & Counter Staff', 'Stock & Udhaar Entry'];
         const role = allowedRoles.includes(u.role) ? u.role : 'Billing & Counter Staff';
         const status = u.status === 'paused' ? 'paused' : 'active';
         return {
           id,
+          staffId,
           name: name || 'Staff Member',
           contact,
           role,
@@ -9224,7 +9347,7 @@ function applyLanguage() {
 
 // ==================== PER-GMAIL ISOLATED STORAGE KEYS ====================
 function activeEmailKey() {
-  return userEmailKey(currentUser) || 'local';
+  return userEmailKey(staffOwnerEmail || currentUser) || 'local';
 }
 
 function keyProfile(email) { return `dm_profile_${userEmailKey(email) || 'local'}`; }
@@ -9247,10 +9370,14 @@ let offlineAuthEnabled = false;
 let currentUser = null;
 let accessToken = '';
 let idToken = '';
+let staffSessionToken = '';
+let staffOwnerEmail = '';
+let staffOwnerShopName = '';
+let deletedInventoryKeys = [];
 let tokenExpiresAt = 0;
 
 function getBackendAuthToken() {
-  return String(idToken || accessToken || '').trim();
+  return String(staffSessionToken || idToken || accessToken || '').trim();
 }
 
 function getBackendAuthHeaders(extra = {}) {
@@ -9557,6 +9684,10 @@ function saveSession() {
         user: currentUser,
         accessToken: accessToken || '',
         idToken: idToken || '',
+        staffSessionToken: staffSessionToken || '',
+        staffOwnerEmail: staffOwnerEmail || '',
+        staffOwnerShopName: staffOwnerShopName || '',
+        activeStaffUser: activeStaffUser || null,
         expiresAt: Number(tokenExpiresAt || 0),
         driveFileId: driveFileId || '',
         driveModifiedTime: driveModifiedTime || '',
@@ -9586,6 +9717,10 @@ function loadUserProfile() {
 function clearStoredSession() {
   idToken = '';
   accessToken = '';
+  staffSessionToken = '';
+  staffOwnerEmail = '';
+  staffOwnerShopName = '';
+  activeStaffUser = null;
   try {
     localStorage.removeItem(SESSION_STORAGE_KEY);
     localStorage.removeItem(USER_PROFILE_KEY);
@@ -9709,7 +9844,209 @@ function scheduleDriveSync() {
 
 function triggerBackgroundAutoSyncCheck() {
   if (!currentUser || currentUser.isLocalOffline || !navigator.onLine) return;
-  syncFromDriveIfChanged();
+  syncShopWithCloud({ pull: true });
+  if (!staffSessionToken) syncFromDriveIfChanged();
+}
+
+let cloudShopSyncInFlight = false;
+async function syncStaffDirectoryToCloud() {
+  if (
+    window.location.protocol === 'file:' ||
+    !navigator.onLine ||
+    !currentUser ||
+    currentUser.isLocalOffline ||
+    staffSessionToken ||
+    !isOwnerMode ||
+    !getBackendAuthToken()
+  ) {
+    return;
+  }
+  try {
+    const res = await fetch('/api/staff/directory/sync', {
+      method: 'POST',
+      headers: getBackendAuthHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({
+        ownerShopName: (businessProfile && businessProfile.shopName) || currentUser?.shopName || '',
+        staffUsers,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && Array.isArray(data.staffUsers)) {
+      staffUsers = normalizeStaffUsers ? normalizeStaffUsers(data.staffUsers) : data.staffUsers;
+      persistPerUserStaff();
+      renderManageUsersList();
+    }
+  } catch {}
+}
+
+function mergeCloudShopIntoLocal(shopData) {
+  if (!shopData || typeof shopData !== 'object') return false;
+  const e = activeEmailKey();
+  let broughtNewChanges = false;
+
+  const mergeArrById = (localArr, remoteArr, getTs) => {
+    const map = new Map();
+    let changed = false;
+    (Array.isArray(localArr) ? localArr : []).forEach((it) => {
+      if (it && it.id) map.set(String(it.id), it);
+    });
+    (Array.isArray(remoteArr) ? remoteArr : []).forEach((it) => {
+      if (!it || !it.id) return;
+      const k = String(it.id);
+      const prev = map.get(k);
+      if (!prev) {
+        map.set(k, it);
+        changed = true;
+      } else if (Number(getTs(it) || 0) > Number(getTs(prev) || 0)) {
+        map.set(k, { ...prev, ...it });
+        changed = true;
+      }
+    });
+    const sorted = Array.from(map.values()).sort((a, b) => Number(getTs(b) || 0) - Number(getTs(a) || 0));
+    return { sorted, changed };
+  };
+
+  if (Array.isArray(shopData.invoices)) {
+    const { sorted, changed } = mergeArrById(invoices, shopData.invoices, (i) => Date.parse(i.createdAtIso || i.updatedAt || '') || 0);
+    if (changed) {
+      invoices = sorted;
+      broughtNewChanges = true;
+    }
+  }
+  if (Array.isArray(shopData.collections)) {
+    const normCols = normalizeCollections ? normalizeCollections(shopData.collections) : shopData.collections;
+    const { sorted, changed } = mergeArrById(collections, normCols, (c) => Date.parse(c.createdAt || '') || 0);
+    if (changed) {
+      collections = sorted;
+      broughtNewChanges = true;
+    }
+  }
+  if (Array.isArray(shopData.stockEntries)) {
+    const normEntries = normalizeStockEntries ? normalizeStockEntries(shopData.stockEntries) : shopData.stockEntries;
+    const { sorted, changed } = mergeArrById(stockEntries, normEntries, (s) => Date.parse(s.timestamp || s.updatedAt || '') || 0);
+    if (changed) {
+      stockEntries = sorted;
+      broughtNewChanges = true;
+    }
+  }
+  if (shopData.inventory && typeof shopData.inventory === 'object') {
+    Object.entries(shopData.inventory).forEach(([k, val]) => {
+      if (!val || typeof val !== 'object') return;
+      const prev = inventory[k];
+      if (!prev) {
+        inventory[k] = val;
+        broughtNewChanges = true;
+      } else {
+        const pTs = Date.parse(prev.updatedAt || prev.createdAt || '') || 0;
+        const rTs = Date.parse(val.updatedAt || val.createdAt || '') || 0;
+        if (rTs > pTs) {
+          inventory[k] = { ...prev, ...val };
+          broughtNewChanges = true;
+        }
+      }
+    });
+  }
+  if (shopData.customers && typeof shopData.customers === 'object') {
+    Object.entries(shopData.customers).forEach(([k, val]) => {
+      if (!val || typeof val !== 'object') return;
+      const prev = customers[k];
+      if (!prev) {
+        customers[k] = val;
+        broughtNewChanges = true;
+      } else {
+        const pTs = Date.parse(prev.updatedAt || '') || 0;
+        const rTs = Date.parse(val.updatedAt || '') || 0;
+        if (rTs > pTs) {
+          customers[k] = { ...prev, ...val };
+          broughtNewChanges = true;
+        }
+      }
+    });
+  }
+  if (shopData.dealers && typeof shopData.dealers === 'object' && !staffSessionToken) {
+    savedDealers = { ...savedDealers, ...shopData.dealers };
+  }
+  if (shopData.invoiceSeq) {
+    const localSeq = parseInt(localStorage.getItem(keyInvoiceSeq(e)) || '1000', 10) || 1000;
+    const remoteSeq = parseInt(shopData.invoiceSeq, 10) || 1000;
+    if (remoteSeq > localSeq) {
+      localStorage.setItem(keyInvoiceSeq(e), String(remoteSeq));
+    }
+  }
+  if (shopData.businessProfile && shopData.businessProfile.shopName && staffSessionToken) {
+    businessProfile = { ...businessProfile, ...shopData.businessProfile };
+  }
+
+  if (broughtNewChanges) {
+    persistPerUserAllData();
+    renderAll();
+    updateAccountDrawerUI();
+  }
+  return broughtNewChanges;
+}
+
+async function syncShopWithCloud({ push = false, pull = false } = {}) {
+  if (
+    window.location.protocol === 'file:' ||
+    !navigator.onLine ||
+    !currentUser ||
+    currentUser.isLocalOffline ||
+    !getBackendAuthToken()
+  ) {
+    return null;
+  }
+  if (cloudShopSyncInFlight && pull && !push) return null;
+  cloudShopSyncInFlight = true;
+  try {
+    const e = activeEmailKey();
+    const seq = localStorage.getItem(keyInvoiceSeq(e)) || '1000';
+    let res;
+    if (push) {
+      const payload = {
+        inventory,
+        stockEntries,
+        dealers: savedDealers,
+        customers,
+        invoices,
+        collections,
+        invoiceSeq: seq,
+        businessProfile: staffSessionToken ? undefined : businessProfile,
+        ownerShopName: (businessProfile && businessProfile.shopName) || staffOwnerShopName || '',
+        deletedInventoryKeys: [...deletedInventoryKeys],
+      };
+      res = await fetch('/api/shop/sync', {
+        method: 'POST',
+        headers: getBackendAuthHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(payload),
+      });
+    } else {
+      res = await fetch('/api/shop/sync', {
+        headers: getBackendAuthHeaders(),
+        cache: 'no-store',
+      });
+    }
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 || res.status === 403) {
+      if (staffSessionToken) {
+        const msg = data.error || 'Your staff session expired or was paused by the Owner.';
+        clearStoredSession();
+        showAuthGate(msg);
+      }
+      return null;
+    }
+    if (res.ok && data.shopData) {
+      if (push) deletedInventoryKeys = [];
+      const changed = mergeCloudShopIntoLocal(data.shopData);
+      if (changed && !staffSessionToken && isOwnerMode && accessToken) {
+        scheduleDriveSync();
+      }
+      return data.shopData;
+    }
+  } catch {
+  } finally {
+    cloudShopSyncInFlight = false;
+  }
+  return null;
 }
 
 // ==================== SMART GIS AUTO-LOADER (SLOW 4G RETRY) ====================
@@ -10062,6 +10399,12 @@ async function initializeDriveAfterAuth(profile) {
   persistPerUserMeta({ pendingSync: false, lastSyncAt });
   saveSession();
   updateDriveStatus('synced');
+
+  if (isOwnerMode && !staffSessionToken && Array.isArray(staffUsers) && staffUsers.length > 0) {
+    await syncStaffDirectoryToCloud();
+  }
+  await syncShopWithCloud({ pull: true });
+  await syncShopWithCloud({ push: true });
 }
 
 async function syncFromDriveIfChanged() {
@@ -10110,6 +10453,11 @@ function showAuthGate(errorMsg = '', options = {}) {
   closeAccountSheet();
   currentUser = null;
   accessToken = '';
+  idToken = '';
+  staffSessionToken = '';
+  staffOwnerEmail = '';
+  staffOwnerShopName = '';
+  activeStaffUser = null;
   tokenExpiresAt = 0;
   hasRefreshToken = false;
   driveFileId = '';
@@ -10233,14 +10581,17 @@ function showPinLockScreen() {
 }
 
 function startBackgroundPolling() {
-  startPresenceHeartbeat();
+  if (!staffSessionToken) startPresenceHeartbeat();
   if (pollTimer) return;
   pollTimer = setInterval(() => {
-    if (document.visibilityState === 'visible' && currentUser && !currentUser.isLocalOffline) {
-      syncFromDriveIfChanged();
-      if (navigator.onLine) syncCustomerToBackend(currentUser);
+    if (document.visibilityState === 'visible' && currentUser && !currentUser.isLocalOffline && navigator.onLine) {
+      syncShopWithCloud({ pull: true });
+      if (!staffSessionToken) {
+        syncFromDriveIfChanged();
+        syncCustomerToBackend(currentUser);
+      }
     }
-  }, 25000);
+  }, 15000);
 }
 
 function enterStandaloneOfflineMode() {
@@ -10256,6 +10607,110 @@ function enterStandaloneOfflineMode() {
   showPinLockScreen();
 }
 
+async function activateStaffCloudSession(data = {}) {
+  staffSessionToken = String(data.staffToken || '').trim();
+  staffOwnerEmail = String(data.ownerEmail || data.staff?.ownerEmail || '').trim().toLowerCase();
+  staffOwnerShopName = String(data.ownerShopName || data.staff?.ownerShopName || '').trim();
+  const stf = data.staff || {};
+  currentUser = {
+    email: stf.email || data.googleEmail || `${String(stf.staffId || 'staff').toLowerCase()}@${staffOwnerEmail || 'desimuneem.staff'}`,
+    name: stf.name || 'Staff Member',
+    picture: data.googlePicture || '',
+    shopName: staffOwnerShopName,
+    isStaffCloudSession: true,
+  };
+  isOwnerMode = false;
+  isAppUnlocked = true;
+  activeStaffUser = {
+    id: stf.id || stf.staffId,
+    staffId: stf.staffId || '',
+    name: stf.name || 'Staff Member',
+    contact: stf.contact || stf.mobile || stf.email || '',
+    role: stf.role || 'Billing & Counter Staff',
+    permissions: normalizeStaffPermissions ? normalizeStaffPermissions(stf.permissions) : { ...(stf.permissions || {}) },
+  };
+  activePermissions = normalizeStaffPermissions
+    ? normalizeStaffPermissions(activeStaffUser.permissions)
+    : { ...activeStaffUser.permissions };
+  isRateLocked = !activePermissions.editRates;
+
+  loadUserDataFromStorage(staffOwnerEmail);
+  if (staffOwnerShopName) {
+    businessProfile = { ...businessProfile, shopName: staffOwnerShopName };
+  }
+  saveSession();
+
+  await syncShopWithCloud({ pull: true });
+
+  document.getElementById('authGate').classList.add('hidden');
+  document.getElementById('accountDisabledGate').classList.add('hidden');
+  document.getElementById('appLockScreen').classList.add('hidden');
+  document.getElementById('appShell').classList.remove('hidden');
+
+  updateRoleUI();
+  updateRateLockUI();
+  renderAll();
+  updateAccountDrawerUI();
+  updateSupportLinks();
+  updateDriveStatus('synced');
+  startBackgroundPolling();
+  loadPublicAds();
+
+  const shopBanner = staffOwnerShopName || 'Shop';
+  showToast(`✓ Logged into ${shopBanner} as ${activeStaffUser.name} (${activeStaffUser.role})`);
+}
+
+async function loginWithStaffCredentials() {
+  const idEl = document.getElementById('staffLoginIdentifier');
+  const pinEl = document.getElementById('staffLoginPin');
+  const errEl = document.getElementById('staffLoginError');
+  const btn = document.getElementById('btnStaffLogin');
+
+  const identifier = String(idEl?.value || '').trim();
+  const pin = String(pinEl?.value || '').trim();
+  if (errEl) {
+    errEl.innerText = '';
+    errEl.classList.add('hidden');
+  }
+
+  if (!identifier || !/^\d{4}$/.test(pin)) {
+    if (errEl) {
+      errEl.innerText = 'Please enter Mobile / Gmail / Staff ID and your 4-digit PIN.';
+      errEl.classList.remove('hidden');
+    }
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = 'Signing in...';
+  }
+  try {
+    const res = await fetch('/api/staff/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier, pin }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.staffToken) {
+      throw new Error(data.error || 'Staff login failed.');
+    }
+    if (idEl) idEl.value = '';
+    if (pinEl) pinEl.value = '';
+    await activateStaffCloudSession(data);
+  } catch (err) {
+    if (errEl) {
+      errEl.innerText = err?.message || 'Unable to sign in as Staff.';
+      errEl.classList.remove('hidden');
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = 'Login as Staff →';
+    }
+  }
+}
+
 async function completeGoogleLogin(tokenResponse) {
   const loginBtn = document.getElementById('btnGoogleLogin');
   const loginText = document.getElementById('btnGoogleLoginText');
@@ -10265,9 +10720,32 @@ async function completeGoogleLogin(tokenResponse) {
       idToken = String(tokenResponse.id_token || tokenResponse.credential).trim();
     }
     tokenExpiresAt = Date.now() + Number(tokenResponse.expires_in || 3500) * 1000;
-    loginText.innerText = 'Connecting Google Drive...';
+    loginText.innerText = 'Checking account & Drive...';
 
     const profile = await fetchGoogleUserProfile(accessToken);
+
+    // Smart Google Sign-In detection for Gmail Staff added by an Owner
+    if (window.location.protocol !== 'file:') {
+      try {
+        const ctxRes = await fetch('/api/staff/google-context', {
+          headers: { Authorization: `Bearer ${idToken || accessToken}` },
+          cache: 'no-store',
+        });
+        const ctxData = await ctxRes.json().catch(() => ({}));
+        if (ctxRes.ok && ctxData.isStaffMember && ctxData.staff && ctxData.staffToken) {
+          await activateStaffCloudSession({
+            ...ctxData,
+            googleEmail: profile.email,
+            googlePicture: profile.picture,
+          });
+          return;
+        }
+      } catch {}
+    }
+
+    staffSessionToken = '';
+    staffOwnerEmail = '';
+    staffOwnerShopName = '';
     currentUser = {
       ...profile,
       shopName: '',
@@ -10620,9 +11098,37 @@ async function restoreSessionOnBoot() {
     currentUser = storedProfile;
     accessToken = stored?.accessToken || '';
     idToken = stored?.idToken || '';
+    staffSessionToken = stored?.staffSessionToken || '';
+    staffOwnerEmail = stored?.staffOwnerEmail || '';
+    staffOwnerShopName = stored?.staffOwnerShopName || '';
     tokenExpiresAt = Number(stored?.expiresAt || 0);
     driveFileId = stored?.driveFileId || '';
     driveModifiedTime = stored?.driveModifiedTime || '';
+
+    if (staffSessionToken && staffOwnerEmail && stored?.activeStaffUser) {
+      isOwnerMode = false;
+      isAppUnlocked = true;
+      activeStaffUser = stored.activeStaffUser;
+      activePermissions = normalizeStaffPermissions
+        ? normalizeStaffPermissions(activeStaffUser.permissions)
+        : { ...(activeStaffUser.permissions || {}) };
+      isRateLocked = !activePermissions.editRates;
+      loadUserDataFromStorage(staffOwnerEmail);
+      if (staffOwnerShopName) businessProfile = { ...businessProfile, shopName: staffOwnerShopName };
+      document.getElementById('authGate').classList.add('hidden');
+      document.getElementById('accountDisabledGate').classList.add('hidden');
+      document.getElementById('appLockScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      updateRoleUI();
+      updateRateLockUI();
+      renderAll();
+      updateAccountDrawerUI();
+      startBackgroundPolling();
+      await ensureGoogleConfigLoaded();
+      syncShopWithCloud({ pull: true });
+      loadPublicAds();
+      return;
+    }
 
     loadUserDataFromStorage(currentUser.email);
     renderAll();
@@ -11197,7 +11703,45 @@ function updateRoleUI() {
     updateLiveDateTime();
   }
 
-  // Gate Settings / Reset / Store Ops visually in Staff mode
+  // Gate Settings / Reset / Store Ops / Module Tabs strictly by Role & Permissions
+  const toggleHidden = (id, shouldHide) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('hidden', Boolean(shouldHide));
+  };
+
+  if (isOwnerMode) {
+    [
+      'btnTabBilling', 'btnTabHistory', 'btnTabCustomers', 'btnTabStock',
+      'bnavBilling', 'bnavHistory', 'bnavCustomers', 'bnavStock',
+      'btnHomeQuickNewBill', 'btnHomeQuickAddStock', 'btnHomeQuickCollectDue', 'btnHomeQuickBillHistory',
+      'homeTodayCollectionCard', 'btnSidebarNewBill', 'btnSidebarAddStock', 'btnSidebarSender',
+      'newStockEntryCard', 'aiScanStockCard',
+      'btnSoManageUsers', 'btnSoStaffPerms', 'btnBdStoreOps', 'btnBdSecurityPin', 'btnDrawerChangePin',
+      'btnMoreSenderSettings', 'btnMoreRestoreBackup', 'btnResetAllData',
+    ].forEach((id) => toggleHidden(id, false));
+  } else {
+    toggleHidden('btnHomeQuickNewBill', !hasPermission('createBills'));
+    toggleHidden('btnSidebarNewBill', !hasPermission('createBills'));
+    toggleHidden('btnHomeQuickCollectDue', !hasPermission('addUdhaar'));
+    toggleHidden('homeTodayCollectionCard', !hasPermission('addUdhaar'));
+    toggleHidden('btnTabCustomers', !hasPermission('addUdhaar'));
+    toggleHidden('bnavCustomers', !hasPermission('addUdhaar'));
+    toggleHidden('btnHomeQuickAddStock', !hasPermission('stockInOut'));
+    toggleHidden('btnSidebarAddStock', !hasPermission('stockInOut'));
+    toggleHidden('btnTabStock', !hasPermission('stockInOut'));
+    toggleHidden('bnavStock', !hasPermission('stockInOut'));
+    toggleHidden('newStockEntryCard', !hasPermission('stockInOut'));
+    toggleHidden('aiScanStockCard', !hasPermission('stockInOut'));
+    toggleHidden('btnHomeQuickBillHistory', !hasPermission('viewReports'));
+    toggleHidden('btnTabHistory', !hasPermission('viewReports'));
+    toggleHidden('bnavHistory', !hasPermission('viewReports'));
+
+    [
+      'btnSoManageUsers', 'btnSoStaffPerms', 'btnBdStoreOps', 'btnBdSecurityPin',
+      'btnDrawerChangePin', 'btnMoreSenderSettings', 'btnMoreRestoreBackup', 'btnResetAllData', 'btnSidebarSender',
+    ].forEach((id) => toggleHidden(id, true));
+  }
+
   ['btnMoreSenderSettings', 'btnMoreRestoreBackup', 'btnResetAllData', 'btnDrawerChangePin', 'btnBdStoreOps', 'btnBdSecurityPin', 'btnSoManageUsers', 'btnSoStaffPerms'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.style.opacity = isOwnerMode ? '1' : '0.6';
@@ -11474,7 +12018,7 @@ function updateAccountDrawerUI() {
 
   const adminBtn = document.getElementById('btnAdminCustomers');
   if (adminBtn) {
-    adminBtn.classList.toggle('hidden', userEmailKey(currentUser) !== ADMIN_EMAIL);
+    adminBtn.classList.toggle('hidden', !isOwnerMode || Boolean(staffSessionToken) || userEmailKey(currentUser) !== ADMIN_EMAIL);
   }
   const bdSub = document.getElementById('bdHeaderShopSub');
   if (bdSub) {
@@ -11490,12 +12034,26 @@ async function triggerDrawerSyncNow() {
     return;
   }
   updateDriveStatus('syncing');
+  if (staffSessionToken) {
+    try {
+      await syncShopWithCloud({ push: true });
+      await syncShopWithCloud({ pull: true });
+      updateDriveStatus('synced');
+      showToast('✓ Live shop synced!');
+    } catch (err) {
+      updateDriveStatus('error', err?.message || 'Sync error');
+      showToast(err?.message || 'Sync error', true);
+    }
+    return;
+  }
   try {
     await ensureFreshToken();
     if (!driveFileId) {
       await initializeDriveAfterAuth(currentUser);
     } else {
+      await syncShopWithCloud({ pull: true });
       await syncQueue.enqueue(buildDriveSnapshot());
+      await syncShopWithCloud({ push: true });
     }
     await syncCustomerToBackend(currentUser);
     showToast('✓ Synced to Google Drive!');
@@ -11744,6 +12302,7 @@ function renderManageUsersList() {
     return (
       String(u.name || '').toLowerCase().includes(q) ||
       String(u.contact || '').toLowerCase().includes(q) ||
+      String(u.staffId || '').toLowerCase().includes(q) ||
       String(u.role || '').toLowerCase().includes(q)
     );
   });
@@ -11754,6 +12313,7 @@ function renderManageUsersList() {
     const pinShown = revealedPinIds.has(u.id);
     const menuOpen = openActionMenuStaffId === u.id;
     const escapedId = escapeHtml(u.id).replace(/'/g, '&#39;');
+    const stfIdLabel = u.staffId ? `ID: ${escapeHtml(u.staffId)}` : '';
     html += `
       <div class="user-directory-card${isPaused ? ' paused-card' : ''}">
         <div class="user-card-top">
@@ -11769,17 +12329,20 @@ function renderManageUsersList() {
         ${menuOpen ? `
           <div class="user-action-menu">
             <button type="button" onclick="openEditUserModal('${escapedId}')">✏️ Edit User &amp; PIN</button>
+            <button type="button" onclick="shareStaffLoginDetails('${escapedId}')">📲 Share Login on WhatsApp</button>
             <button type="button" onclick="toggleStaffStatus('${escapedId}')">${isPaused ? '▶ Activate User' : '⏸ Pause User'}</button>
             <button type="button" class="danger" onclick="removeStaffUser('${escapedId}')">🗑️ Remove User</button>
           </div>
         ` : ''}
         <div class="user-card-badges">
+          ${stfIdLabel ? `<span class="badge-staff-id">${stfIdLabel}</span>` : ''}
           <span class="badge-role-staff">${escapeHtml(u.role)}</span>
           <span class="${isPaused ? 'badge-status-paused' : 'badge-status-joined'}">${isPaused ? '⏸ Paused' : '✓ Joined / Active'}</span>
           <span class="pin-peek-pill">
             PIN: <strong>${pinShown ? escapeHtml(u.pin) : '••••'}</strong>
             <button type="button" class="pin-eye-btn" onclick="togglePinReveal('${escapedId}')" aria-label="Show staff PIN">${pinShown ? '🙈' : '👁'}</button>
           </span>
+          <button type="button" class="btn-share-login" onclick="shareStaffLoginDetails('${escapedId}')">📲 Share Login</button>
         </div>
         <div class="perm-chips-row">${permissionSummaryChips(u.permissions)}</div>
       </div>
@@ -11907,11 +12470,42 @@ function saveStaffUser() {
     });
   }
 
+  staffUsers = normalizeStaffUsers ? normalizeStaffUsers(staffUsers) : staffUsers;
   persistPerUserStaff();
   renderManageUsersList();
   closeUserFormModal();
   scheduleDriveSync();
+  syncStaffDirectoryToCloud();
   showToast(editId ? `✓ ${name} updated!` : `✓ ${name} added (PIN: ${pin})!`);
+}
+
+function shareStaffLoginDetails(staffId) {
+  const u = staffUsers.find((s) => s.id === staffId || s.staffId === staffId);
+  if (!u) return;
+  openActionMenuStaffId = null;
+  const shopLabel = (businessProfile && businessProfile.shopName) || currentUser?.shopName || 'Desi Muneem Shop';
+  const appUrl = (window.location?.origin && /^https?:\/\//i.test(window.location.origin) && !/localhost|127\.0\.0\.1/.test(window.location.origin))
+    ? window.location.origin
+    : 'https://desimuneem.onrender.com';
+  const lines = [
+    `*${shopLabel} — Staff Login Details*`,
+    `App Link: ${appUrl}`,
+    `Staff Name: ${u.name}`,
+    `Role: ${u.role}`,
+    u.staffId ? `Staff ID: ${u.staffId}` : '',
+    `Login ID: ${u.contact}`,
+    `4-Digit PIN: ${u.pin}`,
+    '',
+    'Open app link & login with Mobile/Email/Staff ID + 4-Digit PIN (or Continue with Google if Gmail added).',
+  ].filter((line, i, arr) => line !== '' || (i > 0 && arr[i - 1] !== ''));
+  const textMsg = lines.join('\n');
+  const encoded = encodeURIComponent(textMsg);
+  const rawContact = String(u.contact || '');
+  const digits = !rawContact.includes('@') ? rawContact.replace(/[^0-9]/g, '') : '';
+  const waUrl = digits.length >= 10
+    ? `https://wa.me/91${digits.slice(-10)}?text=${encoded}`
+    : `https://wa.me/?text=${encoded}`;
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
 }
 
 function toggleStaffStatus(staffId) {
@@ -11924,6 +12518,7 @@ function toggleStaffStatus(staffId) {
   persistPerUserStaff();
   renderManageUsersList();
   scheduleDriveSync();
+  syncStaffDirectoryToCloud();
   showToast(target.status === 'paused' ? `⏸ ${target.name} paused` : `▶ ${target.name} activated`);
 }
 
@@ -11937,6 +12532,7 @@ function removeStaffUser(staffId) {
   persistPerUserStaff();
   renderManageUsersList();
   scheduleDriveSync();
+  syncStaffDirectoryToCloud();
   showToast(`🗑️ ${target.name} removed`);
 }
 
@@ -13009,6 +13605,9 @@ updateLiveDateTime();
 
 // ==================== NAVIGATION, 2-STEP BILL FLOW & SAVE/RENDER ====================
 function switchTab(tabId) {
+  if (!isOwnerMode && tabId === 'tabCustomers' && !requirePermission('addUdhaar', '🔒 Ledger / Udhaar permission required from Owner!')) return;
+  if (!isOwnerMode && tabId === 'tabStock' && !requirePermission('stockInOut', '🔒 Stock Register permission required from Owner!')) return;
+  if (!isOwnerMode && tabId === 'tabHistory' && !requirePermission('viewReports', '🔒 View Profit & Reports permission required from Owner!')) return;
   activeTabId = tabId || 'tabBilling';
   document.querySelectorAll('.tab-content').forEach((el) => {
     el.classList.add('hidden');
@@ -13157,7 +13756,10 @@ function onBillCustKeydown(e) {
 function saveAll() {
   persistPerUserAllData();
   renderAll();
-  scheduleDriveSync();
+  if (!staffSessionToken) {
+    scheduleDriveSync();
+  }
+  syncShopWithCloud({ push: true });
 }
 
 function renderAll() {
@@ -14883,6 +15485,7 @@ function deleteStockItem() {
   const itemName = editingStockKey;
   if (!confirm(`Delete '${itemName}' from stock?`)) return;
   delete inventory[itemName];
+  deletedInventoryKeys.push({ key: itemName, deletedAt: new Date().toISOString() });
   if (Array.isArray(stockEntries)) {
     stockEntries = stockEntries.filter((se) => se && se.itemName !== itemName);
   }
@@ -15294,6 +15897,17 @@ function getNextInvoiceId() {
   return 'DM-' + nextSeq;
 }
 
+function getAuditCreatedByLabel() {
+  if (isOwnerMode) {
+    const ownerName = (businessProfile && businessProfile.ownerName) || currentUser?.name || 'Owner';
+    return `${ownerName} (Owner)`;
+  }
+  if (activeStaffUser && activeStaffUser.name && activeStaffUser.id !== 'default_staff') {
+    return `${activeStaffUser.name} (${activeStaffUser.role || 'Staff'})`;
+  }
+  return 'Staff';
+}
+
 function generateAndSaveBill() {
   if (!requirePermission('createBills', '🔒 Create Bills / Memo permission required from Owner!')) return;
   const name = document.getElementById('billCustName').value.trim();
@@ -15309,26 +15923,32 @@ function generateAndSaveBill() {
   const paidInput = document.getElementById('billPaidAmount').value.trim();
   const paid = paidInput === '' ? grandTotal : parseFloat(paidInput);
   const dueThisBill = Math.max(0, grandTotal - paid);
+  const now = new Date();
+  const nowIso = now.toISOString();
 
   if (!customers[name]) {
-    customers[name] = { name, phone, city: address, due: 0 };
+    customers[name] = { name, phone, city: address, due: 0, updatedAt: nowIso };
   } else {
     if (phone) customers[name].phone = phone;
     if (address) customers[name].city = address;
+    customers[name].updatedAt = nowIso;
   }
   customers[name].due = (customers[name].due || 0) + dueThisBill;
 
   currentInvoiceItems.forEach((it) => {
-    if (inventory[it.item]) inventory[it.item].sold += it.qty;
+    if (inventory[it.item]) {
+      inventory[it.item].sold += it.qty;
+      inventory[it.item].updatedAt = nowIso;
+    }
   });
 
-  const now = new Date();
   const formattedDt = formatDateTimeForActiveLang(now);
   const newInvoice = {
     id: getNextInvoiceId(),
     date: formattedDt.date,
     time: formattedDt.time,
-    createdAtIso: now.toISOString(),
+    createdAtIso: nowIso,
+    createdBy: getAuditCreatedByLabel(),
     customer: { name, phone, address },
     items: [...currentInvoiceItems],
     total: grandTotal,
@@ -15369,6 +15989,17 @@ function populateWordpadPrintArea(inv) {
   document.getElementById('wpCustAddress').innerText = inv.customer.address || 'N/A';
   document.getElementById('wpDate').innerText = dt.date;
   document.getElementById('wpTime').innerText = dt.time;
+  const wpByLine = document.getElementById('wpCreatedByLine');
+  const wpBy = document.getElementById('wpCreatedBy');
+  if (wpByLine && wpBy) {
+    if (inv.createdBy) {
+      wpBy.innerText = inv.createdBy;
+      wpByLine.classList.remove('hidden');
+    } else {
+      wpBy.innerText = '';
+      wpByLine.classList.add('hidden');
+    }
+  }
 
   const wpTbody = document.getElementById('wpTableBody');
   wpTbody.innerHTML = '';
@@ -15403,6 +16034,16 @@ function openBillSuccessPage(inv) {
   if (el('bsCustPhone')) el('bsCustPhone').innerText = inv.customer?.phone ? `📞 ${inv.customer.phone}` : 'No mobile';
   if (el('bsCustCity')) el('bsCustCity').innerText = inv.customer?.address || '—';
   if (el('bsDateTime')) el('bsDateTime').innerText = `${dt.date} • ${dt.time}`;
+  const bsBy = el('bsCreatedBy');
+  if (bsBy) {
+    if (inv.createdBy) {
+      bsBy.innerText = `By: ${inv.createdBy}`;
+      bsBy.classList.remove('hidden');
+    } else {
+      bsBy.innerText = '';
+      bsBy.classList.add('hidden');
+    }
+  }
 
   const bsBody = el('bsItemsBody');
   if (bsBody) {
@@ -15762,12 +16403,12 @@ function recordCustomerCollection(name, amount, mode = 'Cash') {
     time: formattedColDt.time,
     dateKey: getLocalDateKey(now),
     mode: String(mode || 'Cash'),
-    collectedBy: isOwnerMode
-      ? ((businessProfile && businessProfile.ownerName) || currentUser?.name || 'Owner')
-      : (activeStaffUser?.name || 'Staff'),
+    collectedBy: getAuditCreatedByLabel(),
+    createdBy: getAuditCreatedByLabel(),
     createdAt: now.toISOString(),
   };
   cust.due = remainingDue;
+  cust.updatedAt = now.toISOString();
   collections.unshift(entry);
   saveAll();
   if (khataModalCustomerName === name) {
@@ -16113,11 +16754,12 @@ function renderBillHistoryTable(overrideList) {
       row.onclick = () => displayInvoiceInWordPad(inv);
       const timeLabel = invDt.time ? `${escapeHtml(invDt.time)}  ` : '';
       const dueNote = inv.due > 0 ? `Remaining Due: ₹${inv.due}` : 'Settled';
+      const byBadge = inv.createdBy ? ` <span class="created-by-pill">By: ${escapeHtml(inv.createdBy)}</span>` : '';
       row.innerHTML = `
         <div class="paytm-row-left">
           <span class="paytm-row-icon">${PAYTM_OUTLINE_RECEIPT_SVG}</span>
           <div class="paytm-row-info">
-            <div class="paytm-row-title">${timeLabel}${escapeHtml(inv.customer.name)}</div>
+            <div class="paytm-row-title">${timeLabel}${escapeHtml(inv.customer.name)}${byBadge}</div>
             <div class="paytm-row-sub">${escapeHtml(inv.id)} • Paid ₹${inv.paid} • ${dueNote}</div>
           </div>
         </div>
