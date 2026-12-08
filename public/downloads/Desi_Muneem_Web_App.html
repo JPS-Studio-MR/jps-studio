@@ -959,6 +959,13 @@ body {
   line-height: 1;
 }
 
+.paytm-inner-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .paytm-inner-title {
   margin: 0;
   font-size: 26px;
@@ -979,6 +986,82 @@ body {
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
+}
+
+.paytm-title-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 7px 13px;
+  font-size: 0.82rem;
+}
+
+.collapsible-form-trigger-wrap {
+  margin-bottom: 14px;
+}
+
+.btn-expand-entry-card {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1.5px dashed #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+
+.btn-expand-entry-card:hover {
+  background: #dbeafe;
+  border-color: #60a5fa;
+}
+
+.btn-expand-entry-card:active {
+  transform: scale(0.99);
+}
+
+.btn-expand-entry-card.btn-expand-stock {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.btn-expand-entry-card.btn-expand-stock:hover {
+  background: #dcfce7;
+  border-color: #4ade80;
+}
+
+.collapsible-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.collapsible-close-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.btn-plus-icon {
+  flex-shrink: 0;
 }
 
 .page-title-bar {
@@ -5480,7 +5563,7 @@ input[type=number] {
           <button class="btn btn-primary sidebar-btn" id="btnSidebarNewBill" onclick="openNewBillPage()" type="button">
             🧾 <span data-i18n="qaNewBill">New Bill</span>
           </button>
-          <button class="btn btn-in sidebar-btn" id="btnSidebarAddStock" onclick="switchTab('tabStock'); document.getElementById('newStockName').focus();" type="button">
+          <button class="btn btn-in sidebar-btn" id="btnSidebarAddStock" onclick="switchTab('tabStock'); focusAddStockSection();" type="button">
             + <span data-i18n="qaAddStock">Add Stock</span>
           </button>
           <button class="btn btn-ghost sidebar-btn" id="btnSidebarSender" onclick="openSenderSettings()" type="button">
@@ -5566,7 +5649,7 @@ input[type=number] {
                 <span class="action-tile-title" data-i18n="qaNewBill">New Bill</span>
                 <span class="action-tile-sub" data-i18n="qaNewBillSub">Create bills &amp; invoices</span>
               </button>
-              <button type="button" class="action-tile action-in" id="btnHomeQuickAddStock" onclick="switchTab('tabStock'); document.getElementById('newStockName').focus();">
+              <button type="button" class="action-tile action-in" id="btnHomeQuickAddStock" onclick="switchTab('tabStock'); focusAddStockSection();">
                 <span class="action-tile-icon" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
@@ -5638,9 +5721,17 @@ input[type=number] {
                   <polyline points="12 19 5 12 12 5"/>
                 </svg>
               </button>
-              <button type="button" class="paytm-ctx-btn" onclick="openNewBillPage()" data-i18n="qaNewBill">+ New Bill</button>
             </div>
-            <h2 data-i18n="innerTitleBills" class="paytm-inner-title">Bills</h2>
+            <div class="paytm-inner-title-row">
+              <h2 data-i18n="innerTitleBills" class="paytm-inner-title">Bills</h2>
+              <button type="button" id="btnBillsNewBill" class="paytm-ctx-btn paytm-title-action-btn" onclick="openNewBillPage()">
+                <svg class="btn-plus-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span data-i18n="qaNewBill">New Bill</span>
+              </button>
+            </div>
           </div>
 
           <div class="unified-search-bar">
@@ -5688,7 +5779,6 @@ input[type=number] {
                   <polyline points="12 19 5 12 12 5"/>
                 </svg>
               </button>
-              <button type="button" class="paytm-ctx-btn" onclick="openNewBillPage()" data-i18n="qaNewBill">+ New Bill</button>
             </div>
             <h2 id="ledgerInnerPageTitle" data-i18n="innerTitleLedger" class="paytm-inner-title">Ledger</h2>
           </div>
@@ -5718,8 +5808,23 @@ input[type=number] {
             </div>
           </div>
 
-          <div class="surface-card" id="addCustomerFormCard">
-            <h3 data-i18n="addCustTitle" class="section-heading">➕ Add New Customer Account</h3>
+          <div id="addCustomerToggleWrap" class="collapsible-form-trigger-wrap">
+            <button type="button" id="btnOpenAddCustomerForm" class="btn-expand-entry-card" onclick="openAddCustomerForm()">
+              <svg class="btn-plus-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span data-i18n="addCustTriggerBtn">Add New Customer Account</span>
+            </button>
+          </div>
+
+          <div class="surface-card hidden" id="addCustomerFormCard">
+            <div class="card-header-row" style="margin-bottom:12px;">
+              <h3 data-i18n="addCustTitle" class="section-heading" style="margin:0;">➕ Add New Customer Account</h3>
+              <button type="button" id="btnCloseAddCustomerForm" class="collapsible-close-btn" onclick="closeAddCustomerForm()" aria-label="Cancel">
+                ✕ <span data-i18n="btnCancel">Cancel</span>
+              </button>
+            </div>
             <div class="customer-add-grid">
               <div class="form-group" style="margin-bottom:0;">
                 <input type="text" id="newCustName" data-i18n-placeholder="phCustName" placeholder="Customer Name *" />
@@ -5789,7 +5894,6 @@ input[type=number] {
                   <polyline points="12 19 5 12 12 5"/>
                 </svg>
               </button>
-              <button type="button" class="paytm-ctx-btn" onclick="focusAddStockSection()" data-i18n="qaAddStock">+ Add Stock</button>
             </div>
             <h2 data-i18n="innerTitleStock" class="paytm-inner-title">Stock</h2>
           </div>
@@ -5821,10 +5925,25 @@ input[type=number] {
             </div>
           </div>
 
-          <div class="surface-card" id="newStockEntryCard">
+          <div id="addStockToggleWrap" class="collapsible-form-trigger-wrap">
+            <button type="button" id="btnOpenAddStockForm" class="btn-expand-entry-card btn-expand-stock" onclick="openAddStockForm()">
+              <svg class="btn-plus-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span data-i18n="qaAddStock">Add Stock</span>
+            </button>
+          </div>
+
+          <div class="surface-card hidden" id="newStockEntryCard">
             <div class="card-header-row">
               <h3 data-i18n="stockInTitle" class="section-heading" style="margin:0;">📦 New Stock Entry</h3>
-              <span id="stockFormBadge" data-i18n="stockLockBadge" class="mini-badge mini-badge-icon" title="Locked" aria-label="Locked">🔒</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="stockFormBadge" data-i18n="stockLockBadge" class="mini-badge mini-badge-icon" title="Locked" aria-label="Locked">🔒</span>
+                <button type="button" id="btnCloseAddStockForm" class="collapsible-close-btn" onclick="closeAddStockForm()" aria-label="Cancel">
+                  ✕ <span data-i18n="btnCancel">Cancel</span>
+                </button>
+              </div>
             </div>
 
             <div class="stock-entry-grid">
@@ -8300,6 +8419,7 @@ const i18nDict = {
     thPaid: "Paid",
     thDue: "Due",
     addCustTitle: "➕ Add New Customer Account",
+    addCustTriggerBtn: "Add New Customer Account",
     btnSaveCust: "+ Save Customer",
     khataTitle: "👥 Customer Credit Ledger",
     thCustName: "Customer Name",
@@ -8627,6 +8747,7 @@ const i18nDict = {
     thPaid: "Jama Cash",
     thDue: "Udhaari",
     addCustTitle: "➕ Naya Customer Khata Jodein",
+    addCustTriggerBtn: "Naya Customer Khata Jodein",
     btnSaveCust: "+ Khata Save Karein",
     khataTitle: "👥 Customer Udhaari Bahi-Khata",
     thCustName: "Customer Name",
@@ -8954,6 +9075,7 @@ const i18nDict = {
     thPaid: "जमा नकद",
     thDue: "उधारी",
     addCustTitle: "➕ नया ग्राहक खाता जोड़ें",
+    addCustTriggerBtn: "नया ग्राहक खाता जोड़ें",
     btnSaveCust: "+ खाता सुरक्षित करें",
     khataTitle: "👥 ग्राहक उधारी बहीखाता",
     thCustName: "ग्राहक का नाम",
@@ -9281,6 +9403,7 @@ const i18nDict = {
     thPaid: "ਜਮ੍ਹਾਂ ਨਕਦ",
     thDue: "ਉਧਾਰੀ",
     addCustTitle: "➕ ਨਵਾਂ ਗਾਹਕ ਖਾਤਾ ਜੋੜੋ",
+    addCustTriggerBtn: "ਨਵਾਂ ਗਾਹਕ ਖਾਤਾ ਜੋੜੋ",
     btnSaveCust: "+ ਖਾਤਾ ਸੇਵ ਕਰੋ",
     khataTitle: "👥 ਗਾਹਕ ਉਧਾਰ ਖਾਤਾ",
     thCustName: "ਗਾਹਕ ਦਾ ਨਾਮ",
@@ -11993,13 +12116,14 @@ function updateRoleUI() {
       'bnavBilling', 'bnavHistory', 'bnavCustomers', 'bnavStock',
       'btnHomeQuickNewBill', 'btnHomeQuickAddStock', 'btnHomeQuickCollectDue', 'btnHomeQuickBillHistory',
       'homeTodayCollectionCard', 'btnSidebarNewBill', 'btnSidebarAddStock', 'btnSidebarSender',
-      'newStockEntryCard', 'aiScanStockCard',
+      'btnBillsNewBill', 'aiScanStockCard',
       'btnSoManageUsers', 'btnSoStaffPerms', 'btnBdStoreOps', 'btnBdSecurityPin', 'btnDrawerChangePin',
       'btnMoreSenderSettings', 'btnMoreRestoreBackup', 'btnResetAllData',
     ].forEach((id) => toggleHidden(id, false));
   } else {
     toggleHidden('btnHomeQuickNewBill', !hasPermission('createBills'));
     toggleHidden('btnSidebarNewBill', !hasPermission('createBills'));
+    toggleHidden('btnBillsNewBill', !hasPermission('createBills'));
     toggleHidden('btnHomeQuickCollectDue', !hasPermission('addUdhaar'));
     toggleHidden('homeTodayCollectionCard', !hasPermission('addUdhaar'));
     toggleHidden('btnTabCustomers', !hasPermission('addUdhaar'));
@@ -12008,7 +12132,6 @@ function updateRoleUI() {
     toggleHidden('btnSidebarAddStock', !hasPermission('stockInOut'));
     toggleHidden('btnTabStock', !hasPermission('stockInOut'));
     toggleHidden('bnavStock', !hasPermission('stockInOut'));
-    toggleHidden('newStockEntryCard', !hasPermission('stockInOut'));
     toggleHidden('aiScanStockCard', !hasPermission('stockInOut'));
     toggleHidden('btnHomeQuickBillHistory', !hasPermission('viewReports'));
     toggleHidden('btnTabHistory', !hasPermission('viewReports'));
@@ -12019,6 +12142,7 @@ function updateRoleUI() {
       'btnDrawerChangePin', 'btnMoreSenderSettings', 'btnMoreRestoreBackup', 'btnResetAllData', 'btnSidebarSender',
     ].forEach((id) => toggleHidden(id, true));
   }
+  if (typeof syncCollapsibleEntryForms === 'function') syncCollapsibleEntryForms();
 
   ['btnMoreSenderSettings', 'btnMoreRestoreBackup', 'btnResetAllData', 'btnDrawerChangePin', 'btnBdStoreOps', 'btnBdSecurityPin', 'btnSoManageUsers', 'btnSoStaffPerms'].forEach((id) => {
     const el = document.getElementById(id);
@@ -13911,11 +14035,57 @@ function updateLiveDateTime() {
 updateLiveDateTime();
 
 // ==================== NAVIGATION, 2-STEP BILL FLOW & SAVE/RENDER ====================
+let isAddCustomerFormOpen = false;
+let isAddStockFormOpen = false;
+
+function syncCollapsibleEntryForms() {
+  const canStock = isOwnerMode || hasPermission('stockInOut');
+  const canCustomer = (isOwnerMode || hasPermission('addUdhaar')) && activeLedgerView === 'customers';
+
+  const stockCard = document.getElementById('newStockEntryCard');
+  const stockWrap = document.getElementById('addStockToggleWrap');
+  if (stockCard) stockCard.classList.toggle('hidden', !(canStock && isAddStockFormOpen));
+  if (stockWrap) stockWrap.classList.toggle('hidden', !(canStock && !isAddStockFormOpen));
+
+  const custCard = document.getElementById('addCustomerFormCard');
+  const custWrap = document.getElementById('addCustomerToggleWrap');
+  if (custCard) custCard.classList.toggle('hidden', !(canCustomer && isAddCustomerFormOpen));
+  if (custWrap) custWrap.classList.toggle('hidden', !(canCustomer && !isAddCustomerFormOpen));
+}
+
+function openAddCustomerForm() {
+  if (!requirePermission('addUdhaar', '🔒 Add Udhaar / Jama permission required from Owner!')) return;
+  isAddCustomerFormOpen = true;
+  syncCollapsibleEntryForms();
+  const inp = document.getElementById('newCustName');
+  if (inp) inp.focus();
+}
+
+function closeAddCustomerForm() {
+  isAddCustomerFormOpen = false;
+  syncCollapsibleEntryForms();
+}
+
+function openAddStockForm() {
+  if (!requirePermission('stockInOut', '🔒 Stock In / Out permission required from Owner!')) return;
+  isAddStockFormOpen = true;
+  syncCollapsibleEntryForms();
+  const nameEl = document.getElementById('newStockName');
+  if (nameEl) nameEl.focus();
+}
+
+function closeAddStockForm() {
+  isAddStockFormOpen = false;
+  syncCollapsibleEntryForms();
+}
+
 function switchTab(tabId) {
   if (!isOwnerMode && tabId === 'tabCustomers' && !requirePermission('addUdhaar', '🔒 Ledger / Udhaar permission required from Owner!')) return;
   if (!isOwnerMode && tabId === 'tabStock' && !requirePermission('stockInOut', '🔒 Stock Register permission required from Owner!')) return;
   if (!isOwnerMode && tabId === 'tabHistory' && !requirePermission('viewReports', '🔒 View Profit & Reports permission required from Owner!')) return;
   activeTabId = tabId || 'tabBilling';
+  isAddCustomerFormOpen = false;
+  isAddStockFormOpen = false;
   document.querySelectorAll('.tab-content').forEach((el) => {
     el.classList.add('hidden');
     el.classList.remove('active');
@@ -13936,18 +14106,18 @@ function switchTab(tabId) {
     const el = document.getElementById(id);
     if (el) el.classList.add('active');
   });
+  syncCollapsibleEntryForms();
   syncTopBarVisibility();
   const scrollArea = document.getElementById('mainScrollArea');
   if (scrollArea) scrollArea.scrollTop = 0;
 }
 
 function focusAddStockSection() {
+  openAddStockForm();
   const card = document.getElementById('newStockEntryCard');
   if (card && typeof card.scrollIntoView === 'function') {
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  const nameEl = document.getElementById('newStockName');
-  if (nameEl) nameEl.focus();
 }
 
 function goHomeScreen() {
@@ -14709,7 +14879,7 @@ function addStock() {
   applyDealerPhoneValue('', false);
   if (!isOwnerMode) updateLiveDateTime();
   showToast(`✓ '${name}': ${qty} PC saved`);
-  document.getElementById('newStockName').focus();
+  closeAddStockForm();
 }
 
 function upsertStockEntryRecord({ name, qty, saleRate, buyRate, dealerName, dealerPhone, customDate, customTime, preserveBlankRates = true }) {
@@ -16483,13 +16653,13 @@ function setLedgerView(view) {
     btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
   });
 
-  const addCard = document.getElementById('addCustomerFormCard');
   const custSec = document.getElementById('customersDirectorySection');
   const colSec = document.getElementById('collectionsListSection');
   const filterBtn = document.getElementById('btnCustomerFilterOpen');
 
   const isCustomers = activeLedgerView === 'customers';
-  if (addCard) addCard.classList.toggle('hidden', !isCustomers);
+  if (!isCustomers) isAddCustomerFormOpen = false;
+  syncCollapsibleEntryForms();
   if (custSec) custSec.classList.toggle('hidden', !isCustomers);
   if (colSec) colSec.classList.toggle('hidden', isCustomers);
   if (filterBtn) filterBtn.classList.toggle('hidden', !isCustomers);
@@ -16975,6 +17145,7 @@ function saveManualCustomer() {
   document.getElementById('newCustPhone').value = '';
   document.getElementById('newCustCity').value = '';
   document.getElementById('newCustOpeningDue').value = '';
+  closeAddCustomerForm();
   showToast('✓ Customer saved!');
 }
 
