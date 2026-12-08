@@ -4630,43 +4630,28 @@ input[type=number] {
 }
 
 .ai-scan-card {
-  background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
-  border: 1px solid #bfdbfe;
+  background: #ffffff;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 14px 16px;
+  padding: 16px;
   margin-bottom: 14px;
   box-shadow: var(--shadow);
 }
 
 .ai-scan-head {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 12px;
 }
 
 .ai-scan-title {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 1.3rem;
   font-weight: 800;
-  color: #1e3a8a;
-}
-
-.ai-scan-sub {
-  margin: 2px 0 0;
-  font-size: 0.78rem;
-  color: #475569;
-}
-
-.ai-scan-badge {
-  background: #4f46e5;
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 3px 9px;
-  border-radius: 999px;
-  white-space: nowrap;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .ai-scan-actions {
@@ -4742,8 +4727,14 @@ input[type=number] {
 
 .ai-scan-row-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .ai-scan-row-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .ai-scan-row-metrics label {
@@ -5898,14 +5889,10 @@ input[type=number] {
             <h2 data-i18n="innerTitleStock" class="paytm-inner-title">Stock</h2>
           </div>
 
-          <!-- AI Scan Bill / Parchhi Card -->
+          <!-- AI Scan Bill Card -->
           <div class="ai-scan-card" id="aiScanStockCard">
             <div class="ai-scan-head">
-              <div>
-                <h3 class="ai-scan-title" data-i18n="aiScanTitle">✨ AI Scan Bill / Parchhi</h3>
-                <p class="ai-scan-sub" data-i18n="aiScanSub">Auto-extract items, qty &amp; rates from wholesale bill or handwritten parchhi</p>
-              </div>
-              <span class="ai-scan-badge">Gemini AI</span>
+              <h3 class="ai-scan-title" data-i18n="aiScanTitle">AI Scan Bill</h3>
             </div>
             <input type="file" id="aiScanCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleAiStockFileSelected(event)" />
             <input type="file" id="aiScanGalleryInput" accept="image/*" class="hidden" onchange="handleAiStockFileSelected(event)" />
@@ -5921,7 +5908,7 @@ input[type=number] {
             </div>
             <div id="aiScanLoader" class="ai-scan-loader hidden" role="status">
               <span class="ai-scan-spinner" aria-hidden="true"></span>
-              <span id="aiScanLoaderText" data-i18n="aiScanningText">✨ Reading bill / parchhi with Gemini AI...</span>
+              <span id="aiScanLoaderText" data-i18n="aiScanningText">Scanning bill items &amp; rates...</span>
             </div>
           </div>
 
@@ -6873,7 +6860,7 @@ input[type=number] {
     <div class="modal modal-lg modal-flex-shell modal-animated-card">
       <div class="modal-header">
         <div>
-          <h3 id="aiScanModalTitle" style="margin:0;" data-i18n="aiReviewTitle">✨ Review Scanned Bill / Parchhi</h3>
+          <h3 id="aiScanModalTitle" style="margin:0;" data-i18n="aiReviewTitle">Review Scanned Bill</h3>
           <small id="aiScanReviewCount" style="color:var(--text-muted); font-size:0.78rem;">0 items extracted</small>
         </div>
         <button type="button" onclick="closeAiScanReviewModal()" class="modal-close" aria-label="Close">✕</button>
@@ -6903,7 +6890,7 @@ input[type=number] {
       <div class="modal-footer" style="justify-content:space-between;">
         <button type="button" onclick="closeAiScanReviewModal()" data-i18n="btnCancel" class="btn btn-ghost">Cancel</button>
         <button type="button" id="btnSaveAllScannedStock" onclick="saveAllAiScannedItems()" data-i18n="btnSaveAllScanned" class="btn btn-in">
-          + Save All Scanned Items to Stock
+          Save All to Stock
         </button>
       </div>
     </div>
@@ -8658,14 +8645,13 @@ const i18nDict = {
     btnSendSms: "Send SMS",
     btnCreateNextBill: "Create Next Bill",
     btnDoneBackHome: "Done (Back to Home)",
-    aiScanTitle: "✨ AI Scan Bill / Parchhi",
-    aiScanSub: "Auto-extract items, qty & rates from wholesale bill or handwritten parchhi",
+    aiScanTitle: "AI Scan Bill",
     btnAiCamera: "Camera Scan",
     btnAiGallery: "Upload Photo (Gallery)",
-    aiScanningText: "✨ Reading bill / parchhi with Gemini AI...",
-    aiReviewTitle: "✨ Review Scanned Bill / Parchhi",
+    aiScanningText: "Scanning bill items & rates...",
+    aiReviewTitle: "Review Scanned Bill",
     btnAiAddRow: "+ Add Row",
-    btnSaveAllScanned: "+ Save All Scanned Items to Stock"
+    btnSaveAllScanned: "Save All to Stock"
   },
   hinglish: {
     appSubtitle: "Wholesale Automation App",
@@ -8986,14 +8972,13 @@ const i18nDict = {
     btnSendSms: "Send SMS",
     btnCreateNextBill: "Create Next Bill",
     btnDoneBackHome: "Done (Back to Home)",
-    aiScanTitle: "✨ AI Scan Bill / Parchhi",
-    aiScanSub: "Handwritten parchhi ya wholesale bill ki photo se stock auto-bharein",
+    aiScanTitle: "AI Scan Bill",
     btnAiCamera: "Camera Scan",
     btnAiGallery: "Upload Photo (Gallery)",
-    aiScanningText: "✨ AI se bill / parchhi padha ja raha hai...",
-    aiReviewTitle: "✨ Review Scanned Bill / Parchhi",
+    aiScanningText: "Bill ke items aur rates padhe ja rahe hain...",
+    aiReviewTitle: "Review Scanned Bill",
     btnAiAddRow: "+ Add Row",
-    btnSaveAllScanned: "+ Save All Scanned Items to Stock"
+    btnSaveAllScanned: "Save All to Stock"
   },
   hindi: {
     appSubtitle: "होलसेल ऑटोमेशन ऐप",
@@ -9314,14 +9299,13 @@ const i18nDict = {
     btnSendSms: "SMS भेजें",
     btnCreateNextBill: "नया अगला बिल बनाएं",
     btnDoneBackHome: "होम पर वापस जाएं",
-    aiScanTitle: "✨ AI बिल / पर्ची स्कैन",
-    aiScanSub: "हाथ की पर्ची या थोक बिल से आइटम, मात्रा और रेट अपने आप निकालें",
+    aiScanTitle: "AI बिल स्कैन",
     btnAiCamera: "कैमरा स्कैन",
     btnAiGallery: "फोटो अपलोड (गैलरी)",
-    aiScanningText: "✨ Gemini AI से बिल / पर्ची पढ़ी जा रही है...",
-    aiReviewTitle: "✨ स्कैन किए गए आइटम जांचें",
+    aiScanningText: "बिल के आइटम और रेट पढ़े जा रहे हैं...",
+    aiReviewTitle: "स्कैन बिल जांचें",
     btnAiAddRow: "+ नई पंक्ति जोड़ें",
-    btnSaveAllScanned: "+ सभी स्कैन आइटम स्टॉक में सेव करें"
+    btnSaveAllScanned: "सभी स्टॉक में सेव करें"
   },
   punjabi: {
     appSubtitle: "ਹੋਲਸੇਲ ਆਟੋਮੇਸ਼ਨ ਐਪ",
@@ -9642,14 +9626,13 @@ const i18nDict = {
     btnSendSms: "SMS ਭੇਜੋ",
     btnCreateNextBill: "ਅਗਲਾ ਨਵਾਂ ਬਿੱਲ ਬਣਾਓ",
     btnDoneBackHome: "ਹੋਮ ਤੇ ਵਾਪਸ ਜਾਓ",
-    aiScanTitle: "✨ AI ਬਿੱਲ / ਪਰਚੀ ਸਕੈਨ",
-    aiScanSub: "ਹੱਥ ਦੀ ਪਰਚੀ ਜਾਂ ਥੋਕ ਬਿੱਲ ਤੋਂ ਆਈਟਮ, ਮਾਤਰਾ ਅਤੇ ਰੇਟ ਆਪਣੇ ਆਪ ਭਰੋ",
+    aiScanTitle: "AI ਬਿੱਲ ਸਕੈਨ",
     btnAiCamera: "ਕੈਮਰਾ ਸਕੈਨ",
     btnAiGallery: "ਫੋਟੋ ਅਪਲੋਡ (ਗੈਲਰੀ)",
-    aiScanningText: "✨ Gemini AI ਨਾਲ ਬਿੱਲ / ਪਰਚੀ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ...",
-    aiReviewTitle: "✨ ਸਕੈਨ ਕੀਤੇ ਆਈਟਮ ਜਾਂਚੋ",
+    aiScanningText: "ਬਿੱਲ ਦੇ ਆਈਟਮ ਅਤੇ ਰੇਟ ਪੜ੍ਹੇ ਜਾ ਰਹੇ ਹਨ...",
+    aiReviewTitle: "ਸਕੈਨ ਬਿੱਲ ਜਾਂਚੋ",
     btnAiAddRow: "+ ਨਵੀਂ ਲਾਈਨ ਜੋੜੋ",
-    btnSaveAllScanned: "+ ਸਾਰੇ ਸਕੈਨ ਆਈਟਮ ਸਟਾਕ ਵਿੱਚ ਸੇਵ ਕਰੋ"
+    btnSaveAllScanned: "ਸਾਰੇ ਸਟਾਕ ਵਿੱਚ ਸੇਵ ਕਰੋ"
   }
 };
 
@@ -14978,8 +14961,7 @@ function compressStockScanImage(file) {
       img.onerror = () => resolve({ dataUrl: rawDataUrl, mimeType: file.type || 'image/jpeg' });
       img.onload = () => {
         try {
-          const maxWidth = 1024;
-          const MAX_BYTES = 200 * 1024;
+          const maxWidth = 1600;
           let { width, height } = img;
           if (width > maxWidth) {
             const scale = maxWidth / width;
@@ -14989,34 +14971,12 @@ function compressStockScanImage(file) {
           const canvas = document.createElement('canvas');
           const ctx = canvas.getContext?.('2d');
           if (!ctx) return resolve({ dataUrl: rawDataUrl, mimeType: file.type || 'image/jpeg' });
-
-          const encodeAt = (w, h, q) => {
-            canvas.width = w;
-            canvas.height = h;
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(img, 0, 0, w, h);
-            return canvas.toDataURL('image/jpeg', q);
-          };
-
-          const estimateBytes = (url) => {
-            const commaIdx = String(url || '').indexOf(',');
-            const b64 = commaIdx >= 0 ? url.slice(commaIdx + 1) : '';
-            return Math.ceil((b64.length * 3) / 4);
-          };
-
-          let dataUrl = encodeAt(width, height, 0.75);
-          for (const q of [0.68, 0.6, 0.52]) {
-            if (estimateBytes(dataUrl) <= MAX_BYTES) break;
-            dataUrl = encodeAt(width, height, q);
-          }
-          if (estimateBytes(dataUrl) > MAX_BYTES && width > 720) {
-            const downW = Math.max(720, Math.round(width * 0.8));
-            const downH = Math.max(1, Math.round((height * downW) / Math.max(1, width)));
-            dataUrl = encodeAt(downW, downH, 0.65);
-          }
-
-          resolve({ dataUrl, mimeType: 'image/jpeg' });
+          canvas.width = width;
+          canvas.height = height;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve({ dataUrl: canvas.toDataURL('image/jpeg', 0.85), mimeType: 'image/jpeg' });
         } catch {
           resolve({ dataUrl: rawDataUrl, mimeType: file.type || 'image/jpeg' });
         }
@@ -15114,18 +15074,20 @@ function openAiScanReviewModal(scanResult = {}) {
     const itemName = String(it.itemName || '').trim();
     const matchedKey = findMatchingInventoryKey(itemName);
     const existingSaleRate = matchedKey ? Number(inventory[matchedKey]?.saleRate || 0) : 0;
-    const explicitRate = Number(it.saleRate ?? it.suggestedSaleRate ?? 0) || 0;
+    const explicitRate = Number(it.mrp ?? it.saleRate ?? it.suggestedSaleRate ?? 0) || 0;
     const resolvedSaleRate = existingSaleRate > 0 ? existingSaleRate : (explicitRate > 0 ? explicitRate : '');
+    const unitRaw = String(it.unit || 'PC').trim() || 'PC';
     return {
       itemName,
       qty: Math.max(1, parseInt(it.qty || it.quantity || 1, 10) || 1),
+      unit: unitRaw,
       purchaseRate: Number(it.purchaseRate ?? it.buyRate ?? 0) || 0,
       saleRate: resolvedSaleRate,
     };
   });
 
   if (aiScannedItemsState.length === 0) {
-    aiScannedItemsState.push({ itemName: '', qty: 1, purchaseRate: 0, saleRate: '' });
+    aiScannedItemsState.push({ itemName: '', qty: 1, unit: 'PC', purchaseRate: 0, saleRate: '' });
   }
 
   renderAiScanItemsList();
@@ -15164,9 +15126,13 @@ function renderAiScanItemsList() {
     return;
   }
 
+  const UNIT_OPTIONS = ['PC', 'Case', 'Box', 'Bori', 'Bag', 'Kg', 'Tin'];
+
   aiScannedItemsState.forEach((row, idx) => {
     const matched = findMatchingInventoryKey(row.itemName);
     const saleRateVal = (row.saleRate !== '' && row.saleRate !== null && row.saleRate !== undefined) ? row.saleRate : '';
+    const currUnit = String(row.unit || 'PC').trim() || 'PC';
+    const unitOpts = UNIT_OPTIONS.includes(currUnit) ? UNIT_OPTIONS : [currUnit, ...UNIT_OPTIONS];
     const card = document.createElement('div');
     card.className = 'ai-scan-row-card';
     card.innerHTML = `
@@ -15179,15 +15145,21 @@ function renderAiScanItemsList() {
       </div>
       <div class="ai-scan-row-metrics">
         <div>
-          <label>Qty (PC)</label>
+          <label>Qty</label>
           <input type="number" min="1" value="${row.qty}" oninput="updateAiScannedRowField(${idx}, 'qty', this.value)" />
         </div>
         <div>
-          <label>Purchase Rate / PC (₹)</label>
+          <label>Unit</label>
+          <select onchange="updateAiScannedRowField(${idx}, 'unit', this.value)">
+            ${unitOpts.map((u) => `<option value="${escapeHtml(u)}"${u === currUnit ? ' selected' : ''}>${escapeHtml(u)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label>Purchase Rate (₹)</label>
           <input type="number" min="0" step="any" value="${row.purchaseRate}" oninput="updateAiScannedRowField(${idx}, 'purchaseRate', this.value)" />
         </div>
         <div>
-          <label>Sale Rate / PC (₹)</label>
+          <label>Sale Rate / MRP (₹)</label>
           <input type="number" min="0" step="any" id="aiSaleRateInput_${idx}" value="${saleRateVal}" placeholder="Sale Rate (₹)" oninput="updateAiScannedRowField(${idx}, 'saleRate', this.value)" />
         </div>
       </div>
@@ -15222,6 +15194,8 @@ function updateAiScannedRowField(idx, field, val) {
     }
   } else if (field === 'qty') {
     row.qty = Math.max(0, parseInt(val, 10) || 0);
+  } else if (field === 'unit') {
+    row.unit = String(val || 'PC').trim() || 'PC';
   } else if (field === 'purchaseRate') {
     row.purchaseRate = Math.max(0, parseFloat(val) || 0);
   } else if (field === 'saleRate' || field === 'suggestedSaleRate') {
@@ -15231,7 +15205,7 @@ function updateAiScannedRowField(idx, field, val) {
 }
 
 function addEmptyAiScannedRow() {
-  aiScannedItemsState.push({ itemName: '', qty: 1, purchaseRate: 0, saleRate: '' });
+  aiScannedItemsState.push({ itemName: '', qty: 1, unit: 'PC', purchaseRate: 0, saleRate: '' });
   renderAiScanItemsList();
 }
 
