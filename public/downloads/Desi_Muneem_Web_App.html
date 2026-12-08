@@ -14978,22 +14978,45 @@ function compressStockScanImage(file) {
       img.onerror = () => resolve({ dataUrl: rawDataUrl, mimeType: file.type || 'image/jpeg' });
       img.onload = () => {
         try {
-          const maxWidth = 1280;
+          const maxWidth = 1024;
+          const MAX_BYTES = 200 * 1024;
           let { width, height } = img;
-          if (width > maxWidth || height > maxWidth) {
-            const scale = Math.min(maxWidth / width, maxWidth / height);
-            width = Math.max(1, Math.round(width * scale));
+          if (width > maxWidth) {
+            const scale = maxWidth / width;
+            width = maxWidth;
             height = Math.max(1, Math.round(height * scale));
           }
           const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
           const ctx = canvas.getContext?.('2d');
           if (!ctx) return resolve({ dataUrl: rawDataUrl, mimeType: file.type || 'image/jpeg' });
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, width, height);
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve({ dataUrl: canvas.toDataURL('image/jpeg', 0.82), mimeType: 'image/jpeg' });
+
+          const encodeAt = (w, h, q) => {
+            canvas.width = w;
+            canvas.height = h;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            return canvas.toDataURL('image/jpeg', q);
+          };
+
+          const estimateBytes = (url) => {
+            const commaIdx = String(url || '').indexOf(',');
+            const b64 = commaIdx >= 0 ? url.slice(commaIdx + 1) : '';
+            return Math.ceil((b64.length * 3) / 4);
+          };
+
+          let dataUrl = encodeAt(width, height, 0.75);
+          for (const q of [0.68, 0.6, 0.52]) {
+            if (estimateBytes(dataUrl) <= MAX_BYTES) break;
+            dataUrl = encodeAt(width, height, q);
+          }
+          if (estimateBytes(dataUrl) > MAX_BYTES && width > 720) {
+            const downW = Math.max(720, Math.round(width * 0.8));
+            const downH = Math.max(1, Math.round((height * downW) / Math.max(1, width)));
+            dataUrl = encodeAt(downW, downH, 0.65);
+          }
+
+          resolve({ dataUrl, mimeType: 'image/jpeg' });
         } catch {
           resolve({ dataUrl: rawDataUrl, mimeType: file.type || 'image/jpeg' });
         }
@@ -15002,6 +15025,45 @@ function compressStockScanImage(file) {
     };
     reader.readAsDataURL(file);
   });
+}
+
+const AI_SCAN_TRANSIENT_STATUSES = new Set([429, 503]);
+
+async function postAiScanWithSilentRetry(payload, maxRetries = 2) {
+  let attempt = 0;
+  while (true) {
+    let res;
+    let data = {};
+    try {
+      res = await fetch('/api/ai-scan-stock', {
+        method: 'POST',
+        headers: getBackendAuthHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(payload),
+      });
+      data = await res.json().catch(() => ({}));
+    } catch (networkErr) {
+      if (attempt < maxRetries) {
+        attempt += 1;
+        await new Promise((r) => setTimeout(r, 400 * attempt));
+        continue;
+      }
+      throw networkErr;
+    }
+
+    if (res.ok) return data;
+
+    if (AI_SCAN_TRANSIENT_STATUSES.has(res.status) && attempt < maxRetries) {
+      attempt += 1;
+      await new Promise((r) => setTimeout(r, 450 * attempt));
+      continue;
+    }
+
+    let msg = String(data.error || `AI Scan failed (HTTP ${res.status}).`);
+    if (data.details && !msg.includes(String(data.details))) {
+      msg += ` (${data.details})`;
+    }
+    throw new Error(msg);
+  }
 }
 
 async function handleAiStockFileSelected(event) {
@@ -15018,19 +15080,7 @@ async function handleAiStockFileSelected(event) {
 
   try {
     const { dataUrl, mimeType } = await compressStockScanImage(file);
-    const res = await fetch('/api/ai-scan-stock', {
-      method: 'POST',
-      headers: getBackendAuthHeaders({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify({ imageBase64: dataUrl, mimeType }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      let msg = String(data.error || `AI Scan failed (HTTP ${res.status}).`);
-      if (data.details && !msg.includes(String(data.details))) {
-        msg += ` (${data.details})`;
-      }
-      throw new Error(msg);
-    }
+    const data = await postAiScanWithSilentRetry({ imageBase64: dataUrl, mimeType }, 2);
     openAiScanReviewModal(data);
     showToast(`✓ ${(data.items || []).length} items scanned from bill!`);
   } catch (err) {
