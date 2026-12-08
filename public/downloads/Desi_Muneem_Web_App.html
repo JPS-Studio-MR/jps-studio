@@ -7806,6 +7806,22 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
+const escapeHTML = escapeHtml;
+
+function sanitizeUrl(rawUrl, allowDataImage = false) {
+  const url = String(rawUrl || '').trim();
+  if (!url) return '';
+  if (/^(https?:|mailto:|tel:|whatsapp:)/i.test(url)) return url;
+  if (url.startsWith('/') && !url.startsWith('//')) return url;
+  if (allowDataImage && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$/i.test(url)) {
+    return url;
+  }
+  return '';
+}
+
+function escapeJsAttrArg(str) {
+  return String(str ?? '').replace(/'/g, '%27').replace(/\\/g, '%5C');
+}
 
 function normalizeLanguageKey(raw) {
   if (raw === 'en' || raw === 'english') return 'english';
@@ -9230,7 +9246,17 @@ let googleClientId = '';
 let offlineAuthEnabled = false;
 let currentUser = null;
 let accessToken = '';
+let idToken = '';
 let tokenExpiresAt = 0;
+
+function getBackendAuthToken() {
+  return String(idToken || accessToken || '').trim();
+}
+
+function getBackendAuthHeaders(extra = {}) {
+  const tok = getBackendAuthToken();
+  return tok ? { ...extra, Authorization: `Bearer ${tok}` } : { ...extra };
+}
 let hasRefreshToken = false;
 let driveFileId = '';
 let driveModifiedTime = '';
@@ -9530,6 +9556,7 @@ function saveSession() {
         userProfile: currentUser,
         user: currentUser,
         accessToken: accessToken || '',
+        idToken: idToken || '',
         expiresAt: Number(tokenExpiresAt || 0),
         driveFileId: driveFileId || '',
         driveModifiedTime: driveModifiedTime || '',
@@ -9557,6 +9584,8 @@ function loadUserProfile() {
 }
 
 function clearStoredSession() {
+  idToken = '';
+  accessToken = '';
   try {
     localStorage.removeItem(SESSION_STORAGE_KEY);
     localStorage.removeItem(USER_PROFILE_KEY);
@@ -9828,11 +9857,14 @@ function stopPresenceHeartbeat() {
 
 function sendCustomerPresence(eventType = 'heartbeat', useBeacon = false) {
   if (!currentUser || !currentUser.email || currentUser.isLocalOffline || window.location.protocol === 'file:') return;
+  const authToken = getBackendAuthToken();
+  if (!authToken && !offlineAuthEnabled) return;
   const payload = {
     email: currentUser.email,
     event: eventType,
     isOnline: eventType !== 'offline',
     device: detectDeviceType(),
+    ...(useBeacon && authToken ? { authToken } : {}),
   };
   const bodyStr = JSON.stringify(payload);
 
@@ -9846,7 +9878,7 @@ function sendCustomerPresence(eventType = 'heartbeat', useBeacon = false) {
   try {
     fetch('/api/customers/presence', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getBackendAuthHeaders({ 'Content-Type': 'application/json' }),
       body: bodyStr,
       keepalive: Boolean(useBeacon),
     }).catch(() => {});
@@ -9870,10 +9902,11 @@ function startPresenceHeartbeat() {
 
 async function syncCustomerToBackend(profile, eventType = '') {
   if (!profile || !profile.email || profile.isLocalOffline || window.location.protocol === 'file:') return null;
+  if (!getBackendAuthToken() && !offlineAuthEnabled) return null;
   try {
     const res = await fetch('/api/customers/sync', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getBackendAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({
         name: businessProfile.ownerName || profile.name || 'User',
         email: profile.email,
@@ -10228,6 +10261,9 @@ async function completeGoogleLogin(tokenResponse) {
   const loginText = document.getElementById('btnGoogleLoginText');
   try {
     accessToken = tokenResponse.access_token;
+    if (tokenResponse.id_token || tokenResponse.credential) {
+      idToken = String(tokenResponse.id_token || tokenResponse.credential).trim();
+    }
     tokenExpiresAt = Date.now() + Number(tokenResponse.expires_in || 3500) * 1000;
     loginText.innerText = 'Connecting Google Drive...';
 
@@ -10550,6 +10586,7 @@ async function restoreSessionOnBoot() {
   if (oauthReturn.credential) {
     const claims = decodeJwtPayload(oauthReturn.credential);
     if (claims && claims.email) {
+      idToken = String(oauthReturn.credential).trim();
       currentUser = {
         email: String(claims.email).trim().toLowerCase(),
         name: claims.name || String(claims.email).split('@')[0],
@@ -10582,6 +10619,7 @@ async function restoreSessionOnBoot() {
   if (hasPersistentLogin) {
     currentUser = storedProfile;
     accessToken = stored?.accessToken || '';
+    idToken = stored?.idToken || '';
     tokenExpiresAt = Number(stored?.expiresAt || 0);
     driveFileId = stored?.driveFileId || '';
     driveModifiedTime = stored?.driveModifiedTime || '';
@@ -10653,9 +10691,11 @@ async function restoreSessionOnBoot() {
       updateDriveStatus('offline');
       return;
     }
-    syncCustomerToBackend(currentUser);
     ensureFreshToken()
-      .then(() => initializeDriveAfterAuth(currentUser))
+      .then(() => {
+        syncCustomerToBackend(currentUser);
+        return initializeDriveAfterAuth(currentUser);
+      })
       .catch((err) => updateDriveStatus('error', err?.message || 'Tap Sync to reconnect'));
     return;
   }
@@ -12011,7 +12051,7 @@ function setAdminCustomerFilter(filterKey) {
 
 async function refreshAdminDashboardData(silent = false) {
   if (userEmailKey(currentUser) !== ADMIN_EMAIL) return;
-  const headers = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
+  const headers = getBackendAuthHeaders();
   try {
     const [custRes, adsRes, tktRes] = await Promise.all([
       fetch('/api/admin/customers', { headers, cache: 'no-store' }),
@@ -12147,13 +12187,13 @@ function renderAdminCustomersList() {
 function previewAdminAdImage(url) {
   const wrap = document.getElementById('adImagePreviewWrap');
   const img = document.getElementById('adImagePreview');
-  const clean = String(url || '').trim();
+  const safeSrc = sanitizeUrl(url, true);
   if (!wrap || !img) return;
-  if (!clean) {
+  if (!safeSrc) {
     wrap.classList.add('hidden');
     img.src = '';
   } else {
-    img.src = clean;
+    img.src = safeSrc;
     wrap.classList.remove('hidden');
   }
 }
@@ -12258,10 +12298,7 @@ async function saveAdminAd() {
   const btn = document.getElementById('btnSaveAdminAd');
   if (btn) btn.disabled = true;
   try {
-    const headers = {
-      'Content-Type': 'application/json',
-      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
-    };
+    const headers = getBackendAuthHeaders({ 'Content-Type': 'application/json' });
     const url = editId ? `/api/admin/ads/${encodeURIComponent(editId)}` : '/api/admin/ads';
     const method = editId ? 'PATCH' : 'POST';
     const res = await fetch(url, { method, headers, body: JSON.stringify(payload) });
@@ -12285,10 +12322,7 @@ async function saveAdminAd() {
 }
 
 async function toggleAdminAdStatus(adId, isActive) {
-  const headers = {
-    'Content-Type': 'application/json',
-    ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
-  };
+  const headers = getBackendAuthHeaders({ 'Content-Type': 'application/json' });
   try {
     const res = await fetch(`/api/admin/ads/${encodeURIComponent(adId)}`, {
       method: 'PATCH',
@@ -12309,7 +12343,7 @@ async function toggleAdminAdStatus(adId, isActive) {
 
 async function deleteAdminAd(adId) {
   if (!confirm('Delete this advertisement permanently?')) return;
-  const headers = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
+  const headers = getBackendAuthHeaders();
   try {
     const res = await fetch(`/api/admin/ads/${encodeURIComponent(adId)}`, {
       method: 'DELETE',
@@ -12339,10 +12373,11 @@ function renderAdminAdsList() {
   listEl.innerHTML = adminAdsData
     .map((ad) => {
       const escId = escapeHtml(ad.id).replace(/'/g, '&#39;');
+      const safeAdImg = sanitizeUrl(ad.imageUrl, true);
       return `
         <article class="admin-ad-card">
           <div class="admin-ad-row">
-            ${ad.imageUrl ? `<img src="${escapeHtml(ad.imageUrl)}" alt="" class="admin-ad-thumb" />` : ''}
+            ${safeAdImg ? `<img src="${escapeHtml(safeAdImg)}" alt="" class="admin-ad-thumb" />` : ''}
             <div style="flex:1; min-width:0;">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
                 <strong style="font-size:0.94rem;">${escapeHtml(ad.title)}</strong>
@@ -12406,12 +12441,12 @@ function slidePromoTo(slot, idx) {
 }
 
 function openPromoTarget(rawUrl) {
-  const url = String(rawUrl || '').trim();
+  const url = sanitizeUrl(rawUrl, false);
   if (!url) return;
   if (/^(whatsapp:|tel:|mailto:)/i.test(url)) {
     window.location.href = url;
   } else {
-    window.open(url, '_blank', 'noopener');
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 }
 
@@ -12438,18 +12473,20 @@ function renderPromoSlot(slot, containerId) {
 
   const slidesHtml = slotAds
     .map((ad) => {
-      const escUrl = escapeHtml(ad.targetUrl || '').replace(/'/g, '&#39;');
+      const safeTargetUrl = sanitizeUrl(ad.targetUrl, false);
+      const escUrl = escapeHtml(safeTargetUrl).replace(/'/g, '&#39;');
+      const safeImgUrl = sanitizeUrl(ad.imageUrl, true);
       return `
         <div class="promo-slide-card">
           <div class="promo-slide-left">
-            ${ad.imageUrl ? `<img src="${escapeHtml(ad.imageUrl)}" alt="" class="promo-img" />` : ''}
+            ${safeImgUrl ? `<img src="${escapeHtml(safeImgUrl)}" alt="" class="promo-img" />` : ''}
             <div style="min-width:0;">
               <p class="promo-title">${escapeHtml(ad.title)}</p>
               ${ad.description ? `<p class="promo-desc">${escapeHtml(ad.description)}</p>` : ''}
             </div>
           </div>
           ${
-            ad.targetUrl
+            safeTargetUrl
               ? `<button type="button" class="promo-cta-btn" onclick="openPromoTarget('${escUrl}')">${escapeHtml(ad.ctaText || 'Open')}</button>`
               : `<span class="promo-cta-btn" style="cursor:default;">${escapeHtml(ad.ctaText || 'Offer')}</span>`
           }
@@ -12498,10 +12535,7 @@ async function toggleCustomerAccountStatus(email, checkboxEl) {
   const nextStatus = checkboxEl.checked ? 'active' : 'disabled';
   checkboxEl.disabled = true;
   try {
-    const headers = {
-      'Content-Type': 'application/json',
-      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
-    };
+    const headers = getBackendAuthHeaders({ 'Content-Type': 'application/json' });
     const res = await fetch(`/api/admin/customers/${encodeURIComponent(email)}/status`, {
       method: 'PATCH',
       headers,
@@ -12713,13 +12747,13 @@ function shareSMSForInvoice(inv) {
 
   const sim1Label = senderConfig.sim1 ? ` (SIM 1: ${escapeHtml(senderConfig.sim1)})` : ' (SIM 1)';
   const sim2Label = senderConfig.sim2 ? ` (SIM 2: ${escapeHtml(senderConfig.sim2)})` : ' (SIM 2)';
-  const encoded = encodeURIComponent(textMsg);
+  const encoded = escapeJsAttrArg(encodeURIComponent(textMsg));
 
   optionsDiv.innerHTML += `
-    <button type="button" onclick="executeSendSMS('${cleanPhone}', '${encoded}', 'SIM 1')" class="btn btn-ghost" style="width:100%; justify-content:space-between;">
+    <button type="button" onclick="executeSendSMS('${escapeHtml(cleanPhone)}', '${encoded}', 'SIM 1')" class="btn btn-ghost" style="width:100%; justify-content:space-between;">
       <span>📱 SIM 1${sim1Label}</span><span>➔</span>
     </button>
-    <button type="button" onclick="executeSendSMS('${cleanPhone}', '${encoded}', 'SIM 2')" class="btn btn-ghost" style="width:100%; justify-content:space-between;">
+    <button type="button" onclick="executeSendSMS('${escapeHtml(cleanPhone)}', '${encoded}', 'SIM 2')" class="btn btn-ghost" style="width:100%; justify-content:space-between;">
       <span>📱 SIM 2${sim2Label}</span><span>➔</span>
     </button>
   `;
@@ -12766,7 +12800,7 @@ function shareWhatsAppForInvoice(inv) {
   msg += `*Total Account Due: ₹${inv.customerTotalDue || 0}*\n`;
   msg += `Thank you!`;
 
-  const encodedMsg = encodeURIComponent(msg);
+  const encodedMsg = escapeJsAttrArg(encodeURIComponent(msg));
   if (senderConfig.defaultWaType && senderConfig.defaultWaType !== 'ask_everytime') {
     executeSendWhatsApp(cleanPhone, encodedMsg, senderConfig.defaultWaType);
     return;
@@ -12776,13 +12810,13 @@ function shareWhatsAppForInvoice(inv) {
   const optionsDiv = document.getElementById('dispatchChooserOptions');
   title.innerText = '💬 Choose WhatsApp Account';
   optionsDiv.innerHTML = `
-    <button type="button" onclick="executeSendWhatsApp('${cleanPhone}', '${encodedMsg}', 'business')" class="btn btn-in" style="width:100%; justify-content:space-between;">
+    <button type="button" onclick="executeSendWhatsApp('${escapeHtml(cleanPhone)}', '${encodedMsg}', 'business')" class="btn btn-in" style="width:100%; justify-content:space-between;">
       <span>🏢 WhatsApp Business</span><span>➔</span>
     </button>
-    <button type="button" onclick="executeSendWhatsApp('${cleanPhone}', '${encodedMsg}', 'personal')" class="btn btn-primary" style="width:100%; justify-content:space-between;">
+    <button type="button" onclick="executeSendWhatsApp('${escapeHtml(cleanPhone)}', '${encodedMsg}', 'personal')" class="btn btn-primary" style="width:100%; justify-content:space-between;">
       <span>👤 Personal WhatsApp</span><span>➔</span>
     </button>
-    <button type="button" onclick="executeSendWhatsApp('${cleanPhone}', '${encodedMsg}', 'web')" class="btn btn-ghost" style="width:100%; justify-content:space-between;">
+    <button type="button" onclick="executeSendWhatsApp('${escapeHtml(cleanPhone)}', '${encodedMsg}', 'web')" class="btn btn-ghost" style="width:100%; justify-content:space-between;">
       <span>💻 WhatsApp Web</span><span>➔</span>
     </button>
   `;
@@ -13907,7 +13941,7 @@ async function handleAiStockFileSelected(event) {
     const { dataUrl, mimeType } = await compressStockScanImage(file);
     const res = await fetch('/api/ai-scan-stock', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getBackendAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ imageBase64: dataUrl, mimeType }),
     });
     const data = await res.json().catch(() => ({}));
@@ -15841,14 +15875,15 @@ function shareWhatsAppCollectionReceipt(collectionId) {
   const title = document.getElementById('dispatchChooserTitle');
   const optionsDiv = document.getElementById('dispatchChooserOptions');
   title.innerText = '💬 Send Jama Receipt on WhatsApp';
+  const safeEncoded = escapeJsAttrArg(encodedMsg);
   optionsDiv.innerHTML = `
-    <button type="button" onclick="executeSendWhatsApp('${cleanPhone}', '${encodedMsg}', 'business')" class="btn btn-in" style="width:100%; justify-content:space-between;">
+    <button type="button" onclick="executeSendWhatsApp('${escapeHtml(cleanPhone)}', '${safeEncoded}', 'business')" class="btn btn-in" style="width:100%; justify-content:space-between;">
       <span>🏢 WhatsApp Business</span><span>➔</span>
     </button>
-    <button type="button" onclick="executeSendWhatsApp('${cleanPhone}', '${encodedMsg}', 'personal')" class="btn btn-primary" style="width:100%; justify-content:space-between;">
+    <button type="button" onclick="executeSendWhatsApp('${escapeHtml(cleanPhone)}', '${safeEncoded}', 'personal')" class="btn btn-primary" style="width:100%; justify-content:space-between;">
       <span>👤 Personal WhatsApp</span><span>➔</span>
     </button>
-    <button type="button" onclick="executeSendWhatsApp('${cleanPhone}', '${encodedMsg}', 'web')" class="btn btn-ghost" style="width:100%; justify-content:space-between;">
+    <button type="button" onclick="executeSendWhatsApp('${escapeHtml(cleanPhone)}', '${safeEncoded}', 'web')" class="btn btn-ghost" style="width:100%; justify-content:space-between;">
       <span>💻 WhatsApp Web</span><span>➔</span>
     </button>
   `;
