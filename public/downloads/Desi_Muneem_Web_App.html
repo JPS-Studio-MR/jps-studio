@@ -2027,6 +2027,120 @@ input[type=number] {
   color: #ffffff;
 }
 
+/* ==================== SELECT DEALER / CONTACT BOTTOM SHEET ==================== */
+.sheet-bottom-backdrop {
+  align-items: center;
+  justify-content: center;
+}
+
+.dealer-contact-sheet {
+  max-width: 520px;
+  width: 100%;
+  max-height: 84vh;
+}
+
+@media (max-width: 768px) {
+  .sheet-bottom-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .dealer-contact-sheet {
+    border-radius: 20px 20px 0 0;
+    max-width: 100%;
+    max-height: 85vh;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+.dealer-sheet-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dealer-sheet-action-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 9px 10px;
+  white-space: nowrap;
+}
+
+.dealer-sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 48vh;
+  overflow-y: auto;
+}
+
+.dealer-sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.dealer-sheet-row:hover {
+  background: #f8fafc;
+  border-color: #93c5fd;
+}
+
+.dealer-sheet-row-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.dealer-sheet-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dealer-sheet-phone {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.dealer-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dealer-tag.dealer {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.dealer-tag.customer {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.dealer-tag.google {
+  background: #ecfdf5;
+  color: #047857;
+}
+
 .stock-entry-pair:has(> .owner-confidential.hidden) {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -7053,6 +7167,39 @@ input[type=number] {
     </div>
   </div>
 
+  <!-- SELECT DEALER / CONTACT BOTTOM SHEET (iPHONE / SAFARI / DESKTOP) -->
+  <div id="dealerContactSheetModal" class="modal-backdrop sheet-bottom-backdrop modal-animated hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dealerContactSheetTitle" onclick="if (event.target === this) closeDealerContactSheet();">
+    <div class="modal modal-flex-shell dealer-contact-sheet modal-animated-card">
+      <div class="modal-header dealer-sheet-header">
+        <div>
+          <h3 id="dealerContactSheetTitle" style="margin:0; font-size:1.05rem; font-weight:800;">Select Dealer / Contact</h3>
+          <small id="dealerContactSheetCount" style="color:var(--text-muted); font-size:0.75rem;">0 contacts</small>
+        </div>
+        <button type="button" onclick="closeDealerContactSheet()" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body dealer-sheet-body">
+        <div class="unified-search-bar" style="margin-bottom:10px;">
+          <div class="search-input-wrap">
+            <input type="search" id="dealerContactSearchInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search name or mobile number..." oninput="onDealerContactSearchInput()" />
+            <button type="button" class="search-clear-btn hidden" id="btnClearDealerContactSearch" onclick="clearDealerContactSearch()" aria-label="Clear search">✕</button>
+          </div>
+        </div>
+
+        <div class="dealer-sheet-actions">
+          <button type="button" id="btnSheetSyncGoogleContacts" class="btn btn-primary btn-sm dealer-sheet-action-btn" onclick="syncGoogleContactsIncremental()">
+            🔄 Sync Google Contacts
+          </button>
+          <input type="file" id="vcfContactFileInput" accept=".vcf,text/vcard" class="hidden" onchange="handleVcfContactFile(event)" />
+          <button type="button" id="btnSheetImportVcf" class="btn btn-ghost btn-sm dealer-sheet-action-btn" onclick="triggerVcfContactImport()">
+            📂 Import .vcf
+          </button>
+        </div>
+
+        <div id="dealerContactSheetList" class="dealer-sheet-list"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- STOCK DETAILS POPUP MODAL -->
   <div id="stockDetailsModal" class="modal-backdrop modal-animated hidden" role="dialog" aria-modal="true" aria-labelledby="sdItemTitle">
     <div class="modal modal-flex-shell modal-animated-card">
@@ -8191,11 +8338,32 @@ input[type=number] {
     return out;
   }
 
+  function normalizeContactsList(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    const seen = new Set();
+    const out = [];
+    rawList.forEach((c) => {
+      if (!c || typeof c !== 'object') return;
+      const name = String(c.name || c.dealerName || '').trim().slice(0, 80);
+      let digits = String(c.mobile || c.dealerMobile || c.phone || '').replace(/[^0-9]/g, '');
+      if (digits.length > 10 && digits.startsWith('91')) digits = digits.slice(2);
+      if (digits.length > 10 && digits.startsWith('0')) digits = digits.replace(/^0+/, '');
+      const mobile = digits.length >= 10 ? digits.slice(-10) : (digits.length >= 7 ? digits : '');
+      if (!name || !mobile) return;
+      const k = `${name.toLowerCase()}|${mobile}`;
+      if (seen.has(k)) return;
+      seen.add(k);
+      out.push({ name, mobile });
+    });
+    return out;
+  }
+
   function buildDrivePayload(data) {
     const payload = {
       inventory: data?.inventory && typeof data.inventory === 'object' && !Array.isArray(data.inventory) ? data.inventory : {},
       stockEntries: normalizeStockEntries(data?.stockEntries),
       dealers: normalizeDealers(data?.dealers),
+      googleContacts: normalizeContactsList(data?.googleContacts),
       customers: data?.customers && typeof data.customers === 'object' && !Array.isArray(data.customers) ? data.customers : {},
       invoices: Array.isArray(data?.invoices) ? data.invoices : [],
       collections: normalizeCollections(data?.collections),
@@ -10131,54 +10299,377 @@ function normalizeGoogleContactsList(rawList) {
   return out;
 }
 
+const ON_DEMAND_CONTACTS_SCOPE = 'https://www.googleapis.com/auth/contacts.readonly';
+let dealerSheetFilteredMatches = [];
+
+function mergeImportedContactsAndBackup(newItems = []) {
+  googleContacts = normalizeGoogleContactsList([...(Array.isArray(newItems) ? newItems : []), ...googleContacts]);
+  try {
+    localStorage.setItem(keyGoogleContacts(activeEmailKey()), JSON.stringify(googleContacts));
+  } catch {}
+  persistPerUserAllData();
+  if (typeof scheduleDriveSync === 'function') scheduleDriveSync();
+  if (typeof renderDealerContactSheetList === 'function') renderDealerContactSheetList();
+  if (typeof renderDealerAutocomplete === 'function') renderDealerAutocomplete();
+}
+
+function openDealerContactSheet() {
+  const modal = document.getElementById('dealerContactSheetModal');
+  if (!modal) return;
+  const searchEl = document.getElementById('dealerContactSearchInput');
+  const clearBtn = document.getElementById('btnClearDealerContactSearch');
+  if (searchEl) searchEl.value = '';
+  if (clearBtn) clearBtn.classList.add('hidden');
+  renderDealerContactSheetList();
+  modal.classList.remove('hidden');
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  setTimeout(() => {
+    try {
+      if (searchEl && typeof navigator !== 'undefined' && !/iPhone|iPad|iPod/i.test(String(navigator.userAgent || ''))) {
+        searchEl.focus();
+      }
+    } catch {}
+  }, 50);
+}
+
+function closeDealerContactSheet() {
+  const modal = document.getElementById('dealerContactSheetModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.classList.add('hidden');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+function onDealerContactSearchInput() {
+  const val = document.getElementById('dealerContactSearchInput')?.value || '';
+  const clearBtn = document.getElementById('btnClearDealerContactSearch');
+  if (clearBtn) clearBtn.classList.toggle('hidden', !val);
+  renderDealerContactSheetList();
+}
+
+function clearDealerContactSearch() {
+  const searchEl = document.getElementById('dealerContactSearchInput');
+  const clearBtn = document.getElementById('btnClearDealerContactSearch');
+  if (searchEl) {
+    searchEl.value = '';
+    searchEl.focus();
+  }
+  if (clearBtn) clearBtn.classList.add('hidden');
+  renderDealerContactSheetList();
+}
+
+function renderDealerContactSheetList() {
+  const listEl = document.getElementById('dealerContactSheetList');
+  const countEl = document.getElementById('dealerContactSheetCount');
+  if (!listEl) return;
+
+  const query = document.getElementById('dealerContactSearchInput')?.value || '';
+  dealerSheetFilteredMatches = getRankedDealerMatches(query);
+
+  if (countEl) {
+    countEl.innerText = `${dealerSheetFilteredMatches.length} ${dealerSheetFilteredMatches.length === 1 ? 'contact' : 'contacts'}`;
+  }
+
+  if (dealerSheetFilteredMatches.length === 0) {
+    listEl.innerHTML = `<div class="surface-card" style="box-shadow:none; text-align:center; color:var(--text-muted); padding:18px;">
+      No matching contacts found.<br/><small>Tap <strong>🔄 Sync Google Contacts</strong> or <strong>📂 Import .vcf</strong> above.</small>
+    </div>`;
+    return;
+  }
+
+  listEl.innerHTML = dealerSheetFilteredMatches
+    .map((c, idx) => {
+      const tagClass = c.source === 'contact' ? 'google' : c.source === 'party' ? 'customer' : 'dealer';
+      const tagLabel = c.source === 'contact' ? 'Google' : c.source === 'party' ? 'Customer' : 'Dealer';
+      const phoneStr = c.dealerMobile ? `📱 ${escapeHtml(c.dealerMobile)}` : 'No mobile number';
+      return `
+        <button type="button" class="dealer-sheet-row" onclick="selectDealerContactFromSheet(${idx})">
+          <div class="dealer-sheet-row-info">
+            <div class="dealer-sheet-name">${escapeHtml(c.dealerName)}</div>
+            <div class="dealer-sheet-phone">${phoneStr}</div>
+          </div>
+          <span class="dealer-tag ${tagClass}">${tagLabel}</span>
+        </button>
+      `;
+    })
+    .join('');
+}
+
+function selectDealerContactFromSheet(idx) {
+  const chosen = dealerSheetFilteredMatches[idx];
+  if (!chosen) return;
+  const nameInput = document.getElementById('newStockDealerName');
+  if (nameInput) nameInput.value = chosen.dealerName;
+  applyDealerPhoneValue(chosen.dealerMobile || '', Boolean(chosen.dealerMobile));
+  hideDealerAutocomplete();
+  closeDealerContactSheet();
+  showToast(`✓ Selected ${chosen.dealerName}${chosen.dealerMobile ? ` (${chosen.dealerMobile})` : ''}`);
+  if (!chosen.dealerMobile) {
+    focusStockField(document.getElementById('newStockDealerPhone'));
+  }
+}
+
+function decodeVcfValue(rawVal, isQuotedPrintable) {
+  let text = String(rawVal || '').trim();
+  if (!isQuotedPrintable) return text;
+  try {
+    const cleaned = text.replace(/=\r?\n/g, '');
+    const bytes = [];
+    for (let i = 0; i < cleaned.length; i += 1) {
+      if (cleaned[i] === '=' && /^[0-9A-Fa-f]{2}$/.test(cleaned.slice(i + 1, i + 3))) {
+        bytes.push(parseInt(cleaned.slice(i + 1, i + 3), 16));
+        i += 2;
+      } else {
+        bytes.push(cleaned.charCodeAt(i));
+      }
+    }
+    if (typeof TextDecoder !== 'undefined') {
+      return new TextDecoder('utf-8').decode(new Uint8Array(bytes)).trim();
+    }
+  } catch {}
+  return text;
+}
+
+function parseVcfContacts(vcfText) {
+  const raw = String(vcfText || '');
+  if (!raw.trim()) return [];
+  // Unfold soft line wraps (RFC 2425 / 6350) & quoted-printable soft breaks
+  const unfolded = raw.replace(/=\r?\n/g, '').replace(/\r?\n[ \t]/g, '');
+  const cards = unfolded.split(/END:VCARD/i);
+  const extracted = [];
+
+  cards.forEach((card) => {
+    if (!/BEGIN:VCARD/i.test(card)) return;
+    const lines = card.split(/\r?\n/);
+    let fullName = '';
+    let structuredName = '';
+    const phones = [];
+
+    lines.forEach((line) => {
+      const colonIdx = line.indexOf(':');
+      if (colonIdx <= 0) return;
+      const meta = line.slice(0, colonIdx).toUpperCase();
+      const val = line.slice(colonIdx + 1);
+      const isQp = meta.includes('ENCODING=QUOTED-PRINTABLE') || meta.includes('QUOTED-PRINTABLE');
+      const prop = meta.split(';')[0].replace(/^ITEM\d+\./, '');
+
+      if (prop === 'FN') {
+        const decoded = decodeVcfValue(val, isQp);
+        if (decoded) fullName = decoded;
+      } else if (prop === 'N' && !structuredName) {
+        const parts = decodeVcfValue(val, isQp).split(';').map((s) => s.trim()).filter(Boolean);
+        if (parts.length) {
+          // Format N: Last;First;Middle;Prefix;Suffix
+          structuredName = parts.length >= 2 ? `${parts[1]} ${parts[0]}`.trim() : parts[0];
+        }
+      } else if (prop === 'TEL') {
+        const mob = normalizeContactMobile(val);
+        if (mob) phones.push(mob);
+      }
+    });
+
+    const finalName = (fullName || structuredName || '').trim().slice(0, 80);
+    if (!finalName || phones.length === 0) return;
+    phones.forEach((mob) => extracted.push({ name: finalName, mobile: mob }));
+  });
+
+  return normalizeGoogleContactsList(extracted);
+}
+
+function triggerVcfContactImport() {
+  const inp = document.getElementById('vcfContactFileInput');
+  if (!inp) return;
+  inp.value = '';
+  inp.click();
+}
+
+async function handleVcfContactFile(event) {
+  const file = event?.target?.files?.[0];
+  if (!file) return;
+  try {
+    let text = '';
+    if (typeof file.text === 'function') {
+      text = await file.text();
+    } else if (typeof FileReader !== 'undefined') {
+      text = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read .vcf file.'));
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.readAsText(file);
+      });
+    }
+    const imported = parseVcfContacts(text);
+    if (imported.length === 0) {
+      showToast('No contacts with valid mobile numbers found in this .vcf file.', true);
+      return;
+    }
+    mergeImportedContactsAndBackup(imported);
+    showToast(`✓ Imported ${imported.length} contacts from .vcf!`);
+  } catch (err) {
+    showToast(err?.message || 'Unable to import .vcf contacts.', true);
+  } finally {
+    if (event?.target) event.target.value = '';
+  }
+}
+
+async function fetchPeopleConnectionsIntoContacts(contactsTok) {
+  const extracted = [];
+  let nextPageToken = '';
+  let pageCount = 0;
+
+  while (pageCount < 3) {
+    pageCount += 1;
+    const qp = new URLSearchParams({
+      personFields: 'names,phoneNumbers',
+      pageSize: '1000',
+    });
+    if (nextPageToken) qp.set('pageToken', nextPageToken);
+
+    const res = await fetch(`https://people.googleapis.com/v1/people/me/connections?${qp.toString()}`, {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${contactsTok}` },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data?.error?.message || `Google Contacts error (HTTP ${res.status})`);
+    }
+    (Array.isArray(data.connections) ? data.connections : []).forEach((person) => {
+      const displayName = String(person?.names?.[0]?.displayName || '').trim();
+      if (!displayName) return;
+      (Array.isArray(person?.phoneNumbers) ? person.phoneNumbers : []).forEach((ph) => {
+        const mob = normalizeContactMobile(ph?.canonicalForm || ph?.value || '');
+        if (mob) extracted.push({ name: displayName, mobile: mob });
+      });
+    });
+    nextPageToken = String(data.nextPageToken || '').trim();
+    if (!nextPageToken) break;
+  }
+
+  return normalizeGoogleContactsList(extracted);
+}
+
+async function syncGoogleContactsIncremental() {
+  const btn = document.getElementById('btnSheetSyncGoogleContacts');
+  const origLabel = btn ? btn.innerText : '🔄 Sync Google Contacts';
+  const setLoading = (on) => {
+    if (!btn) return;
+    btn.disabled = on;
+    btn.innerText = on ? '⏳ Syncing...' : origLabel;
+  };
+
+  if (window.location?.protocol === 'file:') {
+    showToast('Google Contacts sync requires web app URL. Use Import .vcf for offline HTML.', true);
+    return { ok: false };
+  }
+
+  setLoading(true);
+  try {
+    // Request on-demand incremental token synchronously if GIS is already loaded (crucial for iOS Safari popup gesture)
+    const runWithToken = async (tok) => {
+      const synced = await fetchPeopleConnectionsIntoContacts(tok);
+      if (synced.length === 0) {
+        showToast('No phone contacts found in your Google account.');
+        return { ok: true, count: 0 };
+      }
+      mergeImportedContactsAndBackup(synced);
+      showToast(`✓ Synced ${synced.length} Google Contacts & backed up to Drive!`);
+      return { ok: true, count: synced.length };
+    };
+
+    const requestTokenClient = () =>
+      new Promise((resolve, reject) => {
+        if (!window.google?.accounts?.oauth2?.initTokenClient || !isValidGoogleClientId(googleClientId)) {
+          return reject(new Error('Google Sign-In is not configured on this server. Use Import .vcf instead.'));
+        }
+        const client = window.google.accounts.oauth2.initTokenClient({
+          client_id: googleClientId,
+          scope: ON_DEMAND_CONTACTS_SCOPE,
+          include_granted_scopes: true,
+          prompt: 'consent',
+          ux_mode: 'popup',
+          callback: (resp) => {
+            if (resp && resp.error) {
+              reject(new Error(`Contacts authorization failed: ${resp.error}`));
+              return;
+            }
+            if (resp && resp.access_token) {
+              resolve(resp.access_token);
+            } else {
+              reject(new Error('Could not obtain Google Contacts permission.'));
+            }
+          },
+          error_callback: () => {
+            reject(new Error('Google Contacts popup was closed or blocked. You can use 📂 Import .vcf anytime.'));
+          },
+        });
+        const reqOpts = { scope: ON_DEMAND_CONTACTS_SCOPE, prompt: 'consent' };
+        if (currentUser?.email) reqOpts.login_hint = currentUser.email;
+        client.requestAccessToken(reqOpts);
+      });
+
+    if (window.google?.accounts?.oauth2?.initTokenClient && isValidGoogleClientId(googleClientId)) {
+      const contactsTok = await requestTokenClient();
+      return await runWithToken(contactsTok);
+    }
+
+    const hasValidClient = await ensureGoogleConfigLoaded();
+    const gsiReady = hasValidClient ? await loadGisScriptWithRetry(2) : false;
+    if (!hasValidClient || !gsiReady || !window.google?.accounts?.oauth2?.initTokenClient) {
+      showToast('Use 📂 Import .vcf to load your iPhone contacts file.', true);
+      return { ok: false };
+    }
+    const contactsTok = await requestTokenClient();
+    return await runWithToken(contactsTok);
+  } catch (err) {
+    showToast(err?.message || 'Unable to sync Google Contacts. Try 📂 Import .vcf.', true);
+    return { ok: false };
+  } finally {
+    setLoading(false);
+  }
+}
+
 async function syncDealerContactsAction() {
   const btn = document.getElementById('btnSyncGoogleContacts');
   const origLabel = btn ? btn.innerText : '📒 Phone Contacts';
   if (btn) btn.disabled = true;
   try {
     if (typeof navigator !== 'undefined' && navigator.contacts && typeof navigator.contacts.select === 'function') {
-      const picked = await navigator.contacts.select(['name', 'tel'], { multiple: false });
-      const first = Array.isArray(picked) ? picked[0] : null;
-      if (!first) return { ok: false, cancelled: true };
+      try {
+        const picked = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+        const first = Array.isArray(picked) ? picked[0] : null;
+        if (!first) return { ok: false, cancelled: true };
 
-      const nm = String(first?.name?.[0] || '').trim().slice(0, 80);
-      const rawTel = Array.isArray(first?.tel) ? first.tel.find((t) => normalizeContactMobile(t)) || first.tel[0] || '' : '';
-      const tel = normalizeContactMobile(rawTel);
+        const nm = String(first?.name?.[0] || '').trim().slice(0, 80);
+        const rawTel = Array.isArray(first?.tel) ? first.tel.find((t) => normalizeContactMobile(t)) || first.tel[0] || '' : '';
+        const tel = normalizeContactMobile(rawTel);
 
-      if (nm) {
-        const nameInput = document.getElementById('newStockDealerName');
-        if (nameInput) nameInput.value = nm;
-      }
-      applyDealerPhoneValue(tel, Boolean(tel));
-      hideDealerAutocomplete();
+        if (nm) {
+          const nameInput = document.getElementById('newStockDealerName');
+          if (nameInput) nameInput.value = nm;
+        }
+        applyDealerPhoneValue(tel, Boolean(tel));
+        hideDealerAutocomplete();
 
-      if (nm && tel) {
-        googleContacts = normalizeGoogleContactsList([{ name: nm, mobile: tel }, ...googleContacts]);
-        try {
-          localStorage.setItem(keyGoogleContacts(activeEmailKey()), JSON.stringify(googleContacts));
-        } catch {}
-        upsertSavedDealer(nm, tel);
-      }
+        if (nm && tel) {
+          mergeImportedContactsAndBackup([{ name: nm, mobile: tel }]);
+          upsertSavedDealer(nm, tel);
+        }
 
-      if (nm) {
-        showToast(`✓ Selected ${nm}${tel ? ` (${tel})` : ''}`);
+        if (nm) {
+          showToast(`✓ Selected ${nm}${tel ? ` (${tel})` : ''}`);
+        }
+        if (!tel) {
+          focusStockField(document.getElementById('newStockDealerPhone'));
+        }
+        return { ok: Boolean(nm), name: nm, mobile: tel };
+      } catch (err) {
+        if (err?.name === 'AbortError') return { ok: false, cancelled: true };
       }
-      if (!tel) {
-        focusStockField(document.getElementById('newStockDealerPhone'));
-      }
-      return { ok: Boolean(nm), name: nm, mobile: tel };
     }
 
-    const nameEl = document.getElementById('newStockDealerName');
-    if (nameEl) focusStockField(nameEl);
-    renderDealerAutocomplete();
-    showToast('Select from saved shop dealers below, or open on mobile Chrome/Android to pick from Phone Contacts.');
-    return { ok: false, unsupported: true };
-  } catch (err) {
-    if (err?.name !== 'AbortError') {
-      showToast('Could not open Phone Contacts. Please type dealer name & mobile manually.', true);
-    }
-    return { ok: false };
+    openDealerContactSheet();
+    return { ok: true, openedSheet: true };
   } finally {
     if (btn) {
       btn.disabled = false;
@@ -10295,6 +10786,7 @@ function persistPerUserAllData() {
     localStorage.setItem(keyStock(e), JSON.stringify(inventory));
     localStorage.setItem(keyStockEntries(e), JSON.stringify(stockEntries));
     localStorage.setItem(keyDealers(e), JSON.stringify(savedDealers));
+    localStorage.setItem(keyGoogleContacts(e), JSON.stringify(googleContacts));
     localStorage.setItem(keyKhata(e), JSON.stringify(customers));
     localStorage.setItem(keyInvoices(e), JSON.stringify(invoices));
     localStorage.setItem(keyCollections(e), JSON.stringify(collections));
@@ -10312,6 +10804,7 @@ function buildDriveSnapshot() {
     inventory,
     stockEntries,
     dealers: savedDealers,
+    googleContacts,
     customers,
     invoices,
     collections,
@@ -10975,6 +11468,9 @@ function applyDriveDataLocally(remoteData) {
       : (Array.isArray(remoteData.collections) ? remoteData.collections : []);
     if (remoteData.dealers && normalizeDealers) {
       savedDealers = { ...savedDealers, ...normalizeDealers(remoteData.dealers) };
+    }
+    if (Array.isArray(remoteData.googleContacts)) {
+      googleContacts = normalizeGoogleContactsList([...googleContacts, ...remoteData.googleContacts]);
     }
     rebuildSavedDealersFromInventory();
     if (remoteData.invoiceSeq) {
