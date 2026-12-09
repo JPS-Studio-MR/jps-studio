@@ -9,7 +9,7 @@
       if (localStorage.getItem('dm_dark_mode') === 'true') {
         document.documentElement.classList.add('dark-mode');
         var mt = document.getElementById('metaThemeColor');
-        if (mt) mt.setAttribute('content', '#0B1120');
+        if (mt) mt.setAttribute('content', '#090D16');
       }
     } catch (e) {}
   </script>
@@ -5803,63 +5803,121 @@ button:active,
   transition: transform 0.08s ease;
 }
 
-/* ==================== FULL APP DARK MODE THEME ==================== */
+/* ==================== FULL PRO OLED/SLATE DARK MODE THEME ==================== */
 html.dark-mode,
 html.dark-mode body,
 body.dark-mode {
-  --bg: #0B1120;
-  --surface: #111827;
-  --surface-alt: #1E293B;
-  --border: #334155;
+  --bg: #090D16;
+  --surface: #121826;
+  --surface-alt: #1A2234;
+  --border: #1F2937;
   --text: #F8FAFC;
   --text-muted: #94A3B8;
   --in-bg: #064E3B;
-  --in-border: #059669;
+  --in-border: #10B981;
   --out-bg: #431407;
   --out-border: #9A3412;
   --danger-bg: #450A0A;
   --danger-border: #991B1B;
-  --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-  background-color: #0B1120 !important;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  background-color: #090D16 !important;
   color: #F8FAFC !important;
 }
 
 html.dark-mode .app-shell,
 html.dark-mode .app-layout,
+html.dark-mode .app-container,
+html.dark-mode .screen,
+html.dark-mode .main-content,
 html.dark-mode .main-scroll-area,
+html.dark-mode .page-view,
+html.dark-mode #homeScreen,
+html.dark-mode #billsScreen,
+html.dark-mode #ledgerScreen,
+html.dark-mode #stockScreen,
+html.dark-mode #tabBilling,
+html.dark-mode #tabHistory,
+html.dark-mode #tabCustomers,
+html.dark-mode #tabStock,
 html.dark-mode .auth-gate,
 html.dark-mode .lock-screen,
 html.dark-mode .slide-page,
-html.dark-mode .slide-page-body {
-  background: #0B1120 !important;
+html.dark-mode .slide-page-body,
+html.dark-mode .about-dm-body {
+  background: #090D16 !important;
   color: #F8FAFC !important;
 }
 
+html.dark-mode .card,
+html.dark-mode .section-card,
+html.dark-mode .stat-card,
+html.dark-mode #aiScanStockCard,
+html.dark-mode .ai-scan-card,
+html.dark-mode #quickActionsSection,
+html.dark-mode #billsListContainer,
+html.dark-mode #stockRegisterCard,
+html.dark-mode .home-actions-card,
+html.dark-mode .modal-card,
+html.dark-mode .bottom-sheet,
 html.dark-mode .topbar,
 html.dark-mode .mobile-bottom-nav,
 html.dark-mode .desktop-sidebar,
 html.dark-mode .slide-page-header,
+html.dark-mode .slide-page-footer,
 html.dark-mode .auth-card,
 html.dark-mode .lock-card,
+html.dark-mode .lock-shell,
+html.dark-mode .lock-topbar,
+html.dark-mode .lock-bottom-nav,
 html.dark-mode .sheet-panel,
+html.dark-mode .sheet-unified-filter,
 html.dark-mode .modal,
 html.dark-mode .surface-card,
+html.dark-mode .table-card,
 html.dark-mode .kpi-card,
 html.dark-mode .qa-card,
 html.dark-mode .paytm-hero-tile,
 html.dark-mode .paytm-inner-header,
+html.dark-mode .paytm-flat-list,
+html.dark-mode .collections-cards-list,
+html.dark-mode .paytm-list-card,
+html.dark-mode .paytm-form-card,
+html.dark-mode .paytm-empty-row,
+html.dark-mode .user-directory-card,
+html.dark-mode .admin-card,
+html.dark-mode .admin-ad-card,
 html.dark-mode .sd-card,
-html.dark-mode .drawer-section-card {
-  background: #111827 !important;
+html.dark-mode .drawer-section-card,
+html.dark-mode .about-dm-header,
+html.dark-mode .about-dm-features-list li,
+html.dark-mode .wordpad-sheet,
+html.dark-mode .bs-receipt-card,
+html.dark-mode .ck-entry-card,
+html.dark-mode .ledger-stat-card {
+  background: #121826 !important;
   color: #F8FAFC !important;
-  border-color: #334155 !important;
+  border-color: #1F2937 !important;
 }
 
+html.dark-mode .quick-action-card,
+html.dark-mode .action-tile,
+html.dark-mode .action-in,
+html.dark-mode .action-out,
+html.dark-mode .action-primary,
+html.dark-mode .action-ai,
+html.dark-mode .stock-item-row,
+html.dark-mode .bill-item-row,
+html.dark-mode .paytm-row,
+html.dark-mode .dealer-sheet-row,
+html.dark-mode .m-card,
+html.dark-mode .item-entry-box,
 html.dark-mode .staff-login-card,
 html.dark-mode .byod-chip,
 html.dark-mode .lock-key,
+html.dark-mode .key-btn,
 html.dark-mode .lock-lang-btn,
 html.dark-mode .lock-lang-menu,
+html.dark-mode .lock-lang-opt,
 html.dark-mode .lock-switch-icon-btn,
 html.dark-mode .lang-card-opt,
 html.dark-mode .stock-unit-drawer,
@@ -5867,42 +5925,220 @@ html.dark-mode .stock-unit-pill,
 html.dark-mode .stock-pcs-conv-box,
 html.dark-mode .stock-chhoti-pill,
 html.dark-mode .bill-ac-dropdown,
+html.dark-mode .bill-ac-item,
+html.dark-mode .bill-ac-manual,
 html.dark-mode .toggle-setting-row,
+html.dark-mode .drawer-toggle-row,
 html.dark-mode .sheet-item:hover,
 html.dark-mode .sheet-item-icon,
 html.dark-mode .filter-pill-icon-btn,
 html.dark-mode .bell-btn,
 html.dark-mode .more-menu-btn,
 html.dark-mode .role-icon-btn,
+html.dark-mode .header-avatar-btn,
 html.dark-mode .slide-back-btn,
 html.dark-mode .modal-close,
+html.dark-mode .collapsible-close-btn,
 html.dark-mode .legal-row-btn,
-html.dark-mode .paytm-row {
-  background: #1E293B !important;
+html.dark-mode .uf-chip,
+html.dark-mode .ledger-chip,
+html.dark-mode .ledger-seg-tabs,
+html.dark-mode .collect-mode-btn,
+html.dark-mode .collect-cust-banner,
+html.dark-mode .biometric-setup-box,
+html.dark-mode .ai-scan-row-card,
+html.dark-mode .ai-scan-loader,
+html.dark-mode .perm-check-item,
+html.dark-mode .user-dots-btn,
+html.dark-mode .user-action-menu,
+html.dark-mode .user-action-menu button,
+html.dark-mode .pin-box,
+html.dark-mode .pin-peek-pill,
+html.dark-mode .created-by-pill,
+html.dark-mode .admin-stat-pill,
+html.dark-mode .admin-ad-form-card,
+html.dark-mode .wordpad-totals,
+html.dark-mode .btn-ghost,
+html.dark-mode .btn-google,
+html.dark-mode .dealer-phone-edit-btn,
+html.dark-mode .ptr-center-badge,
+html.dark-mode .sd-icon-action,
+html.dark-mode .paytm-icon-btn,
+html.dark-mode .guide-step-card,
+html.dark-mode .lock-more-info-card,
+html.dark-mode .auth-footer-vibrant-btn,
+html.dark-mode .paytm-date-strip {
+  background: #1A2234 !important;
   color: #F8FAFC !important;
+  border-color: #2D3748 !important;
+}
+
+html.dark-mode .paytm-row {
+  background: #121826 !important;
+  border-color: #1F2937 !important;
+}
+
+html.dark-mode .paytm-row:hover,
+html.dark-mode .action-tile:hover,
+html.dark-mode .dealer-sheet-row:hover,
+html.dark-mode .user-action-menu button:hover,
+html.dark-mode .paytm-icon-btn:hover,
+html.dark-mode .key-btn:hover,
+html.dark-mode .lock-bnav-btn:hover,
+html.dark-mode .btn-google:hover,
+html.dark-mode .btn-ghost:hover {
+  background: #243047 !important;
+}
+
+html.dark-mode .action-tile-title,
+html.dark-mode .ai-scan-title {
+  color: #F8FAFC !important;
+}
+
+html.dark-mode .action-tile-sub {
+  color: #94A3B8 !important;
+}
+
+html.dark-mode .action-primary .action-tile-icon { color: #60A5FA !important; }
+html.dark-mode .action-in .action-tile-icon { color: #34D399 !important; }
+html.dark-mode .action-out .action-tile-icon { color: #FB923C !important; }
+html.dark-mode .action-ai .action-tile-icon { color: #A78BFA !important; }
+
+html.dark-mode .btn-expand-entry-card {
+  background: #172554 !important;
+  border-color: #3B82F6 !important;
+  color: #DBEAFE !important;
+}
+
+html.dark-mode .btn-expand-entry-card.btn-expand-stock {
+  background: #065F46 !important;
+  border-color: #10B981 !important;
+  color: #ECFDF5 !important;
+}
+
+html.dark-mode .btn-expand-entry-card.btn-expand-stock:hover {
+  background: #047857 !important;
+}
+
+html.dark-mode .mini-badge,
+html.dark-mode .mini-badge-icon,
+html.dark-mode #stockViewNotice {
+  background: #1E293B !important;
   border-color: #334155 !important;
+  color: #E2E8F0 !important;
+}
+
+html.dark-mode .mini-badge.locked {
+  background: #431407 !important;
+  border-color: #9A3412 !important;
+  color: #FDBA74 !important;
+}
+
+html.dark-mode .mini-badge.unlocked,
+html.dark-mode .mini-badge.auto,
+html.dark-mode .btn-outline-collect {
+  background: #064E3B !important;
+  border-color: #10B981 !important;
+  color: #ECFDF5 !important;
+}
+
+html.dark-mode .paytm-ctx-btn {
+  background: #1E293B !important;
+  border-color: #3B82F6 !important;
+  color: #93C5FD !important;
 }
 
 html.dark-mode .stock-unit-pill.active,
 html.dark-mode .stock-chhoti-pill.active,
-html.dark-mode .lang-card-opt.active {
+html.dark-mode .lang-card-opt.active,
+html.dark-mode .uf-chip.active,
+html.dark-mode .ledger-chip.active,
+html.dark-mode .collect-mode-btn.active {
   background: #2563EB !important;
   border-color: #3B82F6 !important;
   color: #FFFFFF !important;
 }
 
-html.dark-mode .kpi-card-collection {
+html.dark-mode .kpi-card-collection,
+html.dark-mode .ledger-stat-in {
   background: #064E3B !important;
-  border-color: #059669 !important;
+  border-color: #10B981 !important;
+}
+
+html.dark-mode .kpi-card-collection .kpi-value.in {
+  color: #34D399 !important;
+}
+
+html.dark-mode .kpi-card-collection .kpi-meta {
+  color: #A7F3D0 !important;
+}
+
+html.dark-mode .ledger-stat-due {
+  background: #3F1118 !important;
+  border-color: #991B1B !important;
+}
+
+html.dark-mode .key-btn-clear {
+  background: #450A0A !important;
+  border-color: #991B1B !important;
+  color: #FCA5A5 !important;
+}
+
+html.dark-mode .key-btn-back,
+html.dark-mode .lock-bio-btn,
+html.dark-mode .lock-ver-pill,
+html.dark-mode .lock-user-chip,
+html.dark-mode .badge-pill-count,
+html.dark-mode .badge-staff-id,
+html.dark-mode .pill-primary,
+html.dark-mode .active-summary-chip,
+html.dark-mode .stock-search-status,
+html.dark-mode .perm-chip,
+html.dark-mode .dealer-ac-phone,
+html.dark-mode .bs-inv-badge,
+html.dark-mode .sheet-user-biz,
+html.dark-mode .ledger-seg-btn.active,
+html.dark-mode .filter-pill-icon-btn.has-active {
+  background: #172554 !important;
+  border-color: #2563EB !important;
+  color: #93C5FD !important;
+}
+
+html.dark-mode .lock-bnav-icon-badge.emerald { background: #064E3B !important; }
+html.dark-mode .lock-bnav-icon-badge.royal { background: #172554 !important; }
+html.dark-mode .lock-bnav-icon-badge.violet { background: #2E1065 !important; }
+
+html.dark-mode .paytm-icon-blue { background: #172554 !important; color: #60A5FA !important; }
+html.dark-mode .paytm-icon-green { background: #064E3B !important; color: #34D399 !important; }
+html.dark-mode .paytm-icon-amber { background: #431407 !important; color: #FB923C !important; }
+html.dark-mode .paytm-icon-indigo { background: #2E1065 !important; color: #A78BFA !important; }
+html.dark-mode .paytm-icon-slate { background: #1E293B !important; color: #CBD5E1 !important; }
+
+html.dark-mode .alert-banner,
+html.dark-mode .staff-lock-banner,
+html.dark-mode .sd-restricted-box,
+html.dark-mode .auth-tip-banner {
+  background: #431407 !important;
+  border-color: #9A3412 !important;
+  color: #FED7AA !important;
 }
 
 html.dark-mode input:not([type="checkbox"]):not([type="radio"]),
 html.dark-mode select,
 html.dark-mode textarea,
+html.dark-mode .search-bar,
+html.dark-mode .search-input-wrap input,
+html.dark-mode .users-search-wrap,
 html.dark-mode .stock-unified-qty-box {
-  background: #0F172A !important;
+  background: #1A2234 !important;
   color: #F8FAFC !important;
-  border-color: #334155 !important;
+  border-color: #2D3748 !important;
+}
+
+html.dark-mode input[readonly].locked-field,
+html.dark-mode .dealer-phone-protect-wrap input[readonly] {
+  background: #0F172A !important;
+  color: #CBD5E1 !important;
 }
 
 html.dark-mode input::placeholder,
@@ -5911,7 +6147,7 @@ html.dark-mode textarea::placeholder {
 }
 
 html.dark-mode .stock-unified-divider {
-  background: #334155 !important;
+  background: #2D3748 !important;
 }
 
 html.dark-mode .stock-unit-trigger-btn {
@@ -5929,8 +6165,14 @@ html.dark-mode .sheet-tools-title,
 html.dark-mode .lock-bnav-label,
 html.dark-mode .sheet-item strong,
 html.dark-mode .kpi-value,
-html.dark-mode .paytm-amt-val {
+html.dark-mode .paytm-amt-val,
+html.dark-mode #aboutDmTitle,
+html.dark-mode #legalDocTitle {
   color: #F8FAFC !important;
+}
+
+html.dark-mode .brand-muneem {
+  color: #60A5FA !important;
 }
 
 html.dark-mode .auth-sub,
@@ -5941,12 +6183,13 @@ html.dark-mode .kpi-label,
 html.dark-mode .sd-metric-label,
 html.dark-mode .sd-datetime-row,
 html.dark-mode .drawer-legal-footer,
+html.dark-mode .collections-subhead,
 html.dark-mode label {
   color: #94A3B8 !important;
 }
 
 html.dark-mode .mobile-bottom-nav {
-  border-top: 1px solid #334155 !important;
+  border-top: 1px solid #1F2937 !important;
 }
 
 html.dark-mode .bottom-nav-item,
@@ -5957,30 +6200,36 @@ html.dark-mode .nav-item {
 html.dark-mode .bottom-nav-item.active,
 html.dark-mode .nav-item.active {
   color: #60A5FA !important;
-  background: #1E293B !important;
+  background: #1A2234 !important;
 }
 
-html.dark-mode .data-table th {
-  background: #1E293B !important;
+html.dark-mode .data-table th,
+html.dark-mode .wordpad-table th {
+  background: #1A2234 !important;
   color: #94A3B8 !important;
-  border-color: #334155 !important;
+  border-color: #2D3748 !important;
 }
 
 html.dark-mode .data-table td {
-  border-color: #334155 !important;
+  border-color: #1F2937 !important;
   color: #F8FAFC !important;
+}
+
+html.dark-mode .data-table tbody tr:hover {
+  background: #1A2234 !important;
 }
 
 html.dark-mode .drawer-toggle-row + .drawer-toggle-row,
 html.dark-mode .sd-summary-top,
 html.dark-mode .sd-dealer-row,
-html.dark-mode .drawer-legal-footer {
-  border-color: #334155 !important;
+html.dark-mode .drawer-legal-footer,
+html.dark-mode .legal-row-links {
+  border-color: #1F2937 !important;
 }
 
 html.dark-mode .bill-ac-item:hover,
 html.dark-mode .bill-ac-item.active {
-  background: #334155 !important;
+  background: #243047 !important;
 }
 
 html.dark-mode .input-rate-error,
@@ -5988,6 +6237,47 @@ html.dark-mode .stock-loss-warning {
   background: #450A0A !important;
   border-color: #EF4444 !important;
   color: #FCA5A5 !important;
+}
+
+/* Override any leftover hardcoded inline light backgrounds or dark ink text in Dark Mode */
+html.dark-mode [style*="background:#fff" i],
+html.dark-mode [style*="background: #fff" i],
+html.dark-mode [style*="background:#ffffff" i],
+html.dark-mode [style*="background: #ffffff" i],
+html.dark-mode [style*="background:white" i],
+html.dark-mode [style*="background: white" i],
+html.dark-mode [style*="background:#f8fafc" i],
+html.dark-mode [style*="background: #f8fafc" i],
+html.dark-mode [style*="background:#f5f7fa" i],
+html.dark-mode [style*="background: #f5f7fa" i],
+html.dark-mode [style*="background:#f1f5f9" i],
+html.dark-mode [style*="background: #f1f5f9" i],
+body.dark-mode [style*="background:#fff" i],
+body.dark-mode [style*="background: #fff" i],
+body.dark-mode [style*="background:#ffffff" i],
+body.dark-mode [style*="background: #ffffff" i],
+body.dark-mode [style*="background:white" i],
+body.dark-mode [style*="background: white" i],
+body.dark-mode [style*="background:#f8fafc" i],
+body.dark-mode [style*="background: #f8fafc" i],
+body.dark-mode [style*="background:#f5f7fa" i],
+body.dark-mode [style*="background: #f5f7fa" i],
+body.dark-mode [style*="background:#f1f5f9" i],
+body.dark-mode [style*="background: #f1f5f9" i] {
+  background: #121826 !important;
+  border-color: #1F2937 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark-mode [style*="color:#0f172a" i],
+html.dark-mode [style*="color: #0f172a" i],
+html.dark-mode [style*="color:#1e293b" i],
+html.dark-mode [style*="color: #1e293b" i],
+body.dark-mode [style*="color:#0f172a" i],
+body.dark-mode [style*="color: #0f172a" i],
+body.dark-mode [style*="color:#1e293b" i],
+body.dark-mode [style*="color: #1e293b" i] {
+  color: #F8FAFC !important;
 }
 
   </style>
@@ -6914,36 +7204,6 @@ html.dark-mode .stock-loss-warning {
           <span class="sheet-chevron" aria-hidden="true">›</span>
         </button>
 
-        <div class="drawer-section-card" id="drawerSettingsCard">
-          <div class="drawer-section-title" data-i18n="drawerSettingsTitle">Settings</div>
-          <div class="drawer-toggle-row">
-            <div class="sheet-item-left">
-              <span class="sheet-item-icon">🌙</span>
-              <span class="sheet-item-text">
-                <strong data-i18n="menuDarkMode">Dark Mode</strong>
-                <small data-i18n="menuDarkModeSub">Easy-on-eyes night theme</small>
-              </span>
-            </div>
-            <label class="admin-switch" aria-label="Toggle Dark Mode">
-              <input type="checkbox" id="toggleDarkMode" onchange="toggleDarkMode(this.checked)" />
-              <span class="admin-switch-track"></span>
-            </label>
-          </div>
-          <div class="drawer-toggle-row">
-            <div class="sheet-item-left">
-              <span class="sheet-item-icon">📳</span>
-              <span class="sheet-item-text">
-                <strong data-i18n="menuHapticSound">Touch Vibration &amp; Sound</strong>
-                <small data-i18n="menuHapticSoundSub">Haptic pulse &amp; crisp tap sound</small>
-              </span>
-            </div>
-            <label class="admin-switch" aria-label="Toggle Touch Vibration and Sound">
-              <input type="checkbox" id="toggleHapticSound" checked onchange="toggleHapticSoundSetting(this.checked)" />
-              <span class="admin-switch-track"></span>
-            </label>
-          </div>
-        </div>
-
         <div class="sheet-divider"></div>
 
         <button class="sheet-item sheet-logout" type="button" id="btnLogout" onclick="instantLogout()">
@@ -7477,6 +7737,51 @@ html.dark-mode .stock-loss-warning {
       </div>
 
       <div class="sheet-menu-list">
+        <div class="drawer-section-card" id="appToolsSettingsCard">
+          <div class="drawer-section-title" data-i18n="drawerSettingsTitle">Settings</div>
+          <div class="drawer-toggle-row">
+            <div class="sheet-item-left">
+              <span class="sheet-item-icon">🌙</span>
+              <span class="sheet-item-text">
+                <strong data-i18n="menuDarkMode">Dark Mode</strong>
+                <small data-i18n="menuDarkModeSub">Easy-on-eyes night theme</small>
+              </span>
+            </div>
+            <label class="admin-switch" aria-label="Toggle Dark Mode">
+              <input type="checkbox" id="toggleDarkMode" onchange="toggleDarkMode(this.checked)" />
+              <span class="admin-switch-track"></span>
+            </label>
+          </div>
+          <div class="drawer-toggle-row">
+            <div class="sheet-item-left">
+              <span class="sheet-item-icon">📳</span>
+              <span class="sheet-item-text">
+                <strong data-i18n="menuHapticVibrate">Touch Vibration</strong>
+                <small data-i18n="menuHapticVibrateSub">Tactile haptic pulse on taps</small>
+              </span>
+            </div>
+            <label class="admin-switch" aria-label="Toggle Touch Vibration">
+              <input type="checkbox" id="toggleHapticVibrate" checked onchange="toggleHapticVibrateSetting(this.checked)" />
+              <span class="admin-switch-track"></span>
+            </label>
+          </div>
+          <div class="drawer-toggle-row">
+            <div class="sheet-item-left">
+              <span class="sheet-item-icon">🔊</span>
+              <span class="sheet-item-text">
+                <strong data-i18n="menuHapticSound">Touch Sound</strong>
+                <small data-i18n="menuHapticSoundSub">Soft micro-tick audio on taps</small>
+              </span>
+            </div>
+            <label class="admin-switch" aria-label="Toggle Touch Sound">
+              <input type="checkbox" id="toggleHapticSound" checked onchange="toggleHapticSoundSetting(this.checked)" />
+              <span class="admin-switch-track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="sheet-divider"></div>
+
         <button class="sheet-item sheet-lang-trigger" type="button" id="btnLangToggle" onclick="toggleLangAccordion()" aria-expanded="false">
           <span class="sheet-item-icon">🌐</span>
           <span class="sheet-item-text" style="flex:1;">
@@ -8485,7 +8790,7 @@ html.dark-mode .stock-loss-warning {
     <div class="modal modal-flex-shell about-dm-modal">
       <div class="modal-header about-dm-header">
         <div>
-          <h3 id="aboutDmTitle" style="margin:0; font-size:1.12rem; font-weight:800; color:#0F172A;">Desi Muneem - Billing &amp; Khata</h3>
+          <h3 id="aboutDmTitle" style="margin:0; font-size:1.12rem; font-weight:800; color:var(--text);">Desi Muneem - Billing &amp; Khata</h3>
           <p class="about-dm-sub">Fast POS, Stock &amp; Udhaar Book · Published by Anthony Gonsalves</p>
         </div>
         <button type="button" onclick="closeAboutDesiMuneemSheet()" class="modal-close" aria-label="Close">✕</button>
@@ -8532,7 +8837,7 @@ html.dark-mode .stock-loss-warning {
     <div class="modal modal-flex-shell about-dm-modal">
       <div class="modal-header about-dm-header">
         <div>
-          <h3 id="legalDocTitle" style="margin:0; font-size:1.1rem; font-weight:800; color:#0F172A;">Privacy Policy</h3>
+          <h3 id="legalDocTitle" style="margin:0; font-size:1.1rem; font-weight:800; color:var(--text);">Privacy Policy</h3>
           <p id="legalDocSub" class="about-dm-sub">Desi Muneem - Billing &amp; Khata · Anthony Gonsalves</p>
         </div>
         <button type="button" onclick="closeLegalModal()" class="modal-close" aria-label="Close">✕</button>
@@ -9362,8 +9667,10 @@ const i18nDict = {
     drawerSettingsTitle: "Settings",
     menuDarkMode: "Dark Mode",
     menuDarkModeSub: "Easy-on-eyes night theme",
-    menuHapticSound: "Touch Vibration & Sound",
-    menuHapticSoundSub: "Haptic pulse & crisp tap sound",
+    menuHapticVibrate: "Touch Vibration",
+    menuHapticVibrateSub: "Tactile haptic pulse on taps",
+    menuHapticSound: "Touch Sound",
+    menuHapticSoundSub: "Soft micro-tick audio on taps",
     menuChangePin: "Change Security PIN",
     menuChangePinSub: "Update Owner or Staff PIN",
     menuLogout: "Logout",
@@ -9695,8 +10002,10 @@ const i18nDict = {
     drawerSettingsTitle: "Settings",
     menuDarkMode: "Dark Mode",
     menuDarkModeSub: "Raat ke liye aaramdayak theme",
-    menuHapticSound: "Touch Vibration & Sound",
-    menuHapticSoundSub: "Tap par halka vibration aur sound",
+    menuHapticVibrate: "Touch Vibration",
+    menuHapticVibrateSub: "Tap par halka haptic vibration",
+    menuHapticSound: "Touch Sound",
+    menuHapticSoundSub: "Tap par soft micro-tick aawaz",
     menuChangePin: "Security PIN Badlein",
     menuChangePinSub: "Owner ya Staff PIN update karein",
     menuLogout: "Logout",
@@ -10028,8 +10337,10 @@ const i18nDict = {
     drawerSettingsTitle: "सेटिंग्स",
     menuDarkMode: "डार्क मोड",
     menuDarkModeSub: "रात के लिए आरामदायक थीम",
-    menuHapticSound: "टच वाइब्रेशन और साउंड",
-    menuHapticSoundSub: "टैप पर हल्का वाइब्रेशन और ध्वनि",
+    menuHapticVibrate: "टच वाइब्रेशन",
+    menuHapticVibrateSub: "टैप पर हल्का वाइब्रेशन",
+    menuHapticSound: "टच साउंड",
+    menuHapticSoundSub: "टैप पर धीमी माइक्रो-टिक ध्वनि",
     menuChangePin: "सुरक्षा पिन बदलें",
     menuChangePinSub: "मालिक या स्टाफ पिन अपडेट करें",
     menuLogout: "लॉगआउट",
@@ -10361,8 +10672,10 @@ const i18nDict = {
     drawerSettingsTitle: "ਸੈਟਿੰਗਾਂ",
     menuDarkMode: "ਡਾਰਕ ਮੋਡ",
     menuDarkModeSub: "ਰਾਤ ਲਈ ਆਰਾਮਦਾਇਕ ਥੀਮ",
-    menuHapticSound: "ਟੱਚ ਵਾਈਬ੍ਰੇਸ਼ਨ ਅਤੇ ਸਾਊਂਡ",
-    menuHapticSoundSub: "ਟੈਪ ਤੇ ਹਲਕਾ ਵਾਈਬ੍ਰੇਸ਼ਨ ਅਤੇ ਆਵਾਜ਼",
+    menuHapticVibrate: "ਟੱਚ ਵਾਈਬ੍ਰੇਸ਼ਨ",
+    menuHapticVibrateSub: "ਟੈਪ ਤੇ ਹਲਕਾ ਵਾਈਬ੍ਰੇਸ਼ਨ",
+    menuHapticSound: "ਟੱਚ ਸਾਊਂਡ",
+    menuHapticSoundSub: "ਟੈਪ ਤੇ ਹਲਕੀ ਮਾਈਕ੍ਰੋ-ਟਿੱਕ ਆਵਾਜ਼",
     menuChangePin: "ਸੁਰੱਖਿਆ ਪਿੰਨ ਬਦਲੋ",
     menuChangePinSub: "ਮਾਲਕ ਜਾਂ ਸਟਾਫ਼ ਪਿੰਨ ਅੱਪਡੇਟ ਕਰੋ",
     menuLogout: "ਲੌਗਆਉਟ",
@@ -19834,9 +20147,10 @@ function initPullToRefresh() {
   scrollArea.addEventListener('touchcancel', endPull, { passive: true });
 }
 
-// ==================== DARK MODE + UNIVERSAL HAPTICS & TAP SOUND ENGINE ====================
+// ==================== DARK MODE + SCROLL-SAFE HAPTICS & SOFTER TAP SOUND ENGINE ====================
 const DARK_MODE_STORAGE_KEY = 'dm_dark_mode';
-const HAPTIC_SOUND_STORAGE_KEY = 'dm_haptics_sound';
+const HAPTIC_VIBRATE_STORAGE_KEY = 'dm_haptic_vibrate';
+const HAPTIC_SOUND_STORAGE_KEY = 'dm_haptic_sound';
 let appAudioCtx = null;
 let lastAppFeedbackTs = 0;
 
@@ -19858,7 +20172,7 @@ function applyDarkMode(enabled) {
   if (toggleEl) toggleEl.checked = isDark;
   const metaTheme = document.querySelector('meta[name="theme-color"]') || document.getElementById('metaThemeColor');
   if (metaTheme && typeof metaTheme.setAttribute === 'function') {
-    metaTheme.setAttribute('content', isDark ? '#0B1120' : '#F5F7FA');
+    metaTheme.setAttribute('content', isDark ? '#090D16' : '#F5F7FA');
   }
 }
 
@@ -19869,6 +20183,30 @@ function toggleDarkMode(checked) {
   } catch {}
   applyDarkMode(nextVal);
   triggerAppFeedback('tap');
+}
+
+function isHapticVibrateEnabled() {
+  try {
+    return localStorage.getItem(HAPTIC_VIBRATE_STORAGE_KEY) !== 'false';
+  } catch {
+    return true;
+  }
+}
+
+function syncHapticVibrateToggleUI() {
+  const toggleEl = document.getElementById('toggleHapticVibrate');
+  if (toggleEl) toggleEl.checked = isHapticVibrateEnabled();
+}
+
+function toggleHapticVibrateSetting(checked) {
+  const nextVal = Boolean(checked);
+  try {
+    localStorage.setItem(HAPTIC_VIBRATE_STORAGE_KEY, nextVal ? 'true' : 'false');
+  } catch {}
+  syncHapticVibrateToggleUI();
+  if (nextVal && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+    try { navigator.vibrate(25); } catch {}
+  }
 }
 
 function isHapticSoundEnabled() {
@@ -19891,7 +20229,7 @@ function toggleHapticSoundSetting(checked) {
   } catch {}
   syncHapticSoundToggleUI();
   if (nextVal) {
-    triggerAppFeedback('tap');
+    playMicroFeedbackSound('tap');
   }
 }
 
@@ -19925,25 +20263,26 @@ function playMicroFeedbackSound(type = 'tap') {
 
     if (type === 'success') {
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(620, now);
-      osc.frequency.exponentialRampToValueAtTime(920, now + 0.045);
-      gain.gain.setValueAtTime(0.04, now);
+      osc.frequency.setValueAtTime(580, now);
+      osc.frequency.exponentialRampToValueAtTime(860, now + 0.045);
+      gain.gain.setValueAtTime(0.02, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
       osc.start(now);
       osc.stop(now + 0.06);
     } else if (type === 'error') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(220, now);
-      osc.frequency.exponentialRampToValueAtTime(140, now + 0.065);
-      gain.gain.setValueAtTime(0.05, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(210, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.06);
+      gain.gain.setValueAtTime(0.024, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
       osc.start(now);
-      osc.stop(now + 0.08);
+      osc.stop(now + 0.075);
     } else {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(840, now);
-      osc.frequency.exponentialRampToValueAtTime(320, now + 0.012);
-      gain.gain.setValueAtTime(0.032, now);
+      // 50% softer, warm micro-tick (peak gain 0.015 vs previous 0.032)
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(260, now + 0.012);
+      gain.gain.setValueAtTime(0.015, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.014);
       osc.start(now);
       osc.stop(now + 0.016);
@@ -19955,19 +20294,25 @@ function playMicroFeedbackSound(type = 'tap') {
 }
 
 function triggerAppFeedback(type = 'tap') {
-  if (!isHapticSoundEnabled()) return false;
-  try {
-    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-      if (type === 'success') {
-        navigator.vibrate([18, 25, 18]);
-      } else if (type === 'error') {
-        navigator.vibrate([30, 40, 30]);
-      } else {
-        navigator.vibrate(14);
+  const vibOn = isHapticVibrateEnabled();
+  const sndOn = isHapticSoundEnabled();
+  if (!vibOn && !sndOn) return false;
+  if (vibOn) {
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        if (type === 'success') {
+          navigator.vibrate([25, 30, 25]);
+        } else if (type === 'error') {
+          navigator.vibrate([30, 40, 30]);
+        } else {
+          navigator.vibrate(25);
+        }
       }
-    }
-  } catch {}
-  playMicroFeedbackSound(type);
+    } catch {}
+  }
+  if (sndOn) {
+    playMicroFeedbackSound(type);
+  }
   return true;
 }
 
@@ -19982,6 +20327,7 @@ const GLOBAL_FEEDBACK_SELECTOR = [
   '.sheet-item',
   '.lock-key',
   '.lock-bnav-btn',
+  '.action-tile',
   '.qa-card',
   '.paytm-row.stock-clickable-card',
   '.stock-unit-pill',
@@ -20001,10 +20347,45 @@ const GLOBAL_FEEDBACK_SELECTOR = [
 
 function initDarkModeAndFeedback() {
   applyDarkMode(isDarkModeEnabled());
+  syncHapticVibrateToggleUI();
   syncHapticSoundToggleUI();
   if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
-    const onInteractivePress = (ev) => {
+    const SCROLL_THRESHOLD_PX = 8;
+    let startX = 0;
+    let startY = 0;
+    let touchMovedTooFar = false;
+    let pointerDownActive = false;
+
+    const recordStart = (ev) => {
+      // Never trigger sound or vibration on touchstart/pointerdown! Only unlock AudioContext & record start coordinates.
       unlockAppAudioContext();
+      const pt = ev?.touches?.[0] || ev;
+      if (pt && typeof pt.clientX === 'number' && typeof pt.clientY === 'number') {
+        startX = pt.clientX;
+        startY = pt.clientY;
+      }
+      touchMovedTooFar = false;
+      pointerDownActive = true;
+    };
+
+    const trackMove = (ev) => {
+      if (!pointerDownActive && !(ev?.touches?.length)) return;
+      const pt = ev?.touches?.[0] || ev;
+      if (!pt || typeof pt.clientX !== 'number' || typeof pt.clientY !== 'number') return;
+      if (Math.abs(pt.clientX - startX) > SCROLL_THRESHOLD_PX || Math.abs(pt.clientY - startY) > SCROLL_THRESHOLD_PX) {
+        touchMovedTooFar = true;
+      }
+    };
+
+    const onScrollSuppress = () => {
+      touchMovedTooFar = true;
+    };
+
+    const onIntentionalTapClick = (ev) => {
+      const moved = touchMovedTooFar;
+      touchMovedTooFar = false;
+      pointerDownActive = false;
+      if (moved) return; // Suppress all sound/vibration after scroll or swipe (> 8px)
       const target = ev && ev.target;
       const hit = target && typeof target.closest === 'function' ? target.closest(GLOBAL_FEEDBACK_SELECTOR) : null;
       if (!hit || hit.disabled) return;
@@ -20013,8 +20394,13 @@ function initDarkModeAndFeedback() {
       lastAppFeedbackTs = nowMs;
       triggerAppFeedback('tap');
     };
-    document.addEventListener('pointerdown', onInteractivePress, { passive: true });
-    document.addEventListener('touchstart', onInteractivePress, { passive: true });
+
+    document.addEventListener('touchstart', recordStart, { passive: true });
+    document.addEventListener('touchmove', trackMove, { passive: true });
+    document.addEventListener('pointerdown', recordStart, { passive: true });
+    document.addEventListener('pointermove', trackMove, { passive: true });
+    document.addEventListener('scroll', onScrollSuppress, { passive: true, capture: true });
+    document.addEventListener('click', onIntentionalTapClick, { passive: true });
   }
 }
 
