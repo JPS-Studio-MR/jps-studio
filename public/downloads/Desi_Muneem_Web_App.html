@@ -6116,7 +6116,7 @@ input[type=number] {
               <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
                 <div class="label-row">
                   <label data-i18n="lblDealerName" for="newStockDealerName">Dealer Name</label>
-                  <button type="button" id="btnSyncGoogleContacts" class="sync-contacts-pill-btn" onclick="syncDealerContactsAction()" title="Sync Google Contacts">📒 Sync Contacts</button>
+                  <button type="button" id="btnSyncGoogleContacts" class="sync-contacts-pill-btn" onclick="syncDealerContactsAction()" title="Pick from Phone Contacts">📒 Phone Contacts</button>
                 </div>
                 <div class="bill-item-ac-wrap">
                   <input type="text" id="newStockDealerName" name="dm_stock_dealer_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" onfocus="onDealerSearchFocus()" oninput="onDealerSearchChange()" onblur="onDealerSearchBlur()" onkeydown="onDealerSearchKeydown(event)" placeholder="Dealer name" class="fast-nav" />
@@ -7869,12 +7869,11 @@ input[type=number] {
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const DATA_FILE_NAME = 'desi_muneem_data.json';
   const DRIVE_APPDATA_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
-  const CONTACTS_READONLY_SCOPE = 'https://www.googleapis.com/auth/contacts.readonly';
   const GOOGLE_SCOPES = [
+    'openid',
+    'email',
+    'profile',
     DRIVE_APPDATA_SCOPE,
-    'https://www.googleapis.com/auth/userinfo.profile',
-    'https://www.googleapis.com/auth/userinfo.email',
-    CONTACTS_READONLY_SCOPE,
   ].join(' ');
 
   class DriveAuthError extends Error {
@@ -10132,97 +10131,53 @@ function normalizeGoogleContactsList(rawList) {
   return out;
 }
 
-async function fetchGoogleContactsIntoCache(token) {
-  const tok = String(token || accessToken || '').trim();
-  if (!tok || window.location?.protocol === 'file:') {
-    return { ok: false, reason: 'no_token', count: googleContacts.length };
-  }
-  try {
-    const res = await fetch(
-      'https://people.googleapis.com/v1/people/me/connections?personFields=names,phoneNumbers&pageSize=1000',
-      {
-        method: 'GET',
-        headers: { Authorization: `Bearer ${tok}` },
-      }
-    );
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      return { ok: false, status: res.status, message: data?.error?.message || `HTTP ${res.status}` };
-    }
-    const extracted = [];
-    (Array.isArray(data.connections) ? data.connections : []).forEach((person) => {
-      const displayName = String(person?.names?.[0]?.displayName || '').trim();
-      if (!displayName) return;
-      (Array.isArray(person?.phoneNumbers) ? person.phoneNumbers : []).forEach((ph) => {
-        const mob = normalizeContactMobile(ph?.canonicalForm || ph?.value || '');
-        if (mob) extracted.push({ name: displayName, mobile: mob });
-      });
-    });
-    googleContacts = normalizeGoogleContactsList(extracted);
-    const e = activeEmailKey();
-    try {
-      localStorage.setItem(keyGoogleContacts(e), JSON.stringify(googleContacts));
-    } catch {}
-    return { ok: true, count: googleContacts.length };
-  } catch (err) {
-    return { ok: false, message: err?.message || 'Contacts fetch failed' };
-  }
-}
-
 async function syncDealerContactsAction() {
   const btn = document.getElementById('btnSyncGoogleContacts');
-  const origLabel = btn ? btn.innerText : '📒 Sync Contacts';
-  if (btn) {
-    btn.disabled = true;
-    btn.innerText = '⏳ Syncing...';
-  }
+  const origLabel = btn ? btn.innerText : '📒 Phone Contacts';
+  if (btn) btn.disabled = true;
   try {
-    if (accessToken) {
-      const res = await fetchGoogleContactsIntoCache(accessToken);
-      if (res.ok) {
-        renderDealerAutocomplete();
-        showToast(`✓ Synced ${res.count} Google Contacts!`);
-        return res;
-      }
-      if (res.status === 401 || res.status === 403) {
-        if (typeof navigator !== 'undefined' && navigator.contacts && typeof navigator.contacts.select === 'function') {
-          try {
-            const picked = await navigator.contacts.select(['name', 'tel'], { multiple: true });
-            const merged = [...googleContacts];
-            (Array.isArray(picked) ? picked : []).forEach((p) => {
-              const nm = String(p?.name?.[0] || '').trim();
-              const tel = normalizeContactMobile(p?.tel?.[0] || '');
-              if (nm && tel) merged.push({ name: nm, mobile: tel });
-            });
-            googleContacts = normalizeGoogleContactsList(merged);
-            localStorage.setItem(keyGoogleContacts(activeEmailKey()), JSON.stringify(googleContacts));
-            renderDealerAutocomplete();
-            showToast(`✓ ${googleContacts.length} Contacts ready!`);
-            return { ok: true, count: googleContacts.length };
-          } catch {}
-        }
-        showToast('Grant Google Contacts permission to sync phone numbers.', true);
-        startGoogleOAuth('consent', currentUser?.email || '');
-        return res;
-      }
-    }
     if (typeof navigator !== 'undefined' && navigator.contacts && typeof navigator.contacts.select === 'function') {
-      const picked = await navigator.contacts.select(['name', 'tel'], { multiple: true });
-      const merged = [...googleContacts];
-      (Array.isArray(picked) ? picked : []).forEach((p) => {
-        const nm = String(p?.name?.[0] || '').trim();
-        const tel = normalizeContactMobile(p?.tel?.[0] || '');
-        if (nm && tel) merged.push({ name: nm, mobile: tel });
-      });
-      googleContacts = normalizeGoogleContactsList(merged);
-      try {
-        localStorage.setItem(keyGoogleContacts(activeEmailKey()), JSON.stringify(googleContacts));
-      } catch {}
-      renderDealerAutocomplete();
-      showToast(`✓ ${googleContacts.length} Contacts ready!`);
-      return { ok: true, count: googleContacts.length };
+      const picked = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+      const first = Array.isArray(picked) ? picked[0] : null;
+      if (!first) return { ok: false, cancelled: true };
+
+      const nm = String(first?.name?.[0] || '').trim().slice(0, 80);
+      const rawTel = Array.isArray(first?.tel) ? first.tel.find((t) => normalizeContactMobile(t)) || first.tel[0] || '' : '';
+      const tel = normalizeContactMobile(rawTel);
+
+      if (nm) {
+        const nameInput = document.getElementById('newStockDealerName');
+        if (nameInput) nameInput.value = nm;
+      }
+      applyDealerPhoneValue(tel, Boolean(tel));
+      hideDealerAutocomplete();
+
+      if (nm && tel) {
+        googleContacts = normalizeGoogleContactsList([{ name: nm, mobile: tel }, ...googleContacts]);
+        try {
+          localStorage.setItem(keyGoogleContacts(activeEmailKey()), JSON.stringify(googleContacts));
+        } catch {}
+        upsertSavedDealer(nm, tel);
+      }
+
+      if (nm) {
+        showToast(`✓ Selected ${nm}${tel ? ` (${tel})` : ''}`);
+      }
+      if (!tel) {
+        focusStockField(document.getElementById('newStockDealerPhone'));
+      }
+      return { ok: Boolean(nm), name: nm, mobile: tel };
     }
-    showToast('Sign in with Google to auto-sync Google Contacts.', true);
+
+    const nameEl = document.getElementById('newStockDealerName');
+    if (nameEl) focusStockField(nameEl);
+    renderDealerAutocomplete();
+    showToast('Select from saved shop dealers below, or open on mobile Chrome/Android to pick from Phone Contacts.');
+    return { ok: false, unsupported: true };
+  } catch (err) {
+    if (err?.name !== 'AbortError') {
+      showToast('Could not open Phone Contacts. Please type dealer name & mobile manually.', true);
+    }
     return { ok: false };
   } finally {
     if (btn) {
@@ -11110,7 +11065,6 @@ async function initializeDriveAfterAuth(profile) {
   if (isOwnerMode && !staffSessionToken && Array.isArray(staffUsers) && staffUsers.length > 0) {
     await syncStaffDirectoryToCloud();
   }
-  fetchGoogleContactsIntoCache(accessToken).catch(() => {});
   await syncShopWithCloud({ pull: true });
   await syncShopWithCloud({ push: true });
 }
@@ -15740,19 +15694,28 @@ function upsertSavedDealer(name, mobile = '') {
 
 function rebuildSavedDealersFromInventory() {
   if (!savedDealers || typeof savedDealers !== 'object') savedDealers = {};
+  const upsertEntry = (cleanName, rawPhone, fallbackTs) => {
+    const nm = String(cleanName || '').trim();
+    if (!nm) return;
+    const key = nm.toLowerCase();
+    const prev = savedDealers[key];
+    const dPhone = String(rawPhone || '').trim();
+    savedDealers[key] = {
+      dealerName: prev?.dealerName || nm,
+      dealerMobile: prev?.dealerMobile || dPhone,
+      lastUsed: prev?.lastUsed || fallbackTs || '',
+    };
+  };
+
   Object.values(inventory || {}).forEach((d) => {
     if (!d || typeof d !== 'object') return;
-    const cleanName = String(d.dealerName || '').trim();
-    if (!cleanName) return;
-    const key = cleanName.toLowerCase();
-    const prev = savedDealers[key];
-    const dPhone = String(d.dealerPhone || '').trim();
     const fallbackTs = d.date ? `${d.date}T${d.time || '00:00'}:00.000Z` : '';
-    savedDealers[key] = {
-      dealerName: prev?.dealerName || cleanName,
-      dealerMobile: prev?.dealerMobile || dPhone,
-      lastUsed: prev?.lastUsed || fallbackTs,
-    };
+    upsertEntry(d.dealerName, d.dealerPhone, fallbackTs);
+  });
+
+  (Array.isArray(stockEntries) ? stockEntries : []).forEach((se) => {
+    if (!se || typeof se !== 'object') return;
+    upsertEntry(se.dealerName, se.dealerMobile || se.dealerPhone, se.timestamp || '');
   });
 }
 
@@ -15762,30 +15725,58 @@ function getRankedDealerMatches(query) {
 
   const merged = [];
   const seenKey = new Set();
+  const pushUnique = (entry) => {
+    const name = String(entry?.dealerName || '').trim();
+    if (!name) return;
+    const mob = normalizeContactMobile(entry.dealerMobile) || String(entry.dealerMobile || '').trim();
+    const k = `${name.toLowerCase()}|${mob}`;
+    if (seenKey.has(k)) return;
+    seenKey.add(k);
+    merged.push({ ...entry, dealerName: name, dealerMobile: mob });
+  };
+
   Object.values(savedDealers)
     .filter((d) => d && d.dealerName)
-    .forEach((d) => {
-      const k = `${d.dealerName.trim().toLowerCase()}|${normalizeContactMobile(d.dealerMobile)}`;
-      seenKey.add(k);
-      merged.push({ ...d, source: 'dealer' });
-    });
+    .forEach((d) => pushUnique({ ...d, source: 'dealer' }));
 
   (Array.isArray(googleContacts) ? googleContacts : []).forEach((c) => {
     if (!c || !c.name) return;
-    const mob = normalizeContactMobile(c.mobile);
-    const k = `${c.name.trim().toLowerCase()}|${mob}`;
-    if (seenKey.has(k)) return;
-    seenKey.add(k);
-    merged.push({
+    pushUnique({
       dealerName: c.name,
-      dealerMobile: mob,
+      dealerMobile: c.mobile,
       lastUsed: '',
       source: 'contact',
     });
   });
 
+  Object.values(customers || {}).forEach((c) => {
+    if (!c || !c.name) return;
+    const mob = normalizeContactMobile(c.phone);
+    if (!mob) return;
+    pushUnique({
+      dealerName: c.name,
+      dealerMobile: mob,
+      lastUsed: c.updatedAt || '',
+      source: 'party',
+    });
+  });
+
+  (Array.isArray(invoices) ? invoices : []).forEach((inv) => {
+    const cname = String(inv?.customer?.name || '').trim();
+    const mob = normalizeContactMobile(inv?.customer?.phone);
+    if (!cname || !mob) return;
+    pushUnique({
+      dealerName: cname,
+      dealerMobile: mob,
+      lastUsed: inv.createdAtIso || '',
+      source: 'party',
+    });
+  });
+
+  const srcOrder = { dealer: 0, contact: 1, party: 2 };
   const sortFn = (a, b) => {
-    if (a.source !== b.source) return a.source === 'dealer' ? -1 : 1;
+    const sDiff = (srcOrder[a.source] ?? 9) - (srcOrder[b.source] ?? 9);
+    if (sDiff !== 0) return sDiff;
     const tDiff = String(b.lastUsed || '').localeCompare(String(a.lastUsed || ''));
     return tDiff !== 0 ? tDiff : a.dealerName.localeCompare(b.dealerName);
   };
@@ -15848,7 +15839,9 @@ function renderDealerAutocomplete() {
         : `<span class="bill-ac-qty out">No mobile</span>`;
       const srcPill = d.source === 'contact'
         ? `<span class="dealer-ac-src-pill contact">📒 Contact</span>`
-        : '';
+        : d.source === 'party'
+          ? `<span class="dealer-ac-src-pill">👤 Party</span>`
+          : '';
       return `
         <button type="button" role="option" data-dealer-idx="${idx}" class="bill-ac-item${idx === dealerAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); selectDealerAutocompleteItem(${idx});" onclick="selectDealerAutocompleteItem(${idx});">
           <span class="bill-ac-name">${srcPill}${escapeHtml(d.dealerName)}</span>
@@ -15995,16 +15988,25 @@ function onDealerSearchFocus() {
   renderDealerAutocomplete();
 }
 
+function findExactDealerMobileByName(rawName) {
+  const clean = String(rawName || '').trim().toLowerCase();
+  if (!clean) return '';
+  rebuildSavedDealersFromInventory();
+  if (savedDealers[clean]?.dealerMobile) return savedDealers[clean].dealerMobile;
+  const exactContact = Array.isArray(googleContacts)
+    ? googleContacts.find((c) => String(c.name || '').trim().toLowerCase() === clean && c.mobile)
+    : null;
+  if (exactContact) return exactContact.mobile;
+  const ranked = getRankedDealerMatches(clean);
+  const exactMatch = ranked.find((d) => String(d.dealerName || '').trim().toLowerCase() === clean && d.dealerMobile);
+  return exactMatch ? exactMatch.dealerMobile : '';
+}
+
 function onDealerSearchChange() {
   dealerAcIndex = 0;
-  const rawName = String(document.getElementById('newStockDealerName')?.value || '').trim().toLowerCase();
+  const rawName = String(document.getElementById('newStockDealerName')?.value || '').trim();
   if (rawName) {
-    rebuildSavedDealersFromInventory();
-    const exactDealer = savedDealers[rawName];
-    const exactContact = !exactDealer
-      ? (Array.isArray(googleContacts) ? googleContacts.find((c) => String(c.name || '').trim().toLowerCase() === rawName) : null)
-      : null;
-    const matchedPhone = exactDealer?.dealerMobile || exactContact?.mobile || '';
+    const matchedPhone = findExactDealerMobileByName(rawName);
     if (matchedPhone) {
       applyDealerPhoneValue(matchedPhone, true);
     }
@@ -16060,14 +16062,9 @@ function onDealerSearchKeydown(e) {
         return;
       }
     } else {
-      const rawDealer = String(document.getElementById('newStockDealerName')?.value || '').trim().toLowerCase();
+      const rawDealer = String(document.getElementById('newStockDealerName')?.value || '').trim();
       if (rawDealer) {
-        rebuildSavedDealersFromInventory();
-        const exactDealer = savedDealers[rawDealer];
-        const exactContact = !exactDealer
-          ? (Array.isArray(googleContacts) ? googleContacts.find((c) => String(c.name || '').trim().toLowerCase() === rawDealer) : null)
-          : null;
-        const matchedPhone = exactDealer?.dealerMobile || exactContact?.mobile || '';
+        const matchedPhone = findExactDealerMobileByName(rawDealer);
         if (matchedPhone) {
           applyDealerPhoneValue(matchedPhone, true);
         }
