@@ -4333,61 +4333,139 @@ input[type=number] {
   opacity: 1;
 }
 
-.sd-top-banner {
+.sd-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sd-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.sd-summary-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  margin-bottom: 12px;
+  padding-bottom: 11px;
+  margin-bottom: 11px;
+  border-bottom: 1px solid #f1f5f9;
 }
 
-.sd-details-grid {
+.sd-summary-grid,
+.sd-rates-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.sd-metric-box {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 12px;
+.sd-mini-col {
+  min-width: 0;
 }
 
 .sd-metric-label {
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
 .sd-metric-val {
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 800;
   color: var(--text);
   margin-top: 3px;
   word-break: break-word;
 }
 
-.sd-dealer-box {
+.sd-sub-cost {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sd-profit-badge {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sd-profit-badge.pos {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.sd-profit-badge.neg {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.sd-datetime-row {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sd-dealer-row {
   margin-top: 10px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  border-radius: 12px;
-  padding: 11px 13px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 
+.sd-dealer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sd-icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.sd-icon-action.call {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #2563eb;
+}
+
+.sd-icon-action.wa {
+  background: #ecfdf5;
+  border-color: #bbf7d0;
+  color: #16a34a;
+}
+
 .sd-restricted-box {
-  margin-top: 10px;
   background: #fff7ed;
   border: 1px solid #fed7aa;
   color: #9a3412;
@@ -5398,35 +5476,10 @@ input[type=number] {
   background: #2563eb;
 }
 
-/* ==================== STOCK VIEW SEGMENTED PILLS ==================== */
-.stock-view-pills {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 8px 14px 10px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #F1F5F9;
-}
-
-.stock-view-pill {
-  appearance: none;
-  border: 1px solid #E2E8F0;
-  background: #F8FAFC;
-  color: #475569;
-  border-radius: 999px;
-  padding: 7px 12px;
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.stock-view-pill.active {
-  background: #0F172A;
-  border-color: #0F172A;
-  color: #FFFFFF;
+.stock-subtext-nowrap {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .stock-arrival-qty {
@@ -6436,10 +6489,6 @@ input[type=number] {
             <div id="stockRegisterHeader" style="padding:12px 16px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <strong data-i18n="stockLiveTitle" style="font-size:0.9rem;">📋 Live Shop Stock Register</strong>
               <span id="stockViewNotice" data-i18n="stockStaffNotice" class="mini-badge mini-badge-icon" title="Buy rates and dealer info are hidden" aria-label="Buy rates and dealer info are hidden">🔒</span>
-            </div>
-            <div id="stockViewToggle" class="stock-view-pills" role="tablist" aria-label="Stock View Mode">
-              <button type="button" id="btnStockViewRecent" class="stock-view-pill active" data-stock-view="recent" data-i18n="fRecent" onclick="setStockViewMode('recent')">Recently Added</button>
-              <button type="button" id="btnStockViewTotal" class="stock-view-pill" data-stock-view="totalStock" data-i18n="fTotalStock" onclick="setStockViewMode('totalStock')">Total Stock</button>
             </div>
 
             <div class="desktop-only" style="overflow-x:auto;">
@@ -15358,18 +15407,11 @@ function setStockViewMode(mode) {
   renderStockUI();
 }
 
-function formatStockArrivalSubtext(se, invItem, texts) {
-  const dt = formatDateTimeForActiveLang(se.timestamp || '', se.date || '', se.time || '');
-  const shortDate = String(dt.date || se.date || '').replace(/\s+\d{4}$/, '').trim();
-  const timeDateLabel = dt.time
-    ? (shortDate ? `${dt.time}, ${shortDate}` : dt.time)
-    : (shortDate || '-');
+function formatStockArrivalSubtext(se, invItem) {
   const sRate = Number(se.saleRate || invItem?.saleRate || 0);
-  if (isOwnerMode) {
-    const bRate = Number(se.buyRate || 0);
-    return `${timeDateLabel} • Buy: ₹${bRate} • Sale: ₹${sRate}`;
-  }
-  return `${timeDateLabel} • ${texts.thStockSaleRate}: ₹${sRate}`;
+  const rawUnit = normalizeStockUnit(se?.baseUnit || se?.unit || invItem?.baseUnit || invItem?.unit || 'Pcs');
+  const unitShort = formatBaseUnitShort(rawUnit);
+  return `Sale: ₹${sRate} / ${unitShort}`;
 }
 
 function formatStockArrivalBadgeText(se) {
@@ -15391,11 +15433,6 @@ function renderStockUI() {
   const cardsList = document.getElementById('stockCardsList');
   const texts = i18nDict[currentLang] || i18nDict.english;
   const isRecentArrivalMode = stockFilters.sort === 'recent';
-
-  const btnRecent = document.getElementById('btnStockViewRecent');
-  const btnTotal = document.getElementById('btnStockViewTotal');
-  if (btnRecent) btnRecent.classList.toggle('active', isRecentArrivalMode);
-  if (btnTotal) btnTotal.classList.toggle('active', !isRecentArrivalMode);
 
   const viewNoticeEl = document.getElementById('stockViewNotice');
   if (viewNoticeEl) {
@@ -15541,7 +15578,7 @@ function renderStockUI() {
           <div class="paytm-row-left">
             <div class="paytm-row-info">
               <div class="paytm-row-title">${safeItem}</div>
-              <div class="paytm-row-sub">${escapeHtml(subtext)}</div>
+              <div class="paytm-row-sub stock-subtext-nowrap">${escapeHtml(subtext)}</div>
             </div>
           </div>
           <div class="paytm-row-right">
@@ -15651,16 +15688,20 @@ function renderStockUI() {
         if (cardsList) {
           const card = document.createElement('div');
           card.className = `paytm-row stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
+          const convSub = (itemBadiUnit && itemConvQty > 0)
+            ? `<div class="paytm-amt-sub stock-subtext-nowrap">1 ${escapeHtml(itemBadiUnit)} = ${itemConvQty} ${escapeHtml(baseUnitShort)}</div>`
+            : '';
           card.innerHTML = `
             <div class="paytm-row-left">
               <div class="paytm-row-info">
                 <div class="paytm-row-title">${safeItem}</div>
-                <div class="paytm-row-sub" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>${escapeHtml(texts.thStockBuyRate)}: ₹${d.buyRate || 0} • ${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}${escapeHtml(unitNote)}</span></div>
+                <div class="paytm-row-sub stock-subtext-nowrap" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>Sale: ₹${d.saleRate} / ${escapeHtml(baseUnitShort)}</span></div>
               </div>
             </div>
             <div class="paytm-row-right">
               <div class="paytm-amt-block">
                 <div class="paytm-amt-val" style="color:${qtyCountColor};">${bal} ${escapeHtml(baseUnitShort)}</div>
+                ${convSub}
               </div>
             </div>
           `;
@@ -15696,16 +15737,20 @@ function renderStockUI() {
         if (cardsList) {
           const card = document.createElement('div');
           card.className = `paytm-row stock-clickable-card${bal <= 5 ? ' row-low' : ''}`;
+          const convSub = (itemBadiUnit && itemConvQty > 0)
+            ? `<div class="paytm-amt-sub stock-subtext-nowrap">1 ${escapeHtml(itemBadiUnit)} = ${itemConvQty} ${escapeHtml(baseUnitShort)}</div>`
+            : '';
           card.innerHTML = `
             <div class="paytm-row-left">
               <div class="paytm-row-info">
                 <div class="paytm-row-title">${safeItem}</div>
-                <div class="paytm-row-sub" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}${escapeHtml(unitNote)}</span></div>
+                <div class="paytm-row-sub stock-subtext-nowrap" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>Sale: ₹${d.saleRate} / ${escapeHtml(baseUnitShort)}</span></div>
               </div>
             </div>
             <div class="paytm-row-right">
               <div class="paytm-amt-block">
                 <div class="paytm-amt-val" style="color:${qtyCountColor};">${bal} ${escapeHtml(baseUnitShort)}</div>
+                ${convSub}
               </div>
             </div>
           `;
@@ -17198,89 +17243,103 @@ function openStockDetailsModal(itemName) {
       ? `<span class="pill pill-out">${texts.stockStatusLow}</span>`
       : `<span class="pill pill-in">${texts.stockStatusOk}</span>`;
 
+  const dt = formatDateTimeForActiveLang(d.updatedAt || d.createdAt || '', d.date || '', d.time || '');
+  const addedDateTimeLabel = [dt.date, dt.time].filter(Boolean).join(' • ') || '-';
+
   document.getElementById('sdItemTitle').innerText = `📦 ${itemName}`;
   const bodyEl = document.getElementById('stockDetailsBody');
   if (bodyEl) {
-    let html = `
-      <div class="sd-top-banner">
-        <div>
-          <div style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">STOCK STATUS</div>
-          <div style="font-size:1.05rem; font-weight:800; color:var(--text);">${escapeHtml(itemName)}</div>
-        </div>
-        ${statusBadge}
-      </div>
+    let html = `<div class="sd-cards-stack">`;
 
-      <div class="sd-details-grid">
-        <div class="sd-metric-box">
-          <div class="sd-metric-label">Sale Rate / ${escapeHtml(baseUnitShort)}</div>
-          <div class="sd-metric-val" style="color:var(--in);">₹${saleRate}</div>
+    // Card 1 — Stock Summary Card
+    html += `
+      <div class="sd-card">
+        <div class="sd-summary-top">
+          <div style="min-width:0;">
+            <div style="font-size:0.68rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Item Stock Summary</div>
+            <div style="font-size:1.04rem; font-weight:800; color:var(--text);">${escapeHtml(itemName)}</div>
+          </div>
+          ${statusBadge}
         </div>
-        <div class="sd-metric-box">
-          <div class="sd-metric-label">Available Balance</div>
-          <div class="sd-metric-val" style="color:${bal <= 5 ? 'var(--danger)' : 'var(--primary)'};">${bal} ${escapeHtml(baseUnitShort)}</div>
+        <div class="sd-summary-grid">
+          <div class="sd-mini-col">
+            <div class="sd-metric-label">Available</div>
+            <div class="sd-metric-val" style="color:${bal <= 5 ? 'var(--danger)' : 'var(--primary)'};">${bal} ${escapeHtml(baseUnitShort)}</div>
+          </div>
+          <div class="sd-mini-col">
+            <div class="sd-metric-label">In / Sold</div>
+            <div class="sd-metric-val">${d.totalIn || 0} / ${d.sold || 0} ${escapeHtml(baseUnitShort)}</div>
+          </div>
+          <div class="sd-mini-col">
+            <div class="sd-metric-label">Stock Value</div>
+            <div class="sd-metric-val">₹${totalSaleVal}${isOwnerMode ? `<small class="sd-sub-cost">Cost: ₹${totalBuyVal}</small>` : ''}</div>
+          </div>
         </div>
-        <div class="sd-metric-box">
-          <div class="sd-metric-label">Entry Date</div>
-          <div class="sd-metric-val">${escapeHtml(d.date || '-')}</div>
-        </div>
-        <div class="sd-metric-box">
-          <div class="sd-metric-label">Entry Time</div>
-          <div class="sd-metric-val">${escapeHtml(d.time || '-')}</div>
-        </div>
+      </div>
     `;
 
+    // Card 2 — Unified Rates & Profit Card
     if (isOwnerMode) {
+      const profitSign = profitPerPc >= 0 ? '+' : '-';
+      const profitCls = profitPerPc >= 0 ? 'pos' : 'neg';
       html += `
-        <div class="sd-metric-box">
-          <div class="sd-metric-label">Purchase (Buy) Rate</div>
-          <div class="sd-metric-val" style="color:var(--primary);">₹${buyRate}</div>
-        </div>
-        <div class="sd-metric-box">
-          <div class="sd-metric-label">Profit Margin / ${escapeHtml(baseUnitShort)}</div>
-          <div class="sd-metric-val" style="color:${profitPerPc >= 0 ? 'var(--in)' : 'var(--danger)'};">₹${profitPerPc}</div>
-        </div>
-        <div class="sd-metric-box">
-          <div class="sd-metric-label">Total In / Sold</div>
-          <div class="sd-metric-val">${d.totalIn || 0} / ${d.sold || 0} ${escapeHtml(baseUnitShort)}</div>
-        </div>
-        <div class="sd-metric-box">
-          <div class="sd-metric-label">Total Stock Value</div>
-          <div class="sd-metric-val">₹${totalSaleVal} <small style="display:block; font-size:0.7rem; color:var(--text-muted); font-weight:600;">Cost: ₹${totalBuyVal}</small></div>
+        <div class="sd-card">
+          <div class="sd-rates-grid">
+            <div class="sd-mini-col">
+              <div class="sd-metric-label">Buy Rate</div>
+              <div class="sd-metric-val" style="color:var(--primary);">₹${buyRate}</div>
+            </div>
+            <div class="sd-mini-col">
+              <div class="sd-metric-label">Sale Rate</div>
+              <div class="sd-metric-val" style="color:var(--in);">₹${saleRate}</div>
+            </div>
+            <div class="sd-mini-col">
+              <div class="sd-metric-label">Profit</div>
+              <span class="sd-profit-badge ${profitCls}">${profitSign}₹${Math.abs(profitPerPc)} / ${escapeHtml(baseUnitShort)}</span>
+            </div>
+          </div>
         </div>
       `;
     } else {
       html += `
-        <div class="sd-metric-box">
-          <div class="sd-metric-label">Total Stock Value</div>
-          <div class="sd-metric-val">₹${totalSaleVal}</div>
-        </div>
-        <div class="sd-metric-box">
-          <div class="sd-metric-label">Total Billed</div>
-          <div class="sd-metric-val">${d.sold || 0} ${escapeHtml(baseUnitShort)}</div>
+        <div class="sd-card">
+          <div class="sd-mini-col" style="margin-bottom:10px;">
+            <div class="sd-metric-label">Sale Rate / ${escapeHtml(baseUnitShort)}</div>
+            <div class="sd-metric-val" style="color:var(--in);">₹${saleRate}</div>
+          </div>
+          <div class="sd-restricted-box">🔒 Purchase rate, profit margin &amp; dealer details are restricted to Owner PIN.</div>
         </div>
       `;
     }
 
-    html += `</div>`;
-
+    // Card 3 — Combined Date & Time + Dealer Card
+    html += `<div class="sd-card">`;
+    html += `<div class="sd-datetime-row">🕒 <span>Added: ${escapeHtml(addedDateTimeLabel)}</span></div>`;
     if (isOwnerMode) {
       const dName = d.dealerName || 'Not specified';
       const dPhone = d.dealerPhone ? String(d.dealerPhone).trim() : '';
       const cleanTel = dPhone.replace(/[^0-9+]/g, '');
+      const waDigits = cleanTel.replace(/[^0-9]/g, '').replace(/^0+/, '');
+      const waTarget = waDigits.length === 10 ? `91${waDigits}` : waDigits;
       html += `
-        <div class="sd-dealer-box">
+        <div class="sd-dealer-row">
           <div style="min-width:0;">
-            <div style="font-size:0.72rem; font-weight:700; color:#1e40af; text-transform:uppercase;">Dealer Information</div>
-            <div style="font-size:0.95rem; font-weight:800; color:var(--text);">${escapeHtml(dName)}</div>
-            <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(dPhone || 'No mobile saved')}</div>
+            <div class="sd-metric-label">Dealer</div>
+            <div style="font-size:0.94rem; font-weight:800; color:var(--text);">${escapeHtml(dName)}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(dPhone || 'No mobile saved')}</div>
           </div>
-          ${cleanTel ? `<a href="tel:${escapeHtml(cleanTel)}" class="btn btn-primary btn-sm" style="text-decoration:none;">📞 Call</a>` : ''}
+          ${cleanTel ? `
+            <div class="sd-dealer-actions">
+              <a href="tel:${escapeHtml(cleanTel)}" class="sd-icon-action call" title="Call Dealer" aria-label="Call Dealer">📞</a>
+              <a href="https://wa.me/${escapeHtml(waTarget)}" target="_blank" rel="noopener noreferrer" class="sd-icon-action wa" title="WhatsApp Dealer" aria-label="WhatsApp Dealer">💬</a>
+            </div>
+          ` : ''}
         </div>
       `;
-    } else {
-      html += `<div class="sd-restricted-box">🔒 Purchase rate, profit margin &amp; dealer details are restricted to Owner PIN.</div>`;
     }
+    html += `</div>`;
 
+    html += `</div>`;
     bodyEl.innerHTML = html;
   }
 
