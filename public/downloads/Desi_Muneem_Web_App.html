@@ -1901,6 +1901,132 @@ input[type=number] {
   box-sizing: border-box;
 }
 
+.stock-qty-unit-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.stock-qty-unit-row > .form-group,
+.stock-qty-unit-row input,
+.stock-qty-unit-row select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.stock-pcs-conv-box {
+  grid-column: 1 / -1;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 10px 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.stock-pcs-conv-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stock-pcs-conv-row input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.stock-conv-pill {
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 7px 11px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sync-contacts-pill-btn {
+  appearance: none;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.sync-contacts-pill-btn:hover {
+  background: #dbeafe;
+}
+
+.dealer-ac-src-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+  margin-right: 4px;
+}
+
+.dealer-ac-src-pill.contact {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.stock-kb-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 8px 14px;
+  background: #f8fafc;
+  border-top: 1px solid #cbd5e1;
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.stock-kb-btn {
+  appearance: none;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.stock-kb-next {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.stock-kb-save {
+  background: #16a34a;
+  color: #ffffff;
+}
+
 .stock-entry-pair:has(> .owner-confidential.hidden) {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -5942,25 +6068,56 @@ input[type=number] {
                 </div>
               </div>
 
-              <div class="form-group" style="margin-bottom:0;">
-                <label data-i18n="lblStockQty" for="newStockQty">Quantity Received *</label>
-                <input type="number" id="newStockQty" inputmode="numeric" enterkeyhint="next" onkeydown="handleStockEntryKeydown(event, 'newStockQty')" placeholder="Qty (PC)" class="fast-nav" />
+              <div class="stock-qty-unit-row" id="stockQtyUnitPair">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label data-i18n="lblStockQty" for="newStockQty">Quantity Received *</label>
+                  <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockQty" autocomplete="off" oninput="onStockQtyOrUnitChanged()" onkeydown="handleStockEntryKeydown(event, 'newStockQty')" placeholder="Qty (e.g. 1)" class="fast-nav" />
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                  <label data-i18n="lblStockUnit" for="newStockUnit">Unit</label>
+                  <select id="newStockUnit" onchange="onStockUnitChanged()" class="fast-nav">
+                    <option value="Pcs" selected>Pcs</option>
+                    <option value="Case">Case</option>
+                    <option value="Box">Box</option>
+                    <option value="Bora">Bora</option>
+                    <option value="Bag">Bag</option>
+                    <option value="Packet">Packet</option>
+                    <option value="Kg">Kg</option>
+                    <option value="Ltr">Ltr</option>
+                    <option value="Jar">Jar</option>
+                    <option value="Tin">Tin</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="stockPcsPerUnitWrap" class="stock-pcs-conv-box hidden">
+                <div class="stock-pcs-conv-row">
+                  <div class="form-group" style="margin-bottom:0; flex:1; min-width:0;">
+                    <label id="lblStockPcsPerUnit" for="newStockPcsPerUnit">Pcs in 1 Case</label>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" id="newStockPcsPerUnit" autocomplete="off" oninput="onStockPcsPerUnitInput(this)" onkeydown="handleStockEntryKeydown(event, 'newStockPcsPerUnit')" placeholder="e.g. 90" class="fast-nav" />
+                  </div>
+                  <div id="stockPcsConversionBadge" class="stock-conv-pill hidden" aria-live="polite"></div>
+                </div>
               </div>
 
               <div class="stock-entry-pair" id="stockRatesPair">
                 <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
                   <label data-i18n="lblStockBuyRate" for="newStockBuyRate">Purchase Rate / PC (₹)</label>
-                  <input type="number" id="newStockBuyRate" inputmode="decimal" enterkeyhint="next" onkeydown="handleStockEntryKeydown(event, 'newStockBuyRate')" placeholder="Buy Rate (₹)" class="fast-nav" />
+                  <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockBuyRate" autocomplete="off" oninput="onStockDecimalRateInput(this)" onkeydown="handleStockEntryKeydown(event, 'newStockBuyRate')" placeholder="Buy Rate (₹)" class="fast-nav" />
                 </div>
 
                 <div class="form-group" style="margin-bottom:0;">
                   <label data-i18n="lblStockSaleRate" for="newStockRate">Sale Rate / PC (₹) *</label>
-                  <input type="number" id="newStockRate" inputmode="decimal" enterkeyhint="next" onkeydown="handleStockEntryKeydown(event, 'newStockRate')" placeholder="Sale Rate (₹)" class="fast-nav" />
+                  <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockRate" autocomplete="off" oninput="onStockDecimalRateInput(this)" onkeydown="handleStockEntryKeydown(event, 'newStockRate')" placeholder="Sale Rate (₹)" class="fast-nav" />
                 </div>
               </div>
 
               <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
-                <label data-i18n="lblDealerName" for="newStockDealerName">Dealer Name</label>
+                <div class="label-row">
+                  <label data-i18n="lblDealerName" for="newStockDealerName">Dealer Name</label>
+                  <button type="button" id="btnSyncGoogleContacts" class="sync-contacts-pill-btn" onclick="syncDealerContactsAction()" title="Sync Google Contacts">📒 Sync Contacts</button>
+                </div>
                 <div class="bill-item-ac-wrap">
                   <input type="text" id="newStockDealerName" name="dm_stock_dealer_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" onfocus="onDealerSearchFocus()" oninput="onDealerSearchChange()" onblur="onDealerSearchBlur()" onkeydown="onDealerSearchKeydown(event)" placeholder="Dealer name" class="fast-nav" />
                   <div id="dealerAutocompleteList" class="bill-ac-dropdown dealer-ac-dropdown hidden" role="listbox"></div>
@@ -7695,6 +7852,11 @@ input[type=number] {
     </div>
   </div>
 
+  <div id="stockKbActionBar" class="stock-kb-bar hidden" role="toolbar" aria-label="Keyboard Quick Actions">
+    <button type="button" id="btnStockKbNext" class="stock-kb-btn stock-kb-next" onpointerdown="event.preventDefault();" onclick="triggerStockKbNext()">Next ↵</button>
+    <button type="button" id="btnStockKbSave" class="stock-kb-btn stock-kb-save" onpointerdown="event.preventDefault();" onclick="addStock()">Save Stock ✓</button>
+  </div>
+
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
@@ -7707,10 +7869,12 @@ input[type=number] {
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const DATA_FILE_NAME = 'desi_muneem_data.json';
   const DRIVE_APPDATA_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+  const CONTACTS_READONLY_SCOPE = 'https://www.googleapis.com/auth/contacts.readonly';
   const GOOGLE_SCOPES = [
     DRIVE_APPDATA_SCOPE,
     'https://www.googleapis.com/auth/userinfo.profile',
     'https://www.googleapis.com/auth/userinfo.email',
+    CONTACTS_READONLY_SCOPE,
   ].join(' ');
 
   class DriveAuthError extends Error {
@@ -8005,10 +8169,16 @@ input[type=number] {
       if (seen.has(id)) return;
       seen.add(id);
       const tsIso = String(raw.timestamp || raw.updatedAt || raw.createdAt || '').trim() || new Date().toISOString();
+      const unit = String(raw.unit || 'Pcs').trim() || 'Pcs';
+      const pcsPerUnit = Math.max(1, parseInt(raw.pcsPerUnit, 10) || 1);
+      const inputQty = Number(raw.inputQty || 0) || (unit === 'Pcs' ? qtyAdded : Math.round((qtyAdded / pcsPerUnit) * 100) / 100);
       out.push({
         id,
         itemName,
         qtyAdded,
+        inputQty,
+        unit,
+        pcsPerUnit,
         buyRate: Number(raw.buyRate) || 0,
         saleRate: Number(raw.saleRate) || 0,
         dealerName: String(raw.dealerName || '').trim(),
@@ -8417,6 +8587,7 @@ const i18nDict = {
     stockLockBadge: "🔒",
     lblStockItemName: "Item Name (Search) *",
     lblStockQty: "Quantity Received *",
+    lblStockUnit: "Unit",
     lblStockSaleRate: "Sale Rate / PC (₹) *",
     lblDate: "Date",
     lblStockBuyRate: "Purchase Rate / PC (₹)",
@@ -8744,6 +8915,7 @@ const i18nDict = {
     stockLockBadge: "🔒",
     lblStockItemName: "Item Ka Naam *",
     lblStockQty: "Kitne Piece Aaye? *",
+    lblStockUnit: "Unit",
     lblStockSaleRate: "Bikri Rate / PC (₹) *",
     lblDate: "Date",
     lblStockBuyRate: "Khareed Bhav / PC (₹)",
@@ -9071,6 +9243,7 @@ const i18nDict = {
     stockLockBadge: "🔒",
     lblStockItemName: "सामान का नाम *",
     lblStockQty: "कितने पीस आए? *",
+    lblStockUnit: "इकाई (Unit)",
     lblStockSaleRate: "बिक्री रेट / PC (₹) *",
     lblDate: "तारीख",
     lblStockBuyRate: "खरीद भाव / PC (₹)",
@@ -9398,6 +9571,7 @@ const i18nDict = {
     stockLockBadge: "🔒",
     lblStockItemName: "ਸਾਮਾਨ ਦਾ ਨਾਮ *",
     lblStockQty: "ਕਿੰਨੇ ਪੀਸ ਆਏ? *",
+    lblStockUnit: "ਯੂਨਿਟ (Unit)",
     lblStockSaleRate: "ਵਿਕਰੀ ਰੇਟ / PC (₹) *",
     lblDate: "ਤਾਰੀਖ",
     lblStockBuyRate: "ਖਰੀਦ ਰੇਟ / PC (₹)",
@@ -9722,6 +9896,7 @@ function keyInvoiceSeq(email) { return `dm_invoice_seq_${userEmailKey(email) || 
 function keyStock(email) { return `dm_stock_${userEmailKey(email) || 'local'}`; }
 function keyStockEntries(email) { return `dm_stock_entries_${userEmailKey(email) || 'local'}`; }
 function keyDealers(email) { return `dm_dealers_${userEmailKey(email) || 'local'}`; }
+function keyGoogleContacts(email) { return `dm_google_contacts_${userEmailKey(email) || 'local'}`; }
 function keyCollections(email) { return `dm_collections_${userEmailKey(email) || 'local'}`; }
 function keyBiometricCred(email) { return `dm_biometric_${userEmailKey(email) || 'local'}`; }
 function keyPins(email) { return `dm_pins_${userEmailKey(email) || 'local'}`; }
@@ -9887,10 +10062,16 @@ function recordStockArrivalEntry(entryData) {
   const qtyAdded = Math.max(0, parseInt(entryData?.qtyAdded, 10) || 0);
   if (!itemName || qtyAdded <= 0) return null;
   const tsIso = String(entryData?.timestamp || '').trim() || getNextStockOrderIso();
+  const unit = normalizeStockUnit(entryData?.unit || 'Pcs');
+  const pcsPerUnit = unit === 'Pcs' ? 1 : Math.max(1, parseInt(entryData?.pcsPerUnit, 10) || 1);
+  const inputQty = Number(entryData?.inputQty || 0) || (unit === 'Pcs' ? qtyAdded : Math.round((qtyAdded / pcsPerUnit) * 100) / 100);
   const entry = {
     id: `se_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     itemName,
     qtyAdded,
+    inputQty,
+    unit,
+    pcsPerUnit,
     buyRate: Number(entryData?.buyRate) || 0,
     saleRate: Number(entryData?.saleRate) || 0,
     dealerName: String(entryData?.dealerName || '').trim(),
@@ -9902,6 +10083,153 @@ function recordStockArrivalEntry(entryData) {
   if (!Array.isArray(stockEntries)) stockEntries = [];
   stockEntries.unshift(entry);
   return entry;
+}
+
+const STOCK_BULK_UNITS = ['Case', 'Box', 'Bora', 'Bag', 'Packet', 'Kg', 'Ltr', 'Jar', 'Tin', 'Pcs'];
+
+function normalizeStockUnit(raw) {
+  const clean = String(raw || '').trim();
+  if (!clean) return 'Pcs';
+  const low = clean.toLowerCase();
+  if (/^(pc|pcs|piece|pieces)$/.test(low)) return 'Pcs';
+  if (/^(case|cs|cases)$/.test(low)) return 'Case';
+  if (/^(box|bx|boxes)$/.test(low)) return 'Box';
+  if (/^(bora|bori|sacks?)$/.test(low)) return 'Bora';
+  if (/^(bag|bags)$/.test(low)) return 'Bag';
+  if (/^(packet|pkt|pkts|pack|packs)$/.test(low)) return 'Packet';
+  if (/^(kg|kgs|kilogram|kilograms)$/.test(low)) return 'Kg';
+  if (/^(ltr|litre|litres|liter|liters|l)$/.test(low)) return 'Ltr';
+  if (/^(jar|jars)$/.test(low)) return 'Jar';
+  if (/^(tin|tins)$/.test(low)) return 'Tin';
+  const match = STOCK_BULK_UNITS.find((u) => u.toLowerCase() === low);
+  return match || 'Pcs';
+}
+
+function normalizeContactMobile(raw) {
+  let digits = String(raw || '').replace(/[^0-9]/g, '');
+  if (digits.length > 10 && digits.startsWith('91')) digits = digits.slice(2);
+  if (digits.length > 10 && digits.startsWith('0')) digits = digits.replace(/^0+/, '');
+  if (digits.length >= 10) return digits.slice(-10);
+  return digits.length >= 7 ? digits : '';
+}
+
+let googleContacts = [];
+
+function normalizeGoogleContactsList(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const seen = new Set();
+  const out = [];
+  rawList.forEach((c) => {
+    if (!c || typeof c !== 'object') return;
+    const name = String(c.name || c.dealerName || '').trim().slice(0, 80);
+    const mobile = normalizeContactMobile(c.mobile || c.dealerMobile || c.phone || '');
+    if (!name || !mobile) return;
+    const key = `${name.toLowerCase()}|${mobile}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({ name, mobile });
+  });
+  return out;
+}
+
+async function fetchGoogleContactsIntoCache(token) {
+  const tok = String(token || accessToken || '').trim();
+  if (!tok || window.location?.protocol === 'file:') {
+    return { ok: false, reason: 'no_token', count: googleContacts.length };
+  }
+  try {
+    const res = await fetch(
+      'https://people.googleapis.com/v1/people/me/connections?personFields=names,phoneNumbers&pageSize=1000',
+      {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${tok}` },
+      }
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return { ok: false, status: res.status, message: data?.error?.message || `HTTP ${res.status}` };
+    }
+    const extracted = [];
+    (Array.isArray(data.connections) ? data.connections : []).forEach((person) => {
+      const displayName = String(person?.names?.[0]?.displayName || '').trim();
+      if (!displayName) return;
+      (Array.isArray(person?.phoneNumbers) ? person.phoneNumbers : []).forEach((ph) => {
+        const mob = normalizeContactMobile(ph?.canonicalForm || ph?.value || '');
+        if (mob) extracted.push({ name: displayName, mobile: mob });
+      });
+    });
+    googleContacts = normalizeGoogleContactsList(extracted);
+    const e = activeEmailKey();
+    try {
+      localStorage.setItem(keyGoogleContacts(e), JSON.stringify(googleContacts));
+    } catch {}
+    return { ok: true, count: googleContacts.length };
+  } catch (err) {
+    return { ok: false, message: err?.message || 'Contacts fetch failed' };
+  }
+}
+
+async function syncDealerContactsAction() {
+  const btn = document.getElementById('btnSyncGoogleContacts');
+  const origLabel = btn ? btn.innerText : '📒 Sync Contacts';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = '⏳ Syncing...';
+  }
+  try {
+    if (accessToken) {
+      const res = await fetchGoogleContactsIntoCache(accessToken);
+      if (res.ok) {
+        renderDealerAutocomplete();
+        showToast(`✓ Synced ${res.count} Google Contacts!`);
+        return res;
+      }
+      if (res.status === 401 || res.status === 403) {
+        if (typeof navigator !== 'undefined' && navigator.contacts && typeof navigator.contacts.select === 'function') {
+          try {
+            const picked = await navigator.contacts.select(['name', 'tel'], { multiple: true });
+            const merged = [...googleContacts];
+            (Array.isArray(picked) ? picked : []).forEach((p) => {
+              const nm = String(p?.name?.[0] || '').trim();
+              const tel = normalizeContactMobile(p?.tel?.[0] || '');
+              if (nm && tel) merged.push({ name: nm, mobile: tel });
+            });
+            googleContacts = normalizeGoogleContactsList(merged);
+            localStorage.setItem(keyGoogleContacts(activeEmailKey()), JSON.stringify(googleContacts));
+            renderDealerAutocomplete();
+            showToast(`✓ ${googleContacts.length} Contacts ready!`);
+            return { ok: true, count: googleContacts.length };
+          } catch {}
+        }
+        showToast('Grant Google Contacts permission to sync phone numbers.', true);
+        startGoogleOAuth('consent', currentUser?.email || '');
+        return res;
+      }
+    }
+    if (typeof navigator !== 'undefined' && navigator.contacts && typeof navigator.contacts.select === 'function') {
+      const picked = await navigator.contacts.select(['name', 'tel'], { multiple: true });
+      const merged = [...googleContacts];
+      (Array.isArray(picked) ? picked : []).forEach((p) => {
+        const nm = String(p?.name?.[0] || '').trim();
+        const tel = normalizeContactMobile(p?.tel?.[0] || '');
+        if (nm && tel) merged.push({ name: nm, mobile: tel });
+      });
+      googleContacts = normalizeGoogleContactsList(merged);
+      try {
+        localStorage.setItem(keyGoogleContacts(activeEmailKey()), JSON.stringify(googleContacts));
+      } catch {}
+      renderDealerAutocomplete();
+      showToast(`✓ ${googleContacts.length} Contacts ready!`);
+      return { ok: true, count: googleContacts.length };
+    }
+    showToast('Sign in with Google to auto-sync Google Contacts.', true);
+    return { ok: false };
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = origLabel;
+    }
+  }
 }
 let activeFilterTarget = 'stock';
 let draftFilters = {};
@@ -9946,6 +10274,10 @@ function loadUserDataFromStorage(email) {
   const storedDealers = getStoredData(keyDealers(e), {});
   savedDealers = normalizeDealers ? normalizeDealers(storedDealers) : (storedDealers && typeof storedDealers === 'object' ? storedDealers : {});
   rebuildSavedDealersFromInventory();
+
+  const storedContacts = getStoredData(keyGoogleContacts(e), []);
+  googleContacts = normalizeGoogleContactsList(storedContacts);
+  if (typeof resetStockEntryForm === 'function') resetStockEntryForm();
 
   const savedStaff = getStoredData(keyStaffUsers(e), []);
   staffUsers = normalizeStaffUsers ? normalizeStaffUsers(savedStaff) : (Array.isArray(savedStaff) ? savedStaff : []);
@@ -10778,6 +11110,7 @@ async function initializeDriveAfterAuth(profile) {
   if (isOwnerMode && !staffSessionToken && Array.isArray(staffUsers) && staffUsers.length > 0) {
     await syncStaffDirectoryToCloud();
   }
+  fetchGoogleContactsIntoCache(accessToken).catch(() => {});
   await syncShopWithCloud({ pull: true });
   await syncShopWithCloud({ push: true });
 }
@@ -14053,13 +14386,15 @@ function openAddStockForm() {
   if (!requirePermission('stockInOut', '🔒 Stock In / Out permission required from Owner!')) return;
   isAddStockFormOpen = true;
   syncCollapsibleEntryForms();
-  const nameEl = document.getElementById('newStockName');
-  if (nameEl) nameEl.focus();
+  focusStockField(document.getElementById('newStockName'));
 }
 
 function closeAddStockForm() {
   isAddStockFormOpen = false;
+  activeStockInputId = '';
+  if (typeof resetStockEntryForm === 'function') resetStockEntryForm();
   syncCollapsibleEntryForms();
+  if (typeof updateStockKbActionBar === 'function') updateStockKbActionBar();
 }
 
 function switchTab(tabId) {
@@ -14069,6 +14404,7 @@ function switchTab(tabId) {
   activeTabId = tabId || 'tabBilling';
   isAddCustomerFormOpen = false;
   isAddStockFormOpen = false;
+  activeStockInputId = '';
   document.querySelectorAll('.tab-content').forEach((el) => {
     el.classList.add('hidden');
     el.classList.remove('active');
@@ -14090,6 +14426,7 @@ function switchTab(tabId) {
     if (el) el.classList.add('active');
   });
   syncCollapsibleEntryForms();
+  if (typeof updateStockKbActionBar === 'function') updateStockKbActionBar();
   syncTopBarVisibility();
   const scrollArea = document.getElementById('mainScrollArea');
   if (scrollArea) scrollArea.scrollTop = 0;
@@ -14411,6 +14748,15 @@ function formatStockArrivalSubtext(se, invItem, texts) {
   return `${timeDateLabel} • ${texts.thStockSaleRate}: ₹${sRate}`;
 }
 
+function formatStockArrivalBadgeText(se) {
+  const unit = normalizeStockUnit(se?.unit || 'Pcs');
+  const inputQty = Number(se?.inputQty || 0);
+  if (unit !== 'Pcs' && inputQty > 0) {
+    return `+${inputQty} ${unit} (${se.qtyAdded} PC)`;
+  }
+  return `+${se.qtyAdded} PC`;
+}
+
 function renderStockUI() {
   let totalIn = 0;
   let totalSold = 0;
@@ -14516,6 +14862,7 @@ function renderStockUI() {
       const sRate = Number(se.saleRate || invItem?.saleRate || 0);
       const bRate = Number(se.buyRate || 0);
       const subtext = formatStockArrivalSubtext(se, invItem, texts);
+      const arrivalQtyLabel = formatStockArrivalBadgeText(se);
 
       if (isOwnerMode) {
         const tr = document.createElement('tr');
@@ -14526,7 +14873,7 @@ function renderStockUI() {
           <td>${dealerStr}</td>
           <td class="num" style="font-weight:700; color:var(--primary);">₹${bRate}</td>
           <td class="num" style="font-weight:700; color:var(--in);">₹${sRate}</td>
-          <td class="center" style="font-weight:800; color:#16a34a;">+${se.qtyAdded} PC</td>
+          <td class="center" style="font-weight:800; color:#16a34a;">${escapeHtml(arrivalQtyLabel)}</td>
           <td class="center" style="font-weight:700;">${bal}</td>
           <td class="center"></td>
         `;
@@ -14553,7 +14900,7 @@ function renderStockUI() {
           <td style="font-weight:700;">${safeItem}</td>
           <td style="color:var(--text-muted);">${escapeHtml(dateTimeStr)}</td>
           <td class="num" style="font-weight:800; color:var(--in);">₹${sRate}</td>
-          <td class="center" style="font-weight:800; color:#16a34a;">+${se.qtyAdded} PC</td>
+          <td class="center" style="font-weight:800; color:#16a34a;">${escapeHtml(arrivalQtyLabel)}</td>
         `;
         tr.onclick = () => {
           if (inventory[item]) openStockDetailsModal(item);
@@ -14573,7 +14920,7 @@ function renderStockUI() {
           </div>
           <div class="paytm-row-right">
             <div class="paytm-amt-block">
-              <div class="stock-arrival-qty">+${se.qtyAdded} PC</div>
+              <div class="stock-arrival-qty">${escapeHtml(arrivalQtyLabel)}</div>
             </div>
           </div>
         `;
@@ -14640,12 +14987,15 @@ function renderStockUI() {
       const statusTitle = bal <= 0 ? texts.stockStatusOut : (bal <= 5 ? texts.stockStatusLow : texts.stockStatusOk);
       const statusDotHtml = `<span class="stock-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${statusColor};vertical-align:middle;flex-shrink:0;" title="${escapeHtml(statusTitle)}" aria-label="${escapeHtml(statusTitle)}"></span>`;
       const qtyCountColor = bal <= 0 ? '#ef4444' : (bal <= 5 ? '#f97316' : '#0f172a');
+      const itemUnit = normalizeStockUnit(d.unit || 'Pcs');
+      const itemPcsPerUnit = Math.max(1, parseInt(d.pcsPerUnit, 10) || 1);
+      const unitNote = (itemUnit !== 'Pcs' && itemPcsPerUnit > 0) ? ` • 1 ${itemUnit} = ${itemPcsPerUnit} PC` : '';
 
       if (isOwnerMode) {
         const tr = document.createElement('tr');
         tr.style.cursor = 'pointer';
         tr.innerHTML = `
-          <td style="font-weight:700;"><span style="display:inline-flex;align-items:center;gap:7px;">${statusDotHtml}<span>${safeItem}</span></span></td>
+          <td style="font-weight:700;"><span style="display:inline-flex;align-items:center;gap:7px;">${statusDotHtml}<span>${safeItem}${unitNote ? ` <small style="color:var(--text-muted);font-weight:600;">(1 ${escapeHtml(itemUnit)} = ${itemPcsPerUnit} PC)</small>` : ''}</span></span></td>
           <td style="color:var(--text-muted);">${escapeHtml(dateTimeStr)}</td>
           <td>${dealerStr}</td>
           <td class="num" style="font-weight:700; color:var(--primary);">₹${d.buyRate || 0}</td>
@@ -14677,7 +15027,7 @@ function renderStockUI() {
             <div class="paytm-row-left">
               <div class="paytm-row-info">
                 <div class="paytm-row-title">${safeItem}</div>
-                <div class="paytm-row-sub" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>${escapeHtml(texts.thStockBuyRate)}: ₹${d.buyRate || 0} • ${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}</span></div>
+                <div class="paytm-row-sub" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>${escapeHtml(texts.thStockBuyRate)}: ₹${d.buyRate || 0} • ${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}${escapeHtml(unitNote)}</span></div>
               </div>
             </div>
             <div class="paytm-row-right">
@@ -14707,7 +15057,7 @@ function renderStockUI() {
         const tr = document.createElement('tr');
         tr.style.cursor = 'pointer';
         tr.innerHTML = `
-          <td style="font-weight:700;">${safeItem}</td>
+          <td style="font-weight:700;">${safeItem}${unitNote ? ` <small style="color:var(--text-muted);font-weight:600;">(1 ${escapeHtml(itemUnit)} = ${itemPcsPerUnit} PC)</small>` : ''}</td>
           <td class="num" style="font-weight:800; color:var(--in);">₹${d.saleRate}</td>
           <td class="center" style="font-weight:800; color:${qtyCountColor};">${bal} PC</td>
           <td class="center">${statusDotHtml}</td>
@@ -14722,7 +15072,7 @@ function renderStockUI() {
             <div class="paytm-row-left">
               <div class="paytm-row-info">
                 <div class="paytm-row-title">${safeItem}</div>
-                <div class="paytm-row-sub" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}</span></div>
+                <div class="paytm-row-sub" style="display:flex;align-items:center;gap:6px;">${statusDotHtml}<span>${escapeHtml(texts.thStockSaleRate)}: ₹${d.saleRate}${escapeHtml(unitNote)}</span></div>
               </div>
             </div>
             <div class="paytm-row-right">
@@ -14777,10 +15127,112 @@ function renderStockUI() {
   updateFilterBadges();
 }
 
+function sanitizeDecimalString(raw) {
+  let cleaned = String(raw || '').replace(/[^0-9.]/g, '');
+  const dotIdx = cleaned.indexOf('.');
+  if (dotIdx !== -1) {
+    cleaned = cleaned.slice(0, dotIdx + 1) + cleaned.slice(dotIdx + 1).replace(/\./g, '');
+  }
+  return cleaned;
+}
+
+function onStockDecimalRateInput(el) {
+  if (!el) return;
+  const next = sanitizeDecimalString(el.value);
+  if (el.value !== next) el.value = next;
+}
+
+function onStockPcsPerUnitInput(el) {
+  if (el) {
+    const clean = String(el.value || '').replace(/[^0-9]/g, '');
+    if (el.value !== clean) el.value = clean;
+  }
+  updateStockBulkConversionUI();
+}
+
+function onStockQtyOrUnitChanged() {
+  const qtyEl = document.getElementById('newStockQty');
+  if (qtyEl) {
+    const clean = sanitizeDecimalString(qtyEl.value);
+    if (qtyEl.value !== clean) qtyEl.value = clean;
+  }
+  updateStockBulkConversionUI();
+}
+
+function onStockUnitChanged() {
+  const unitEl = document.getElementById('newStockUnit');
+  const unit = normalizeStockUnit(unitEl?.value || 'Pcs');
+  if (unitEl && unitEl.value !== unit) unitEl.value = unit;
+
+  const pcsInput = document.getElementById('newStockPcsPerUnit');
+  if (unit !== 'Pcs' && pcsInput && !pcsInput.value.trim()) {
+    const itemName = String(document.getElementById('newStockName')?.value || '').trim();
+    const invKey = Object.keys(inventory).find((k) => k.toLowerCase() === itemName.toLowerCase());
+    if (invKey && Number(inventory[invKey]?.pcsPerUnit || 0) > 1) {
+      pcsInput.value = String(inventory[invKey].pcsPerUnit);
+    }
+  }
+  updateStockBulkConversionUI();
+}
+
+function updateStockBulkConversionUI() {
+  const unit = normalizeStockUnit(document.getElementById('newStockUnit')?.value || 'Pcs');
+  const wrap = document.getElementById('stockPcsPerUnitWrap');
+  const lbl = document.getElementById('lblStockPcsPerUnit');
+  const pcsEl = document.getElementById('newStockPcsPerUnit');
+  const qtyEl = document.getElementById('newStockQty');
+  const badge = document.getElementById('stockPcsConversionBadge');
+
+  if (!wrap) return;
+  if (unit === 'Pcs') {
+    wrap.classList.add('hidden');
+    if (badge) {
+      badge.classList.add('hidden');
+      badge.innerText = '';
+    }
+    return;
+  }
+
+  wrap.classList.remove('hidden');
+  if (lbl) lbl.innerText = `Pcs in 1 ${unit}`;
+  const qty = parseFloat(qtyEl?.value || '0') || 0;
+  const pcsPerUnit = parseInt(pcsEl?.value || '0', 10) || 0;
+  if (badge) {
+    if (qty > 0 && pcsPerUnit > 0) {
+      const totalPcs = Math.round(qty * pcsPerUnit);
+      badge.innerText = `${qty} ${unit} × ${pcsPerUnit} Pcs = ${totalPcs} Total Pcs`;
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+      badge.innerText = '';
+    }
+  }
+}
+
+function resetStockEntryForm() {
+  const nameEl = document.getElementById('newStockName');
+  const qtyEl = document.getElementById('newStockQty');
+  const unitSel = document.getElementById('newStockUnit');
+  const pcsPerUnitEl = document.getElementById('newStockPcsPerUnit');
+  const rateEl = document.getElementById('newStockRate');
+  const buyEl = document.getElementById('newStockBuyRate');
+  const dealerEl = document.getElementById('newStockDealerName');
+  if (nameEl) nameEl.value = '';
+  if (qtyEl) qtyEl.value = '';
+  if (unitSel) unitSel.value = 'Pcs';
+  if (pcsPerUnitEl) pcsPerUnitEl.value = '';
+  if (typeof updateStockBulkConversionUI === 'function') updateStockBulkConversionUI();
+  if (rateEl) rateEl.value = '';
+  if (buyEl) buyEl.value = '';
+  if (dealerEl) dealerEl.value = '';
+  if (typeof applyDealerPhoneValue === 'function') applyDealerPhoneValue('', false);
+}
+
 function addStock() {
   if (!requirePermission('stockInOut', '🔒 Stock In / Out permission required from Owner!')) return;
   const name = document.getElementById('newStockName').value.trim();
-  const qty = parseInt(document.getElementById('newStockQty').value, 10);
+  const unit = normalizeStockUnit(document.getElementById('newStockUnit')?.value || 'Pcs');
+  const rawQtyVal = parseFloat(sanitizeDecimalString(document.getElementById('newStockQty').value));
   const saleRate = parseFloat(document.getElementById('newStockRate').value) || 0;
   const buyRateInput = parseFloat(document.getElementById('newStockBuyRate').value);
   const buyRate = (!isNaN(buyRateInput) && buyRateInput >= 0) ? buyRateInput : 0;
@@ -14789,14 +15241,29 @@ function addStock() {
 
   if (!name) {
     alert('Please enter item name and valid quantity!');
-    document.getElementById('newStockName').focus();
+    focusStockField(document.getElementById('newStockName'));
     return;
   }
-  if (isNaN(qty) || qty <= 0) {
+  if (isNaN(rawQtyVal) || rawQtyVal <= 0) {
     alert('Please enter item name and valid quantity!');
-    document.getElementById('newStockQty').focus();
+    focusStockField(document.getElementById('newStockQty'));
     return;
   }
+
+  let pcsPerUnit = 1;
+  if (unit !== 'Pcs') {
+    const parsedPcs = parseInt(String(document.getElementById('newStockPcsPerUnit')?.value || '').replace(/[^0-9]/g, ''), 10);
+    if (!parsedPcs || parsedPcs <= 0) {
+      alert(`Please enter Pcs in 1 ${unit}!`);
+      updateStockBulkConversionUI();
+      focusStockField(document.getElementById('newStockPcsPerUnit'));
+      return;
+    }
+    pcsPerUnit = parsedPcs;
+  }
+
+  const qty = Math.max(1, Math.round(rawQtyVal * pcsPerUnit));
+  const inputQty = Math.round(rawQtyVal * 100) / 100;
 
   const freshNow = new Date();
   const actionIso = getNextStockOrderIso();
@@ -14811,6 +15278,8 @@ function addStock() {
     inventory[name] = {
       totalIn: qty,
       sold: 0,
+      unit,
+      pcsPerUnit,
       saleRate,
       buyRate: isOwnerMode ? buyRate : 0,
       dealerName: isOwnerMode ? dealerName : '',
@@ -14822,6 +15291,8 @@ function addStock() {
     };
   } else {
     inventory[name].totalIn += qty;
+    inventory[name].unit = unit;
+    inventory[name].pcsPerUnit = pcsPerUnit;
     if (!inventory[name].createdAt) inventory[name].createdAt = actionIso;
     inventory[name].updatedAt = actionIso;
     if (isOwnerMode) {
@@ -14839,6 +15310,9 @@ function addStock() {
   recordStockArrivalEntry({
     itemName: name,
     qtyAdded: qty,
+    inputQty,
+    unit,
+    pcsPerUnit,
     buyRate: isOwnerMode ? (!isNaN(buyRateInput) && buyRateInput >= 0 ? buyRate : 0) : 0,
     saleRate: inventory[name]?.saleRate || saleRate,
     dealerName: isOwnerMode ? dealerName : '',
@@ -14854,15 +15328,13 @@ function addStock() {
   }
   hideStockInAutocomplete();
   hideDealerAutocomplete();
-  document.getElementById('newStockName').value = '';
-  document.getElementById('newStockQty').value = '';
-  document.getElementById('newStockRate').value = '';
-  document.getElementById('newStockBuyRate').value = '';
-  document.getElementById('newStockDealerName').value = '';
-  applyDealerPhoneValue('', false);
+  resetStockEntryForm();
   if (!isOwnerMode) updateLiveDateTime();
-  showToast(`✓ '${name}': ${qty} PC saved`);
-  closeAddStockForm();
+  const savedMsg = unit !== 'Pcs'
+    ? `✓ '${name}': +${inputQty} ${unit} (${qty} PC) saved`
+    : `✓ '${name}': ${qty} PC saved`;
+  showToast(savedMsg);
+  focusStockField(document.getElementById('newStockName'));
 }
 
 function upsertStockEntryRecord({ name, qty, saleRate, buyRate, dealerName, dealerPhone, customDate, customTime, preserveBlankRates = true }) {
@@ -15287,16 +15759,41 @@ function rebuildSavedDealersFromInventory() {
 function getRankedDealerMatches(query) {
   rebuildSavedDealersFromInventory();
   const q = String(query || '').trim().toLowerCase();
-  const list = Object.values(savedDealers).filter((d) => d && d.dealerName);
+
+  const merged = [];
+  const seenKey = new Set();
+  Object.values(savedDealers)
+    .filter((d) => d && d.dealerName)
+    .forEach((d) => {
+      const k = `${d.dealerName.trim().toLowerCase()}|${normalizeContactMobile(d.dealerMobile)}`;
+      seenKey.add(k);
+      merged.push({ ...d, source: 'dealer' });
+    });
+
+  (Array.isArray(googleContacts) ? googleContacts : []).forEach((c) => {
+    if (!c || !c.name) return;
+    const mob = normalizeContactMobile(c.mobile);
+    const k = `${c.name.trim().toLowerCase()}|${mob}`;
+    if (seenKey.has(k)) return;
+    seenKey.add(k);
+    merged.push({
+      dealerName: c.name,
+      dealerMobile: mob,
+      lastUsed: '',
+      source: 'contact',
+    });
+  });
+
   const sortFn = (a, b) => {
+    if (a.source !== b.source) return a.source === 'dealer' ? -1 : 1;
     const tDiff = String(b.lastUsed || '').localeCompare(String(a.lastUsed || ''));
     return tDiff !== 0 ? tDiff : a.dealerName.localeCompare(b.dealerName);
   };
-  if (!q) return [...list].sort(sortFn);
+  if (!q) return [...merged].sort(sortFn);
 
   const starts = [];
   const contains = [];
-  list.forEach((d) => {
+  merged.forEach((d) => {
     const nameLower = d.dealerName.toLowerCase();
     const phoneLower = String(d.dealerMobile || '').toLowerCase();
     if (nameLower.startsWith(q)) {
@@ -15349,9 +15846,12 @@ function renderDealerAutocomplete() {
       const mobileHtml = d.dealerMobile
         ? `<span class="dealer-ac-phone">📱 ${escapeHtml(d.dealerMobile)}</span>`
         : `<span class="bill-ac-qty out">No mobile</span>`;
+      const srcPill = d.source === 'contact'
+        ? `<span class="dealer-ac-src-pill contact">📒 Contact</span>`
+        : '';
       return `
         <button type="button" role="option" data-dealer-idx="${idx}" class="bill-ac-item${idx === dealerAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); selectDealerAutocompleteItem(${idx});" onclick="selectDealerAutocompleteItem(${idx});">
-          <span class="bill-ac-name">${escapeHtml(d.dealerName)}</span>
+          <span class="bill-ac-name">${srcPill}${escapeHtml(d.dealerName)}</span>
           <span class="bill-ac-meta">${mobileHtml}</span>
         </button>
       `;
@@ -15403,18 +15903,39 @@ function unlockDealerMobileForEdit() {
 
 function focusStockField(el) {
   if (!el) return;
+  if (el.id && STOCK_KB_FIELD_IDS.has(el.id)) {
+    activeStockInputId = el.id;
+  }
   el.focus();
   try {
     if (typeof el.select === 'function') el.select();
   } catch {}
+  if (typeof updateStockKbActionBar === 'function') updateStockKbActionBar();
+}
+
+function isEnterOrNextKey(e) {
+  return Boolean(e && (e.key === 'Enter' || e.keyCode === 13));
 }
 
 function handleStockEntryKeydown(e, fieldId) {
-  if (!e || e.key !== 'Enter') return;
-  e.preventDefault();
+  if (!isEnterOrNextKey(e)) return;
+  if (typeof e.preventDefault === 'function') e.preventDefault();
   if (typeof e.stopPropagation === 'function') e.stopPropagation();
 
   if (fieldId === 'newStockQty') {
+    const unit = normalizeStockUnit(document.getElementById('newStockUnit')?.value || 'Pcs');
+    const pcsEl = document.getElementById('newStockPcsPerUnit');
+    const pcsFilled = Boolean(pcsEl && String(pcsEl.value || '').trim());
+    if (unit !== 'Pcs' && !pcsFilled) {
+      updateStockBulkConversionUI();
+      focusStockField(pcsEl);
+      return;
+    }
+    const nextId = isOwnerMode ? 'newStockBuyRate' : 'newStockRate';
+    focusStockField(document.getElementById(nextId));
+    return;
+  }
+  if (fieldId === 'newStockPcsPerUnit') {
     const nextId = isOwnerMode ? 'newStockBuyRate' : 'newStockRate';
     focusStockField(document.getElementById(nextId));
     return;
@@ -15480,8 +16001,12 @@ function onDealerSearchChange() {
   if (rawName) {
     rebuildSavedDealersFromInventory();
     const exactDealer = savedDealers[rawName];
-    if (exactDealer && exactDealer.dealerMobile) {
-      applyDealerPhoneValue(exactDealer.dealerMobile, true);
+    const exactContact = !exactDealer
+      ? (Array.isArray(googleContacts) ? googleContacts.find((c) => String(c.name || '').trim().toLowerCase() === rawName) : null)
+      : null;
+    const matchedPhone = exactDealer?.dealerMobile || exactContact?.mobile || '';
+    if (matchedPhone) {
+      applyDealerPhoneValue(matchedPhone, true);
     }
   }
   renderDealerAutocomplete();
@@ -15523,9 +16048,9 @@ function onDealerSearchKeydown(e) {
     return;
   }
 
-  if (e.key === 'Enter') {
-    e.preventDefault();
-    e.stopPropagation();
+  if (isEnterOrNextKey(e)) {
+    if (typeof e.preventDefault === 'function') e.preventDefault();
+    if (typeof e.stopPropagation === 'function') e.stopPropagation();
     if (isOpen && totalRows > 0) {
       const targetIdx = dealerAcIndex >= 0 ? dealerAcIndex : 0;
       if (targetIdx < dealerAcMatches.length) {
@@ -15539,8 +16064,12 @@ function onDealerSearchKeydown(e) {
       if (rawDealer) {
         rebuildSavedDealersFromInventory();
         const exactDealer = savedDealers[rawDealer];
-        if (exactDealer && exactDealer.dealerMobile) {
-          applyDealerPhoneValue(exactDealer.dealerMobile, true);
+        const exactContact = !exactDealer
+          ? (Array.isArray(googleContacts) ? googleContacts.find((c) => String(c.name || '').trim().toLowerCase() === rawDealer) : null)
+          : null;
+        const matchedPhone = exactDealer?.dealerMobile || exactContact?.mobile || '';
+        if (matchedPhone) {
+          applyDealerPhoneValue(matchedPhone, true);
         }
       }
       hideDealerAutocomplete();
@@ -15548,11 +16077,11 @@ function onDealerSearchKeydown(e) {
 
     const phoneInput = document.getElementById('newStockDealerPhone');
     const phoneDigits = String(phoneInput?.value || '').replace(/[^0-9]/g, '');
-    const isProtected = Boolean(phoneInput && phoneInput.readOnly && phoneDigits.length >= 7);
+    const isAutoFilledValid = phoneDigits.length >= 10 || Boolean(phoneInput && phoneInput.readOnly && phoneDigits.length >= 7);
     const hasValidName = Boolean(document.getElementById('newStockName')?.value?.trim());
-    const hasValidQty = parseInt(document.getElementById('newStockQty')?.value || '0', 10) > 0;
+    const hasValidQty = parseFloat(sanitizeDecimalString(document.getElementById('newStockQty')?.value || '0')) > 0;
 
-    if (isProtected) {
+    if (isAutoFilledValid) {
       if (hasValidName && hasValidQty) {
         addStock();
       } else if (!hasValidName) {
@@ -15641,6 +16170,15 @@ function renderStockInAutocomplete() {
 function applyStockInDetailsFromItem(itemName) {
   const d = inventory[itemName];
   if (!d) return;
+  const savedUnit = normalizeStockUnit(d.unit || 'Pcs');
+  const unitSel = document.getElementById('newStockUnit');
+  if (unitSel) unitSel.value = savedUnit;
+  const pcsEl = document.getElementById('newStockPcsPerUnit');
+  if (pcsEl) {
+    pcsEl.value = (savedUnit !== 'Pcs' && Number(d.pcsPerUnit || 0) > 0) ? String(d.pcsPerUnit) : '';
+  }
+  updateStockBulkConversionUI();
+
   document.getElementById('newStockRate').value = d.saleRate ?? '';
   if (isOwnerMode) {
     document.getElementById('newStockBuyRate').value = d.buyRate ?? '';
@@ -15666,6 +16204,11 @@ function selectNewStockInItem() {
   const nameInput = document.getElementById('newStockName');
   const qtyInput = document.getElementById('newStockQty');
   if (nameInput) nameInput.value = nameInput.value.trim();
+  const unitSel = document.getElementById('newStockUnit');
+  if (unitSel) unitSel.value = 'Pcs';
+  const pcsEl = document.getElementById('newStockPcsPerUnit');
+  if (pcsEl) pcsEl.value = '';
+  updateStockBulkConversionUI();
   applyDealerPhoneValue('', false);
   hideStockInAutocomplete();
   focusStockField(qtyInput);
@@ -15727,9 +16270,9 @@ function onStockInItemKeydown(e) {
     return;
   }
 
-  if (e.key === 'Enter') {
-    e.preventDefault();
-    e.stopPropagation();
+  if (isEnterOrNextKey(e)) {
+    if (typeof e.preventDefault === 'function') e.preventDefault();
+    if (typeof e.stopPropagation === 'function') e.stopPropagation();
     if (isOpen && totalRows > 0) {
       const targetIdx = stockInAcIndex >= 0 ? stockInAcIndex : 0;
       if (targetIdx < stockInAcMatches.length) {
@@ -15739,8 +16282,7 @@ function onStockInItemKeydown(e) {
       selectNewStockInItem();
       return;
     }
-    const qtyInput = document.getElementById('newStockQty');
-    if (qtyInput) qtyInput.focus();
+    focusStockField(document.getElementById('newStockQty'));
     return;
   }
 
@@ -15748,6 +16290,83 @@ function onStockInItemKeydown(e) {
     e.preventDefault();
     e.stopPropagation();
     hideStockInAutocomplete();
+  }
+}
+
+const STOCK_KB_FIELD_IDS = new Set([
+  'newStockName',
+  'newStockQty',
+  'newStockPcsPerUnit',
+  'newStockBuyRate',
+  'newStockRate',
+  'newStockDealerName',
+  'newStockDealerPhone',
+]);
+let activeStockInputId = '';
+
+function updateStockKbActionBar() {
+  const bar = document.getElementById('stockKbActionBar');
+  const card = document.getElementById('newStockEntryCard');
+  if (!bar) return;
+
+  const isFormVisible = Boolean(card && !card.classList.contains('hidden') && activeTabId === 'tabStock');
+  const isFieldFocused = Boolean(activeStockInputId && STOCK_KB_FIELD_IDS.has(activeStockInputId));
+  const vv = typeof window !== 'undefined' ? window.visualViewport : null;
+  const winH = typeof window !== 'undefined' ? Number(window.innerHeight || 0) : 0;
+  const vvBottomGap = vv && winH > 0 ? Math.max(0, Math.round(winH - (Number(vv.offsetTop || 0) + Number(vv.height || winH)))) : 0;
+  const isTouchLike = Boolean(typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android|Mobile/i.test(String(navigator.userAgent || '')));
+
+  if (!isFormVisible || !isFieldFocused || (!isTouchLike && vvBottomGap <= 80)) {
+    bar.classList.add('hidden');
+    return;
+  }
+
+  if (bar.style) bar.style.bottom = `${vvBottomGap}px`;
+  bar.classList.remove('hidden');
+}
+
+function triggerStockKbNext() {
+  const fid = activeStockInputId || 'newStockName';
+  const syntheticEvt = { key: 'Enter', keyCode: 13, preventDefault: () => {}, stopPropagation: () => {} };
+  if (fid === 'newStockName') {
+    onStockInItemKeydown(syntheticEvt);
+  } else if (fid === 'newStockDealerName') {
+    onDealerSearchKeydown(syntheticEvt);
+  } else {
+    handleStockEntryKeydown(syntheticEvt, fid);
+  }
+  const activeEl = typeof document !== 'undefined' ? document.activeElement : null;
+  if (activeEl && activeEl.id && STOCK_KB_FIELD_IDS.has(activeEl.id)) {
+    activeStockInputId = activeEl.id;
+  }
+  updateStockKbActionBar();
+}
+
+function initStockKbToolbar() {
+  const card = document.getElementById('newStockEntryCard');
+  if (card && typeof card.addEventListener === 'function') {
+    card.addEventListener('focusin', (ev) => {
+      const id = ev?.target?.id || '';
+      if (STOCK_KB_FIELD_IDS.has(id)) {
+        activeStockInputId = id;
+        updateStockKbActionBar();
+      }
+    });
+    card.addEventListener('focusout', () => {
+      setTimeout(() => {
+        const activeId = typeof document !== 'undefined' ? document.activeElement?.id || '' : '';
+        if (STOCK_KB_FIELD_IDS.has(activeId)) {
+          activeStockInputId = activeId;
+        } else {
+          activeStockInputId = '';
+        }
+        updateStockKbActionBar();
+      }, 120);
+    });
+  }
+  if (typeof window !== 'undefined' && window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
+    window.visualViewport.addEventListener('resize', updateStockKbActionBar);
+    window.visualViewport.addEventListener('scroll', updateStockKbActionBar);
   }
 }
 
@@ -17887,6 +18506,7 @@ updateRoleUI();
 updateRateLockUI();
 applyLanguage();
 initPullToRefresh();
+initStockKbToolbar();
 loadPublicAds();
 restoreSessionOnBoot();
 
