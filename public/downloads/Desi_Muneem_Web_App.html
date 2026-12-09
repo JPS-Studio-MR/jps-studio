@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" id="metaThemeColor" content="#F5F7FA" />
+  <script>
+    try {
+      if (localStorage.getItem('dm_dark_mode') === 'true') {
+        document.documentElement.classList.add('dark-mode');
+        var mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', '#0B1120');
+      }
+    } catch (e) {}
+  </script>
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -2301,7 +2310,7 @@ input[type=number] {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.55);
-  z-index: 9990;
+  z-index: 10020;
   display: flex;
   justify-content: flex-end;
 }
@@ -5405,6 +5414,14 @@ input[type=number] {
   justify-content: space-between;
   gap: 12px;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.promo-slide-card.active {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .promo-slide-left {
@@ -5665,6 +5682,230 @@ input[type=number] {
 .legal-row-btn:hover {
   background: #EFF6FF;
   border-color: #BFDBFE;
+}
+
+/* ==================== SETTINGS TOGGLE ROWS & TACTILE PRESS FEEDBACK ==================== */
+.drawer-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+}
+
+.drawer-toggle-row + .drawer-toggle-row {
+  border-top: 1px solid #f1f5f9;
+}
+
+.sheet-backdrop.open .sheet-panel {
+  z-index: 10025;
+  pointer-events: auto;
+}
+
+button:active,
+.btn:active,
+.nav-item:active,
+.bottom-nav-item:active,
+.sheet-item:active,
+.lock-key:active,
+.lock-bnav-btn:active,
+.qa-card:active,
+.paytm-row.stock-clickable-card:active,
+.stock-unit-pill:active,
+.stock-chhoti-pill:active,
+.promo-cta-btn:active,
+.lang-card-opt:active,
+.filter-pill-icon-btn:active {
+  transform: scale(0.96);
+  transition: transform 0.08s ease;
+}
+
+/* ==================== FULL APP DARK MODE THEME ==================== */
+html.dark-mode,
+html.dark-mode body,
+body.dark-mode {
+  --bg: #0B1120;
+  --surface: #111827;
+  --surface-alt: #1E293B;
+  --border: #334155;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --in-bg: #064E3B;
+  --in-border: #059669;
+  --out-bg: #431407;
+  --out-border: #9A3412;
+  --danger-bg: #450A0A;
+  --danger-border: #991B1B;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  background-color: #0B1120 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark-mode .app-shell,
+html.dark-mode .app-layout,
+html.dark-mode .main-scroll-area,
+html.dark-mode .auth-gate,
+html.dark-mode .lock-screen,
+html.dark-mode .slide-page,
+html.dark-mode .slide-page-body {
+  background: #0B1120 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark-mode .topbar,
+html.dark-mode .mobile-bottom-nav,
+html.dark-mode .desktop-sidebar,
+html.dark-mode .slide-page-header,
+html.dark-mode .auth-card,
+html.dark-mode .lock-card,
+html.dark-mode .sheet-panel,
+html.dark-mode .modal,
+html.dark-mode .surface-card,
+html.dark-mode .kpi-card,
+html.dark-mode .qa-card,
+html.dark-mode .paytm-hero-tile,
+html.dark-mode .paytm-inner-header,
+html.dark-mode .sd-card,
+html.dark-mode .drawer-section-card {
+  background: #111827 !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+html.dark-mode .staff-login-card,
+html.dark-mode .byod-chip,
+html.dark-mode .lock-key,
+html.dark-mode .lock-lang-btn,
+html.dark-mode .lock-lang-menu,
+html.dark-mode .lock-switch-icon-btn,
+html.dark-mode .lang-card-opt,
+html.dark-mode .stock-unit-drawer,
+html.dark-mode .stock-unit-pill,
+html.dark-mode .stock-pcs-conv-box,
+html.dark-mode .stock-chhoti-pill,
+html.dark-mode .bill-ac-dropdown,
+html.dark-mode .toggle-setting-row,
+html.dark-mode .sheet-item:hover,
+html.dark-mode .sheet-item-icon,
+html.dark-mode .filter-pill-icon-btn,
+html.dark-mode .bell-btn,
+html.dark-mode .more-menu-btn,
+html.dark-mode .role-icon-btn,
+html.dark-mode .slide-back-btn,
+html.dark-mode .modal-close,
+html.dark-mode .legal-row-btn,
+html.dark-mode .paytm-row {
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+html.dark-mode .stock-unit-pill.active,
+html.dark-mode .stock-chhoti-pill.active,
+html.dark-mode .lang-card-opt.active {
+  background: #2563EB !important;
+  border-color: #3B82F6 !important;
+  color: #FFFFFF !important;
+}
+
+html.dark-mode .kpi-card-collection {
+  background: #064E3B !important;
+  border-color: #059669 !important;
+}
+
+html.dark-mode input:not([type="checkbox"]):not([type="radio"]),
+html.dark-mode select,
+html.dark-mode textarea,
+html.dark-mode .stock-unified-qty-box {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+html.dark-mode input::placeholder,
+html.dark-mode textarea::placeholder {
+  color: #64748B !important;
+}
+
+html.dark-mode .stock-unified-divider {
+  background: #334155 !important;
+}
+
+html.dark-mode .stock-unit-trigger-btn {
+  color: #F8FAFC !important;
+}
+
+html.dark-mode .lock-title,
+html.dark-mode .auth-title,
+html.dark-mode .brand-desi,
+html.dark-mode .paytm-inner-title,
+html.dark-mode .paytm-row-title,
+html.dark-mode .section-heading,
+html.dark-mode .sheet-user-name,
+html.dark-mode .sheet-tools-title,
+html.dark-mode .lock-bnav-label,
+html.dark-mode .sheet-item strong,
+html.dark-mode .kpi-value,
+html.dark-mode .paytm-amt-val {
+  color: #F8FAFC !important;
+}
+
+html.dark-mode .auth-sub,
+html.dark-mode .sheet-user-email,
+html.dark-mode .sheet-item small,
+html.dark-mode .paytm-row-sub,
+html.dark-mode .kpi-label,
+html.dark-mode .sd-metric-label,
+html.dark-mode .sd-datetime-row,
+html.dark-mode .drawer-legal-footer,
+html.dark-mode label {
+  color: #94A3B8 !important;
+}
+
+html.dark-mode .mobile-bottom-nav {
+  border-top: 1px solid #334155 !important;
+}
+
+html.dark-mode .bottom-nav-item,
+html.dark-mode .nav-item {
+  color: #94A3B8 !important;
+}
+
+html.dark-mode .bottom-nav-item.active,
+html.dark-mode .nav-item.active {
+  color: #60A5FA !important;
+  background: #1E293B !important;
+}
+
+html.dark-mode .data-table th {
+  background: #1E293B !important;
+  color: #94A3B8 !important;
+  border-color: #334155 !important;
+}
+
+html.dark-mode .data-table td {
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark-mode .drawer-toggle-row + .drawer-toggle-row,
+html.dark-mode .sd-summary-top,
+html.dark-mode .sd-dealer-row,
+html.dark-mode .drawer-legal-footer {
+  border-color: #334155 !important;
+}
+
+html.dark-mode .bill-ac-item:hover,
+html.dark-mode .bill-ac-item.active {
+  background: #334155 !important;
+}
+
+html.dark-mode .input-rate-error,
+html.dark-mode .stock-loss-warning {
+  background: #450A0A !important;
+  border-color: #EF4444 !important;
+  color: #FCA5A5 !important;
 }
 
   </style>
@@ -6590,6 +6831,36 @@ input[type=number] {
           </span>
           <span class="sheet-chevron" aria-hidden="true">›</span>
         </button>
+
+        <div class="drawer-section-card" id="drawerSettingsCard">
+          <div class="drawer-section-title" data-i18n="drawerSettingsTitle">Settings</div>
+          <div class="drawer-toggle-row">
+            <div class="sheet-item-left">
+              <span class="sheet-item-icon">🌙</span>
+              <span class="sheet-item-text">
+                <strong data-i18n="menuDarkMode">Dark Mode</strong>
+                <small data-i18n="menuDarkModeSub">Easy-on-eyes night theme</small>
+              </span>
+            </div>
+            <label class="admin-switch" aria-label="Toggle Dark Mode">
+              <input type="checkbox" id="toggleDarkMode" onchange="toggleDarkMode(this.checked)" />
+              <span class="admin-switch-track"></span>
+            </label>
+          </div>
+          <div class="drawer-toggle-row">
+            <div class="sheet-item-left">
+              <span class="sheet-item-icon">📳</span>
+              <span class="sheet-item-text">
+                <strong data-i18n="menuHapticSound">Touch Vibration &amp; Sound</strong>
+                <small data-i18n="menuHapticSoundSub">Haptic pulse &amp; crisp tap sound</small>
+              </span>
+            </div>
+            <label class="admin-switch" aria-label="Toggle Touch Vibration and Sound">
+              <input type="checkbox" id="toggleHapticSound" checked onchange="toggleHapticSoundSetting(this.checked)" />
+              <span class="admin-switch-track"></span>
+            </label>
+          </div>
+        </div>
 
         <div class="sheet-divider"></div>
 
@@ -9005,6 +9276,11 @@ const i18nDict = {
     menuAdminCustomersSub: "Customer directory & support messages",
     menuPhoneSync: "Phone Sync",
     menuPhoneSyncSub: "Auto-sync across Android & iOS",
+    drawerSettingsTitle: "Settings",
+    menuDarkMode: "Dark Mode",
+    menuDarkModeSub: "Easy-on-eyes night theme",
+    menuHapticSound: "Touch Vibration & Sound",
+    menuHapticSoundSub: "Haptic pulse & crisp tap sound",
     menuChangePin: "Change Security PIN",
     menuChangePinSub: "Update Owner or Staff PIN",
     menuLogout: "Logout",
@@ -9333,6 +9609,11 @@ const i18nDict = {
     menuAdminCustomersSub: "Customer directory aur support messages",
     menuPhoneSync: "Phone Sync",
     menuPhoneSyncSub: "Android & iOS par auto-sync karein",
+    drawerSettingsTitle: "Settings",
+    menuDarkMode: "Dark Mode",
+    menuDarkModeSub: "Raat ke liye aaramdayak theme",
+    menuHapticSound: "Touch Vibration & Sound",
+    menuHapticSoundSub: "Tap par halka vibration aur sound",
     menuChangePin: "Security PIN Badlein",
     menuChangePinSub: "Owner ya Staff PIN update karein",
     menuLogout: "Logout",
@@ -9661,6 +9942,11 @@ const i18nDict = {
     menuAdminCustomersSub: "ग्राहक सूची और सहायता संदेश",
     menuPhoneSync: "फोन सिंक",
     menuPhoneSyncSub: "Android और iOS पर ऑटो-सिंक",
+    drawerSettingsTitle: "सेटिंग्स",
+    menuDarkMode: "डार्क मोड",
+    menuDarkModeSub: "रात के लिए आरामदायक थीम",
+    menuHapticSound: "टच वाइब्रेशन और साउंड",
+    menuHapticSoundSub: "टैप पर हल्का वाइब्रेशन और ध्वनि",
     menuChangePin: "सुरक्षा पिन बदलें",
     menuChangePinSub: "मालिक या स्टाफ पिन अपडेट करें",
     menuLogout: "लॉगआउट",
@@ -9989,6 +10275,11 @@ const i18nDict = {
     menuAdminCustomersSub: "ਗਾਹਕ ਸੂਚੀ ਅਤੇ ਸਹਾਇਤਾ ਸੁਨੇਹੇ",
     menuPhoneSync: "ਫੋਨ ਸਿੰਕ",
     menuPhoneSyncSub: "Android ਅਤੇ iOS ਤੇ ਆਟੋ-ਸਿੰਕ",
+    drawerSettingsTitle: "ਸੈਟਿੰਗਾਂ",
+    menuDarkMode: "ਡਾਰਕ ਮੋਡ",
+    menuDarkModeSub: "ਰਾਤ ਲਈ ਆਰਾਮਦਾਇਕ ਥੀਮ",
+    menuHapticSound: "ਟੱਚ ਵਾਈਬ੍ਰੇਸ਼ਨ ਅਤੇ ਸਾਊਂਡ",
+    menuHapticSoundSub: "ਟੈਪ ਤੇ ਹਲਕਾ ਵਾਈਬ੍ਰੇਸ਼ਨ ਅਤੇ ਆਵਾਜ਼",
     menuChangePin: "ਸੁਰੱਖਿਆ ਪਿੰਨ ਬਦਲੋ",
     menuChangePinSub: "ਮਾਲਕ ਜਾਂ ਸਟਾਫ਼ ਪਿੰਨ ਅੱਪਡੇਟ ਕਰੋ",
     menuLogout: "ਲੌਗਆਉਟ",
@@ -12903,6 +13194,7 @@ function finishAppUnlock({ ownerMode, staffUser, perms }) {
   startPresenceHeartbeat();
   loadPublicAds();
   triggerBackgroundAutoSyncCheck();
+  if (typeof triggerAppFeedback === 'function') triggerAppFeedback('success');
   if (!isOwnerMode && activeStaffUser && activeStaffUser.name) {
     showToast(`✓ Unlocked as ${activeStaffUser.name} (${activeStaffUser.role})`);
   }
@@ -12927,6 +13219,7 @@ function attemptUnlock() {
   if (matchedStaff) {
     if (matchedStaff.status === 'paused') {
       clearPin();
+      if (typeof triggerAppFeedback === 'function') triggerAppFeedback('error');
       err.innerText = '⏸️ This staff account is paused by the Owner.';
       return;
     }
@@ -12948,6 +13241,7 @@ function attemptUnlock() {
   }
 
   clearPin();
+  if (typeof triggerAppFeedback === 'function') triggerAppFeedback('error');
   err.innerText = '❌ Invalid PIN. Please try again.';
 }
 
@@ -14429,7 +14723,12 @@ function slidePromoTo(slot, idx) {
   if (!st || st.count <= 0) return;
   st.idx = ((idx % st.count) + st.count) % st.count;
   const track = document.getElementById(`promoTrack_${slot}`);
-  if (track) track.style.transform = `translateX(-${st.idx * 100}%)`;
+  if (track) {
+    track.style.transform = `translateX(-${st.idx * 100}%)`;
+    if (track.children) {
+      Array.from(track.children).forEach((card, i) => card.classList?.toggle('active', i === st.idx));
+    }
+  }
   const dotsWrap = document.getElementById(`promoDots_${slot}`);
   if (dotsWrap && dotsWrap.children) {
     Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === st.idx));
@@ -14490,12 +14789,12 @@ function renderPromoSlot(slot, containerId) {
   }
 
   const slidesHtml = slotAds
-    .map((ad) => {
+    .map((ad, idx) => {
       const safeTargetUrl = sanitizeUrl(ad.targetUrl, false);
       const escUrl = escapeHtml(safeTargetUrl).replace(/'/g, '&#39;');
       const safeImgUrl = sanitizeUrl(ad.imageUrl, true);
       return `
-        <div class="promo-slide-card">
+        <div class="promo-slide-card${idx === 0 ? ' active' : ''}">
           <div class="promo-slide-left">
             ${safeImgUrl ? `<img src="${escapeHtml(safeImgUrl)}" alt="" class="promo-img" />` : ''}
             <div style="min-width:0;">
@@ -15832,6 +16131,7 @@ function validateStockRateLoss(showToastOnFail = false) {
     warnEl.classList.toggle('hidden', !isLoss);
   }
   if (isLoss && showToastOnFail) {
+    if (typeof triggerAppFeedback === 'function') triggerAppFeedback('error');
     showToast(msg, true);
   }
   return !isLoss;
@@ -16192,6 +16492,7 @@ function addStock() {
     ? `✓ '${name}': +${inputQty} ${unit} (${qty} ${baseShort}) saved`
     : `✓ '${name}': ${qty} ${baseShort} saved`;
   showToast(savedMsg);
+  if (typeof triggerAppFeedback === 'function') triggerAppFeedback('success');
   blurActiveStockField();
 }
 
@@ -17977,6 +18278,7 @@ function generateAndSaveBill() {
 
   populateWordpadPrintArea(newInvoice);
   openBillSuccessPage(newInvoice);
+  if (typeof triggerAppFeedback === 'function') triggerAppFeedback('success');
   clearCurrentInvoice();
 }
 
@@ -19392,10 +19694,195 @@ function initPullToRefresh() {
   scrollArea.addEventListener('touchcancel', endPull, { passive: true });
 }
 
+// ==================== DARK MODE + UNIVERSAL HAPTICS & TAP SOUND ENGINE ====================
+const DARK_MODE_STORAGE_KEY = 'dm_dark_mode';
+const HAPTIC_SOUND_STORAGE_KEY = 'dm_haptics_sound';
+let appAudioCtx = null;
+let lastAppFeedbackTs = 0;
+
+function isDarkModeEnabled() {
+  try {
+    return localStorage.getItem(DARK_MODE_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function applyDarkMode(enabled) {
+  const isDark = Boolean(enabled);
+  try {
+    document.documentElement?.classList?.toggle('dark-mode', isDark);
+    document.body?.classList?.toggle('dark-mode', isDark);
+  } catch {}
+  const toggleEl = document.getElementById('toggleDarkMode');
+  if (toggleEl) toggleEl.checked = isDark;
+  const metaTheme = document.querySelector('meta[name="theme-color"]') || document.getElementById('metaThemeColor');
+  if (metaTheme && typeof metaTheme.setAttribute === 'function') {
+    metaTheme.setAttribute('content', isDark ? '#0B1120' : '#F5F7FA');
+  }
+}
+
+function toggleDarkMode(checked) {
+  const nextVal = Boolean(checked);
+  try {
+    localStorage.setItem(DARK_MODE_STORAGE_KEY, nextVal ? 'true' : 'false');
+  } catch {}
+  applyDarkMode(nextVal);
+  triggerAppFeedback('tap');
+}
+
+function isHapticSoundEnabled() {
+  try {
+    return localStorage.getItem(HAPTIC_SOUND_STORAGE_KEY) !== 'false';
+  } catch {
+    return true;
+  }
+}
+
+function syncHapticSoundToggleUI() {
+  const toggleEl = document.getElementById('toggleHapticSound');
+  if (toggleEl) toggleEl.checked = isHapticSoundEnabled();
+}
+
+function toggleHapticSoundSetting(checked) {
+  const nextVal = Boolean(checked);
+  try {
+    localStorage.setItem(HAPTIC_SOUND_STORAGE_KEY, nextVal ? 'true' : 'false');
+  } catch {}
+  syncHapticSoundToggleUI();
+  if (nextVal) {
+    triggerAppFeedback('tap');
+  }
+}
+
+function unlockAppAudioContext() {
+  if (typeof window === 'undefined') return null;
+  const AudioCtor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtor) return null;
+  try {
+    if (!appAudioCtx) {
+      appAudioCtx = new AudioCtor();
+    }
+    if (appAudioCtx.state === 'suspended' && typeof appAudioCtx.resume === 'function') {
+      appAudioCtx.resume().catch(() => {});
+    }
+    return appAudioCtx;
+  } catch {
+    return null;
+  }
+}
+
+function playMicroFeedbackSound(type = 'tap') {
+  if (!isHapticSoundEnabled()) return false;
+  const ctx = unlockAppAudioContext();
+  if (!ctx || typeof ctx.createOscillator !== 'function' || typeof ctx.createGain !== 'function') return false;
+  try {
+    const now = ctx.currentTime || 0;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === 'success') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.045);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    } else if (type === 'error') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.065);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+      osc.start(now);
+      osc.stop(now + 0.08);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(840, now);
+      osc.frequency.exponentialRampToValueAtTime(320, now + 0.012);
+      gain.gain.setValueAtTime(0.032, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.014);
+      osc.start(now);
+      osc.stop(now + 0.016);
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function triggerAppFeedback(type = 'tap') {
+  if (!isHapticSoundEnabled()) return false;
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      if (type === 'success') {
+        navigator.vibrate([18, 25, 18]);
+      } else if (type === 'error') {
+        navigator.vibrate([30, 40, 30]);
+      } else {
+        navigator.vibrate(14);
+      }
+    }
+  } catch {}
+  playMicroFeedbackSound(type);
+  return true;
+}
+
+const GLOBAL_FEEDBACK_SELECTOR = [
+  'button',
+  'a',
+  '[role="button"]',
+  '[role="option"]',
+  '[role="tab"]',
+  '.nav-item',
+  '.bottom-nav-item',
+  '.sheet-item',
+  '.lock-key',
+  '.lock-bnav-btn',
+  '.qa-card',
+  '.paytm-row.stock-clickable-card',
+  '.stock-unit-pill',
+  '.stock-chhoti-pill',
+  '.admin-switch',
+  '.promo-cta-btn',
+  '.lang-card-opt',
+  '.filter-pill-icon-btn',
+  '.header-avatar-btn',
+  '.more-menu-btn',
+  '.bell-btn',
+  '.role-icon-btn',
+  '.slide-back-btn',
+  '.modal-close',
+  '.drawer-legal-link',
+].join(', ');
+
+function initDarkModeAndFeedback() {
+  applyDarkMode(isDarkModeEnabled());
+  syncHapticSoundToggleUI();
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    const onInteractivePress = (ev) => {
+      unlockAppAudioContext();
+      const target = ev && ev.target;
+      const hit = target && typeof target.closest === 'function' ? target.closest(GLOBAL_FEEDBACK_SELECTOR) : null;
+      if (!hit || hit.disabled) return;
+      const nowMs = Date.now();
+      if (nowMs - lastAppFeedbackTs < 70) return;
+      lastAppFeedbackTs = nowMs;
+      triggerAppFeedback('tap');
+    };
+    document.addEventListener('pointerdown', onInteractivePress, { passive: true });
+    document.addEventListener('touchstart', onInteractivePress, { passive: true });
+  }
+}
+
 updateSupportLinks();
 updateRoleUI();
 updateRateLockUI();
 applyLanguage();
+initDarkModeAndFeedback();
 initPullToRefresh();
 loadPublicAds();
 restoreSessionOnBoot();
