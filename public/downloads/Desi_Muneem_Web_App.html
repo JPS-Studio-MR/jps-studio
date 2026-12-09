@@ -6430,7 +6430,7 @@ input[type=number] {
                   </button>
                 </div>
                 <div class="bill-item-ac-wrap">
-                  <input type="text" id="newStockDealerName" name="dm_stock_dealer_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" onfocus="onDealerSearchFocus()" oninput="onDealerSearchChange()" onblur="onDealerSearchBlur()" onkeydown="onDealerSearchKeydown(event)" placeholder="Dealer name" class="fast-nav" />
+                  <input type="text" id="newStockDealerName" name="dm_stock_dealer_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" onfocus="onDealerSearchFocus()" oninput="onDealerSearchChange()" onblur="onDealerSearchBlur()" onkeydown="onDealerSearchKeydown(event)" placeholder="Dealer name" class="fast-nav" />
                   <div id="dealerAutocompleteList" class="bill-ac-dropdown dealer-ac-dropdown hidden" role="listbox"></div>
                 </div>
               </div>
@@ -16812,9 +16812,28 @@ function blurActiveStockField() {
   });
 }
 
+function scheduleStockScrollCenter(el) {
+  if (!el || typeof el.scrollIntoView !== 'function') return;
+  const doScroll = () => {
+    try {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch {}
+  };
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(doScroll);
+  } else {
+    doScroll();
+  }
+  setTimeout(doScroll, 120);
+}
+
 function focusStockField(el) {
   if (!el) return;
-  el.focus();
+  try {
+    el.focus({ preventScroll: true });
+  } catch {
+    el.focus();
+  }
   try {
     if (typeof el.select === 'function') el.select();
   } catch {}
@@ -16859,7 +16878,11 @@ function handleStockEntryKeydown(e, fieldId) {
       addStock();
       return;
     }
-    focusStockField(document.getElementById('newStockDealerName'));
+    const dealerNameEl = document.getElementById('newStockDealerName');
+    if (dealerNameEl) {
+      focusStockField(dealerNameEl);
+      scheduleStockScrollCenter(dealerNameEl);
+    }
     return;
   }
   if (fieldId === 'newStockDealerPhone') {
@@ -16900,7 +16923,7 @@ function onDealerSearchFocus() {
     clearTimeout(dealerAcBlurTimer);
     dealerAcBlurTimer = null;
   }
-  scrollInputAboveKeyboard('newStockDealerName');
+  scheduleStockScrollCenter(document.getElementById('newStockDealerName'));
   dealerAcIndex = -1;
   renderDealerAutocomplete();
 }
@@ -19094,7 +19117,7 @@ window.addEventListener('keydown', function (e) {
   const index = navElements.indexOf(activeEl);
 
   if (e.key === 'Enter') {
-    if (['newStockQty', 'newStockBuyRate', 'newStockRate', 'newStockDealerPhone'].includes(activeEl.id)) return;
+    if (['newStockQty', 'newStockPcsPerUnit', 'newStockBuyRate', 'newStockRate', 'newStockDealerPhone'].includes(activeEl.id)) return;
     e.preventDefault();
     if (activeEl.id === 'billItemRate' || (isRateLocked && activeEl.id === 'billItemQty')) {
       addItemToCurrentInvoice();
