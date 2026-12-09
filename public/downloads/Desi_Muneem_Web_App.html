@@ -1911,23 +1911,153 @@ input[type=number] {
   box-sizing: border-box;
 }
 
-.stock-qty-unit-row {
+.stock-qty-unified-group {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 10px;
   width: 100%;
   min-width: 0;
-  box-sizing: border-box;
 }
 
-.stock-qty-unit-row > .form-group,
-.stock-qty-unit-row input,
-.stock-qty-unit-row select {
+.stock-unified-qty-box {
+  display: flex;
+  align-items: center;
   width: 100%;
-  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.stock-unified-qty-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.stock-unified-qty-input {
+  flex: 1 1 auto;
   min-width: 0;
-  box-sizing: border-box;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.stock-unified-divider {
+  width: 1px;
+  height: 24px;
+  background: #E2E8F0;
+  flex-shrink: 0;
+}
+
+.stock-unit-trigger-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #1e293b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stock-unit-trigger-btn.active {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.stock-unit-caret {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.stock-unit-drawer {
+  margin-top: 6px;
+  max-height: 120px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+.stock-unit-pill {
+  appearance: none;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.stock-unit-pill.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.stock-chhoti-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.stock-chhoti-pill {
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.stock-chhoti-pill.active {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
+.stock-rate-lbl-compact {
+  white-space: nowrap;
+  font-size: 12px !important;
+}
+
+.input-rate-error {
+  background: #FEF2F2 !important;
+  border-color: #DC2626 !important;
+  color: #991B1B !important;
+}
+
+.stock-loss-warning {
+  grid-column: 1 / -1;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #DC2626;
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .stock-pcs-conv-box {
@@ -1950,27 +2080,18 @@ input[type=number] {
 
 .stock-conv-pair {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   gap: 10px;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
 }
 
-.stock-conv-pair input,
-.stock-conv-pair select {
+.stock-conv-pair input {
   width: 100%;
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
-}
-
-.stock-unit-active,
-#newStockUnit:focus,
-#newStockChhotiUnit:focus {
-  border-color: #2563eb !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22) !important;
-  background-color: #eff6ff !important;
 }
 
 .stock-pcs-conv-row input {
@@ -1989,23 +2110,23 @@ input[type=number] {
   flex-shrink: 0;
 }
 
-.sync-contacts-pill-btn {
+.sync-contacts-icon-btn {
   appearance: none;
-  border: 1px solid #bfdbfe;
-  background: #eff6ff;
-  color: #1d4ed8;
-  border-radius: 999px;
-  padding: 3px 9px;
-  font-family: inherit;
-  font-size: 0.7rem;
-  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  padding: 2px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  white-space: nowrap;
-  line-height: 1.3;
+  flex-shrink: 0;
 }
 
-.sync-contacts-pill-btn:hover {
-  background: #dbeafe;
+.sync-contacts-icon-btn:hover {
+  color: #1d4ed8;
 }
 
 .dealer-ac-src-pill {
@@ -2021,45 +2142,6 @@ input[type=number] {
 .dealer-ac-src-pill.contact {
   background: #ecfdf5;
   color: #047857;
-}
-
-.stock-kb-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 9998;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  padding: 8px 14px;
-  background: #f8fafc;
-  border-top: 1px solid #cbd5e1;
-  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
-}
-
-.stock-kb-btn {
-  appearance: none;
-  border: none;
-  border-radius: 10px;
-  padding: 8px 14px;
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 800;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.stock-kb-next {
-  background: #eff6ff;
-  color: #1d4ed8;
-  border: 1px solid #bfdbfe;
-}
-
-.stock-kb-save {
-  background: #16a34a;
-  color: #ffffff;
 }
 
 /* ==================== SELECT DEALER / CONTACT BOTTOM SHEET ==================== */
@@ -6221,30 +6303,29 @@ input[type=number] {
                 </div>
               </div>
 
-              <div class="stock-qty-unit-row" id="stockQtyUnitPair">
-                <div class="form-group" style="margin-bottom:0;">
-                  <label data-i18n="lblStockQty" for="newStockQty">Quantity Received *</label>
-                  <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockQty" autocomplete="off" oninput="onStockQtyOrUnitChanged()" onkeydown="handleStockEntryKeydown(event, 'newStockQty')" placeholder="Qty (e.g. 1)" class="fast-nav" />
+              <div class="form-group stock-qty-unified-group" id="stockQtyUnitPair" style="margin-bottom:0; position:relative;">
+                <label data-i18n="lblStockQty" for="newStockQty">Quantity Received *</label>
+                <div class="stock-unified-qty-box" id="stockUnifiedQtyBox">
+                  <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockQty" autocomplete="off" oninput="onStockQtyOrUnitChanged()" onkeydown="handleStockEntryKeydown(event, 'newStockQty')" placeholder="Qty (e.g. 1)" class="stock-unified-qty-input fast-nav" />
+                  <span class="stock-unified-divider" aria-hidden="true"></span>
+                  <button type="button" id="btnStockUnitTrigger" class="stock-unit-trigger-btn" onclick="toggleStockUnitDrawer()" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Unit">
+                    <span id="stockUnitTriggerLabel">Pcs</span>
+                    <span class="stock-unit-caret" aria-hidden="true">▾</span>
+                  </button>
+                  <input type="hidden" id="newStockUnit" value="Pcs" />
                 </div>
-
-                <div class="form-group" style="margin-bottom:0;">
-                  <label data-i18n="lblStockUnit" for="newStockUnit">Unit</label>
-                  <select id="newStockUnit" onchange="onStockUnitChanged()" onkeydown="handleStockEntryKeydown(event, 'newStockUnit')" onfocus="highlightStockSelect('newStockUnit', true)" onblur="highlightStockSelect('newStockUnit', false)" class="fast-nav">
-                    <optgroup label="Badi Unit">
-                      <option value="Case">Case</option>
-                      <option value="Box">Box</option>
-                      <option value="Bora">Bora</option>
-                      <option value="Bag">Bag</option>
-                      <option value="Tin">Tin</option>
-                    </optgroup>
-                    <optgroup label="Small Unit">
-                      <option value="Pcs" selected>Pcs</option>
-                      <option value="Kg">Kg</option>
-                      <option value="Jar">Jar</option>
-                      <option value="Ltr">Ltr</option>
-                      <option value="Packet">Packet</option>
-                    </optgroup>
-                  </select>
+                <div id="stockUnitDrawer" class="stock-unit-drawer hidden" role="listbox" aria-label="Select Unit">
+                  <button type="button" role="option" class="stock-unit-pill" data-unit="Case" onpointerdown="event.preventDefault(); selectStockUnit('Case');" onclick="selectStockUnit('Case')">Case</button>
+                  <button type="button" role="option" class="stock-unit-pill" data-unit="Box" onpointerdown="event.preventDefault(); selectStockUnit('Box');" onclick="selectStockUnit('Box')">Box</button>
+                  <button type="button" role="option" class="stock-unit-pill" data-unit="Bora" onpointerdown="event.preventDefault(); selectStockUnit('Bora');" onclick="selectStockUnit('Bora')">Bora</button>
+                  <button type="button" role="option" class="stock-unit-pill" data-unit="Bag" onpointerdown="event.preventDefault(); selectStockUnit('Bag');" onclick="selectStockUnit('Bag')">Bag</button>
+                  <button type="button" role="option" class="stock-unit-pill" data-unit="Tin" onpointerdown="event.preventDefault(); selectStockUnit('Tin');" onclick="selectStockUnit('Tin')">Tin</button>
+                  <button type="button" role="option" class="stock-unit-pill" data-unit="PTT" onpointerdown="event.preventDefault(); selectStockUnit('PTT');" onclick="selectStockUnit('PTT')">PTT</button>
+                  <button type="button" role="option" class="stock-unit-pill active" data-unit="Pcs" onpointerdown="event.preventDefault(); selectStockUnit('Pcs');" onclick="selectStockUnit('Pcs')">Pcs</button>
+                  <button type="button" role="option" class="stock-unit-pill" data-unit="Kg" onpointerdown="event.preventDefault(); selectStockUnit('Kg');" onclick="selectStockUnit('Kg')">Kg</button>
+                  <button type="button" role="option" class="stock-unit-pill" data-unit="Jar" onpointerdown="event.preventDefault(); selectStockUnit('Jar');" onclick="selectStockUnit('Jar')">Jar</button>
+                  <button type="button" role="option" class="stock-unit-pill" data-unit="Ltr" onpointerdown="event.preventDefault(); selectStockUnit('Ltr');" onclick="selectStockUnit('Ltr')">Ltr</button>
+                  <button type="button" role="option" class="stock-unit-pill" data-unit="PKT" onpointerdown="event.preventDefault(); selectStockUnit('PKT');" onclick="selectStockUnit('PKT')">PKT</button>
                 </div>
               </div>
 
@@ -6255,14 +6336,15 @@ input[type=number] {
                     <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockPcsPerUnit" autocomplete="off" oninput="onStockPcsPerUnitInput(this)" onkeydown="handleStockEntryKeydown(event, 'newStockPcsPerUnit')" placeholder="e.g. 50" class="fast-nav" />
                   </div>
                   <div class="form-group" style="margin-bottom:0; min-width:0;">
-                    <label id="lblStockChhotiUnit" for="newStockChhotiUnit">Chhoti Unit</label>
-                    <select id="newStockChhotiUnit" onchange="onStockChhotiUnitChanged()" onkeydown="handleStockEntryKeydown(event, 'newStockChhotiUnit')" onfocus="highlightStockSelect('newStockChhotiUnit', true)" onblur="highlightStockSelect('newStockChhotiUnit', false)" class="fast-nav">
-                      <option value="Pcs" selected>Pcs</option>
-                      <option value="Kg">Kg</option>
-                      <option value="Jar">Jar</option>
-                      <option value="Ltr">Ltr</option>
-                      <option value="Packet">Packet</option>
-                    </select>
+                    <label id="lblStockChhotiUnit">Chhoti Unit</label>
+                    <div id="stockChhotiPillsRow" class="stock-chhoti-pills" role="radiogroup" aria-label="Chhoti Unit">
+                      <button type="button" class="stock-chhoti-pill active" data-chhoti="Pcs" onpointerdown="event.preventDefault(); selectStockChhotiUnit('Pcs');" onclick="selectStockChhotiUnit('Pcs')">Pcs</button>
+                      <button type="button" class="stock-chhoti-pill" data-chhoti="Kg" onpointerdown="event.preventDefault(); selectStockChhotiUnit('Kg');" onclick="selectStockChhotiUnit('Kg')">Kg</button>
+                      <button type="button" class="stock-chhoti-pill" data-chhoti="Jar" onpointerdown="event.preventDefault(); selectStockChhotiUnit('Jar');" onclick="selectStockChhotiUnit('Jar')">Jar</button>
+                      <button type="button" class="stock-chhoti-pill" data-chhoti="Ltr" onpointerdown="event.preventDefault(); selectStockChhotiUnit('Ltr');" onclick="selectStockChhotiUnit('Ltr')">Ltr</button>
+                      <button type="button" class="stock-chhoti-pill" data-chhoti="PKT" onpointerdown="event.preventDefault(); selectStockChhotiUnit('PKT');" onclick="selectStockChhotiUnit('PKT')">PKT</button>
+                    </div>
+                    <input type="hidden" id="newStockChhotiUnit" value="Pcs" />
                   </div>
                 </div>
                 <div id="stockPcsConversionBadge" class="stock-conv-pill hidden" style="margin-top:8px; display:inline-block;" aria-live="polite"></div>
@@ -6270,20 +6352,29 @@ input[type=number] {
 
               <div class="stock-entry-pair" id="stockRatesPair">
                 <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
-                  <label id="lblStockBuyRate" data-i18n="lblStockBuyRate" for="newStockBuyRate">Purchase Rate / PC (₹)</label>
+                  <label id="lblStockBuyRate" class="stock-rate-lbl-compact" data-i18n="lblStockBuyRate" for="newStockBuyRate">Buy Rate / PC (₹)</label>
                   <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockBuyRate" autocomplete="off" oninput="onStockDecimalRateInput(this)" onkeydown="handleStockEntryKeydown(event, 'newStockBuyRate')" placeholder="Buy Rate (₹)" class="fast-nav" />
                 </div>
 
                 <div class="form-group" style="margin-bottom:0;">
-                  <label id="lblStockSaleRate" data-i18n="lblStockSaleRate" for="newStockRate">Sale Rate / PC (₹) *</label>
+                  <label id="lblStockSaleRate" class="stock-rate-lbl-compact" data-i18n="lblStockSaleRate" for="newStockRate">Sale Rate / PC (₹) *</label>
                   <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockRate" autocomplete="off" oninput="onStockDecimalRateInput(this)" onkeydown="handleStockEntryKeydown(event, 'newStockRate')" placeholder="Sale Rate (₹)" class="fast-nav" />
                 </div>
               </div>
+              <div id="stockLossWarning" class="stock-loss-warning hidden" role="alert"></div>
 
               <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
                 <div class="label-row">
                   <label data-i18n="lblDealerName" for="newStockDealerName">Dealer Name</label>
-                  <button type="button" id="btnSyncGoogleContacts" class="sync-contacts-pill-btn" onclick="syncDealerContactsAction()" title="Pick from Phone Contacts">📒 Phone Contacts</button>
+                  <button type="button" id="btnSyncGoogleContacts" class="sync-contacts-icon-btn" onclick="syncDealerContactsAction()" title="Pick from Phone Contacts" aria-label="Pick from Phone Contacts">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 2v2"/>
+                      <path d="M16 20v2"/>
+                      <rect x="4" y="2" width="16" height="20" rx="3"/>
+                      <circle cx="12" cy="10" r="3"/>
+                      <path d="M8 17a4 4 0 0 1 8 0"/>
+                    </svg>
+                  </button>
                 </div>
                 <div class="bill-item-ac-wrap">
                   <input type="text" id="newStockDealerName" name="dm_stock_dealer_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" onfocus="onDealerSearchFocus()" oninput="onDealerSearchChange()" onblur="onDealerSearchBlur()" onkeydown="onDealerSearchKeydown(event)" placeholder="Dealer name" class="fast-nav" />
@@ -8052,11 +8143,6 @@ input[type=number] {
     </div>
   </div>
 
-  <div id="stockKbActionBar" class="stock-kb-bar hidden" role="toolbar" aria-label="Keyboard Quick Actions">
-    <button type="button" id="btnStockKbNext" class="stock-kb-btn stock-kb-next" onpointerdown="event.preventDefault();" onclick="triggerStockKbNext()">Next ↵</button>
-    <button type="button" id="btnStockKbSave" class="stock-kb-btn stock-kb-save" onpointerdown="event.preventDefault();" onclick="addStock()">Save Stock ✓</button>
-  </div>
-
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
@@ -8816,7 +8902,7 @@ const i18nDict = {
     lblStockUnit: "Unit",
     lblStockSaleRate: "Sale Rate / PC (₹) *",
     lblDate: "Date",
-    lblStockBuyRate: "Purchase Rate / PC (₹)",
+    lblStockBuyRate: "Buy Rate / PC (₹)",
     lblDealerName: "Dealer Name",
     lblDealerPhone: "Dealer Mobile",
     lblTime: "Time",
@@ -10320,8 +10406,8 @@ function recordStockArrivalEntry(entryData) {
   return entry;
 }
 
-const STOCK_BADI_UNITS = ['Case', 'Box', 'Bora', 'Bag', 'Tin'];
-const STOCK_SMALL_UNITS = ['Pcs', 'Kg', 'Jar', 'Ltr', 'Packet'];
+const STOCK_BADI_UNITS = ['Case', 'Box', 'Bora', 'Bag', 'Tin', 'PTT'];
+const STOCK_SMALL_UNITS = ['Pcs', 'Kg', 'Jar', 'Ltr', 'PKT'];
 const STOCK_BULK_UNITS = [...STOCK_BADI_UNITS, ...STOCK_SMALL_UNITS];
 
 function normalizeStockUnit(raw) {
@@ -10333,7 +10419,8 @@ function normalizeStockUnit(raw) {
   if (/^(box|bx|boxes)$/.test(low)) return 'Box';
   if (/^(bora|bori|sacks?)$/.test(low)) return 'Bora';
   if (/^(bag|bags)$/.test(low)) return 'Bag';
-  if (/^(packet|pkt|pkts|pack|packs)$/.test(low)) return 'Packet';
+  if (/^(packet|packets|pkt|pkts|pack|packs)$/.test(low)) return 'PKT';
+  if (/^(ptt)$/.test(low)) return 'PTT';
   if (/^(kg|kgs|kilogram|kilograms)$/.test(low)) return 'Kg';
   if (/^(ltr|litre|litres|liter|liters|l)$/.test(low)) return 'Ltr';
   if (/^(jar|jars)$/.test(low)) return 'Jar';
@@ -14931,10 +15018,8 @@ function openAddStockForm() {
 
 function closeAddStockForm() {
   isAddStockFormOpen = false;
-  activeStockInputId = '';
   if (typeof resetStockEntryForm === 'function') resetStockEntryForm();
   syncCollapsibleEntryForms();
-  if (typeof updateStockKbActionBar === 'function') updateStockKbActionBar();
 }
 
 function switchTab(tabId) {
@@ -14944,7 +15029,7 @@ function switchTab(tabId) {
   activeTabId = tabId || 'tabBilling';
   isAddCustomerFormOpen = false;
   isAddStockFormOpen = false;
-  activeStockInputId = '';
+  if (typeof closeStockUnitDrawer === 'function') closeStockUnitDrawer();
   document.querySelectorAll('.tab-content').forEach((el) => {
     el.classList.add('hidden');
     el.classList.remove('active');
@@ -14966,7 +15051,6 @@ function switchTab(tabId) {
     if (el) el.classList.add('active');
   });
   syncCollapsibleEntryForms();
-  if (typeof updateStockKbActionBar === 'function') updateStockKbActionBar();
   syncTopBarVisibility();
   const scrollArea = document.getElementById('mainScrollArea');
   if (scrollArea) scrollArea.scrollTop = 0;
@@ -15680,10 +15764,39 @@ function sanitizeDecimalString(raw) {
   return cleaned;
 }
 
+function validateStockRateLoss(showToastOnFail = false) {
+  const buyEl = document.getElementById('newStockBuyRate');
+  const saleEl = document.getElementById('newStockRate');
+  const warnEl = document.getElementById('stockLossWarning');
+  const buyRaw = sanitizeDecimalString(buyEl?.value || '');
+  const saleRaw = sanitizeDecimalString(saleEl?.value || '');
+  const buyRate = parseFloat(buyRaw);
+  const saleRate = parseFloat(saleRaw);
+  const isLoss = Boolean(
+    isOwnerMode &&
+    !isNaN(buyRate) && buyRate > 0 &&
+    saleRaw !== '' && !isNaN(saleRate) &&
+    saleRate < buyRate
+  );
+  if (saleEl && saleEl.classList) {
+    saleEl.classList.toggle('input-rate-error', isLoss);
+  }
+  const msg = isLoss ? `⚠️ Sale Rate (₹${saleRate}) Purchase Rate (₹${buyRate}) se kam nahi ho sakta!` : '';
+  if (warnEl) {
+    warnEl.innerText = msg;
+    warnEl.classList.toggle('hidden', !isLoss);
+  }
+  if (isLoss && showToastOnFail) {
+    showToast(msg, true);
+  }
+  return !isLoss;
+}
+
 function onStockDecimalRateInput(el) {
   if (!el) return;
   const next = sanitizeDecimalString(el.value);
   if (el.value !== next) el.value = next;
+  validateStockRateLoss(false);
 }
 
 function onStockPcsPerUnitInput(el) {
@@ -15692,6 +15805,85 @@ function onStockPcsPerUnitInput(el) {
     if (el.value !== clean) el.value = clean;
   }
   updateStockBulkConversionUI();
+}
+
+function syncStockUnitDrawerUI() {
+  const unit = normalizeStockUnit(document.getElementById('newStockUnit')?.value || 'Pcs');
+  const lbl = document.getElementById('stockUnitTriggerLabel');
+  if (lbl) lbl.innerText = unit;
+  const drawer = document.getElementById('stockUnitDrawer');
+  if (drawer && typeof drawer.querySelectorAll === 'function') {
+    drawer.querySelectorAll('.stock-unit-pill').forEach((btn) => {
+      if (btn && btn.classList) {
+        btn.classList.toggle('active', (btn.dataset?.unit || '') === unit);
+      }
+    });
+  }
+}
+
+function syncStockChhotiPillsUI() {
+  const chhoti = normalizeSmallUnit(document.getElementById('newStockChhotiUnit')?.value || 'Pcs');
+  const row = document.getElementById('stockChhotiPillsRow');
+  if (row && typeof row.querySelectorAll === 'function') {
+    row.querySelectorAll('.stock-chhoti-pill').forEach((btn) => {
+      if (btn && btn.classList) {
+        btn.classList.toggle('active', (btn.dataset?.chhoti || '') === chhoti);
+      }
+    });
+  }
+}
+
+function openStockUnitDrawer() {
+  syncStockUnitDrawerUI();
+  const drawer = document.getElementById('stockUnitDrawer');
+  const trig = document.getElementById('btnStockUnitTrigger');
+  if (drawer) drawer.classList.remove('hidden');
+  if (trig) {
+    if (trig.classList) trig.classList.add('active');
+    if (typeof trig.setAttribute === 'function') trig.setAttribute('aria-expanded', 'true');
+  }
+}
+
+function closeStockUnitDrawer() {
+  const drawer = document.getElementById('stockUnitDrawer');
+  const trig = document.getElementById('btnStockUnitTrigger');
+  if (drawer) drawer.classList.add('hidden');
+  if (trig) {
+    if (trig.classList) trig.classList.remove('active');
+    if (typeof trig.setAttribute === 'function') trig.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function toggleStockUnitDrawer() {
+  const drawer = document.getElementById('stockUnitDrawer');
+  if (!drawer) return;
+  if (drawer.classList.contains('hidden')) {
+    openStockUnitDrawer();
+  } else {
+    closeStockUnitDrawer();
+  }
+}
+
+function selectStockUnit(rawUnit) {
+  const unit = normalizeStockUnit(rawUnit || 'Pcs');
+  const unitEl = document.getElementById('newStockUnit');
+  if (unitEl) unitEl.value = unit;
+  closeStockUnitDrawer();
+  onStockUnitChanged();
+
+  if (isBadiUnit(unit)) {
+    focusStockField(document.getElementById('newStockPcsPerUnit'));
+  } else {
+    const nextId = isOwnerMode ? 'newStockBuyRate' : 'newStockRate';
+    focusStockField(document.getElementById(nextId));
+  }
+}
+
+function selectStockChhotiUnit(rawUnit) {
+  const chhoti = normalizeSmallUnit(rawUnit || 'Pcs');
+  const chhotiEl = document.getElementById('newStockChhotiUnit');
+  if (chhotiEl) chhotiEl.value = chhoti;
+  onStockChhotiUnitChanged();
 }
 
 function getActiveStockRateUnit() {
@@ -15709,7 +15901,7 @@ function updateStockUnitLabels() {
   const buyLbl = document.getElementById('lblStockBuyRate');
   const saleLbl = document.getElementById('lblStockSaleRate');
   if (buyLbl) {
-    const baseBuy = String(texts.lblStockBuyRate || 'Purchase Rate / PC (₹)');
+    const baseBuy = String(texts.lblStockBuyRate || 'Buy Rate / PC (₹)');
     buyLbl.innerText = baseBuy.replace('/ PC', `/ ${rateUnitShort}`);
   }
   if (saleLbl) {
@@ -15722,6 +15914,7 @@ function onStockChhotiUnitChanged() {
   const chhotiEl = document.getElementById('newStockChhotiUnit');
   const chhotiUnit = normalizeSmallUnit(chhotiEl?.value || 'Pcs');
   if (chhotiEl && chhotiEl.value !== chhotiUnit) chhotiEl.value = chhotiUnit;
+  syncStockChhotiPillsUI();
   updateStockBulkConversionUI();
 }
 
@@ -15754,6 +15947,8 @@ function onStockUnitChanged() {
       }
     }
   }
+  syncStockUnitDrawerUI();
+  syncStockChhotiPillsUI();
   updateStockBulkConversionUI();
 }
 
@@ -15765,6 +15960,9 @@ function updateStockBulkConversionUI() {
   const chhotiEl = document.getElementById('newStockChhotiUnit');
   const qtyEl = document.getElementById('newStockQty');
   const badge = document.getElementById('stockPcsConversionBadge');
+
+  syncStockUnitDrawerUI();
+  syncStockChhotiPillsUI();
 
   if (!wrap) {
     updateStockUnitLabels();
@@ -15811,20 +16009,16 @@ function resetStockEntryForm() {
   const dealerEl = document.getElementById('newStockDealerName');
   if (nameEl) nameEl.value = '';
   if (qtyEl) qtyEl.value = '';
-  if (unitSel) {
-    unitSel.value = 'Pcs';
-    unitSel.classList.remove('stock-unit-active');
-  }
+  if (unitSel) unitSel.value = 'Pcs';
   if (pcsPerUnitEl) pcsPerUnitEl.value = '';
-  if (chhotiSel) {
-    chhotiSel.value = 'Pcs';
-    chhotiSel.classList.remove('stock-unit-active');
-  }
+  if (chhotiSel) chhotiSel.value = 'Pcs';
+  closeStockUnitDrawer();
   if (typeof updateStockBulkConversionUI === 'function') updateStockBulkConversionUI();
   if (rateEl) rateEl.value = '';
   if (buyEl) buyEl.value = '';
   if (dealerEl) dealerEl.value = '';
   if (typeof applyDealerPhoneValue === 'function') applyDealerPhoneValue('', false);
+  validateStockRateLoss(false);
 }
 
 function addStock() {
@@ -15850,6 +16044,10 @@ function addStock() {
   if (isNaN(rawQtyVal) || rawQtyVal <= 0) {
     alert('Please enter item name and valid quantity!');
     focusStockField(document.getElementById('newStockQty'));
+    return;
+  }
+  if (isOwnerMode && !validateStockRateLoss(true)) {
+    focusStockField(document.getElementById('newStockRate'));
     return;
   }
 
@@ -15941,6 +16139,7 @@ function addStock() {
   }
   hideStockInAutocomplete();
   hideDealerAutocomplete();
+  closeStockUnitDrawer();
   resetStockEntryForm();
   if (!isOwnerMode) updateLiveDateTime();
   const baseShort = formatBaseUnitShort(baseUnit);
@@ -15948,7 +16147,7 @@ function addStock() {
     ? `✓ '${name}': +${inputQty} ${unit} (${qty} ${baseShort}) saved`
     : `✓ '${name}': ${qty} ${baseShort} saved`;
   showToast(savedMsg);
-  focusStockField(document.getElementById('newStockName'));
+  blurActiveStockField();
 }
 
 function upsertStockEntryRecord({ name, qty, saleRate, buyRate, dealerName, dealerPhone, customDate, customTime, preserveBlankRates = true }) {
@@ -16554,24 +16753,26 @@ function unlockDealerMobileForEdit() {
   focusStockField(document.getElementById('newStockDealerPhone'));
 }
 
-function highlightStockSelect(el, active) {
-  if (!el || !el.classList) return;
-  el.classList.toggle('stock-unit-active', Boolean(active));
-  if (active && el.id && STOCK_KB_FIELD_IDS.has(el.id)) {
-    activeStockInputId = el.id;
-  }
+function blurActiveStockField() {
+  try {
+    if (typeof document !== 'undefined' && document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
+  } catch {}
+  ['newStockDealerName', 'newStockDealerPhone', 'newStockName', 'newStockQty', 'newStockRate'].forEach((id) => {
+    try {
+      const el = document.getElementById(id);
+      if (el && typeof el.blur === 'function') el.blur();
+    } catch {}
+  });
 }
 
 function focusStockField(el) {
   if (!el) return;
-  if (el.id && STOCK_KB_FIELD_IDS.has(el.id)) {
-    activeStockInputId = el.id;
-  }
   el.focus();
   try {
     if (typeof el.select === 'function') el.select();
   } catch {}
-  if (typeof updateStockKbActionBar === 'function') updateStockKbActionBar();
 }
 
 function isEnterOrNextKey(e) {
@@ -16584,54 +16785,31 @@ function handleStockEntryKeydown(e, fieldId) {
   if (typeof e.stopPropagation === 'function') e.stopPropagation();
 
   if (fieldId === 'newStockQty') {
-    const unitEl = document.getElementById('newStockUnit');
-    if (unitEl) {
-      highlightStockSelect(unitEl, true);
-      focusStockField(unitEl);
-    } else {
-      const nextId = isOwnerMode ? 'newStockBuyRate' : 'newStockRate';
-      focusStockField(document.getElementById(nextId));
-    }
+    if (typeof openStockUnitDrawer === 'function') openStockUnitDrawer();
     return;
   }
-  if (fieldId === 'newStockUnit') {
-    const unitEl = document.getElementById('newStockUnit');
-    const unit = normalizeStockUnit(unitEl?.value || 'Pcs');
-    highlightStockSelect(unitEl, false);
-    if (isBadiUnit(unit)) {
-      updateStockBulkConversionUI();
-      focusStockField(document.getElementById('newStockPcsPerUnit'));
-      return;
-    }
-    updateStockBulkConversionUI();
+  if (fieldId === 'newStockPcsPerUnit') {
+    onStockChhotiUnitChanged();
     const nextId = isOwnerMode ? 'newStockBuyRate' : 'newStockRate';
     focusStockField(document.getElementById(nextId));
     return;
   }
-  if (fieldId === 'newStockPcsPerUnit') {
-    const chhotiEl = document.getElementById('newStockChhotiUnit');
-    if (chhotiEl) {
-      highlightStockSelect(chhotiEl, true);
-      focusStockField(chhotiEl);
-    } else {
-      const nextId = isOwnerMode ? 'newStockBuyRate' : 'newStockRate';
-      focusStockField(document.getElementById(nextId));
-    }
-    return;
-  }
   if (fieldId === 'newStockChhotiUnit') {
-    const chhotiEl = document.getElementById('newStockChhotiUnit');
-    highlightStockSelect(chhotiEl, false);
-    updateStockBulkConversionUI();
+    onStockChhotiUnitChanged();
     const nextId = isOwnerMode ? 'newStockBuyRate' : 'newStockRate';
     focusStockField(document.getElementById(nextId));
     return;
   }
   if (fieldId === 'newStockBuyRate') {
+    validateStockRateLoss(false);
     focusStockField(document.getElementById('newStockRate'));
     return;
   }
   if (fieldId === 'newStockRate') {
+    if (isOwnerMode && !validateStockRateLoss(true)) {
+      focusStockField(document.getElementById('newStockRate'));
+      return;
+    }
     if (!isOwnerMode) {
       addStock();
       return;
@@ -16889,6 +17067,7 @@ function applyStockInDetailsFromItem(itemName) {
     const savedPhone = d.dealerPhone || (dName ? savedDealers[dName.toLowerCase()]?.dealerMobile : '') || '';
     applyDealerPhoneValue(savedPhone, true);
   }
+  validateStockRateLoss(false);
 }
 
 function selectStockInAutocompleteItem(idx) {
@@ -16994,85 +17173,6 @@ function onStockInItemKeydown(e) {
     e.preventDefault();
     e.stopPropagation();
     hideStockInAutocomplete();
-  }
-}
-
-const STOCK_KB_FIELD_IDS = new Set([
-  'newStockName',
-  'newStockQty',
-  'newStockUnit',
-  'newStockPcsPerUnit',
-  'newStockChhotiUnit',
-  'newStockBuyRate',
-  'newStockRate',
-  'newStockDealerName',
-  'newStockDealerPhone',
-]);
-let activeStockInputId = '';
-
-function updateStockKbActionBar() {
-  const bar = document.getElementById('stockKbActionBar');
-  const card = document.getElementById('newStockEntryCard');
-  if (!bar) return;
-
-  const isFormVisible = Boolean(card && !card.classList.contains('hidden') && activeTabId === 'tabStock');
-  const isFieldFocused = Boolean(activeStockInputId && STOCK_KB_FIELD_IDS.has(activeStockInputId));
-  const vv = typeof window !== 'undefined' ? window.visualViewport : null;
-  const winH = typeof window !== 'undefined' ? Number(window.innerHeight || 0) : 0;
-  const vvBottomGap = vv && winH > 0 ? Math.max(0, Math.round(winH - (Number(vv.offsetTop || 0) + Number(vv.height || winH)))) : 0;
-  const isTouchLike = Boolean(typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android|Mobile/i.test(String(navigator.userAgent || '')));
-
-  if (!isFormVisible || !isFieldFocused || (!isTouchLike && vvBottomGap <= 80)) {
-    bar.classList.add('hidden');
-    return;
-  }
-
-  if (bar.style) bar.style.bottom = `${vvBottomGap}px`;
-  bar.classList.remove('hidden');
-}
-
-function triggerStockKbNext() {
-  const fid = activeStockInputId || 'newStockName';
-  const syntheticEvt = { key: 'Enter', keyCode: 13, preventDefault: () => {}, stopPropagation: () => {} };
-  if (fid === 'newStockName') {
-    onStockInItemKeydown(syntheticEvt);
-  } else if (fid === 'newStockDealerName') {
-    onDealerSearchKeydown(syntheticEvt);
-  } else {
-    handleStockEntryKeydown(syntheticEvt, fid);
-  }
-  const activeEl = typeof document !== 'undefined' ? document.activeElement : null;
-  if (activeEl && activeEl.id && STOCK_KB_FIELD_IDS.has(activeEl.id)) {
-    activeStockInputId = activeEl.id;
-  }
-  updateStockKbActionBar();
-}
-
-function initStockKbToolbar() {
-  const card = document.getElementById('newStockEntryCard');
-  if (card && typeof card.addEventListener === 'function') {
-    card.addEventListener('focusin', (ev) => {
-      const id = ev?.target?.id || '';
-      if (STOCK_KB_FIELD_IDS.has(id)) {
-        activeStockInputId = id;
-        updateStockKbActionBar();
-      }
-    });
-    card.addEventListener('focusout', () => {
-      setTimeout(() => {
-        const activeId = typeof document !== 'undefined' ? document.activeElement?.id || '' : '';
-        if (STOCK_KB_FIELD_IDS.has(activeId)) {
-          activeStockInputId = activeId;
-        } else {
-          activeStockInputId = '';
-        }
-        updateStockKbActionBar();
-      }, 120);
-    });
-  }
-  if (typeof window !== 'undefined' && window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
-    window.visualViewport.addEventListener('resize', updateStockKbActionBar);
-    window.visualViewport.addEventListener('scroll', updateStockKbActionBar);
   }
 }
 
@@ -19215,7 +19315,6 @@ updateRoleUI();
 updateRateLockUI();
 applyLanguage();
 initPullToRefresh();
-initStockKbToolbar();
 loadPublicAds();
 restoreSessionOnBoot();
 
