@@ -3351,72 +3351,115 @@ input[type=number] {
 @keyframes dmToastSlideDown {
   from {
     opacity: 0;
-    transform: translateX(-50%) translateY(-10px);
+    transform: translateX(-50%) translateY(-14px) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateX(-50%) translateY(0) scale(1);
   }
 }
 
 .toast,
 .dm-floating-toast {
   position: fixed;
+  top: max(16px, calc(env(safe-area-inset-top, 12px) + 8px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 2147483647;
   pointer-events: none;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #ECFDF5;
+  border: 1.5px solid #10B981;
+  color: #065F46;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.25);
+  padding: 10px 18px;
+  width: max-content;
   max-width: calc(100vw - 24px);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 4px 8px;
-  color: #16A34A;
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  text-align: center;
-  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.94), 0 0 2px rgba(255, 255, 255, 0.9);
-  animation: dmToastSlideDown 0.2s ease-out forwards;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  font-size: 0.84rem;
+  font-weight: 600;
+  animation: dmToastSlideDown 0.22s ease-out forwards;
+  transition: opacity 0.28s ease, transform 0.28s ease;
 }
 
 .toast.toast-leaving,
 .dm-floating-toast.toast-leaving {
   opacity: 0;
-  transform: translateX(-50%) translateY(-6px);
+  transform: translateX(-50%) translateY(-8px) scale(0.97);
+}
+
+.toast-icon-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #10B981;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 0.82rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.toast-text-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.toast-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.toast-detail {
+  font-size: 0.77rem;
+  font-weight: 600;
+  opacity: 0.92;
+  margin-top: 1px;
+  word-break: break-word;
 }
 
 .toast.error,
 .dm-floating-toast.error {
-  color: #DC2626;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+  background: #FEF2F2;
+  border: 1.5px solid #EF4444;
+  color: #991B1B;
+  box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.22);
+}
+
+.toast.error .toast-icon-badge,
+.dm-floating-toast.error .toast-icon-badge {
+  background: #EF4444;
 }
 
 html.dark-mode .toast,
 body.dark-mode .toast,
 html.dark-mode .dm-floating-toast,
 body.dark-mode .dm-floating-toast {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  color: #4ADE80 !important;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9), 0 0 3px rgba(0, 0, 0, 0.85) !important;
+  background: #064E3B !important;
+  border-color: #34D399 !important;
+  color: #ECFDF5 !important;
 }
 
 html.dark-mode .toast.error,
 body.dark-mode .toast.error,
 html.dark-mode .dm-floating-toast.error,
 body.dark-mode .dm-floating-toast.error {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  color: #F87171 !important;
+  background: rgba(248, 113, 113, 0.13) !important;
+  border-color: rgba(248, 113, 113, 0.28) !important;
+  color: #FCA5A5 !important;
+}
+
+html.dark-mode .toast.error .toast-icon-badge,
+body.dark-mode .toast.error .toast-icon-badge,
+html.dark-mode .dm-floating-toast.error .toast-icon-badge,
+body.dark-mode .dm-floating-toast.error .toast-icon-badge {
+  background: rgba(248, 113, 113, 0.24) !important;
+  color: #FCA5A5 !important;
 }
 
 .form-row {
@@ -7093,57 +7136,6 @@ body.dark-mode .bill-save-send-btn {
   box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22) !important;
 }
 
-.bill-input-enter-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.bill-input-enter-wrap input.bill-has-enter-btn {
-  padding-right: 36px !important;
-}
-
-.bill-field-enter-btn {
-  position: absolute;
-  right: 5px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  border: 1px solid #BFDBFE;
-  background: #EFF6FF;
-  color: #1D4ED8;
-  font-size: 0.85rem;
-  font-weight: 800;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0;
-}
-
-.bill-field-enter-btn.add {
-  border-color: #A7F3D0;
-  background: #ECFDF5;
-  color: #047857;
-}
-
-html.dark-mode .bill-field-enter-btn,
-body.dark-mode .bill-field-enter-btn {
-  background: #172554 !important;
-  border-color: #2563EB !important;
-  color: #93C5FD !important;
-}
-
-html.dark-mode .bill-field-enter-btn.add,
-body.dark-mode .bill-field-enter-btn.add {
-  background: #064E3B !important;
-  border-color: #10B981 !important;
-  color: #6EE7B7 !important;
-}
-
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -8256,14 +8248,14 @@ body.dark-mode .bill-field-enter-btn.add {
           </div>
 
           <!-- Multi-Item Entry Row -->
-          <div id="itemEntryRowContainer" class="item-entry-box">
+          <form id="itemEntryRowContainer" class="item-entry-box" action="javascript:void(0);" novalidate onsubmit="event.preventDefault(); onBillItemEntryFormSubmit();">
             <div class="form-group">
               <div class="label-row">
                 <label data-i18n="lblItemName" for="billItemSearchInput">Item Name (Alphabet Search)</label>
                 <span id="itemEditNotice" data-i18n="badgeItemLock" class="mini-badge mini-badge-icon" title="Locked" aria-label="Locked">🔒</span>
               </div>
               <div class="bill-item-ac-wrap bill-item-search-mic-wrap">
-                <input type="text" id="billItemSearchInput" name="dm_bill_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="onBillItemSearchFocus()" oninput="onBillItemSearchChange()" onblur="onBillItemSearchBlur()" onkeydown="onBillItemSearchKeydown(event)" placeholder="Type letter or tap Mic..." class="fast-nav" />
+                <input type="text" id="billItemSearchInput" name="dm_bill_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" tabindex="101" onfocus="onBillItemSearchFocus()" oninput="onBillItemSearchChange()" onblur="onBillItemSearchBlur()" onkeydown="onBillItemSearchKeydown(event)" placeholder="Type letter or tap Mic..." class="fast-nav" />
                 <button type="button" id="btnBillInlineVoiceMic" class="bill-inline-mic-btn" onclick="toggleBillVoiceMic()" title="Speak items in Hindi / Hinglish (Mic)" aria-label="Voice Billing Mic">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
                 </button>
@@ -8273,10 +8265,7 @@ body.dark-mode .bill-field-enter-btn.add {
 
             <div class="form-group">
               <label data-i18n="lblQty" for="billItemQty">Quantity (PC)</label>
-              <div class="bill-input-enter-wrap">
-                <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="next" id="billItemQty" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillQtyKeydown(event)" placeholder="Qty" class="fast-nav bill-has-enter-btn" />
-                <button type="button" id="btnBillQtyEnter" class="bill-field-enter-btn" onpointerdown="event.preventDefault();" onclick="advanceFromBillQty()" title="Next (Rate)" aria-label="Next to Rate">↵</button>
-              </div>
+              <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="next" tabindex="102" id="billItemQty" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillQtyKeydown(event)" placeholder="Qty" class="fast-nav" />
             </div>
 
             <div class="form-group">
@@ -8286,10 +8275,7 @@ body.dark-mode .bill-field-enter-btn.add {
                   <span id="rateLockIcon">🔒</span>
                 </button>
               </div>
-              <div class="bill-input-enter-wrap">
-                <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="done" id="billItemRate" onfocus="onBillRateFocusGuard()" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillRateKeydown(event)" placeholder="Rate" class="fast-nav bill-has-enter-btn" />
-                <button type="button" id="btnBillRateEnter" class="bill-field-enter-btn add" onpointerdown="event.preventDefault();" onclick="addItemToCurrentInvoice()" title="Add Item" aria-label="Add Item to Bill">↵</button>
-              </div>
+              <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="done" tabindex="103" id="billItemRate" onfocus="onBillRateFocusGuard()" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillRateKeydown(event)" placeholder="Rate" class="fast-nav" />
             </div>
 
             <div class="form-group" style="display:flex; gap:6px;">
@@ -8304,7 +8290,7 @@ body.dark-mode .bill-field-enter-btn.add {
                 Cancel
               </button>
             </div>
-          </div>
+          </form>
 
           <!-- Current Bill Table -->
           <div class="table-card compact-invoice-card" style="box-shadow:none; margin-bottom:12px;">
@@ -12701,14 +12687,6 @@ let activeFloatingToastEl = null;
 let activeFloatingToastFadeTimer = null;
 let activeFloatingToastRemoveTimer = null;
 
-function updateActiveFloatingToastTop() {
-  if (!activeFloatingToastEl) return;
-  const vpTop = (typeof window !== 'undefined' && window.visualViewport) ? (Number(window.visualViewport.offsetTop) || 0) : 0;
-  if (activeFloatingToastEl.style) {
-    activeFloatingToastEl.style.top = `${Math.round(vpTop + 52)}px`;
-  }
-}
-
 function showToast(message, isError = false, durationMs) {
   if (activeFloatingToastFadeTimer) {
     clearTimeout(activeFloatingToastFadeTimer);
@@ -12732,24 +12710,22 @@ function showToast(message, isError = false, durationMs) {
   const { title, detail } = parseToastContent(message, isError);
   const el = document.createElement('div');
   el.className = `toast dm-floating-toast${isError ? ' error' : ''}`;
-  const glyph = isError ? '⚠️' : '✓';
-  const lineText = `${glyph} ${title}${detail ? ' ' + detail : ''}`.trim();
-  el.innerHTML = escapeHtml(lineText);
-  el.innerText = lineText;
+  const iconGlyph = isError ? '!' : '✓';
+  el.innerHTML = `
+    <span class="toast-icon-badge" aria-hidden="true">${iconGlyph}</span>
+    <span class="toast-text-col">
+      <span class="toast-title">${escapeHtml(title)}</span>
+      ${detail ? `<span class="toast-detail">${escapeHtml(detail)}</span>` : ''}
+    </span>
+  `;
 
-  const vpTop = (typeof window !== 'undefined' && window.visualViewport) ? (Number(window.visualViewport.offsetTop) || 0) : 0;
   if (el.style) {
     el.style.position = 'fixed';
+    el.style.top = 'max(16px, calc(env(safe-area-inset-top, 12px) + 8px))';
     el.style.left = '50%';
-    el.style.top = `${Math.round(vpTop + 52)}px`;
     el.style.transform = 'translateX(-50%)';
     el.style.zIndex = '2147483647';
     el.style.pointerEvents = 'none';
-    el.style.whiteSpace = 'nowrap';
-    el.style.background = 'transparent';
-    el.style.border = 'none';
-    el.style.boxShadow = 'none';
-    el.style.padding = '4px 8px';
   }
 
   mountTarget.appendChild(el);
@@ -15745,7 +15721,6 @@ function updateRoleUI() {
 // ==================== RATE LOCK SYSTEM ====================
 function updateRateLockUI() {
   const rateInput = document.getElementById('billItemRate');
-  const rateEnterBtn = document.getElementById('btnBillRateEnter');
   const lockIcon = document.getElementById('rateLockIcon');
   const lockText = document.getElementById('rateLockText');
   const lockBtn = document.getElementById('btnRateLock');
@@ -15753,9 +15728,8 @@ function updateRateLockUI() {
   if (isRateLocked) {
     if (rateInput) {
       rateInput.readOnly = true;
-      rateInput.className = 'fast-nav bill-has-enter-btn locked-field';
+      rateInput.className = 'fast-nav locked-field';
     }
-    if (rateEnterBtn) rateEnterBtn.classList.add('hidden');
     if (lockIcon) lockIcon.innerText = '🔒';
     if (lockText) lockText.innerText = '';
     if (lockBtn) {
@@ -15766,9 +15740,8 @@ function updateRateLockUI() {
   } else {
     if (rateInput) {
       rateInput.readOnly = false;
-      rateInput.className = 'fast-nav bill-has-enter-btn';
+      rateInput.className = 'fast-nav';
     }
-    if (rateEnterBtn) rateEnterBtn.classList.remove('hidden');
     if (lockIcon) lockIcon.innerText = '🔓';
     if (lockText) lockText.innerText = '';
     if (lockBtn) {
@@ -20496,6 +20469,23 @@ function onBillQtyKeydown(e) {
   }
 }
 
+function onBillItemEntryFormSubmit() {
+  const activeEl = typeof document !== 'undefined' ? document.activeElement : null;
+  if (activeEl && activeEl.id === 'billItemSearchInput') {
+    const qtyEl = document.getElementById('billItemQty');
+    if (qtyEl) {
+      qtyEl.focus();
+      if (qtyEl.select) qtyEl.select();
+    }
+    return;
+  }
+  if (activeEl && activeEl.id === 'billItemQty') {
+    advanceFromBillQty();
+    return;
+  }
+  addItemToCurrentInvoice();
+}
+
 function onBillRateKeydown(e) {
   if (e.key === 'Enter') {
     e.preventDefault();
@@ -24005,6 +23995,7 @@ function updateNewBillKeyboardAndAddBar() {
   const focusedInBill = Boolean(
     isOpen &&
     activeEl &&
+    typeof page.contains === 'function' &&
     page.contains(activeEl) &&
     ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName) &&
     !activeEl.readOnly
@@ -24031,7 +24022,6 @@ function updateNewBillKeyboardAndAddBar() {
       page.style.bottom = '';
     }
   }
-  updateActiveFloatingToastTop();
 
   if (bar) {
     const itemName = String(itemInput?.value || '').trim();
@@ -24065,14 +24055,8 @@ function initNewBillKeyboardAndActionBar() {
     setTimeout(updateNewBillKeyboardAndAddBar, 80);
   });
   if (typeof window !== 'undefined' && window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
-    window.visualViewport.addEventListener('resize', () => {
-      updateNewBillKeyboardAndAddBar();
-      updateActiveFloatingToastTop();
-    });
-    window.visualViewport.addEventListener('scroll', () => {
-      updateNewBillKeyboardAndAddBar();
-      updateActiveFloatingToastTop();
-    });
+    window.visualViewport.addEventListener('resize', updateNewBillKeyboardAndAddBar);
+    window.visualViewport.addEventListener('scroll', updateNewBillKeyboardAndAddBar);
   }
   updateNewBillKeyboardAndAddBar();
 }
