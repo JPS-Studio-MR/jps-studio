@@ -6678,29 +6678,57 @@ body.dark-mode [style*="color: #1e293b" i] {
   flex-shrink: 0;
 }
 
+.bill-mic-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
 .bill-item-search-mic-wrap {
   position: relative;
 }
 
 .bill-item-search-mic-wrap input {
-  padding-right: 40px !important;
+  padding-right: 46px !important;
+}
+
+@keyframes dmMicRingPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.36); }
+  70% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
 }
 
 .bill-inline-mic-btn {
   position: absolute;
-  right: 6px;
+  right: 5px;
   top: 50%;
   transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  background: rgba(37, 99, 235, 0.08);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 1rem;
   cursor: pointer;
   color: #2563EB;
+  transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+
+.bill-inline-mic-btn:hover {
+  background: rgba(37, 99, 235, 0.16);
+}
+
+.bill-inline-mic-btn:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.bill-inline-mic-btn.listening {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #DC2626;
+  animation: dmMicRingPulse 1.2s ease-out infinite;
 }
 
 .bill-inline-mic-btn.listening {
@@ -7994,7 +8022,9 @@ body.dark-mode .slide-header-sub {
                 <span data-i18n="btnBillParchiGallery">Upload Photo</span>
               </button>
               <button type="button" id="btnBillVoiceMic" onclick="toggleBillVoiceMic()" class="btn bill-voice-mic-btn btn-sm">
-                <span class="bill-mic-dot" aria-hidden="true">🎙️</span>
+                <span class="bill-mic-dot" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+                </span>
                 <span id="billVoiceMicLabel" data-i18n="btnBillVoiceMic">बोलकर जोड़ें (Mic)</span>
               </button>
             </div>
@@ -8018,7 +8048,9 @@ body.dark-mode .slide-header-sub {
               </div>
               <div class="bill-item-ac-wrap bill-item-search-mic-wrap">
                 <input type="text" id="billItemSearchInput" name="dm_bill_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="onBillItemSearchFocus()" oninput="onBillItemSearchChange()" onblur="onBillItemSearchBlur()" onkeydown="onBillItemSearchKeydown(event)" placeholder="Type letter or tap Mic..." class="fast-nav" />
-                <button type="button" id="btnBillInlineVoiceMic" class="bill-inline-mic-btn" onclick="toggleBillVoiceMic()" title="Speak items in Hindi / Hinglish (Mic)" aria-label="Voice Billing Mic">🎙️</button>
+                <button type="button" id="btnBillInlineVoiceMic" class="bill-inline-mic-btn" onclick="toggleBillVoiceMic()" title="Speak items in Hindi / Hinglish (Mic)" aria-label="Voice Billing Mic">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+                </button>
                 <div id="billItemAutocompleteList" class="bill-ac-dropdown hidden" role="listbox"></div>
               </div>
             </div>
@@ -19927,6 +19959,15 @@ function renderBillItemAutocomplete() {
   if (!input || !listEl) return;
 
   const rawQuery = input.value.trim();
+  if (rawQuery.length < 1) {
+    billAcMatches = [];
+    billAcHasManualOption = false;
+    billAcIndex = -1;
+    listEl.innerHTML = '';
+    listEl.classList.add('hidden');
+    return;
+  }
+
   const lowerQuery = rawQuery.toLowerCase();
   billAcMatches = getRankedBillAutocompleteItems(rawQuery);
   const hasExact = Boolean(rawQuery && Object.keys(inventory).some((k) => k.toLowerCase() === lowerQuery));
@@ -20144,7 +20185,8 @@ function addItemToCurrentInvoice() {
     }
   }
 
-  if (editingItemIndex !== null) {
+  const wasEditing = editingItemIndex !== null;
+  if (wasEditing) {
     currentInvoiceItems[editingItemIndex] = { item, qty, rate, amount: qty * rate, unit: unitShort };
     editingItemIndex = null;
     document.getElementById('btnAddItemBtn').innerText = t('btnAddItem');
@@ -20166,6 +20208,15 @@ function addItemToCurrentInvoice() {
     updateRateLockUI();
   }
   document.getElementById('billItemSearchInput').focus();
+  if (typeof triggerAppFeedback === 'function') triggerAppFeedback('success');
+  showToast(
+    {
+      title: wasEditing ? 'Item Updated!' : 'Item Added!',
+      detail: `${item} • ${qty} ${unitShort}`,
+    },
+    false,
+    2200
+  );
 }
 
 function editInvoiceItem(idx) {
@@ -22562,7 +22613,10 @@ function applyBillVoiceTranscript(transcript) {
   triggerAppFeedback('success');
   const unmatchedCnt = parsed.filter((p) => p.unmatched).length;
   const suffix = unmatchedCnt > 0 ? ` (${unmatchedCnt} new)` : '';
-  showToast(`🎙️ ${parsed.length} ${parsed.length === 1 ? 'item' : 'items'} bill mein jud gaye${suffix}`);
+  const detailText = parsed.length === 1
+    ? `${parsed[0].item} • ${parsed[0].qty} ${parsed[0].unit}${suffix}`
+    : `${parsed.length} items bill mein jud gaye${suffix}`;
+  showToast({ title: 'Item Added!', detail: detailText }, false, 2200);
   return parsed;
 }
 
@@ -22928,7 +22982,13 @@ function addAllParchiItemsToBill() {
   renderCurrentInvoiceTable();
   closeBillParchiReviewModal();
   triggerAppFeedback('success');
-  showToast(`✓ ${valid.length} ${valid.length === 1 ? 'item' : 'items'} added to bill`);
+  const firstItem = valid[0];
+  const firstUnitNorm = normalizeStockUnit(firstItem.unit || 'Pcs');
+  const firstUnitDisp = firstUnitNorm === 'Pcs' ? 'PC' : firstUnitNorm;
+  const parchiDetail = valid.length === 1
+    ? `${String(firstItem.itemName || '').trim()} • ${firstItem.qty} ${firstUnitDisp}`
+    : `${valid.length} items added to bill`;
+  showToast({ title: 'Item Added!', detail: parchiDetail }, false, 2200);
 }
 
 // ==================== LEFT & RIGHT DRAWER SUB-SCREENS (EXPENSES, CASH/BANK, REPORTS, REFER, SETTINGS) ====================
