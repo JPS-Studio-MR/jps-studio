@@ -6939,6 +6939,186 @@ body.dark-mode .slide-header-sub {
   color: #94A3B8 !important;
 }
 
+/* ==================== NEW BILL KEYBOARD-AWARE & SLEEK BOTTOM BAR ==================== */
+#pageCreateBill.keyboard-open .bill-bottom-bar,
+#pageCreateBill.keyboard-open #billPageFooter {
+  display: none !important;
+}
+
+.bill-floating-add-bar {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 952px;
+  margin: 0 auto;
+  height: 52px;
+  padding: 6px 14px;
+  background: #ffffff;
+  border-top: 1px solid #DBEAFE;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 40;
+}
+
+.bill-floating-add-bar.hidden {
+  display: none !important;
+}
+
+.bill-floating-add-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bill-floating-add-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bill-floating-add-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #2563EB;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bill-floating-add-btn {
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #2563EB, #3B82F6);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.bill-bottom-bar {
+  width: 100%;
+  max-width: 952px;
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 6px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: #ffffff;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.bill-clear-pill-btn {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  background: #F1F5F9;
+  color: #475569;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.bill-save-send-btn {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #0F766E, #059669);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.24);
+}
+
+.bill-save-send-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.bill-footer-total-pill {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+html.dark-mode .bill-floating-add-bar,
+body.dark-mode .bill-floating-add-bar {
+  background: rgba(18, 24, 38, 0.96) !important;
+  border-top-color: #1F2937 !important;
+}
+
+html.dark-mode .bill-floating-add-name,
+body.dark-mode .bill-floating-add-name {
+  color: #F8FAFC !important;
+}
+
+html.dark-mode .bill-floating-add-sub,
+body.dark-mode .bill-floating-add-sub {
+  color: #60A5FA !important;
+}
+
+html.dark-mode .bill-bottom-bar,
+body.dark-mode .bill-bottom-bar {
+  background: rgba(18, 24, 38, 0.96) !important;
+  border-top-color: #1F2937 !important;
+}
+
+html.dark-mode .bill-clear-pill-btn,
+body.dark-mode .bill-clear-pill-btn {
+  background: #1A2234 !important;
+  border-color: #2D3748 !important;
+  color: #CBD5E1 !important;
+}
+
+html.dark-mode .bill-save-send-btn,
+body.dark-mode .bill-save-send-btn {
+  background: linear-gradient(135deg, #0D9488, #10B981) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22) !important;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -8068,7 +8248,7 @@ body.dark-mode .slide-header-sub {
 
             <div class="form-group">
               <label data-i18n="lblQty" for="billItemQty">Quantity (PC)</label>
-              <input type="number" id="billItemQty" placeholder="Qty" class="fast-nav" />
+              <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="done" id="billItemQty" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillQtyKeydown(event)" placeholder="Qty" class="fast-nav" />
             </div>
 
             <div class="form-group">
@@ -8078,12 +8258,16 @@ body.dark-mode .slide-header-sub {
                   <span id="rateLockIcon">🔒</span>
                 </button>
               </div>
-              <input type="number" id="billItemRate" placeholder="Rate" class="fast-nav" />
+              <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="done" id="billItemRate" onfocus="onBillRateFocusGuard()" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillRateKeydown(event)" placeholder="Rate" class="fast-nav" />
             </div>
 
             <div class="form-group" style="display:flex; gap:6px;">
-              <button type="button" onclick="addItemToCurrentInvoice()" id="btnAddItemBtn" data-i18n="btnAddItem" class="btn btn-primary" style="flex:1;">
-                + Add Item
+              <button type="button" onpointerdown="event.preventDefault();" onclick="addItemToCurrentInvoice()" id="btnAddItemBtn" class="btn btn-primary" style="flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span id="btnAddItemText" data-i18n="btnAddItem">+ Add Item</span>
               </button>
               <button type="button" onclick="cancelItemEdit()" id="btnCancelEdit" data-i18n="btnCancel" class="btn btn-ghost hidden">
                 Cancel
@@ -8135,10 +8319,41 @@ body.dark-mode .slide-header-sub {
         </div>
       </div>
     </div>
-    <div class="slide-page-footer" style="justify-content:space-between; max-width:952px; width:100%; margin:0 auto;">
-      <button type="button" onclick="clearCurrentInvoice()" data-i18n="btnClearForm" class="btn btn-ghost">Clear Form</button>
-      <button type="button" id="btnGenerateBillSubmit" onclick="generateAndSaveBill()" data-i18n="btnCreateBill" class="btn btn-in" style="padding:12px 22px; font-size:0.95rem;">
-        💾 Generate Bill ➔
+    <div id="billFloatingAddBar" class="bill-floating-add-bar hidden" aria-live="polite">
+      <div class="bill-floating-add-meta">
+        <span class="bill-floating-add-name" id="billFloatingAddItemLabel">Selected Item</span>
+        <span class="bill-floating-add-sub" id="billFloatingAddItemSub">Tap to add to bill</span>
+      </div>
+      <button type="button" id="btnFloatingAddItem" class="bill-floating-add-btn" onpointerdown="event.preventDefault();" onclick="addItemToCurrentInvoice()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span data-i18n="btnAddItemShort">Add Item</span>
+      </button>
+    </div>
+    <div class="slide-page-footer bill-bottom-bar" id="billPageFooter">
+      <button type="button" onclick="clearCurrentInvoice()" class="bill-clear-pill-btn" aria-label="Clear">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6"/>
+          <path d="M14 11v6"/>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+        </svg>
+        <span data-i18n="btnClearShort">Clear</span>
+      </button>
+      <button type="button" id="btnGenerateBillSubmit" onclick="generateAndSaveBill()" class="bill-save-send-btn">
+        <span class="bill-save-send-left">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 2 2 3-2 3 2 2-2 3 2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="14" y2="13"/>
+            <polyline points="12 11 14 13 12 15"/>
+          </svg>
+          <span id="btnSaveSendBillText" data-i18n="btnSaveSendBill">Save &amp; Send Bill</span>
+        </span>
+        <span id="billFooterTotalPill" class="bill-footer-total-pill">₹0</span>
       </button>
     </div>
   </div>
@@ -10965,7 +11180,10 @@ const i18nDict = {
     badgeAutoFill: "Auto-Filled",
     lblUdhaariDue: "Balance Due (Credit):",
     btnClearForm: "Clear Form",
-    btnCreateBill: "💾 Generate Bill & Print / WhatsApp / SMS ➔",
+    btnClearShort: "Clear",
+    btnSaveSendBill: "Save & Send Bill",
+    btnAddItemShort: "Add Item",
+    btnCreateBill: "Save & Send Bill",
     historyTitle: "📚 Bill History Records",
     thInvNo: "Inv #",
     thDate: "Date",
@@ -11340,7 +11558,10 @@ const i18nDict = {
     badgeAutoFill: "Auto-Fill Hua",
     lblUdhaariDue: "Bakaya Udhaari (Due):",
     btnClearForm: "Saaf Karein",
-    btnCreateBill: "💾 Bill Banayein & Print / WhatsApp / SMS ➔",
+    btnClearShort: "Saaf",
+    btnSaveSendBill: "Save & Send Bill",
+    btnAddItemShort: "Item Jodein",
+    btnCreateBill: "Save & Send Bill",
     historyTitle: "📚 Sabhi Billon Ka Record",
     thInvNo: "Bill No.",
     thDate: "Date",
@@ -11715,7 +11936,10 @@ const i18nDict = {
     badgeAutoFill: "स्वतः भरा गया",
     lblUdhaariDue: "बकाया उधारी:",
     btnClearForm: "साफ करें",
-    btnCreateBill: "💾 बिल बनाएं व प्रिंट / WhatsApp / SMS करें ➔",
+    btnClearShort: "साफ",
+    btnSaveSendBill: "बिल सेव व भेजें",
+    btnAddItemShort: "आइटम जोड़ें",
+    btnCreateBill: "बिल सेव व भेजें",
     historyTitle: "📚 सभी बिलों का रिकॉर्ड",
     thInvNo: "बिल सं.",
     thDate: "तारीख",
@@ -12090,7 +12314,10 @@ const i18nDict = {
     badgeAutoFill: "ਆਟੋ-ਭਰਿਆ",
     lblUdhaariDue: "ਬਾਕੀ ਉਧਾਰੀ:",
     btnClearForm: "ਸਾਫ਼ ਕਰੋ",
-    btnCreateBill: "💾 ਬਿੱਲ ਬਣਾਓ ਅਤੇ ਪ੍ਰਿੰਟ / WhatsApp / SMS ਕਰੋ ➔",
+    btnClearShort: "ਸਾਫ਼",
+    btnSaveSendBill: "ਬਿੱਲ ਸੇਵ ਅਤੇ ਭੇਜੋ",
+    btnAddItemShort: "ਆਈਟਮ ਜੋੜੋ",
+    btnCreateBill: "ਬਿੱਲ ਸੇਵ ਅਤੇ ਭੇਜੋ",
     historyTitle: "📚 ਸਾਰੇ ਬਿੱਲਾਂ ਦਾ ਰਿਕਾਰਡ",
     thInvNo: "ਬਿੱਲ ਨੰ.",
     thDate: "ਤਾਰੀਖ",
@@ -15779,6 +16006,7 @@ function openSlidePage(pageId) {
   el.classList.add('open');
   el.setAttribute('aria-hidden', 'false');
   syncTopBarVisibility();
+  if (typeof updateNewBillKeyboardAndAddBar === 'function') updateNewBillKeyboardAndAddBar();
 }
 
 function closeSlidePage(pageId) {
@@ -15789,6 +16017,7 @@ function closeSlidePage(pageId) {
   }
   slidePageStack = slidePageStack.filter((id) => id !== pageId);
   syncTopBarVisibility();
+  if (typeof updateNewBillKeyboardAndAddBar === 'function') updateNewBillKeyboardAndAddBar();
 }
 
 function goBackSlidePage() {
@@ -15801,6 +16030,7 @@ function goBackSlidePage() {
     el.setAttribute('aria-hidden', 'true');
   }
   syncTopBarVisibility();
+  if (typeof updateNewBillKeyboardAndAddBar === 'function') updateNewBillKeyboardAndAddBar();
 }
 
 function closeAllSlidePages() {
@@ -15814,6 +16044,7 @@ function closeAllSlidePages() {
   });
   slidePageStack = [];
   syncTopBarVisibility();
+  if (typeof updateNewBillKeyboardAndAddBar === 'function') updateNewBillKeyboardAndAddBar();
 }
 
 function openBusinessDetailsPage() {
@@ -20055,7 +20286,7 @@ function renderBillItemAutocomplete() {
       const escapedItem = escapeHtml(item);
       const unitShort = formatBaseUnitShort(getItemBaseUnit(d));
       return `
-        <button type="button" role="option" data-ac-idx="${idx}" class="bill-ac-item${idx === billAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); selectBillAutocompleteItem(${idx});" onclick="selectBillAutocompleteItem(${idx});">
+        <button type="button" role="option" data-ac-idx="${idx}" class="bill-ac-item${idx === billAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); event.stopPropagation(); selectBillAutocompleteItem(${idx});" onclick="event.preventDefault(); event.stopPropagation(); if (Date.now() - lastBillAcPickAt > 250) selectBillAutocompleteItem(${idx});">
           <span class="bill-ac-name">${escapedItem}</span>
           <span class="bill-ac-meta">
             <span class="bill-ac-rate">₹${d.saleRate ?? 0}</span>
@@ -20069,7 +20300,7 @@ function renderBillItemAutocomplete() {
   if (billAcHasManualOption) {
     const manualIdx = billAcMatches.length;
     html += `
-      <button type="button" role="option" data-ac-idx="${manualIdx}" class="bill-ac-item bill-ac-manual${manualIdx === billAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); selectManualBillItem();" onclick="selectManualBillItem();">
+      <button type="button" role="option" data-ac-idx="${manualIdx}" class="bill-ac-item bill-ac-manual${manualIdx === billAcIndex ? ' active' : ''}" onpointerdown="event.preventDefault(); event.stopPropagation(); selectManualBillItem();" onclick="event.preventDefault(); event.stopPropagation(); if (Date.now() - lastBillAcPickAt > 250) selectManualBillItem();">
         <span>+ Use new item: "${escapeHtml(rawQuery)}"</span>
       </button>
     `;
@@ -20079,9 +20310,22 @@ function renderBillItemAutocomplete() {
   listEl.classList.remove('hidden');
 }
 
+let lastBillAcPickAt = 0;
+
+function onBillRateFocusGuard() {
+  if (Date.now() - lastBillAcPickAt < 350) {
+    const qtyInput = document.getElementById('billItemQty');
+    if (qtyInput) {
+      qtyInput.focus();
+      if (qtyInput.select) qtyInput.select();
+    }
+  }
+}
+
 function selectBillAutocompleteItem(idx) {
   const chosen = billAcMatches[idx];
   if (!chosen) return;
+  lastBillAcPickAt = Date.now();
   const input = document.getElementById('billItemSearchInput');
   const rateInput = document.getElementById('billItemRate');
   const qtyInput = document.getElementById('billItemQty');
@@ -20093,6 +20337,7 @@ function selectBillAutocompleteItem(idx) {
     updateRateLockUI();
   }
   hideBillItemAutocomplete();
+  updateNewBillKeyboardAndAddBar();
   if (qtyInput) {
     qtyInput.focus();
     if (qtyInput.select) qtyInput.select();
@@ -20103,11 +20348,13 @@ function selectManualBillItem(explicitName) {
   const input = document.getElementById('billItemSearchInput');
   const name = String(explicitName ?? input?.value ?? '').trim();
   if (!name) return;
+  lastBillAcPickAt = Date.now();
   if (input) input.value = name;
   manualBillItemName = name;
   isRateLocked = false;
   updateRateLockUI();
   hideBillItemAutocomplete();
+  updateNewBillKeyboardAndAddBar();
   const qtyInput = document.getElementById('billItemQty');
   if (qtyInput) {
     qtyInput.focus();
@@ -20144,6 +20391,32 @@ function onBillItemSearchChange() {
   }
   billAcIndex = 0;
   renderBillItemAutocomplete();
+  updateNewBillKeyboardAndAddBar();
+}
+
+function onBillQtyKeydown(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    e.stopPropagation();
+    const rateVal = String(document.getElementById('billItemRate')?.value ?? '').trim();
+    if (rateVal !== '' || isRateLocked) {
+      addItemToCurrentInvoice();
+    } else {
+      const rateEl = document.getElementById('billItemRate');
+      if (rateEl) {
+        rateEl.focus();
+        if (rateEl.select) rateEl.select();
+      }
+    }
+  }
+}
+
+function onBillRateKeydown(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    e.stopPropagation();
+    addItemToCurrentInvoice();
+  }
 }
 
 function onBillItemSearchBlur() {
@@ -20257,7 +20530,9 @@ function addItemToCurrentInvoice() {
   if (wasEditing) {
     currentInvoiceItems[editingItemIndex] = { item, qty, rate, amount: qty * rate, unit: unitShort };
     editingItemIndex = null;
-    document.getElementById('btnAddItemBtn').innerText = t('btnAddItem');
+    const addLabel = document.getElementById('btnAddItemText');
+    if (addLabel) addLabel.innerText = t('btnAddItem');
+    else document.getElementById('btnAddItemBtn').innerText = t('btnAddItem');
     document.getElementById('btnCancelEdit').classList.add('hidden');
     document.getElementById('itemEntryRowContainer').classList.remove('editing');
     document.getElementById('itemEditNotice').innerText = t('badgeItemLock');
@@ -20275,6 +20550,7 @@ function addItemToCurrentInvoice() {
     isRateLocked = true;
     updateRateLockUI();
   }
+  updateNewBillKeyboardAndAddBar();
   document.getElementById('billItemSearchInput').focus();
   if (typeof triggerAppFeedback === 'function') triggerAppFeedback('success');
   showToast(
@@ -20295,13 +20571,16 @@ function editInvoiceItem(idx) {
   document.getElementById('billItemQty').value = it.qty;
   document.getElementById('billItemRate').value = it.rate;
   document.getElementById('itemEntryRowContainer').classList.add('editing');
-  document.getElementById('btnAddItemBtn').innerText = '💾 Update';
+  const addLabel = document.getElementById('btnAddItemText');
+  if (addLabel) addLabel.innerText = '✓ Update';
+  else document.getElementById('btnAddItemBtn').innerText = '✓ Update';
   document.getElementById('btnCancelEdit').classList.remove('hidden');
   const noticeEl = document.getElementById('itemEditNotice');
   if (noticeEl) {
     noticeEl.innerText = '✏️';
     noticeEl.title = 'Editing';
   }
+  updateNewBillKeyboardAndAddBar();
   document.getElementById('billItemQty').focus();
   document.getElementById('billItemQty').select();
 }
@@ -20312,13 +20591,16 @@ function cancelItemEdit() {
   document.getElementById('billItemQty').value = '';
   document.getElementById('billItemRate').value = '';
   document.getElementById('itemEntryRowContainer').classList.remove('editing');
-  document.getElementById('btnAddItemBtn').innerText = t('btnAddItem');
+  const addLabel = document.getElementById('btnAddItemText');
+  if (addLabel) addLabel.innerText = t('btnAddItem');
+  else document.getElementById('btnAddItemBtn').innerText = t('btnAddItem');
   document.getElementById('btnCancelEdit').classList.add('hidden');
   const noticeEl = document.getElementById('itemEditNotice');
   if (noticeEl) {
     noticeEl.innerText = t('badgeItemLock');
     noticeEl.title = 'Locked';
   }
+  updateNewBillKeyboardAndAddBar();
 }
 
 function removeInvoiceItem(idx) {
@@ -20359,6 +20641,8 @@ function renderCurrentInvoiceTable() {
   }
 
   document.getElementById('invoiceGrandTotal').innerText = '₹ ' + grand;
+  const footerTotalPill = document.getElementById('billFooterTotalPill');
+  if (footerTotalPill) footerTotalPill.innerText = '₹' + grand;
   calcUdhaari();
 }
 
@@ -21651,7 +21935,20 @@ window.addEventListener('keydown', function (e) {
   if (e.key === 'Enter') {
     if (['newStockQty', 'newStockPcsPerUnit', 'newStockBuyRate', 'newStockRate', 'newStockDealerPhone'].includes(activeEl.id)) return;
     e.preventDefault();
-    if (activeEl.id === 'billItemRate' || (isRateLocked && activeEl.id === 'billItemQty')) {
+    if (activeEl.id === 'billItemQty') {
+      const rateVal = String(document.getElementById('billItemRate')?.value ?? '').trim();
+      if (rateVal !== '' || isRateLocked) {
+        addItemToCurrentInvoice();
+      } else {
+        const rateEl = document.getElementById('billItemRate');
+        if (rateEl) {
+          rateEl.focus();
+          if (rateEl.select) rateEl.select();
+        }
+      }
+      return;
+    }
+    if (activeEl.id === 'billItemRate') {
       addItemToCurrentInvoice();
       return;
     }
@@ -23615,11 +23912,89 @@ async function checkForAppUpdates() {
   }
 }
 
+function updateNewBillKeyboardAndAddBar() {
+  const page = document.getElementById('pageCreateBill');
+  const bar = document.getElementById('billFloatingAddBar');
+  const itemInput = document.getElementById('billItemSearchInput');
+  const qtyInput = document.getElementById('billItemQty');
+  const rateInput = document.getElementById('billItemRate');
+  const labelEl = document.getElementById('billFloatingAddItemLabel');
+  const subEl = document.getElementById('billFloatingAddItemSub');
+  if (!page) return;
+
+  const isOpen = page.classList.contains('open');
+  const vv = typeof window !== 'undefined' ? window.visualViewport : null;
+  const vvShrink = Boolean(vv && window.innerHeight && vv.height < window.innerHeight * 0.82);
+  const activeEl = typeof document !== 'undefined' ? document.activeElement : null;
+  const focusedInBill = Boolean(
+    isOpen &&
+    activeEl &&
+    page.contains(activeEl) &&
+    ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName) &&
+    !activeEl.readOnly
+  );
+  const kbOpen = isOpen && (vvShrink || focusedInBill);
+  page.classList.toggle('keyboard-open', kbOpen);
+  if (typeof document !== 'undefined' && document.body) {
+    document.body.classList.toggle('bill-keyboard-open', kbOpen);
+  }
+
+  if (page.style) {
+    if (isOpen && vv && vvShrink) {
+      page.style.height = `${Math.max(240, Math.round(vv.height))}px`;
+      page.style.top = `${Math.max(0, Math.round(vv.offsetTop || 0))}px`;
+      page.style.bottom = 'auto';
+    } else {
+      page.style.height = '';
+      page.style.top = '';
+      page.style.bottom = '';
+    }
+  }
+
+  if (bar) {
+    const itemName = String(itemInput?.value || '').trim();
+    const showBar = isOpen && itemName.length > 0;
+    bar.classList.toggle('hidden', !showBar);
+    if (showBar) {
+      const qtyNum = parseFloat(qtyInput?.value || '');
+      const rateNum = parseFloat(rateInput?.value || '');
+      if (labelEl) labelEl.innerText = itemName;
+      if (subEl) {
+        if (qtyNum > 0 && rateNum >= 0) {
+          subEl.innerText = `${qtyNum} × ₹${rateNum} = ₹${Math.round(qtyNum * rateNum * 100) / 100}`;
+        } else if (rateNum >= 0) {
+          subEl.innerText = `Rate: ₹${rateNum} • Enter Qty & tap Add Item`;
+        } else {
+          subEl.innerText = 'Tap Add Item to add to bill';
+        }
+      }
+    }
+  }
+}
+
+let billKbListenersBound = false;
+function initNewBillKeyboardAndActionBar() {
+  if (billKbListenersBound || typeof document === 'undefined') return;
+  billKbListenersBound = true;
+  document.addEventListener('focusin', () => {
+    updateNewBillKeyboardAndAddBar();
+  });
+  document.addEventListener('focusout', () => {
+    setTimeout(updateNewBillKeyboardAndAddBar, 80);
+  });
+  if (typeof window !== 'undefined' && window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
+    window.visualViewport.addEventListener('resize', updateNewBillKeyboardAndAddBar);
+    window.visualViewport.addEventListener('scroll', updateNewBillKeyboardAndAddBar);
+  }
+  updateNewBillKeyboardAndAddBar();
+}
+
 updateSupportLinks();
 updateRoleUI();
 updateRateLockUI();
 applyLanguage();
 initDarkModeAndFeedback();
+initNewBillKeyboardAndActionBar();
 initAppLaunchSplash();
 initPullToRefresh();
 loadPublicAds();
