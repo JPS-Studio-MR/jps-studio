@@ -2436,12 +2436,16 @@ input[type=number] {
 
 .sheet-user-meta {
   min-width: 0;
+  flex: 1;
+  overflow: visible;
 }
 
 .sheet-user-name {
   font-weight: 800;
   font-size: 0.96rem;
   color: var(--text);
+  line-height: 1.3;
+  word-break: break-word;
 }
 
 .sheet-user-email {
@@ -2450,19 +2454,21 @@ input[type=number] {
 }
 
 .sheet-user-biz {
-  display: inline-block;
+  display: block;
   max-width: 100%;
-  font-size: 0.73rem;
-  font-weight: 700;
-  color: var(--primary);
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  border-radius: 999px;
-  padding: 2px 9px;
-  margin-top: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin-top: 2px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: break-word;
+  line-height: 1.35;
 }
 
 .sheet-backdrop.sheet-left {
@@ -6181,12 +6187,20 @@ html.dark-mode .stock-search-status,
 html.dark-mode .perm-chip,
 html.dark-mode .dealer-ac-phone,
 html.dark-mode .bs-inv-badge,
-html.dark-mode .sheet-user-biz,
 html.dark-mode .ledger-seg-btn.active,
 html.dark-mode .filter-pill-icon-btn.has-active {
   background: #172554 !important;
   border-color: #2563EB !important;
   color: #93C5FD !important;
+}
+
+html.dark-mode .sheet-user-biz,
+body.dark-mode .sheet-user-biz {
+  background: none !important;
+  border: none !important;
+  color: #94A3B8 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
 }
 
 html.dark-mode .lock-bnav-icon-badge.emerald { background: #064E3B !important; }
@@ -6870,14 +6884,16 @@ body.dark-mode .bill-unmatched-badge {
 
 /* ==================== CATEGORIZED DRAWERS & SUB-SCREEN UTILITIES ==================== */
 .drawer-role-pill {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #EFF6FF;
-  color: #1D4ED8;
-  border: 1px solid #BFDBFE;
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--text-muted);
+  border: none !important;
+  margin-top: 2px;
+  line-height: 1.3;
 }
 
 .refer-code-box {
@@ -6890,9 +6906,11 @@ body.dark-mode .bill-unmatched-badge {
 
 html.dark-mode .drawer-role-pill,
 body.dark-mode .drawer-role-pill {
-  background: #172554 !important;
-  border-color: #2563EB !important;
-  color: #93C5FD !important;
+  background: none !important;
+  border: none !important;
+  color: #94A3B8 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
 }
 
 html.dark-mode .refer-code-box,
@@ -7804,20 +7822,13 @@ body.dark-mode .slide-header-sub {
           <img id="acctUserAvatar" class="sheet-avatar hidden" alt="User avatar" referrerpolicy="no-referrer" />
           <div id="acctUserInitial" class="sheet-initial">DM</div>
           <div class="sheet-user-meta">
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <div id="acctUserName" class="sheet-user-name">Shop Owner</div>
-              <span id="acctUserRolePill" class="drawer-role-pill">Wholesaler</span>
-            </div>
-            <div id="acctUserEmail" class="sheet-user-email">Google Drive Connected</div>
+            <div id="acctUserName" class="sheet-user-name">Shop Owner</div>
+            <div id="acctUserRolePill" class="drawer-role-pill">Wholesaler</div>
+            <div id="acctUserEmail" class="sheet-user-email hidden">Google Drive Connected</div>
             <div id="acctUserBusinessMeta" class="sheet-user-biz hidden"></div>
           </div>
         </div>
         <button class="modal-close" onclick="closeAccountSheet()" type="button" aria-label="Close">✕</button>
-      </div>
-
-      <div class="acct-sync-card" id="acctSyncCard">
-        <div class="acct-sync-text" id="acctSyncStatus" data-i18n="syncReadyLabel">☁️ Auto-Sync ON • Synced</div>
-        <button type="button" class="btn btn-primary btn-sm" id="btnManualSyncNow" onclick="triggerDrawerSyncNow()" data-i18n="btnSyncNow">↻ Sync Now</button>
       </div>
 
       <div class="sheet-menu-list">
@@ -8563,6 +8574,11 @@ body.dark-mode .slide-header-sub {
       </div>
 
       <div class="sheet-menu-list">
+        <div class="acct-sync-card" id="acctSyncCard">
+          <div class="acct-sync-text" id="acctSyncStatus" data-i18n="syncReadyLabel">☁️ Auto-Sync ON • Synced</div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnManualSyncNow" onclick="triggerDrawerSyncNow()" data-i18n="btnSyncNow">↻ Sync Now</button>
+        </div>
+
         <div class="drawer-section-card" id="moreAppSettingsCard">
           <div class="drawer-section-title" data-i18n="moreSectionAppSettings">APP SETTINGS</div>
 
@@ -10774,17 +10790,26 @@ body.dark-mode .slide-header-sub {
   };
 });
 
-
 const ADMIN_EMAIL = 'pawansaini0064@gmail.com';
 const OWNER_DISPLAY_NAME = 'Anthony Gonsalves';
 const SESSION_STORAGE_KEY = 'dm_byod_session_v1';
 const USER_PROFILE_KEY = 'dm_user_profile';
 
-function resolveDisplayOwnerName(rawName, email) {
+function hasCustomSavedOwnerName(profile = businessProfile) {
+  if (!profile || !profile.updatedAt) return false;
+  const name = String(profile.ownerName || '').trim();
+  return Boolean(name) && !/^(pawan(\s+saini)?|पवन(\s+सैनी)?)$/i.test(name);
+}
+
+function resolveDisplayOwnerName(rawName, email, preferCustom = false) {
   const e = typeof userEmailKey === 'function' ? userEmailKey(email) : String(email || '').trim().toLowerCase();
-  if (e === ADMIN_EMAIL) return OWNER_DISPLAY_NAME;
   const trimmed = String(rawName || '').trim();
   if (/^(pawan(\s+saini)?|पवन(\s+सैनी)?)$/i.test(trimmed)) return OWNER_DISPLAY_NAME;
+  if (preferCustom && trimmed) return trimmed;
+  if (e === ADMIN_EMAIL) {
+    if (hasCustomSavedOwnerName()) return String(businessProfile.ownerName).trim();
+    return OWNER_DISPLAY_NAME;
+  }
   return trimmed;
 }
 
@@ -13166,10 +13191,23 @@ function loadUserDataFromStorage(email) {
     tagline: '',
     updatedAt: ''
   };
-  const resolvedOwner = resolveDisplayOwnerName(businessProfile.ownerName || currentUser?.name, e);
+  const hasCustomOwner = hasCustomSavedOwnerName(businessProfile);
+  const resolvedOwner = resolveDisplayOwnerName(
+    hasCustomOwner ? businessProfile.ownerName : (businessProfile.ownerName || currentUser?.name),
+    e,
+    hasCustomOwner
+  );
   if (resolvedOwner) businessProfile.ownerName = resolvedOwner;
-  if (currentUser && userEmailKey(currentUser.email) === ADMIN_EMAIL) {
-    currentUser = { ...currentUser, name: OWNER_DISPLAY_NAME };
+  if (currentUser) {
+    currentUser = {
+      ...currentUser,
+      name: resolvedOwner || currentUser.name,
+      shopName: businessProfile.shopName || currentUser.shopName || '',
+      phone: businessProfile.phone || currentUser.phone || '',
+      address: businessProfile.address || currentUser.address || '',
+      city: businessProfile.city || currentUser.city || '',
+      businessType: businessProfile.businessType || currentUser.businessType || 'Wholesaler',
+    };
   }
   const savedPins = getStoredData(keyPins(e), { ownerPin: '1234', staffPin: '0000', updatedAt: '' });
   const normPins = normalizePins ? normalizePins(savedPins) : savedPins;
@@ -13855,7 +13893,7 @@ async function syncCustomerToBackend(profile, eventType = '') {
       method: 'POST',
       headers: getBackendAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({
-        name: resolveDisplayOwnerName(businessProfile.ownerName || profile.name, profile.email) || 'User',
+        name: resolveDisplayOwnerName(businessProfile.ownerName || profile.name, profile.email, hasCustomSavedOwnerName(businessProfile)) || 'User',
         email: profile.email,
         picture: profile.picture || '',
         photo: profile.picture || '',
@@ -13940,15 +13978,17 @@ function applyDriveDataLocally(remoteData) {
 
   if (remoteData.businessProfile && mergeBusinessProfiles) {
     businessProfile = mergeBusinessProfiles(businessProfile, remoteData.businessProfile) || businessProfile;
+    const customOwner = hasCustomSavedOwnerName(businessProfile);
     const normalizedOwnerName = resolveDisplayOwnerName(
       businessProfile.ownerName || currentUser?.name,
-      currentUser?.email || businessProfile.email
+      currentUser?.email || businessProfile.email,
+      customOwner
     );
     if (normalizedOwnerName) businessProfile.ownerName = normalizedOwnerName;
     if (currentUser) {
       currentUser = {
         ...currentUser,
-        name: resolveDisplayOwnerName(businessProfile.ownerName || currentUser.name, currentUser.email) || currentUser.name,
+        name: normalizedOwnerName || currentUser.name,
         shopName: businessProfile.shopName || '',
         phone: businessProfile.phone || '',
         address: businessProfile.address || '',
@@ -14166,7 +14206,8 @@ function updateLockGreetingUI() {
     const emailPrefix = currentUser?.email ? String(currentUser.email).split('@')[0] : '';
     const resolvedOwner = resolveDisplayOwnerName(
       (businessProfile && businessProfile.ownerName) || currentUser?.name,
-      currentUser?.email
+      currentUser?.email,
+      hasCustomSavedOwnerName(businessProfile)
     );
     const display =
       resolvedOwner ||
@@ -14720,7 +14761,8 @@ async function restoreSessionOnBoot() {
   );
 
   if (hasPersistentLogin) {
-    currentUser = userEmailKey(storedProfile.email) === ADMIN_EMAIL
+    const cachedBp = normalizeBusinessProfile ? normalizeBusinessProfile(getStoredData(keyProfile(storedProfile.email), null)) : null;
+    currentUser = userEmailKey(storedProfile.email) === ADMIN_EMAIL && !hasCustomSavedOwnerName(cachedBp)
       ? { ...storedProfile, name: OWNER_DISPLAY_NAME }
       : storedProfile;
     accessToken = stored?.accessToken || '';
@@ -15604,8 +15646,9 @@ function toggleLangAccordion() {
 
 function updateAccountDrawerUI() {
   const email = currentUser?.email || businessProfile?.email || '';
+  const hasCustomOwner = hasCustomSavedOwnerName(businessProfile);
   const ownerName =
-    resolveDisplayOwnerName((businessProfile && businessProfile.ownerName) || currentUser?.name, email) ||
+    resolveDisplayOwnerName((businessProfile && businessProfile.ownerName) || currentUser?.name, email, hasCustomOwner) ||
     (isOwnerMode ? 'Owner' : 'Staff');
   const shopName = businessProfile && businessProfile.shopName;
   const initials = ownerName.split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'DM';
@@ -15635,10 +15678,17 @@ function updateAccountDrawerUI() {
 
   const acctName = document.getElementById('acctUserName');
   if (acctName) acctName.innerText = ownerName;
+  const roleLabel = (businessProfile && businessProfile.businessType) || (isOwnerMode ? 'Wholesaler' : 'Staff');
   const acctRolePill = document.getElementById('acctUserRolePill');
-  if (acctRolePill) acctRolePill.innerText = businessProfile?.businessType || (isOwnerMode ? 'Wholesaler' : 'Staff');
+  if (acctRolePill) {
+    acctRolePill.innerText = roleLabel;
+    acctRolePill.classList.toggle('hidden', !roleLabel);
+  }
   const acctEmail = document.getElementById('acctUserEmail');
-  if (acctEmail) acctEmail.innerText = shopName ? (businessProfile?.businessType || 'Google Drive Connected') : 'Google Drive Connected';
+  if (acctEmail) {
+    acctEmail.innerText = '';
+    acctEmail.classList.add('hidden');
+  }
   const brStatus = document.getElementById('brSyncStatusText');
   const acctSyncEl = document.getElementById('acctSyncStatus');
   if (brStatus && acctSyncEl) brStatus.innerText = acctSyncEl.innerText;
@@ -15650,11 +15700,12 @@ function updateAccountDrawerUI() {
 
   const bizEl = document.getElementById('acctUserBusinessMeta');
   if (bizEl) {
-    if (shopName) {
-      const parts = [shopName, businessProfile?.phone].filter(Boolean);
-      bizEl.innerText = `🏪 ${parts.join(' • ')}`;
+    const parts = [shopName, businessProfile?.phone].filter(Boolean);
+    if (parts.length) {
+      bizEl.innerText = parts.join(' • ');
       bizEl.classList.remove('hidden');
     } else {
+      bizEl.innerText = '';
       bizEl.classList.add('hidden');
     }
   }
@@ -15773,7 +15824,7 @@ function openBusinessDetailsPage() {
 
 function openManageProfilePage() {
   const email = currentUser?.email || businessProfile.email || '';
-  document.getElementById('bpOwnerName').value = resolveDisplayOwnerName(businessProfile.ownerName || currentUser?.name || '', email) || '';
+  document.getElementById('bpOwnerName').value = resolveDisplayOwnerName(businessProfile.ownerName || currentUser?.name || '', email, hasCustomSavedOwnerName(businessProfile)) || '';
   document.getElementById('bpEmail').value = email;
   document.getElementById('bpShopName').value = businessProfile.shopName || '';
   document.getElementById('bpPhone').value = businessProfile.phone || '';
@@ -16207,7 +16258,10 @@ function removeStaffUser(staffId) {
 function saveBusinessProfile() {
   const savedAt = new Date().toISOString();
   const profileEmail = currentUser?.email || document.getElementById('bpEmail').value.trim();
-  const normalizedOwner = resolveDisplayOwnerName(document.getElementById('bpOwnerName').value.trim(), profileEmail);
+  const rawOwnerInput = document.getElementById('bpOwnerName').value.trim();
+  const normalizedOwner = rawOwnerInput
+    ? resolveDisplayOwnerName(rawOwnerInput, profileEmail, true)
+    : resolveDisplayOwnerName('', profileEmail, false);
   businessProfile = {
     ownerName: normalizedOwner,
     email: profileEmail,
@@ -16215,7 +16269,7 @@ function saveBusinessProfile() {
     phone: document.getElementById('bpPhone').value.trim(),
     address: document.getElementById('bpAddress').value.trim(),
     city: document.getElementById('bpCity').value.trim(),
-    businessType: document.getElementById('bpBusinessType')?.value || 'Wholesaler',
+    businessType: (document.getElementById('bpBusinessType')?.value || 'Wholesaler').trim(),
     tagline: document.getElementById('bpTagline').value.trim(),
     upiId: document.getElementById('bpUpiId')?.value?.trim() || '',
     updatedAt: savedAt,
@@ -16235,10 +16289,17 @@ function saveBusinessProfile() {
   }
   persistPerUserProfile();
   updateAccountDrawerUI();
+  updateLockGreetingUI();
+  updateRoleUI();
+  if (typeof renderManageUsersList === 'function') renderManageUsersList();
+  if (typeof lastGeneratedInvoice !== 'undefined' && lastGeneratedInvoice) populateWordpadPrintArea(lastGeneratedInvoice);
   closeBusinessProfileModal();
   syncCustomerToBackend(currentUser);
   scheduleDriveSync();
-  showToast('✓ Business profile saved!');
+  showToast({
+    title: 'Business Profile Saved!',
+    detail: [businessProfile.shopName, businessProfile.ownerName].filter(Boolean).join(' • '),
+  });
 }
 
 // ==================== ADMIN CUSTOMER DIRECTORY, LIVE PRESENCE & ADS MANAGER ====================
@@ -17426,6 +17487,13 @@ function renderBillCustAutocomplete() {
   if (!input || !listEl) return;
 
   const q = input.value.trim();
+  if (q.length < 1) {
+    billCustAcMatches = [];
+    billCustAcIndex = -1;
+    listEl.innerHTML = '';
+    listEl.classList.add('hidden');
+    return;
+  }
   const entries = Object.values(customers || {});
   billCustAcMatches = smartAlphabetSearch(entries, q, (c) => [c.name, c.phone, c.city]);
   if (!billCustAcMatches.length) {
@@ -20327,7 +20395,7 @@ function getNextInvoiceId() {
 
 function getAuditCreatedByLabel() {
   if (isOwnerMode) {
-    const ownerName = resolveDisplayOwnerName((businessProfile && businessProfile.ownerName) || currentUser?.name, currentUser?.email) || 'Owner';
+    const ownerName = resolveDisplayOwnerName((businessProfile && businessProfile.ownerName) || currentUser?.name, currentUser?.email, hasCustomSavedOwnerName(businessProfile)) || 'Owner';
     return `${ownerName} (Owner)`;
   }
   if (activeStaffUser && activeStaffUser.name && activeStaffUser.id !== 'default_staff') {
