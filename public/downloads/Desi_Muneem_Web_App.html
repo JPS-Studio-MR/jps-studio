@@ -314,6 +314,11 @@ body {
   color: #2563eb;
 }
 
+.lock-lang-opt:not(.active) span:last-child {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .lock-main-body {
   flex: 1 1 auto;
   padding: 12px 18px 8px;
@@ -1447,6 +1452,11 @@ body {
   height: 9px;
   border-radius: 50%;
   background: #ea580c;
+  flex-shrink: 0;
+}
+
+.alert-banner .btn-link {
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
@@ -3596,13 +3606,13 @@ body.dark-mode .dm-floating-toast.error .toast-icon-badge {
 
 .compact-invoice-table-6 th:nth-child(1),
 .compact-invoice-table-6 td:nth-child(1) {
-  width: 7%;
+  width: 6%;
   text-align: center;
 }
 
 .compact-invoice-table-6 th:nth-child(2),
 .compact-invoice-table-6 td:nth-child(2) {
-  width: 31%;
+  width: 27%;
   text-align: left;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -3617,7 +3627,7 @@ body.dark-mode .dm-floating-toast.error .toast-icon-badge {
 
 .compact-invoice-table-6 th:nth-child(4),
 .compact-invoice-table-6 td:nth-child(4) {
-  width: 17%;
+  width: 16%;
   text-align: right;
   white-space: nowrap;
 }
@@ -3631,9 +3641,13 @@ body.dark-mode .dm-floating-toast.error .toast-icon-badge {
 
 .compact-invoice-table-6 th:nth-child(6),
 .compact-invoice-table-6 td:nth-child(6) {
-  width: 13%;
+  width: 19%;
   text-align: center;
   padding: 4px 2px;
+}
+
+.compact-invoice-table-6 th:nth-child(6) {
+  font-size: 10px;
 }
 
 .compact-invoice-table td[colspan] {
@@ -3650,7 +3664,7 @@ body.dark-mode .dm-floating-toast.error .toast-icon-badge {
 }
 
 .compact-inv-actions .btn-sm {
-  padding: 3px 5px;
+  padding: 3px 4px;
   font-size: 11px;
   min-width: 0;
 }
@@ -3783,6 +3797,7 @@ body.dark-mode .dm-floating-toast.error .toast-icon-badge {
 }
 
 .sheet-item-chevron {
+  width: 100%;
   justify-content: space-between;
 }
 
@@ -3790,6 +3805,7 @@ body.dark-mode .dm-floating-toast.error .toast-icon-badge {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1;
   min-width: 0;
 }
 
@@ -6045,6 +6061,8 @@ html.dark-mode .more-menu-btn,
 html.dark-mode .role-icon-btn,
 html.dark-mode .header-avatar-btn,
 html.dark-mode .slide-back-btn,
+html.dark-mode .paytm-back-btn,
+body.dark-mode .paytm-back-btn,
 html.dark-mode .modal-close,
 html.dark-mode .collapsible-close-btn,
 html.dark-mode .legal-row-btn,
@@ -6239,6 +6257,11 @@ html.dark-mode .auth-tip-banner {
   color: #FED7AA !important;
 }
 
+html.dark-mode .alert-banner .btn-link,
+body.dark-mode .alert-banner .btn-link {
+  color: #FDBA74 !important;
+}
+
 html.dark-mode input:not([type="checkbox"]):not([type="radio"]),
 html.dark-mode select,
 html.dark-mode textarea,
@@ -6266,8 +6289,24 @@ html.dark-mode .stock-unified-divider {
   background: #2D3748 !important;
 }
 
-html.dark-mode .stock-unit-trigger-btn {
+html.dark-mode .stock-unit-trigger-btn,
+body.dark-mode .stock-unit-trigger-btn {
   color: #F8FAFC !important;
+}
+
+html.dark-mode .stock-unit-trigger-btn.active,
+body.dark-mode .stock-unit-trigger-btn.active {
+  background: #1E293B !important;
+  color: #60A5FA !important;
+}
+
+#wpShopContactLine {
+  color: #475569;
+}
+
+html.dark-mode #wpShopContactLine,
+body.dark-mode #wpShopContactLine {
+  color: #94A3B8 !important;
 }
 
 html.dark-mode .lock-title,
@@ -6341,6 +6380,19 @@ html.dark-mode .sd-dealer-row,
 html.dark-mode .drawer-legal-footer,
 html.dark-mode .legal-row-links {
   border-color: #1F2937 !important;
+}
+
+html.dark-mode .bill-ac-item,
+html.dark-mode .bill-ac-name,
+body.dark-mode .bill-ac-item,
+body.dark-mode .bill-ac-name {
+  color: #F8FAFC !important;
+}
+
+html.dark-mode .bill-ac-qty.ok,
+body.dark-mode .bill-ac-qty.ok {
+  background: #064E3B !important;
+  color: #6EE7B7 !important;
 }
 
 html.dark-mode .bill-ac-item:hover,
@@ -6957,8 +7009,8 @@ body.dark-mode .slide-header-sub {
 }
 
 /* ==================== NEW BILL KEYBOARD-AWARE & SLEEK BOTTOM BAR ==================== */
-#pageCreateBill.keyboard-open .bill-bottom-bar,
-#pageCreateBill.keyboard-open #billPageFooter {
+#pageNewBill.keyboard-open .bill-bottom-bar,
+#pageNewBill.keyboard-open #billPageFooter {
   display: none !important;
 }
 
@@ -8698,7 +8750,7 @@ body.dark-mode .bill-save-send-btn {
       <button type="button" class="slide-back-btn" onclick="goBackSlidePage()" aria-label="Back">←</button>
       <div class="slide-header-meta">
         <h2 class="slide-header-title" data-i18n="muPageTitle">Manage Users</h2>
-        <p class="slide-header-sub" data-i18n="muPageSub">Owner (Anthony Gonsalves) &amp; Staff PIN Directory</p>
+        <p class="slide-header-sub" id="muPageSub" data-i18n="muPageSub">Owner (Anthony Gonsalves) &amp; Staff PIN Directory</p>
       </div>
       <span class="slide-header-pill" id="muCountPill">1 User</span>
     </div>
@@ -9836,7 +9888,7 @@ body.dark-mode .bill-save-send-btn {
             <div>
               <h1 id="wpShopHeading" style="margin:0; font-size:1.35rem; font-weight:900; text-transform:uppercase;">DESI MUNEEM</h1>
               <p id="wpTagline" data-i18n="memoTagline" style="margin:2px 0 0; font-size:0.74rem; font-weight:700;">Wholesale Automation App • B2B Billing &amp; Ledger</p>
-              <p id="wpShopContactLine" style="margin:2px 0 0; font-size:0.7rem; color:#475569;">Cash &amp; Credit Memo</p>
+              <p id="wpShopContactLine" style="margin:2px 0 0; font-size:0.7rem;">Cash &amp; Credit Memo</p>
             </div>
             <div style="font-size:1.05rem; font-weight:900; border:2px solid #0f172a; padding:4px 10px; border-radius:6px;">
               MEMO
@@ -10020,12 +10072,12 @@ body.dark-mode .bill-save-send-btn {
         <h3 data-i18n="supportTitle">🎧 Customer Support &amp; Helpdesk</h3>
         <button type="button" onclick="closeSupportModal()" class="modal-close" aria-label="Close">✕</button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body" style="padding-bottom: 24px;">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
-          <a id="supportWaLink" href="https://wa.me/919876543210?text=Hello%20Desi%20Muneem%20Support" target="_blank" rel="noopener" class="btn btn-in" style="padding:12px;">
+          <a id="supportWaLink" href="https://wa.me/919876543210?text=Hello%20Desi%20Muneem%20Support" target="_blank" rel="noopener" class="btn btn-in" style="padding:11px 8px; font-size:0.84rem; white-space:nowrap;">
             💬 WhatsApp Support
           </a>
-          <a id="supportCallLink" href="tel:9876543210" class="btn btn-primary" style="padding:12px;">
+          <a id="supportCallLink" href="tel:9876543210" class="btn btn-primary" style="padding:11px 8px; font-size:0.84rem; white-space:nowrap;">
             📞 Call Helpline
           </a>
         </div>
@@ -16259,7 +16311,15 @@ function renderManageUsersList() {
   const listEl = document.getElementById('manageUsersList');
   if (!listEl) return;
   const q = (document.getElementById('manageUsersSearchInput')?.value || '').trim().toLowerCase();
-  const ownerName = (businessProfile && businessProfile.ownerName) || currentUser?.name || 'Owner';
+  const resolvedOwner =
+    resolveDisplayOwnerName(
+      (businessProfile && businessProfile.ownerName) || currentUser?.name,
+      currentUser?.email,
+      hasCustomSavedOwnerName(businessProfile)
+    ) || OWNER_DISPLAY_NAME;
+  const ownerName = resolvedOwner;
+  const muSub = document.getElementById('muPageSub');
+  if (muSub) muSub.innerText = `Owner (${resolvedOwner}) & Staff PIN Directory`;
   const ownerEmail = currentUser?.email || businessProfile?.email || 'Local Account';
   const ownerPhone = businessProfile?.phone || '';
   const ownerInitial = ownerName.split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'OW';
@@ -16275,7 +16335,7 @@ function renderManageUsersList() {
     ownerName.toLowerCase().includes(q) ||
     ownerEmail.toLowerCase().includes(q) ||
     ownerPhone.toLowerCase().includes(q) ||
-    'anthony gonsalves'.includes(q) ||
+    resolvedOwner.toLowerCase().includes(q) ||
     'owner'.includes(q);
 
   if (ownerMatches) {
@@ -16291,7 +16351,7 @@ function renderManageUsersList() {
           </div>
         </div>
         <div class="user-card-badges">
-          <span class="badge-role-admin">👑 ${OWNER_DISPLAY_NAME}</span>
+          <span class="badge-role-admin">👑 ${escapeHtml(resolvedOwner)}</span>
           <span class="badge-status-joined">● Joined</span>
           <span class="pin-peek-pill">
             PIN: <strong>${ownerPinVisible ? escapeHtml(ownerPin) : '••••'}</strong>
@@ -24007,7 +24067,7 @@ async function checkForAppUpdates() {
 }
 
 function updateNewBillKeyboardAndAddBar() {
-  const page = document.getElementById('pageCreateBill');
+  const page = document.getElementById('pageNewBill');
   const bar = document.getElementById('billFloatingAddBar');
   const itemInput = document.getElementById('billItemSearchInput');
   const qtyInput = document.getElementById('billItemQty');
