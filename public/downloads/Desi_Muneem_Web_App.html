@@ -7825,11 +7825,11 @@ body.dark-mode .bill-save-send-btn {
               </div>
             </div>
 
-            <div class="stock-entry-grid">
+            <form class="stock-entry-grid" id="newStockEntryForm" action="javascript:void(0);" novalidate onsubmit="event.preventDefault(); onStockEntryFormSubmit();">
               <div class="form-group" style="margin-bottom:0;">
                 <label data-i18n="lblStockItemName" for="newStockName">Item Name (Search) *</label>
                 <div class="bill-item-ac-wrap">
-                  <input type="text" id="newStockName" name="dm_stock_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" onfocus="onStockInItemFocus()" oninput="onStockInItemSelect()" onblur="onStockInItemBlur()" onkeydown="onStockInItemKeydown(event)" placeholder="Item name..." class="fast-nav" />
+                  <input type="text" id="newStockName" name="dm_stock_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" tabindex="201" onfocus="onStockInItemFocus()" oninput="onStockInItemSelect()" onblur="onStockInItemBlur()" onkeydown="onStockInItemKeydown(event)" placeholder="Item name..." class="fast-nav" />
                   <div id="stockInAutocompleteList" class="bill-ac-dropdown dealer-ac-dropdown hidden" role="listbox"></div>
                 </div>
               </div>
@@ -7837,7 +7837,7 @@ body.dark-mode .bill-save-send-btn {
               <div class="form-group stock-qty-unified-group" id="stockQtyUnitPair" style="margin-bottom:0; position:relative;">
                 <label data-i18n="lblStockQty" for="newStockQty">Quantity Received *</label>
                 <div class="stock-unified-qty-box" id="stockUnifiedQtyBox">
-                  <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockQty" autocomplete="off" oninput="onStockQtyOrUnitChanged()" onkeydown="handleStockEntryKeydown(event, 'newStockQty')" placeholder="Qty (e.g. 1)" class="stock-unified-qty-input fast-nav" />
+                  <input type="text" enterkeyhint="next" tabindex="202" id="newStockQty" autocomplete="off" oninput="onStockQtyOrUnitChanged()" onkeydown="handleStockEntryKeydown(event, 'newStockQty')" placeholder="Qty (e.g. 1)" class="stock-unified-qty-input fast-nav" />
                   <span class="stock-unified-divider" aria-hidden="true"></span>
                   <button type="button" id="btnStockUnitTrigger" class="stock-unit-trigger-btn" onclick="toggleStockUnitDrawer()" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Unit">
                     <span id="stockUnitTriggerLabel">Pcs</span>
@@ -7864,7 +7864,7 @@ body.dark-mode .bill-save-send-btn {
                 <div class="stock-conv-pair">
                   <div class="form-group" style="margin-bottom:0; min-width:0;">
                     <label id="lblStockPcsPerUnit" for="newStockPcsPerUnit">Qty in 1 Case</label>
-                    <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockPcsPerUnit" autocomplete="off" oninput="onStockPcsPerUnitInput(this)" onkeydown="handleStockEntryKeydown(event, 'newStockPcsPerUnit')" placeholder="e.g. 50" class="fast-nav" />
+                    <input type="text" enterkeyhint="next" tabindex="203" id="newStockPcsPerUnit" autocomplete="off" oninput="onStockPcsPerUnitInput(this)" onkeydown="handleStockEntryKeydown(event, 'newStockPcsPerUnit')" placeholder="e.g. 50" class="fast-nav" />
                   </div>
                   <div class="form-group" style="margin-bottom:0; min-width:0;">
                     <label id="lblStockChhotiUnit">Chhoti Unit</label>
@@ -7884,12 +7884,12 @@ body.dark-mode .bill-save-send-btn {
               <div class="stock-entry-pair" id="stockRatesPair">
                 <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
                   <label id="lblStockBuyRate" class="stock-rate-lbl-compact" data-i18n="lblStockBuyRate" for="newStockBuyRate">Buy Rate / PC (₹)</label>
-                  <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockBuyRate" autocomplete="off" oninput="onStockDecimalRateInput(this)" onblur="onStockDecimalRateBlur()" onkeydown="handleStockEntryKeydown(event, 'newStockBuyRate')" placeholder="Buy Rate (₹)" class="fast-nav" />
+                  <input type="text" enterkeyhint="next" tabindex="204" id="newStockBuyRate" autocomplete="off" oninput="onStockDecimalRateInput(this)" onblur="onStockDecimalRateBlur()" onkeydown="handleStockEntryKeydown(event, 'newStockBuyRate')" placeholder="Buy Rate (₹)" class="fast-nav" />
                 </div>
 
                 <div class="form-group" style="margin-bottom:0;">
                   <label id="lblStockSaleRate" class="stock-rate-lbl-compact" data-i18n="lblStockSaleRate" for="newStockRate">Sale Rate / PC (₹) *</label>
-                  <input type="text" inputmode="decimal" enterkeyhint="next" id="newStockRate" autocomplete="off" oninput="onStockDecimalRateInput(this)" onblur="onStockDecimalRateBlur()" onkeydown="handleStockEntryKeydown(event, 'newStockRate')" placeholder="Sale Rate (₹)" class="fast-nav" />
+                  <input type="text" enterkeyhint="next" tabindex="205" id="newStockRate" autocomplete="off" oninput="onStockDecimalRateInput(this)" onblur="onStockDecimalRateBlur()" onkeydown="handleStockEntryKeydown(event, 'newStockRate')" placeholder="Sale Rate (₹)" class="fast-nav" />
                 </div>
               </div>
               <div id="stockLossWarning" class="stock-loss-warning hidden" role="alert"></div>
@@ -7908,7 +7908,7 @@ body.dark-mode .bill-save-send-btn {
                   </button>
                 </div>
                 <div class="bill-item-ac-wrap">
-                  <input type="text" id="newStockDealerName" name="dm_stock_dealer_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" onfocus="onDealerSearchFocus()" oninput="onDealerSearchChange()" onblur="onDealerSearchBlur()" onkeydown="onDealerSearchKeydown(event)" placeholder="Dealer name" class="fast-nav" />
+                  <input type="text" id="newStockDealerName" name="dm_stock_dealer_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" tabindex="206" onfocus="onDealerSearchFocus()" oninput="onDealerSearchChange()" onblur="onDealerSearchBlur()" onkeydown="onDealerSearchKeydown(event)" placeholder="Dealer name" class="fast-nav" />
                   <div id="dealerAutocompleteList" class="bill-ac-dropdown dealer-ac-dropdown hidden" role="listbox"></div>
                 </div>
               </div>
@@ -7916,7 +7916,7 @@ body.dark-mode .bill-save-send-btn {
               <div class="form-group owner-confidential hidden" style="margin-bottom:0;">
                 <label data-i18n="lblDealerPhone" for="newStockDealerPhone">Dealer Mobile</label>
                 <div class="dealer-phone-protect-wrap">
-                  <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" enterkeyhint="done" id="newStockDealerPhone" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" onkeydown="handleStockEntryKeydown(event, 'newStockDealerPhone')" placeholder="10-digit mobile" class="fast-nav" />
+                  <input type="text" maxlength="10" enterkeyhint="done" tabindex="207" id="newStockDealerPhone" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" onkeydown="handleStockEntryKeydown(event, 'newStockDealerPhone')" placeholder="10-digit mobile" class="fast-nav" />
                   <button type="button" id="btnEditDealerPhone" class="dealer-phone-edit-btn hidden" onclick="unlockDealerMobileForEdit()" title="Edit Dealer Mobile" aria-label="Edit Dealer Mobile">✏️ Edit</button>
                 </div>
               </div>
@@ -7938,7 +7938,7 @@ body.dark-mode .bill-save-send-btn {
                   <input type="date" id="newStockDate" class="locked-field" readonly />
                 </div>
               </div>
-            </div>
+            </form>
 
             <div class="billing-footer-actions" style="margin-top:12px; justify-content:flex-end;">
               <button type="button" onclick="addStock()" id="btnSaveStock" data-i18n="btnSaveStock" class="btn btn-in">
@@ -8265,7 +8265,7 @@ body.dark-mode .bill-save-send-btn {
 
             <div class="form-group">
               <label data-i18n="lblQty" for="billItemQty">Quantity (PC)</label>
-              <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="next" tabindex="102" id="billItemQty" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillQtyKeydown(event)" placeholder="Qty" class="fast-nav" />
+              <input type="text" enterkeyhint="next" tabindex="102" id="billItemQty" oninput="this.value = sanitizeDecimalString(this.value); updateNewBillKeyboardAndAddBar();" onkeydown="onBillQtyKeydown(event)" placeholder="Qty" class="fast-nav" />
             </div>
 
             <div class="form-group">
@@ -8275,7 +8275,7 @@ body.dark-mode .bill-save-send-btn {
                   <span id="rateLockIcon">🔒</span>
                 </button>
               </div>
-              <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="done" tabindex="103" id="billItemRate" onfocus="onBillRateFocusGuard()" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillRateKeydown(event)" placeholder="Rate" class="fast-nav" />
+              <input type="text" enterkeyhint="done" tabindex="103" id="billItemRate" onfocus="onBillRateFocusGuard()" oninput="this.value = sanitizeDecimalString(this.value); updateNewBillKeyboardAndAddBar();" onkeydown="onBillRateKeydown(event)" placeholder="Rate" class="fast-nav" />
             </div>
 
             <div class="form-group" style="display:flex; gap:6px;">
@@ -18716,11 +18716,18 @@ function onStockChhotiUnitChanged() {
 
 function onStockQtyOrUnitChanged() {
   const qtyEl = document.getElementById('newStockQty');
+  let hasQty = false;
   if (qtyEl) {
     const clean = sanitizeDecimalString(qtyEl.value);
     if (qtyEl.value !== clean) qtyEl.value = clean;
+    hasQty = clean.trim().length >= 1;
   }
   updateStockBulkConversionUI();
+  if (hasQty && typeof openStockUnitDrawer === 'function') {
+    openStockUnitDrawer();
+  } else if (!hasQty && typeof closeStockUnitDrawer === 'function') {
+    closeStockUnitDrawer();
+  }
 }
 
 function onStockUnitChanged() {
@@ -19601,7 +19608,17 @@ function handleStockEntryKeydown(e, fieldId) {
   if (typeof e.stopPropagation === 'function') e.stopPropagation();
 
   if (fieldId === 'newStockQty') {
-    if (typeof openStockUnitDrawer === 'function') openStockUnitDrawer();
+    if (typeof closeStockUnitDrawer === 'function') closeStockUnitDrawer();
+    const unit = normalizeStockUnit(document.getElementById('newStockUnit')?.value || 'Pcs');
+    const pcsWrap = document.getElementById('stockPcsPerUnitWrap');
+    const pcsInput = document.getElementById('newStockPcsPerUnit');
+    const pcsVisible = isBadiUnit(unit) && pcsWrap && !pcsWrap.classList.contains('hidden');
+    if (pcsVisible && pcsInput) {
+      focusStockField(pcsInput);
+    } else {
+      const nextId = isOwnerMode ? 'newStockBuyRate' : 'newStockRate';
+      focusStockField(document.getElementById(nextId));
+    }
     return;
   }
   if (fieldId === 'newStockPcsPerUnit') {
@@ -19764,24 +19781,13 @@ function onDealerSearchKeydown(e) {
     }
 
     const phoneInput = document.getElementById('newStockDealerPhone');
-    const phoneDigits = String(phoneInput?.value || '').replace(/[^0-9]/g, '');
-    const isAutoFilledValid = phoneDigits.length >= 10 || Boolean(phoneInput && phoneInput.readOnly && phoneDigits.length >= 7);
-    const hasValidName = Boolean(document.getElementById('newStockName')?.value?.trim());
-    const hasValidQty = parseFloat(sanitizeDecimalString(document.getElementById('newStockQty')?.value || '0')) > 0;
-
-    if (isAutoFilledValid) {
-      if (hasValidName && hasValidQty) {
-        addStock();
-      } else if (!hasValidName) {
-        focusStockField(document.getElementById('newStockName'));
-      } else {
-        focusStockField(document.getElementById('newStockQty'));
-      }
-      return;
+    if (phoneInput && phoneInput.readOnly) {
+      phoneInput.readOnly = false;
+      const editBtn = document.getElementById('btnEditDealerPhone');
+      if (editBtn) editBtn.classList.add('hidden');
     }
-
-    setDealerPhoneProtectionState(false);
     focusStockField(phoneInput);
+    scheduleStockScrollCenter(phoneInput);
     return;
   }
 
@@ -19993,6 +19999,28 @@ function onStockInItemKeydown(e) {
     e.stopPropagation();
     hideStockInAutocomplete();
   }
+}
+
+function onStockEntryFormSubmit() {
+  const activeEl = typeof document !== 'undefined' ? document.activeElement : null;
+  const fakeEvent = { key: 'Enter', preventDefault: () => {}, stopPropagation: () => {} };
+  if (!activeEl) {
+    addStock();
+    return;
+  }
+  if (activeEl.id === 'newStockName') {
+    onStockInItemKeydown(fakeEvent);
+    return;
+  }
+  if (activeEl.id === 'newStockDealerName') {
+    onDealerSearchKeydown(fakeEvent);
+    return;
+  }
+  if (['newStockQty', 'newStockPcsPerUnit', 'newStockBuyRate', 'newStockRate', 'newStockDealerPhone'].includes(activeEl.id)) {
+    handleStockEntryKeydown(fakeEvent, activeEl.id);
+    return;
+  }
+  addStock();
 }
 
 let viewingStockItemKey = null;
