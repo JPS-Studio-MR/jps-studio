@@ -6440,6 +6440,406 @@ body.dark-mode [style*="color: #1e293b" i] {
   color: #F8FAFC !important;
 }
 
+/* ==================== NEW BILL: CUSTOMER CARD, AI PARCHI READER & VOICE BILLING ==================== */
+.bill-customer-select-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.bill-cust-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bill-cust-card-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.bill-quick-cust-btn {
+  padding: 5px 10px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+}
+
+.bill-selected-cust-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #EFF6FF;
+  border: 1.5px solid #BFDBFE;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.bill-selected-cust-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bill-selected-cust-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.bill-selected-cust-info {
+  min-width: 0;
+}
+
+.bill-selected-cust-name {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bill-selected-cust-meta {
+  font-size: 0.74rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.bill-selected-cust-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.bill-selected-due-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+}
+
+.bill-selected-due-pill.has-due {
+  background: #FEF2F2;
+  color: #DC2626;
+  border-color: #FECACA;
+}
+
+.bill-quick-new-cust-form {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.bill-quick-new-cust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .bill-quick-new-cust-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bill-quick-new-cust-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bill-ai-parchi-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 11px 12px;
+  margin-bottom: 12px;
+}
+
+.bill-ai-parchi-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.bill-ai-parchi-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.bill-ai-parchi-sub {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.bill-ai-parchi-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .bill-ai-parchi-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bill-voice-mic-btn {
+    grid-column: 1 / -1;
+  }
+}
+
+.bill-voice-mic-btn {
+  background: #EEF2FF;
+  color: #3730A3;
+  border: 1.5px solid #C7D2FE;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.bill-voice-mic-btn.listening {
+  background: #FEF2F2;
+  border-color: #EF4444;
+  color: #B91C1C;
+}
+
+.bill-voice-transcript-pill {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1E1B4B;
+}
+
+@keyframes dmMicPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.55; }
+}
+
+.bill-voice-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #EF4444;
+  flex-shrink: 0;
+  animation: dmMicPulse 1s ease-in-out infinite;
+}
+
+.bill-voice-transcript-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bill-voice-stop-btn {
+  border: none;
+  background: rgba(239, 68, 68, 0.14);
+  color: #B91C1C;
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bill-item-search-mic-wrap {
+  position: relative;
+}
+
+.bill-item-search-mic-wrap input {
+  padding-right: 40px !important;
+}
+
+.bill-inline-mic-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #2563EB;
+}
+
+.bill-inline-mic-btn.listening {
+  background: rgba(239, 68, 68, 0.14);
+  color: #DC2626;
+}
+
+.bill-parchi-cust-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1E3A8A;
+}
+
+.parchi-row-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.parchi-unit-trigger {
+  width: 100%;
+  justify-content: space-between;
+  padding: 8px 10px !important;
+  font-weight: 700 !important;
+}
+
+.parchi-mini-unit-drawer {
+  margin-top: 10px;
+  padding: 10px;
+}
+
+.bill-unmatched-badge {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #FFF7ED;
+  color: #C2410C;
+  border: 1px solid #FED7AA;
+}
+
+.bill-cell-editable {
+  cursor: pointer;
+  border-bottom: 1px dashed rgba(100, 116, 139, 0.45);
+}
+
+/* Dark Mode Overrides for Customer Card, AI Parchi Reader & Voice Billing */
+html.dark-mode .bill-customer-select-card,
+html.dark-mode .bill-ai-parchi-card,
+body.dark-mode .bill-customer-select-card,
+body.dark-mode .bill-ai-parchi-card {
+  background: #121826 !important;
+  border-color: #1F2937 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark-mode .bill-selected-cust-banner,
+html.dark-mode .bill-quick-new-cust-form,
+html.dark-mode .bill-parchi-cust-hint,
+body.dark-mode .bill-selected-cust-banner,
+body.dark-mode .bill-quick-new-cust-form,
+body.dark-mode .bill-parchi-cust-hint {
+  background: #1A2234 !important;
+  border-color: #2D3748 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark-mode .bill-selected-cust-name,
+body.dark-mode .bill-selected-cust-name {
+  color: #F8FAFC !important;
+}
+
+html.dark-mode .bill-selected-cust-meta,
+body.dark-mode .bill-selected-cust-meta {
+  color: #94A3B8 !important;
+}
+
+html.dark-mode .bill-selected-due-pill,
+body.dark-mode .bill-selected-due-pill {
+  background: #064E3B !important;
+  border-color: #10B981 !important;
+  color: #A7F3D0 !important;
+}
+
+html.dark-mode .bill-selected-due-pill.has-due,
+body.dark-mode .bill-selected-due-pill.has-due {
+  background: rgba(248, 113, 113, 0.13) !important;
+  border-color: rgba(248, 113, 113, 0.28) !important;
+  color: #F87171 !important;
+}
+
+html.dark-mode .bill-voice-mic-btn,
+html.dark-mode .bill-voice-transcript-pill,
+body.dark-mode .bill-voice-mic-btn,
+body.dark-mode .bill-voice-transcript-pill {
+  background: #1A2234 !important;
+  border-color: #3B82F6 !important;
+  color: #E2E8F0 !important;
+}
+
+html.dark-mode .bill-voice-mic-btn.listening,
+body.dark-mode .bill-voice-mic-btn.listening {
+  background: rgba(248, 113, 113, 0.13) !important;
+  border-color: rgba(248, 113, 113, 0.28) !important;
+  color: #FCA5A5 !important;
+}
+
+html.dark-mode .bill-voice-stop-btn,
+html.dark-mode .bill-inline-mic-btn.listening,
+body.dark-mode .bill-voice-stop-btn,
+body.dark-mode .bill-inline-mic-btn.listening {
+  background: rgba(248, 113, 113, 0.18) !important;
+  color: #FCA5A5 !important;
+}
+
+html.dark-mode .bill-inline-mic-btn,
+body.dark-mode .bill-inline-mic-btn {
+  color: #60A5FA !important;
+}
+
+html.dark-mode .bill-unmatched-badge,
+body.dark-mode .bill-unmatched-badge {
+  background: #431407 !important;
+  border-color: #9A3412 !important;
+  color: #FED7AA !important;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -7409,27 +7809,98 @@ body.dark-mode [style*="color: #1e293b" i] {
     <div class="slide-page-body">
       <div class="slide-page-inner" style="max-width:920px;">
         <div class="surface-card" style="margin-bottom:0;">
-          <!-- Customer Inputs -->
-          <div class="billing-customer-grid">
-            <div class="form-group">
-              <label data-i18n="lblCustName" for="billCustName">Customer Name (Search)</label>
-              <div class="bill-item-ac-wrap">
-                <input type="text" id="billCustName" name="dm_bill_cust_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" onfocus="onBillCustFocus()" oninput="onBillCustInput()" onblur="onBillCustBlur()" onkeydown="onBillCustKeydown(event)" placeholder="Enter name..." class="fast-nav" />
-                <div id="billCustAutocompleteList" class="bill-ac-dropdown hidden" role="listbox"></div>
+          <!-- 1. Top Customer / Dukaandaar Selection Card -->
+          <div class="bill-customer-select-card" id="billCustomerSelectCard">
+            <div class="bill-cust-card-head">
+              <div class="bill-cust-card-title">🏪 <span data-i18n="billSelectCustomerTitle">Select Dukaandaar / Customer</span></div>
+              <button type="button" id="btnBillQuickNewCust" class="btn btn-ghost btn-sm bill-quick-cust-btn" onclick="toggleBillQuickNewCustomer()">
+                + <span data-i18n="btnBillNewCust">New Customer</span>
+              </button>
+            </div>
+
+            <!-- Selected Customer Locked Banner -->
+            <div id="billSelectedCustBanner" class="bill-selected-cust-banner hidden">
+              <div class="bill-selected-cust-left">
+                <div class="bill-selected-cust-avatar" id="billSelectedCustAvatar">C</div>
+                <div class="bill-selected-cust-info">
+                  <div class="bill-selected-cust-name" id="billSelectedCustName">Customer Name</div>
+                  <div class="bill-selected-cust-meta" id="billSelectedCustMeta">Mobile • City</div>
+                </div>
               </div>
-              <datalist id="customerList"></datalist>
+              <div class="bill-selected-cust-right">
+                <span class="bill-selected-due-pill" id="billSelectedCustDuePill">₹0</span>
+                <button type="button" id="btnChangeBillCustomer" class="btn btn-ghost btn-sm bill-change-cust-btn" onclick="changeBillCustomer()" data-i18n="btnChange">Change</button>
+              </div>
             </div>
-            <div class="form-group">
-              <label data-i18n="lblCustPhone" for="billCustPhone">Mobile No (For WhatsApp/SMS) *</label>
-              <input type="tel" id="billCustPhone" placeholder="10-digit mobile" class="fast-nav" />
+
+            <!-- Inline Quick + New Customer Form -->
+            <div id="billQuickNewCustForm" class="bill-quick-new-cust-form hidden">
+              <div class="bill-quick-new-cust-grid">
+                <input type="text" id="quickBillCustName" placeholder="Dukaandaar / Customer Name *" />
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" id="quickBillCustPhone" placeholder="10-digit Mobile *" />
+                <input type="text" id="quickBillCustCity" placeholder="City / Market (Optional)" />
+              </div>
+              <div class="bill-quick-new-cust-actions">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="toggleBillQuickNewCustomer(false)" data-i18n="btnCancel">Cancel</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveQuickBillCust" onclick="saveQuickBillCustomer()">✓ Save &amp; Select</button>
+              </div>
             </div>
-            <div class="form-group">
-              <label data-i18n="lblCustAddress" for="billCustAddress">City / Address</label>
-              <input type="text" id="billCustAddress" placeholder="City or address" class="fast-nav" />
+
+            <!-- Customer Inputs & Autocomplete -->
+            <div id="billCustomerInputsGrid" class="billing-customer-grid">
+              <div class="form-group">
+                <label data-i18n="lblCustName" for="billCustName">Customer Name (Search)</label>
+                <div class="bill-item-ac-wrap">
+                  <input type="text" id="billCustName" name="dm_bill_cust_query" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" onfocus="onBillCustFocus()" oninput="onBillCustInput()" onblur="onBillCustBlur()" onkeydown="onBillCustKeydown(event)" placeholder="Search customer or type name..." class="fast-nav" />
+                  <div id="billCustAutocompleteList" class="bill-ac-dropdown hidden" role="listbox"></div>
+                </div>
+                <datalist id="customerList"></datalist>
+              </div>
+              <div class="form-group">
+                <label data-i18n="lblCustPhone" for="billCustPhone">Mobile No (For WhatsApp/SMS) *</label>
+                <input type="tel" id="billCustPhone" placeholder="10-digit mobile" class="fast-nav" />
+              </div>
+              <div class="form-group">
+                <label data-i18n="lblCustAddress" for="billCustAddress">City / Address</label>
+                <input type="text" id="billCustAddress" placeholder="City or address" class="fast-nav" />
+              </div>
+              <div class="old-due-box">
+                <span data-i18n="lblOldDue" class="old-due-label">Old Balance Due:</span>
+                <p id="billCustOldDue" class="old-due-val">₹ 0</p>
+              </div>
             </div>
-            <div class="old-due-box">
-              <span data-i18n="lblOldDue" class="old-due-label">Old Balance Due:</span>
-              <p id="billCustOldDue" class="old-due-val">₹ 0</p>
+          </div>
+
+          <!-- 2. AI Parchi Reader + Hindi/Hinglish Voice Billing Bar -->
+          <div class="bill-ai-parchi-card" id="billAiParchiCard">
+            <div class="bill-ai-parchi-head">
+              <strong class="bill-ai-parchi-title" data-i18n="billAiParchiTitle">AI Parchi Reader</strong>
+              <span class="bill-ai-parchi-sub" data-i18n="billAiParchiSub">Scan handwritten slip or speak items</span>
+            </div>
+            <input type="file" id="billParchiCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleBillParchiFileSelected(event)" />
+            <input type="file" id="billParchiGalleryInput" accept="image/*" class="hidden" onchange="handleBillParchiFileSelected(event)" />
+            <div class="bill-ai-parchi-actions">
+              <button type="button" id="btnBillParchiCamera" onclick="triggerBillParchiScan('camera')" class="btn btn-primary btn-sm">
+                <span>📷</span>
+                <span data-i18n="btnBillParchiCamera">Camera Scan</span>
+              </button>
+              <button type="button" id="btnBillParchiGallery" onclick="triggerBillParchiScan('gallery')" class="btn btn-ghost btn-sm">
+                <span>🖼️</span>
+                <span data-i18n="btnBillParchiGallery">Upload Photo</span>
+              </button>
+              <button type="button" id="btnBillVoiceMic" onclick="toggleBillVoiceMic()" class="btn bill-voice-mic-btn btn-sm">
+                <span class="bill-mic-dot" aria-hidden="true">🎙️</span>
+                <span id="billVoiceMicLabel" data-i18n="btnBillVoiceMic">बोलकर जोड़ें (Mic)</span>
+              </button>
+            </div>
+            <div id="billParchiLoader" class="ai-scan-loader hidden" role="status">
+              <span class="ai-scan-spinner" aria-hidden="true"></span>
+              <span id="billParchiLoaderText" data-i18n="billParchiScanningText">Reading parchi &amp; matching Live Stock...</span>
+            </div>
+            <div id="billVoiceTranscriptPill" class="bill-voice-transcript-pill hidden" role="status" aria-live="polite">
+              <span class="bill-voice-live-dot" aria-hidden="true"></span>
+              <span id="billVoiceTranscriptText" class="bill-voice-transcript-text">Listening in Hindi / Hinglish...</span>
+              <button type="button" class="bill-voice-stop-btn" onclick="stopBillVoiceMic()" aria-label="Stop Mic">Stop ✕</button>
             </div>
           </div>
 
@@ -7440,8 +7911,9 @@ body.dark-mode [style*="color: #1e293b" i] {
                 <label data-i18n="lblItemName" for="billItemSearchInput">Item Name (Alphabet Search)</label>
                 <span id="itemEditNotice" data-i18n="badgeItemLock" class="mini-badge mini-badge-icon" title="Locked" aria-label="Locked">🔒</span>
               </div>
-              <div class="bill-item-ac-wrap">
-                <input type="text" id="billItemSearchInput" name="dm_bill_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="onBillItemSearchFocus()" oninput="onBillItemSearchChange()" onblur="onBillItemSearchBlur()" onkeydown="onBillItemSearchKeydown(event)" placeholder="Type letter..." class="fast-nav" />
+              <div class="bill-item-ac-wrap bill-item-search-mic-wrap">
+                <input type="text" id="billItemSearchInput" name="dm_bill_item_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="onBillItemSearchFocus()" oninput="onBillItemSearchChange()" onblur="onBillItemSearchBlur()" onkeydown="onBillItemSearchKeydown(event)" placeholder="Type letter or tap Mic..." class="fast-nav" />
+                <button type="button" id="btnBillInlineVoiceMic" class="bill-inline-mic-btn" onclick="toggleBillVoiceMic()" title="Speak items in Hindi / Hinglish (Mic)" aria-label="Voice Billing Mic">🎙️</button>
                 <div id="billItemAutocompleteList" class="bill-ac-dropdown hidden" role="listbox"></div>
               </div>
             </div>
@@ -8182,6 +8654,54 @@ body.dark-mode [style*="color: #1e293b" i] {
         <button type="button" onclick="closeAiScanReviewModal()" data-i18n="btnCancel" class="btn btn-ghost">Cancel</button>
         <button type="button" id="btnSaveAllScannedStock" onclick="saveAllAiScannedItems()" data-i18n="btnSaveAllScanned" class="btn btn-in">
           Save All to Stock
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW SCANNED CUSTOMER PARCHI FOR NEW BILL MODAL -->
+  <div id="billParchiReviewModal" class="modal-backdrop modal-animated hidden" role="dialog" aria-modal="true" aria-labelledby="billParchiModalTitle">
+    <div class="modal modal-lg modal-flex-shell modal-animated-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="billParchiModalTitle" style="margin:0;" data-i18n="billParchiModalTitle">Review Scanned Parchi</h3>
+          <small id="billParchiReviewCount" style="color:var(--text-muted); font-size:0.78rem;">0 items matched</small>
+        </div>
+        <button type="button" onclick="closeBillParchiReviewModal()" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="billParchiCustHintBanner" class="bill-parchi-cust-hint hidden">
+          <span id="billParchiCustHintText">Customer on slip: </span>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="applyBillParchiCustHint()">Use Customer</button>
+        </div>
+
+        <div id="billParchiItemsList" class="ai-scan-review-list"></div>
+
+        <!-- Compact Mini Unit Drawer (No native full-screen select) -->
+        <div id="parchiMiniUnitDrawer" class="stock-unit-drawer parchi-mini-unit-drawer hidden" role="listbox" aria-label="Select Parchi Unit">
+          <div class="stock-unit-drawer-grid">
+            <button type="button" class="stock-unit-pill" data-parchi-unit="Case" onclick="selectBillParchiUnit('Case')">Case</button>
+            <button type="button" class="stock-unit-pill" data-parchi-unit="Box" onclick="selectBillParchiUnit('Box')">Box</button>
+            <button type="button" class="stock-unit-pill" data-parchi-unit="Bora" onclick="selectBillParchiUnit('Bora')">Bora</button>
+            <button type="button" class="stock-unit-pill" data-parchi-unit="Bag" onclick="selectBillParchiUnit('Bag')">Bag</button>
+            <button type="button" class="stock-unit-pill" data-parchi-unit="Tin" onclick="selectBillParchiUnit('Tin')">Tin</button>
+            <button type="button" class="stock-unit-pill" data-parchi-unit="PTT" onclick="selectBillParchiUnit('PTT')">PTT</button>
+            <button type="button" class="stock-unit-pill" data-parchi-unit="Pcs" onclick="selectBillParchiUnit('Pcs')">Pcs</button>
+            <button type="button" class="stock-unit-pill" data-parchi-unit="Kg" onclick="selectBillParchiUnit('Kg')">Kg</button>
+            <button type="button" class="stock-unit-pill" data-parchi-unit="Jar" onclick="selectBillParchiUnit('Jar')">Jar</button>
+            <button type="button" class="stock-unit-pill" data-parchi-unit="Ltr" onclick="selectBillParchiUnit('Ltr')">Ltr</button>
+            <button type="button" class="stock-unit-pill" data-parchi-unit="PKT" onclick="selectBillParchiUnit('PKT')">PKT</button>
+          </div>
+        </div>
+
+        <div style="margin-top:10px; text-align:right;">
+          <button type="button" onclick="addEmptyBillParchiRow()" class="btn btn-ghost btn-sm" data-i18n="btnAiAddRow">+ Add Row</button>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" onclick="closeBillParchiReviewModal()" data-i18n="btnCancel" class="btn btn-ghost">Cancel</button>
+        <button type="button" id="btnAddAllParchiToBill" onclick="addAllParchiItemsToBill()" data-i18n="btnAddAllToBill" class="btn btn-in">
+          ✓ Add All to Bill
         </button>
       </div>
     </div>
@@ -10018,7 +10538,18 @@ const i18nDict = {
     aiScanningText: "Scanning bill items & rates...",
     aiReviewTitle: "Review Scanned Bill",
     btnAiAddRow: "+ Add Row",
-    btnSaveAllScanned: "Save All to Stock"
+    btnSaveAllScanned: "Save All to Stock",
+    billSelectCustomerTitle: "Select Shopkeeper / Customer",
+    btnBillNewCust: "New Customer",
+    btnChange: "Change",
+    billAiParchiTitle: "AI Parchi Reader",
+    billAiParchiSub: "Scan slip photo or speak items",
+    btnBillParchiCamera: "Camera Scan",
+    btnBillParchiGallery: "Upload Photo",
+    btnBillVoiceMic: "Speak to Add (Mic)",
+    billParchiScanningText: "Reading slip & matching Live Stock...",
+    billParchiModalTitle: "Review Scanned Parchi",
+    btnAddAllToBill: "✓ Add All to Bill"
   },
   hinglish: {
     appSubtitle: "Wholesale Automation App",
@@ -10353,7 +10884,18 @@ const i18nDict = {
     aiScanningText: "Bill ke items aur rates padhe ja rahe hain...",
     aiReviewTitle: "Review Scanned Bill",
     btnAiAddRow: "+ Add Row",
-    btnSaveAllScanned: "Save All to Stock"
+    btnSaveAllScanned: "Save All to Stock",
+    billSelectCustomerTitle: "Dukaandaar / Customer Chunein",
+    btnBillNewCust: "New Customer",
+    btnChange: "Change",
+    billAiParchiTitle: "AI Parchi Reader",
+    billAiParchiSub: "Parchi scan karein ya bolkar items jodein",
+    btnBillParchiCamera: "Camera Scan",
+    btnBillParchiGallery: "Upload Photo",
+    btnBillVoiceMic: "बोलकर जोड़ें (Mic)",
+    billParchiScanningText: "Parchi padhkar Live Stock se match kiya ja raha hai...",
+    billParchiModalTitle: "Review Scanned Parchi",
+    btnAddAllToBill: "✓ Add All to Bill"
   },
   hindi: {
     appSubtitle: "होलसेल ऑटोमेशन ऐप",
@@ -10688,7 +11230,18 @@ const i18nDict = {
     aiScanningText: "बिल के आइटम और रेट पढ़े जा रहे हैं...",
     aiReviewTitle: "स्कैन बिल जांचें",
     btnAiAddRow: "+ नई पंक्ति जोड़ें",
-    btnSaveAllScanned: "सभी स्टॉक में सेव करें"
+    btnSaveAllScanned: "सभी स्टॉक में सेव करें",
+    billSelectCustomerTitle: "दुकानदार / ग्राहक चुनें",
+    btnBillNewCust: "नया ग्राहक",
+    btnChange: "बदलें",
+    billAiParchiTitle: "AI पर्ची रीडर",
+    billAiParchiSub: "पर्ची स्कैन करें या बोलकर आइटम जोड़ें",
+    btnBillParchiCamera: "कैमरा स्कैन",
+    btnBillParchiGallery: "फोटो अपलोड",
+    btnBillVoiceMic: "बोलकर जोड़ें (Mic)",
+    billParchiScanningText: "पर्ची पढ़कर लाइव स्टॉक से मिलाया जा रहा है...",
+    billParchiModalTitle: "स्कैन पर्ची जांचें",
+    btnAddAllToBill: "✓ सभी बिल में जोड़ें"
   },
   punjabi: {
     appSubtitle: "ਹੋਲਸੇਲ ਆਟੋਮੇਸ਼ਨ ਐਪ",
@@ -11023,7 +11576,18 @@ const i18nDict = {
     aiScanningText: "ਬਿੱਲ ਦੇ ਆਈਟਮ ਅਤੇ ਰੇਟ ਪੜ੍ਹੇ ਜਾ ਰਹੇ ਹਨ...",
     aiReviewTitle: "ਸਕੈਨ ਬਿੱਲ ਜਾਂਚੋ",
     btnAiAddRow: "+ ਨਵੀਂ ਲਾਈਨ ਜੋੜੋ",
-    btnSaveAllScanned: "ਸਾਰੇ ਸਟਾਕ ਵਿੱਚ ਸੇਵ ਕਰੋ"
+    btnSaveAllScanned: "ਸਾਰੇ ਸਟਾਕ ਵਿੱਚ ਸੇਵ ਕਰੋ",
+    billSelectCustomerTitle: "ਦੁਕਾਨਦਾਰ / ਗਾਹਕ ਚੁਣੋ",
+    btnBillNewCust: "ਨਵਾਂ ਗਾਹਕ",
+    btnChange: "ਬਦਲੋ",
+    billAiParchiTitle: "AI ਪਰਚੀ ਰੀਡਰ",
+    billAiParchiSub: "ਪਰਚੀ ਸਕੈਨ ਕਰੋ ਜਾਂ ਬੋਲ ਕੇ ਆਈਟਮ ਜੋੜੋ",
+    btnBillParchiCamera: "ਕੈਮਰਾ ਸਕੈਨ",
+    btnBillParchiGallery: "ਫੋਟੋ ਅਪਲੋਡ",
+    btnBillVoiceMic: "ਬੋਲ ਕੇ ਜੋੜੋ (Mic)",
+    billParchiScanningText: "ਪਰਚੀ ਪੜ੍ਹ ਕੇ ਲਾਈਵ ਸਟਾਕ ਨਾਲ ਮਿਲਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...",
+    billParchiModalTitle: "ਸਕੈਨ ਪਰਚੀ ਜਾਂਚੋ",
+    btnAddAllToBill: "✓ ਸਾਰੇ ਬਿੱਲ ਵਿੱਚ ਜੋੜੋ"
   }
 };
 
@@ -16070,6 +16634,101 @@ function renderBillCustAutocomplete() {
   listEl.classList.remove('hidden');
 }
 
+function renderBillSelectedCustomerBanner(name, phone, city, due) {
+  const banner = document.getElementById('billSelectedCustBanner');
+  const grid = document.getElementById('billCustomerInputsGrid');
+  const cleanName = String(name || '').trim();
+  if (!banner || !grid) return;
+  if (!cleanName) {
+    banner.classList.add('hidden');
+    grid.classList.remove('hidden');
+    return;
+  }
+  const avatarEl = document.getElementById('billSelectedCustAvatar');
+  const nameEl = document.getElementById('billSelectedCustName');
+  const metaEl = document.getElementById('billSelectedCustMeta');
+  const dueEl = document.getElementById('billSelectedCustDuePill');
+  const dueNum = Number(due || 0) || 0;
+  if (avatarEl) avatarEl.innerText = cleanName.charAt(0).toUpperCase();
+  if (nameEl) nameEl.innerText = cleanName;
+  if (metaEl) metaEl.innerText = [phone, city].filter(Boolean).join(' • ') || 'Customer Selected';
+  if (dueEl) {
+    dueEl.innerText = dueNum > 0 ? `Due: ₹${dueNum}` : '₹0 Due';
+    dueEl.classList.toggle('has-due', dueNum > 0);
+  }
+  banner.classList.remove('hidden');
+  grid.classList.add('hidden');
+  toggleBillQuickNewCustomer(false);
+}
+
+function changeBillCustomer() {
+  const banner = document.getElementById('billSelectedCustBanner');
+  const grid = document.getElementById('billCustomerInputsGrid');
+  if (banner) banner.classList.add('hidden');
+  if (grid) grid.classList.remove('hidden');
+  const inp = document.getElementById('billCustName');
+  if (inp) {
+    inp.focus();
+    if (typeof inp.select === 'function') inp.select();
+  }
+}
+
+function toggleBillQuickNewCustomer(forceState) {
+  const form = document.getElementById('billQuickNewCustForm');
+  const grid = document.getElementById('billCustomerInputsGrid');
+  if (!form) return;
+  const shouldOpen = typeof forceState === 'boolean' ? forceState : form.classList.contains('hidden');
+  form.classList.toggle('hidden', !shouldOpen);
+  if (shouldOpen) {
+    if (grid) grid.classList.add('hidden');
+    const nameEl = document.getElementById('quickBillCustName');
+    const mainVal = String(document.getElementById('billCustName')?.value || '').trim();
+    if (nameEl) {
+      if (mainVal && !customers[mainVal]) nameEl.value = mainVal;
+      nameEl.focus();
+    }
+  } else {
+    const banner = document.getElementById('billSelectedCustBanner');
+    if (grid && (!banner || banner.classList.contains('hidden'))) {
+      grid.classList.remove('hidden');
+    }
+  }
+}
+
+function saveQuickBillCustomer() {
+  if (!requirePermission('addUdhaar', '🔒 Add Udhaar / Jama permission required from Owner!')) return;
+  const nameEl = document.getElementById('quickBillCustName');
+  const phoneEl = document.getElementById('quickBillCustPhone');
+  const cityEl = document.getElementById('quickBillCustCity');
+  const name = String(nameEl?.value || '').trim();
+  const phone = normalizeContactMobile(phoneEl?.value || '') || String(phoneEl?.value || '').trim();
+  const city = String(cityEl?.value || '').trim();
+  if (!name || !phone) {
+    showToast('Customer name aur 10-digit mobile number zaroori hai', true);
+    if (!name && nameEl) nameEl.focus();
+    else if (phoneEl) phoneEl.focus();
+    return;
+  }
+  const existingDue = Number(customers[name]?.due || 0) || 0;
+  customers[name] = { name, phone, city, due: existingDue, updatedAt: new Date().toISOString() };
+  saveAll();
+  if (nameEl) nameEl.value = '';
+  if (phoneEl) phoneEl.value = '';
+  if (cityEl) cityEl.value = '';
+  const billNameEl = document.getElementById('billCustName');
+  const billPhoneEl = document.getElementById('billCustPhone');
+  const billAddrEl = document.getElementById('billCustAddress');
+  const billDueEl = document.getElementById('billCustOldDue');
+  if (billNameEl) billNameEl.value = name;
+  if (billPhoneEl) billPhoneEl.value = phone;
+  if (billAddrEl) billAddrEl.value = city;
+  if (billDueEl) billDueEl.innerText = '₹ ' + existingDue;
+  toggleBillQuickNewCustomer(false);
+  renderBillSelectedCustomerBanner(name, phone, city, existingDue);
+  triggerAppFeedback('success');
+  showToast(`✓ Customer Selected • ${name}`);
+}
+
 function selectBillCustAutocomplete(idx) {
   const pick = billCustAcMatches[idx];
   if (!pick) return;
@@ -16077,6 +16736,7 @@ function selectBillCustAutocomplete(idx) {
   if (inp) inp.value = pick.name;
   onCustomerSelect();
   hideBillCustAutocomplete();
+  renderBillSelectedCustomerBanner(pick.name, pick.phone, pick.city, pick.due || 0);
   const itemInp = document.getElementById('billItemSearchInput');
   if (itemInp) itemInp.focus();
 }
@@ -18778,12 +19438,13 @@ function renderCurrentInvoiceTable() {
   } else {
     currentInvoiceItems.forEach((it, idx) => {
       grand += it.amount;
+      const unmatchedHtml = it.unmatched ? `<span class="bill-unmatched-badge" title="Not matched in Live Stock">⚠️ New / Unmatched</span>` : '';
       tbody.innerHTML += `
         <tr>
           <td class="center" style="font-weight:700;">${idx + 1}</td>
-          <td style="font-weight:700;">${escapeHtml(it.item)}</td>
-          <td class="center" style="font-weight:700;">${it.qty}${it.unit && it.unit !== 'PC' ? ' ' + escapeHtml(it.unit) : ''}</td>
-          <td class="num">₹${it.rate}</td>
+          <td style="font-weight:700;"><span onclick="editInvoiceItem(${idx})" style="cursor:pointer;">${escapeHtml(it.item)}</span>${unmatchedHtml}</td>
+          <td class="center" style="font-weight:700;"><span onclick="editInvoiceItem(${idx})" class="bill-cell-editable" title="Tap to edit qty">${it.qty}${it.unit && it.unit !== 'PC' ? ' ' + escapeHtml(it.unit) : ''}</span></td>
+          <td class="num"><span onclick="editInvoiceItem(${idx})" class="bill-cell-editable" title="Tap to edit rate">₹${it.rate}</span></td>
           <td class="num" style="font-weight:800;">₹${it.amount}</td>
           <td class="center">
             <div class="compact-inv-actions">
@@ -18854,7 +19515,7 @@ function generateAndSaveBill() {
   }
 
   const grandTotal = currentInvoiceItems.reduce((sum, i) => sum + i.amount, 0);
-  const paidInput = document.getElementById('billPaidAmount').value.trim();
+  const paidInput = String(document.getElementById('billPaidAmount').value ?? '').trim();
   const paid = paidInput === '' ? grandTotal : parseFloat(paidInput);
   const dueThisBill = Math.max(0, grandTotal - paid);
   const now = new Date();
@@ -19017,6 +19678,7 @@ function startNextBillFromSuccess() {
   });
   const oldDueEl = document.getElementById('billCustOldDue');
   if (oldDueEl) oldDueEl.innerText = '₹ 0';
+  renderBillSelectedCustomerBanner('', '', '', 0);
   closeSlidePage('pageBillSuccess');
   openNewBillPage();
 }
@@ -19981,6 +20643,7 @@ document.addEventListener('click', (e) => {
   else if (e.target.id === 'collectPaymentModal') closeCollectPaymentModal();
   else if (e.target.id === 'customerKhataModal') closeCustomerKhataModal();
   else if (e.target.id === 'aiScanReviewModal') closeAiScanReviewModal();
+  else if (e.target.id === 'billParchiReviewModal') closeBillParchiReviewModal();
   else if (e.target.classList.contains('modal-backdrop')) e.target.classList.add('hidden');
   if (!e.target?.closest?.('.lock-lang-wrap')) {
     const langMenu = document.getElementById('lockLangMenu');
@@ -20588,6 +21251,858 @@ function initAppLaunchSplash() {
   setTimeout(() => {
     dismissAppLaunchSplash();
   }, 850);
+}
+
+// ==================== NEW BILL: SMART STOCK MATCHER, AI PARCHI READER & HINDI VOICE BILLING ====================
+const DEVANAGARI_DIGITS = { '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9' };
+const DEVANAGARI_VOWELS = {
+  'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'ee', 'उ': 'u', 'ऊ': 'oo',
+  'ऋ': 'ri', 'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au',
+};
+const DEVANAGARI_MATRAS = {
+  'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri',
+  'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au', 'ं': 'n', 'ँ': 'n', 'ः': 'h', '्': '',
+};
+const DEVANAGARI_CONSONANTS = {
+  'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'n',
+  'च': 'ch', 'छ': 'chh', 'ज': 'j', 'झ': 'jh', 'ञ': 'n',
+  'ट': 't', 'ठ': 'th', 'ड': 'd', 'ढ': 'dh', 'ण': 'n',
+  'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n',
+  'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm',
+  'य': 'y', 'र': 'r', 'ल': 'l', 'व': 'v',
+  'श': 'sh', 'ष': 'sh', 'स': 's', 'ह': 'h', 'ळ': 'l',
+};
+const DEVANAGARI_NUKTA_MAP = {
+  'क': 'k', 'ख': 'kh', 'ग': 'g', 'ज': 'z', 'ड': 'd', 'ढ': 'dh', 'फ': 'f', 'य': 'y',
+};
+
+function transliterateDevanagariToLatin(input) {
+  const s = String(input || '');
+  if (!s) return '';
+  let out = '';
+  for (let i = 0; i < s.length; i += 1) {
+    const ch = s[i];
+    if (DEVANAGARI_DIGITS[ch] !== undefined) {
+      out += DEVANAGARI_DIGITS[ch];
+      continue;
+    }
+    if (DEVANAGARI_VOWELS[ch]) {
+      out += DEVANAGARI_VOWELS[ch];
+      continue;
+    }
+    if (DEVANAGARI_MATRAS[ch] !== undefined) {
+      out += DEVANAGARI_MATRAS[ch];
+      continue;
+    }
+    if (ch === '़') continue;
+    if (DEVANAGARI_CONSONANTS[ch]) {
+      let lat = DEVANAGARI_CONSONANTS[ch];
+      let nextIdx = i + 1;
+      if (s[nextIdx] === '़') {
+        lat = DEVANAGARI_NUKTA_MAP[ch] || lat;
+        i += 1;
+        nextIdx = i + 1;
+      }
+      out += lat;
+      const nextCh = s[nextIdx] || '';
+      const hasMatraOrHalant = DEVANAGARI_MATRAS[nextCh] !== undefined;
+      if (!hasMatraOrHalant && DEVANAGARI_CONSONANTS[nextCh]) {
+        // Add implicit 'a' only before another consonant
+        const afterNext = s[nextIdx + 1] || '';
+        const isLastSimpleWord = i === 0 && !DEVANAGARI_CONSONANTS[afterNext];
+        if (!isLastSimpleWord || DEVANAGARI_CONSONANTS[nextCh]) {
+          out += 'a';
+        }
+      }
+      continue;
+    }
+    out += ch;
+  }
+  return out;
+}
+
+function phoneticItemWordKey(word) {
+  let w = transliterateDevanagariToLatin(String(word || '')).toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!w) return '';
+  w = w
+    .replace(/aa+/g, 'a')
+    .replace(/ee+/g, 'i')
+    .replace(/ii+/g, 'i')
+    .replace(/oo+/g, 'u')
+    .replace(/uu+/g, 'u')
+    .replace(/ph/g, 'f')
+    .replace(/w/g, 'v')
+    .replace(/z/g, 'j')
+    .replace(/(.)\1+/g, '$1');
+  return w;
+}
+
+function phoneticConsonantSkeleton(word) {
+  const pk = phoneticItemWordKey(word);
+  if (!pk) return '';
+  return pk.replace(/[aeiou]/g, '') || pk;
+}
+
+function editDistanceAtMostOne(a, b) {
+  if (a === b) return true;
+  const la = a.length;
+  const lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let diffs = 0;
+  while (i < la && j < lb) {
+    if (a[i] === b[j]) {
+      i += 1;
+      j += 1;
+    } else {
+      diffs += 1;
+      if (diffs > 1) return false;
+      if (la > lb) i += 1;
+      else if (lb > la) j += 1;
+      else { i += 1; j += 1; }
+    }
+  }
+  return diffs + (la - i) + (lb - j) <= 1;
+}
+
+function extractItemNameTokensAndNumbers(rawName) {
+  const lat = transliterateDevanagariToLatin(String(rawName || '')).toLowerCase();
+  const clean = lat.replace(/₹|rs\.?|\/-|rupaye|rupees|wale|wali|wala/gi, ' ');
+  const parts = clean.split(/[^a-z0-9.]+/).filter(Boolean);
+  const words = [];
+  const nums = [];
+  parts.forEach((p) => {
+    if (/^\d+(?:\.\d+)?$/.test(p)) {
+      nums.push(String(parseFloat(p)));
+    } else {
+      words.push(p);
+    }
+  });
+  return { words, nums, lat };
+}
+
+function matchStockItemSmart(queryName, priceHint = 0) {
+  const cleanQuery = String(queryName || '').trim();
+  const hintNum = Number(priceHint || 0) || 0;
+  const hintStr = hintNum > 0 ? String(Math.round((hintNum + Number.EPSILON) * 100) / 100) : '';
+  const invKeys = Object.keys(inventory || {});
+  if (!cleanQuery || invKeys.length === 0) {
+    return {
+      isMatched: false,
+      matchedKey: '',
+      item: cleanQuery,
+      saleRate: hintNum > 0 ? hintNum : 0,
+      unit: 'Pcs',
+      bal: 0,
+      score: 0,
+    };
+  }
+
+  const exactDirect = invKeys.find((k) => k.toLowerCase() === cleanQuery.toLowerCase());
+  if (exactDirect && inventory[exactDirect]) {
+    const d = inventory[exactDirect];
+    return {
+      isMatched: true,
+      matchedKey: exactDirect,
+      item: exactDirect,
+      saleRate: Number(d.saleRate || 0) || hintNum,
+      unit: normalizeStockUnit(d.badiUnit || d.unit || 'Pcs'),
+      bal: Math.max(0, (d.totalIn || 0) - (d.sold || 0)),
+      score: 1200,
+    };
+  }
+
+  const qInfo = extractItemNameTokensAndNumbers(cleanQuery);
+  const qWords = qInfo.words.filter((w) => !/^(ke|ka|ki)$/.test(w));
+  const qCodeNums = qInfo.nums.filter((n) => n !== hintStr);
+  const effectivePriceHint = hintStr || (qWords.length > 0 && qInfo.nums.length === 1 ? qInfo.nums[0] : '');
+
+  let best = null;
+  invKeys.forEach((k) => {
+    const d = inventory[k];
+    if (!d) return;
+    const invInfo = extractItemNameTokensAndNumbers(k);
+    let score = 0;
+    let nameHits = 0;
+
+    qWords.forEach((qw) => {
+      const qpk = phoneticItemWordKey(qw);
+      const qsk = phoneticConsonantSkeleton(qw);
+      let wordBest = 0;
+      invInfo.words.forEach((iw) => {
+        const ipk = phoneticItemWordKey(iw);
+        const isk = phoneticConsonantSkeleton(iw);
+        if (qpk && ipk && qpk === ipk) {
+          wordBest = Math.max(wordBest, 500);
+        } else if (qsk && isk && qsk.length >= 2 && qsk === isk) {
+          wordBest = Math.max(wordBest, 430);
+        } else if (qpk && ipk && qpk.length >= 3 && (ipk.startsWith(qpk) || qpk.startsWith(ipk))) {
+          wordBest = Math.max(wordBest, 360);
+        } else if (qpk && ipk && qpk.length >= 4 && editDistanceAtMostOne(qpk, ipk)) {
+          wordBest = Math.max(wordBest, 340);
+        }
+      });
+      if (wordBest > 0) nameHits += 1;
+      score += wordBest;
+    });
+
+    qCodeNums.forEach((cn) => {
+      if (invInfo.nums.includes(cn)) {
+        nameHits += 1;
+        score += 480;
+      } else {
+        score -= 180;
+      }
+    });
+
+    if (effectivePriceHint) {
+      if (invInfo.nums.includes(effectivePriceHint)) {
+        score += 550;
+      } else if (invInfo.nums.length > 0) {
+        score -= 450;
+      } else if (Number(d.saleRate) === Number(effectivePriceHint)) {
+        score += 200;
+      }
+    }
+
+    const totalNameTargets = qWords.length + qCodeNums.length;
+    if (totalNameTargets === 0 || nameHits === 0) return;
+    if (nameHits === totalNameTargets) score += 120;
+
+    const bal = (d.totalIn || 0) - (d.sold || 0);
+    if (bal > 0) score += 10;
+
+    if (!best || score > best.score || (score === best.score && k.length < best.matchedKey.length)) {
+      best = {
+        isMatched: score >= 400,
+        matchedKey: k,
+        item: k,
+        saleRate: Number(d.saleRate || 0) || hintNum,
+        unit: normalizeStockUnit(d.badiUnit || d.unit || 'Pcs'),
+        bal: Math.max(0, bal),
+        score,
+      };
+    }
+  });
+
+  if (best && best.isMatched) return best;
+  return {
+    isMatched: false,
+    matchedKey: '',
+    item: cleanQuery,
+    saleRate: hintNum > 0 ? hintNum : 0,
+    unit: 'Pcs',
+    bal: 0,
+    score: best ? best.score : 0,
+  };
+}
+
+// ==================== MULTI-ITEM HINDI / HINGLISH VOICE PARSER ====================
+const VOICE_NUMBER_WORDS = {
+  'एक': 1, 'ek': 1, 'one': 1,
+  'दो': 2, 'do': 2, 'two': 2,
+  'तीन': 3, 'teen': 3, 'tin': 3, 'three': 3,
+  'चार': 4, 'char': 4, 'chaar': 4, 'four': 4,
+  'पांच': 5, 'पाँच': 5, 'paanch': 5, 'panch': 5, 'five': 5,
+  'छह': 6, 'छः': 6, 'छ': 6, 'chhe': 6, 'che': 6, 'chhah': 6, 'six': 6,
+  'सात': 7, 'saat': 7, 'sat': 7, 'seven': 7,
+  'आठ': 8, 'aath': 8, 'ath': 8, 'eight': 8,
+  'नौ': 9, 'nau': 9, 'nine': 9,
+  'दस': 10, 'das': 10, 'ten': 10,
+  'ग्यारह': 11, 'gyarah': 11, 'eleven': 11,
+  'बारह': 12, 'barah': 12, 'twelve': 12,
+  'पंद्रह': 15, 'pandrah': 15, 'fifteen': 15,
+  'बीस': 20, 'bees': 20, 'twenty': 20,
+  'पच्चीस': 25, 'pachchis': 25, 'pachis': 25,
+  'तीस': 30, 'tees': 30, 'thirty': 30,
+  'चालीस': 40, 'chalis': 40, 'forty': 40,
+  'पचास': 50, 'pachas': 50, 'fifty': 50,
+  'सौ': 100, 'sau': 100, 'hundred': 100,
+};
+
+const VOICE_PRICE_SUFFIXES = new Set([
+  'wale', 'wali', 'wala', 'ke', 'ka', 'ki', 'rupaye', 'rupay', 'rupee', 'rupees', 'rs',
+  'वाले', 'वाली', 'वाला', 'के', 'का', 'की', 'रुपये', 'रुपए', 'रुपया', 'रु',
+]);
+
+function mapVoiceUnitWord(tok) {
+  const low = String(tok || '').toLowerCase();
+  if (/^(case|cases|peti|पेटी|पेटियां|पेटीयाँ)$/.test(low)) return 'Case';
+  if (/^(box|boxes|dabba|dabbe|baksa|बॉक्स|डब्बा|डब्बे|बक्सा)$/.test(low)) return 'Box';
+  if (/^(bora|bori|boraa|बोरा|बोरी|बोरियां)$/.test(low)) return 'Bora';
+  if (/^(bag|bags|thaila|बैग|थैला)$/.test(low)) return 'Bag';
+  if (/^(tin|tins|टिन)$/.test(low)) return 'Tin';
+  if (/^(ptt|पीटीटी)$/.test(low)) return 'PTT';
+  if (/^(pc|pcs|piece|pieces|nag|पीस|नग)$/.test(low)) return 'Pcs';
+  if (/^(kg|kgs|kilo|kilogram|kilograms|किलो)$/.test(low)) return 'Kg';
+  if (/^(jar|jars|जार)$/.test(low)) return 'Jar';
+  if (/^(ltr|liter|liters|litre|litres|लीटर)$/.test(low)) return 'Ltr';
+  if (/^(pkt|pkts|packet|packets|pack|packs|पैक|पैकेट|पुड़िया)$/.test(low)) return 'PKT';
+  return '';
+}
+
+function parseVoiceClauseItem(clauseText) {
+  const prepped = String(clauseText || '')
+    .replace(/[०-९]/g, (d) => DEVANAGARI_DIGITS[d] || d)
+    .replace(/₹/g, ' ₹ ')
+    .replace(/\/-/g, ' ')
+    .replace(/(\d)(rs|rupaye|wale|wali|wala|ke|ka|ki)\b/gi, '$1 $2')
+    .trim();
+  const rawTokens = prepped.split(/\s+/).filter(Boolean);
+  if (!rawTokens.length) return null;
+
+  const unitMapped = rawTokens.map((tok) => mapVoiceUnitWord(tok));
+  const numValues = rawTokens.map((tok, idx) => {
+    if (/^\d+(?:\.\d+)?$/.test(tok)) return parseFloat(tok);
+    const low = tok.toLowerCase();
+    // 'tin' means 3 in Hinglish ONLY when not acting as the Tin unit
+    if (low === 'tin' && unitMapped[idx] === 'Tin' && idx > 0) return null;
+    if (VOICE_NUMBER_WORDS[tok] !== undefined) return VOICE_NUMBER_WORDS[tok];
+    if (VOICE_NUMBER_WORDS[low] !== undefined) return VOICE_NUMBER_WORDS[low];
+    return null;
+  });
+
+  const isPriceToken = new Array(rawTokens.length).fill(false);
+  for (let i = 0; i < rawTokens.length; i += 1) {
+    if (numValues[i] === null) continue;
+    const prev = (rawTokens[i - 1] || '').toLowerCase();
+    const next = (rawTokens[i + 1] || '').toLowerCase();
+    if (prev === '₹' || prev === 'rs' || prev === 'rupaye' || prev === 'रुपये' || prev === 'रुपए') {
+      isPriceToken[i] = true;
+    } else if (VOICE_PRICE_SUFFIXES.has(next)) {
+      isPriceToken[i] = true;
+    }
+  }
+
+  let qty = 0;
+  let qtyIdx = -1;
+  let unit = '';
+  let unitIdx = -1;
+
+  for (let i = 0; i < rawTokens.length; i += 1) {
+    if (unitMapped[i]) {
+      unit = unitMapped[i];
+      unitIdx = i;
+      if (i > 0 && numValues[i - 1] !== null && !isPriceToken[i - 1]) {
+        qty = numValues[i - 1];
+        qtyIdx = i - 1;
+      }
+    }
+  }
+
+  if (qtyIdx === -1) {
+    for (let i = rawTokens.length - 1; i >= 0; i -= 1) {
+      if (numValues[i] !== null && !isPriceToken[i]) {
+        // If followed by price/unit already checked; avoid stealing leading product code like 502 if another qty exists
+        qty = numValues[i];
+        qtyIdx = i;
+        break;
+      }
+    }
+  }
+  if (qty <= 0) qty = 1;
+
+  let priceHint = 0;
+  const nameTokens = [];
+  for (let i = 0; i < rawTokens.length; i += 1) {
+    const tok = rawTokens[i];
+    const low = tok.toLowerCase();
+    if (i === qtyIdx || i === unitIdx) continue;
+    if (tok === '₹' || VOICE_PRICE_SUFFIXES.has(low)) continue;
+    if (isPriceToken[i] && numValues[i] !== null) {
+      priceHint = numValues[i];
+      nameTokens.push(String(numValues[i]));
+      continue;
+    }
+    nameTokens.push(tok);
+  }
+
+  const cleanName = nameTokens.join(' ').trim();
+  if (!cleanName) return null;
+  const matched = matchStockItemSmart(cleanName, priceHint);
+  const resolvedUnit = unit || (matched.isMatched ? matched.unit : 'Pcs');
+  return {
+    spokenQuery: cleanName,
+    item: matched.isMatched ? matched.matchedKey : cleanName,
+    qty: Math.max(1, Math.round(qty)),
+    rate: Number(matched.saleRate || 0),
+    unit: resolvedUnit === 'Pcs' ? 'PC' : resolvedUnit,
+    unitDisplay: resolvedUnit,
+    priceHint,
+    bal: matched.bal,
+    isMatched: matched.isMatched,
+    unmatched: !matched.isMatched,
+  };
+}
+
+function splitVoiceBreathSegments(clause) {
+  const prepped = String(clause || '')
+    .replace(/[०-९]/g, (d) => DEVANAGARI_DIGITS[d] || d)
+    .replace(/₹/g, ' ₹ ')
+    .replace(/\/-/g, ' ')
+    .trim();
+  const toks = prepped.split(/\s+/).filter(Boolean);
+  if (toks.length < 4) return [clause];
+
+  const out = [];
+  let buf = [];
+  let sawNameToken = false;
+
+  for (let i = 0; i < toks.length; i += 1) {
+    const tok = toks[i];
+    const low = tok.toLowerCase();
+    const isNum = /^\d+(?:\.\d+)?$/.test(tok) || VOICE_NUMBER_WORDS[tok] !== undefined || VOICE_NUMBER_WORDS[low] !== undefined;
+    const prev = (toks[i - 1] || '').toLowerCase();
+    const next = (toks[i + 1] || '').toLowerCase();
+    const isPrice = isNum && (prev === '₹' || prev === 'rs' || VOICE_PRICE_SUFFIXES.has(next));
+    const unitAfter = mapVoiceUnitWord(next);
+
+    buf.push(tok);
+    if ((!isNum && tok !== '₹' && !VOICE_PRICE_SUFFIXES.has(low) && !mapVoiceUnitWord(tok)) || isPrice) {
+      sawNameToken = true;
+    }
+
+    if (sawNameToken && isNum && !isPrice) {
+      let endIdx = i;
+      if (unitAfter) {
+        buf.push(toks[i + 1]);
+        i += 1;
+        endIdx = i;
+      }
+      if (endIdx < toks.length - 1) {
+        out.push(buf.join(' '));
+        buf = [];
+        sawNameToken = false;
+      }
+    }
+  }
+  if (buf.length) out.push(buf.join(' '));
+  return out.filter(Boolean);
+}
+
+function parseHindiVoiceBillingText(transcript) {
+  const raw = String(transcript || '').trim();
+  if (!raw) return [];
+  const primaryParts = raw
+    .split(/[,;\n|]+|(?:^|\s)(?:aur|और|tatha|तथा|evam|एवं|fir|phir|फिर|plus)(?=\s|$)/i)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const clauses = [];
+  primaryParts.forEach((p) => {
+    splitVoiceBreathSegments(p).forEach((sub) => clauses.push(sub));
+  });
+
+  return clauses.map((c) => parseVoiceClauseItem(c)).filter(Boolean);
+}
+
+let billVoiceRecognition = null;
+let billVoiceListening = false;
+let billVoiceLastTranscript = '';
+
+function setBillVoiceUiState(listening, transcriptText) {
+  billVoiceListening = Boolean(listening);
+  const micBtn = document.getElementById('btnBillVoiceMic');
+  const inlineMic = document.getElementById('btnBillInlineVoiceMic');
+  const pill = document.getElementById('billVoiceTranscriptPill');
+  const txtEl = document.getElementById('billVoiceTranscriptText');
+  if (micBtn) micBtn.classList.toggle('listening', billVoiceListening);
+  if (inlineMic) inlineMic.classList.toggle('listening', billVoiceListening);
+  if (pill) pill.classList.toggle('hidden', !billVoiceListening);
+  if (txtEl && transcriptText !== undefined) {
+    txtEl.innerText = transcriptText || 'Listening in Hindi / Hinglish...';
+  }
+}
+
+function applyBillVoiceTranscript(transcript) {
+  const parsed = parseHindiVoiceBillingText(transcript);
+  if (!parsed.length) {
+    showToast('Item samajh nahi aaya — jaise bolein: "शिव 9 वाले तीन"', true);
+    return [];
+  }
+  parsed.forEach((it) => {
+    currentInvoiceItems.push({
+      item: it.item,
+      qty: it.qty,
+      rate: it.rate,
+      amount: it.qty * it.rate,
+      unit: it.unit,
+      unmatched: Boolean(it.unmatched),
+      fromVoice: true,
+    });
+  });
+  renderCurrentInvoiceTable();
+  triggerAppFeedback('success');
+  const unmatchedCnt = parsed.filter((p) => p.unmatched).length;
+  const suffix = unmatchedCnt > 0 ? ` (${unmatchedCnt} new)` : '';
+  showToast(`🎙️ ${parsed.length} ${parsed.length === 1 ? 'item' : 'items'} bill mein jud gaye${suffix}`);
+  return parsed;
+}
+
+function stopBillVoiceMic() {
+  if (billVoiceRecognition) {
+    try { billVoiceRecognition.stop(); } catch {}
+  }
+  setBillVoiceUiState(false);
+}
+
+function toggleBillVoiceMic() {
+  if (!requirePermission('createBills', '🔒 Create Bills / Memo permission required from Owner!')) return;
+  if (billVoiceListening) {
+    stopBillVoiceMic();
+    return;
+  }
+  const SpeechCtor = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
+  if (!SpeechCtor) {
+    showToast('Voice Mic is not supported in this browser. Try Chrome / Safari iOS 14.5+.', true);
+    return;
+  }
+  try {
+    const rec = new SpeechCtor();
+    billVoiceRecognition = rec;
+    billVoiceLastTranscript = '';
+    rec.lang = 'hi-IN';
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+
+    setBillVoiceUiState(true, 'Listening (hi-IN)... Speak items now');
+
+    rec.onresult = (ev) => {
+      let fullText = '';
+      let isFinal = false;
+      for (let i = 0; i < (ev?.results?.length || 0); i += 1) {
+        const res = ev.results[i];
+        fullText += String(res?.[0]?.transcript || '') + ' ';
+        if (res?.isFinal) isFinal = true;
+      }
+      fullText = fullText.trim();
+      billVoiceLastTranscript = fullText;
+      setBillVoiceUiState(true, fullText || 'Listening...');
+      if (isFinal && fullText) {
+        billVoiceLastTranscript = '';
+        setBillVoiceUiState(false);
+        applyBillVoiceTranscript(fullText);
+      }
+    };
+
+    rec.onerror = (err) => {
+      setBillVoiceUiState(false);
+      const code = String(err?.error || '');
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        showToast('Microphone permission blocked. Please allow mic access.', true);
+      } else if (code !== 'no-speech' && code !== 'aborted') {
+        showToast('Voice error — please try again.', true);
+      }
+    };
+
+    rec.onend = () => {
+      const pending = billVoiceLastTranscript;
+      billVoiceLastTranscript = '';
+      setBillVoiceUiState(false);
+      if (pending) {
+        applyBillVoiceTranscript(pending);
+      }
+    };
+
+    rec.start();
+  } catch {
+    setBillVoiceUiState(false);
+    showToast('Could not start microphone. Please allow mic permission.', true);
+  }
+}
+
+// ==================== NEW BILL: AI PARCHI READER + MINI UNIT DRAWER ====================
+let billParchiItemsState = [];
+let billParchiActiveUnitIdx = -1;
+let billParchiCustHintName = '';
+
+function triggerBillParchiScan(source) {
+  if (!requirePermission('createBills', '🔒 Create Bills / Memo permission required from Owner!')) return;
+  const inputId = source === 'camera' ? 'billParchiCameraInput' : 'billParchiGalleryInput';
+  const input = document.getElementById(inputId);
+  if (input) input.click();
+}
+
+async function postParchiScanWithSilentRetry(payload, maxRetries = 2) {
+  let attempt = 0;
+  while (true) {
+    let res;
+    let data = {};
+    try {
+      res = await fetch('/api/scan-parchi', {
+        method: 'POST',
+        headers: getBackendAuthHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(payload),
+      });
+      data = await res.json().catch(() => ({}));
+    } catch (networkErr) {
+      if (attempt < maxRetries) {
+        attempt += 1;
+        await new Promise((r) => setTimeout(r, 400 * attempt));
+        continue;
+      }
+      throw networkErr;
+    }
+
+    if (res.ok) return data;
+    if (AI_SCAN_TRANSIENT_STATUSES.has(res.status) && attempt < maxRetries) {
+      attempt += 1;
+      await new Promise((r) => setTimeout(r, 450 * attempt));
+      continue;
+    }
+    let msg = String(data.error || `AI Parchi Reader failed (HTTP ${res.status}).`);
+    if (data.details && !msg.includes(String(data.details))) msg += ` (${data.details})`;
+    throw new Error(msg);
+  }
+}
+
+async function handleBillParchiFileSelected(event) {
+  const file = event?.target?.files?.[0];
+  if (!file) return;
+  if (!requirePermission('createBills', '🔒 Create Bills / Memo permission required from Owner!')) return;
+
+  const loader = document.getElementById('billParchiLoader');
+  const camBtn = document.getElementById('btnBillParchiCamera');
+  const galBtn = document.getElementById('btnBillParchiGallery');
+  if (loader) loader.classList.remove('hidden');
+  if (camBtn) camBtn.disabled = true;
+  if (galBtn) galBtn.disabled = true;
+
+  try {
+    const { dataUrl, mimeType } = await compressStockScanImage(file);
+    const data = await postParchiScanWithSilentRetry({ imageBase64: dataUrl, mimeType }, 2);
+    openBillParchiReviewModal(data);
+    triggerAppFeedback('success');
+    showToast(`✓ ${(data.items || []).length} items read from parchi`);
+  } catch (err) {
+    const rawErr = String(err?.message || '').trim();
+    showToast(rawErr || 'Unable to read parchi photo. Please try again.', true, 6500);
+  } finally {
+    if (loader) loader.classList.add('hidden');
+    if (camBtn) camBtn.disabled = false;
+    if (galBtn) galBtn.disabled = false;
+    if (event?.target) event.target.value = '';
+  }
+}
+
+function openBillParchiReviewModal(scanResult = {}) {
+  billParchiCustHintName = String(scanResult.customerName || '').trim();
+  const hintBanner = document.getElementById('billParchiCustHintBanner');
+  const hintText = document.getElementById('billParchiCustHintText');
+  if (hintBanner && hintText) {
+    if (billParchiCustHintName) {
+      hintText.innerText = `Slip Name: ${billParchiCustHintName}`;
+      hintBanner.classList.remove('hidden');
+    } else {
+      hintBanner.classList.add('hidden');
+    }
+  }
+
+  billParchiItemsState = (Array.isArray(scanResult.items) ? scanResult.items : []).map((it) => {
+    const rawName = String(it.itemName || '').trim();
+    const priceHint = Number(it.priceHint || it.mrp || it.saleRate || 0) || 0;
+    const matched = matchStockItemSmart(rawName, priceHint);
+    const explicitUnit = it.unit ? normalizeStockUnit(it.unit) : '';
+    const unit = explicitUnit && explicitUnit !== 'Pcs' ? explicitUnit : (matched.isMatched ? matched.unit : (explicitUnit || 'Pcs'));
+    return {
+      itemName: matched.isMatched ? matched.matchedKey : rawName,
+      qty: Math.max(1, parseInt(it.qty || it.quantity || 1, 10) || 1),
+      unit,
+      saleRate: Number(matched.saleRate || priceHint || 0),
+      priceHint,
+      bal: matched.bal,
+      isMatched: matched.isMatched,
+    };
+  });
+
+  if (billParchiItemsState.length === 0) {
+    billParchiItemsState.push({ itemName: '', qty: 1, unit: 'Pcs', saleRate: 0, priceHint: 0, bal: 0, isMatched: false });
+  }
+
+  closeBillParchiUnitDrawer();
+  renderBillParchiItemsList();
+  const modal = document.getElementById('billParchiReviewModal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    setTimeout(() => modal.classList.add('open'), 10);
+  }
+}
+
+function closeBillParchiReviewModal() {
+  closeBillParchiUnitDrawer();
+  const modal = document.getElementById('billParchiReviewModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.classList.add('hidden');
+}
+
+function applyBillParchiCustHint() {
+  if (!billParchiCustHintName) return;
+  const custKey = Object.keys(customers || {}).find((c) => c.toLowerCase() === billParchiCustHintName.toLowerCase());
+  const chosen = custKey ? customers[custKey] : { name: billParchiCustHintName, phone: '', city: '', due: 0 };
+  const nameInp = document.getElementById('billCustName');
+  const phoneInp = document.getElementById('billCustPhone');
+  const addrInp = document.getElementById('billCustAddress');
+  if (nameInp) nameInp.value = chosen.name;
+  if (phoneInp && chosen.phone) phoneInp.value = chosen.phone;
+  if (addrInp && chosen.city) addrInp.value = chosen.city;
+  onCustomerSelect();
+  renderBillSelectedCustomerBanner(chosen.name, chosen.phone, chosen.city, chosen.due || 0);
+}
+
+function openBillParchiUnitDrawer(idx) {
+  billParchiActiveUnitIdx = idx;
+  const row = billParchiItemsState[idx];
+  const currUnit = normalizeStockUnit(row?.unit || 'Pcs');
+  const drawer = document.getElementById('parchiMiniUnitDrawer');
+  if (!drawer) return;
+  if (typeof drawer.querySelectorAll === 'function') {
+    drawer.querySelectorAll('[data-parchi-unit]').forEach((btn) => {
+      btn.classList?.toggle('active', (btn.dataset?.parchiUnit || '') === currUnit);
+    });
+  }
+  drawer.classList.remove('hidden');
+}
+
+function closeBillParchiUnitDrawer() {
+  billParchiActiveUnitIdx = -1;
+  const drawer = document.getElementById('parchiMiniUnitDrawer');
+  if (drawer) drawer.classList.add('hidden');
+}
+
+function selectBillParchiUnit(rawUnit) {
+  const unit = normalizeStockUnit(rawUnit || 'Pcs');
+  if (billParchiActiveUnitIdx >= 0 && billParchiItemsState[billParchiActiveUnitIdx]) {
+    billParchiItemsState[billParchiActiveUnitIdx].unit = unit;
+  }
+  closeBillParchiUnitDrawer();
+  renderBillParchiItemsList();
+}
+
+function updateBillParchiRowField(idx, field, val) {
+  const row = billParchiItemsState[idx];
+  if (!row) return;
+  if (field === 'itemName') {
+    row.itemName = String(val || '');
+    const matched = matchStockItemSmart(row.itemName, row.priceHint || 0);
+    row.isMatched = matched.isMatched;
+    row.bal = matched.bal;
+    if (matched.isMatched) {
+      row.saleRate = matched.saleRate;
+      const badgeEl = document.getElementById(`parchiMatchBadge_${idx}`);
+      const rateEl = document.getElementById(`parchiRateInput_${idx}`);
+      if (rateEl) rateEl.value = matched.saleRate;
+      if (badgeEl) {
+        badgeEl.className = 'ai-match-badge matched';
+        badgeEl.innerText = `✓ Bal: ${matched.bal}`;
+      }
+    } else {
+      const badgeEl = document.getElementById(`parchiMatchBadge_${idx}`);
+      if (badgeEl) {
+        badgeEl.className = 'ai-match-badge new';
+        badgeEl.innerText = '⚠️ Not in Stock';
+      }
+    }
+  } else if (field === 'qty') {
+    row.qty = Math.max(1, parseInt(val, 10) || 1);
+  } else if (field === 'saleRate') {
+    row.saleRate = Math.max(0, parseFloat(val) || 0);
+  }
+  const countEl = document.getElementById('billParchiReviewCount');
+  if (countEl) {
+    const validCnt = billParchiItemsState.filter((r) => String(r.itemName || '').trim()).length;
+    countEl.innerText = `${validCnt} ${validCnt === 1 ? 'item' : 'items'} ready for bill`;
+  }
+}
+
+function addEmptyBillParchiRow() {
+  billParchiItemsState.push({ itemName: '', qty: 1, unit: 'Pcs', saleRate: 0, priceHint: 0, bal: 0, isMatched: false });
+  renderBillParchiItemsList();
+}
+
+function removeBillParchiRow(idx) {
+  if (billParchiActiveUnitIdx === idx) closeBillParchiUnitDrawer();
+  billParchiItemsState.splice(idx, 1);
+  renderBillParchiItemsList();
+}
+
+function renderBillParchiItemsList() {
+  const listEl = document.getElementById('billParchiItemsList');
+  const countEl = document.getElementById('billParchiReviewCount');
+  if (countEl) {
+    const validCnt = billParchiItemsState.filter((r) => String(r.itemName || '').trim()).length;
+    countEl.innerText = `${validCnt} ${validCnt === 1 ? 'item' : 'items'} ready for bill`;
+  }
+  if (!listEl) return;
+
+  listEl.innerHTML = '';
+  if (!billParchiItemsState.length) {
+    listEl.innerHTML = `<div class="surface-card" style="box-shadow:none; text-align:center; color:var(--text-muted);">No items yet. Tap "+ Add Row" to add one.</div>`;
+    return;
+  }
+
+  billParchiItemsState.forEach((row, idx) => {
+    const unit = normalizeStockUnit(row.unit || 'Pcs');
+    const card = document.createElement('div');
+    card.className = 'ai-scan-row-card';
+    card.innerHTML = `
+      <div class="ai-scan-row-top">
+        <div style="flex:1; min-width:0;">
+          <input type="text" value="${escapeHtml(row.itemName)}" placeholder="Item Name *" oninput="updateBillParchiRowField(${idx}, 'itemName', this.value)" />
+        </div>
+        <span class="ai-match-badge ${row.isMatched ? 'matched' : 'new'}" id="parchiMatchBadge_${idx}">${row.isMatched ? `✓ Bal: ${row.bal}` : '⚠️ Not in Stock'}</span>
+        <button type="button" class="btn btn-danger btn-sm" onclick="removeBillParchiRow(${idx})" aria-label="Remove item">✕</button>
+      </div>
+      <div class="ai-scan-row-grid parchi-row-grid-3">
+        <div>
+          <label>Qty</label>
+          <input type="number" min="1" value="${row.qty}" oninput="updateBillParchiRowField(${idx}, 'qty', this.value)" />
+        </div>
+        <div>
+          <label>Unit</label>
+          <button type="button" class="btn btn-ghost btn-sm parchi-unit-trigger" onclick="openBillParchiUnitDrawer(${idx})">${escapeHtml(unit)} ▾</button>
+        </div>
+        <div>
+          <label>Sale Rate (₹)</label>
+          <input type="number" min="0" step="any" id="parchiRateInput_${idx}" value="${row.saleRate}" oninput="updateBillParchiRowField(${idx}, 'saleRate', this.value)" />
+        </div>
+      </div>
+    `;
+    listEl.appendChild(card);
+  });
+}
+
+function addAllParchiItemsToBill() {
+  if (!requirePermission('createBills', '🔒 Create Bills / Memo permission required from Owner!')) return;
+  const valid = billParchiItemsState.filter((r) => String(r.itemName || '').trim() && Number(r.qty) > 0);
+  if (!valid.length) {
+    showToast('Kam se kam 1 valid item add karein', true);
+    return;
+  }
+  valid.forEach((r) => {
+    const cleanName = String(r.itemName || '').trim();
+    const qty = Math.max(1, parseInt(r.qty, 10) || 1);
+    const rate = Math.max(0, Number(r.saleRate || 0));
+    const unitNorm = normalizeStockUnit(r.unit || 'Pcs');
+    const unitShort = unitNorm === 'Pcs' ? 'PC' : unitNorm;
+    const matchedKey = findMatchingInventoryKey(cleanName);
+    const itemKey = matchedKey || cleanName;
+    currentInvoiceItems.push({
+      item: itemKey,
+      qty,
+      rate,
+      amount: qty * rate,
+      unit: unitShort,
+      unmatched: !matchedKey,
+      fromParchi: true,
+    });
+  });
+  renderCurrentInvoiceTable();
+  closeBillParchiReviewModal();
+  triggerAppFeedback('success');
+  showToast(`✓ ${valid.length} ${valid.length === 1 ? 'item' : 'items'} added to bill`);
 }
 
 updateSupportLinks();
