@@ -3351,98 +3351,72 @@ input[type=number] {
 @keyframes dmToastSlideDown {
   from {
     opacity: 0;
-    transform: translateY(-14px) scale(0.96);
+    transform: translateX(-50%) translateY(-10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateX(-50%) translateY(0);
   }
 }
 
-.toast {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  background: #ECFDF5;
-  border: 1.5px solid #10B981;
-  color: #065F46;
-  border-radius: 16px;
-  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.25);
-  padding: 10px 18px;
-  max-width: 100%;
-  font-size: 0.84rem;
-  font-weight: 600;
-  animation: dmToastSlideDown 0.22s ease-out forwards;
-  transition: opacity 0.28s ease, transform 0.28s ease;
-}
-
-.toast.toast-leaving {
-  opacity: 0;
-  transform: translateY(-8px) scale(0.97);
-}
-
-.toast-icon-badge {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #10B981;
-  color: #FFFFFF;
-  display: grid;
-  place-items: center;
-  font-size: 0.82rem;
-  font-weight: 900;
-  flex-shrink: 0;
-}
-
-.toast-text-col {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.toast-title {
-  font-size: 0.86rem;
+.toast,
+.dm-floating-toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 4px 8px;
+  color: #16A34A;
+  font-size: 0.9rem;
   font-weight: 800;
-  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.94), 0 0 2px rgba(255, 255, 255, 0.9);
+  animation: dmToastSlideDown 0.2s ease-out forwards;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.toast-detail {
-  font-size: 0.77rem;
-  font-weight: 600;
-  opacity: 0.92;
-  margin-top: 1px;
-  word-break: break-word;
+.toast.toast-leaving,
+.dm-floating-toast.toast-leaving {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-6px);
 }
 
-.toast.error {
-  background: #FEF2F2;
-  border: 1.5px solid #EF4444;
-  color: #991B1B;
-  box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.22);
-}
-
-.toast.error .toast-icon-badge {
-  background: #EF4444;
+.toast.error,
+.dm-floating-toast.error {
+  color: #DC2626;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 html.dark-mode .toast,
-body.dark-mode .toast {
-  background: #064E3B !important;
-  border-color: #34D399 !important;
-  color: #ECFDF5 !important;
+body.dark-mode .toast,
+html.dark-mode .dm-floating-toast,
+body.dark-mode .dm-floating-toast {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #4ADE80 !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9), 0 0 3px rgba(0, 0, 0, 0.85) !important;
 }
 
 html.dark-mode .toast.error,
-body.dark-mode .toast.error {
-  background: rgba(248, 113, 113, 0.13) !important;
-  border-color: rgba(248, 113, 113, 0.28) !important;
-  color: #FCA5A5 !important;
-}
-
-html.dark-mode .toast.error .toast-icon-badge,
-body.dark-mode .toast.error .toast-icon-badge {
-  background: rgba(248, 113, 113, 0.24) !important;
-  color: #FCA5A5 !important;
+body.dark-mode .toast.error,
+html.dark-mode .dm-floating-toast.error,
+body.dark-mode .dm-floating-toast.error {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #F87171 !important;
 }
 
 .form-row {
@@ -7119,6 +7093,57 @@ body.dark-mode .bill-save-send-btn {
   box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22) !important;
 }
 
+.bill-input-enter-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bill-input-enter-wrap input.bill-has-enter-btn {
+  padding-right: 36px !important;
+}
+
+.bill-field-enter-btn {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid #BFDBFE;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.bill-field-enter-btn.add {
+  border-color: #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
+}
+
+html.dark-mode .bill-field-enter-btn,
+body.dark-mode .bill-field-enter-btn {
+  background: #172554 !important;
+  border-color: #2563EB !important;
+  color: #93C5FD !important;
+}
+
+html.dark-mode .bill-field-enter-btn.add,
+body.dark-mode .bill-field-enter-btn.add {
+  background: #064E3B !important;
+  border-color: #10B981 !important;
+  color: #6EE7B7 !important;
+}
+
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -8248,7 +8273,10 @@ body.dark-mode .bill-save-send-btn {
 
             <div class="form-group">
               <label data-i18n="lblQty" for="billItemQty">Quantity (PC)</label>
-              <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="done" id="billItemQty" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillQtyKeydown(event)" placeholder="Qty" class="fast-nav" />
+              <div class="bill-input-enter-wrap">
+                <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="next" id="billItemQty" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillQtyKeydown(event)" placeholder="Qty" class="fast-nav bill-has-enter-btn" />
+                <button type="button" id="btnBillQtyEnter" class="bill-field-enter-btn" onpointerdown="event.preventDefault();" onclick="advanceFromBillQty()" title="Next (Rate)" aria-label="Next to Rate">↵</button>
+              </div>
             </div>
 
             <div class="form-group">
@@ -8258,7 +8286,10 @@ body.dark-mode .bill-save-send-btn {
                   <span id="rateLockIcon">🔒</span>
                 </button>
               </div>
-              <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="done" id="billItemRate" onfocus="onBillRateFocusGuard()" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillRateKeydown(event)" placeholder="Rate" class="fast-nav" />
+              <div class="bill-input-enter-wrap">
+                <input type="text" inputmode="decimal" pattern="[0-9.]*" enterkeyhint="done" id="billItemRate" onfocus="onBillRateFocusGuard()" oninput="updateNewBillKeyboardAndAddBar()" onkeydown="onBillRateKeydown(event)" placeholder="Rate" class="fast-nav bill-has-enter-btn" />
+                <button type="button" id="btnBillRateEnter" class="bill-field-enter-btn add" onpointerdown="event.preventDefault();" onclick="addItemToCurrentInvoice()" title="Add Item" aria-label="Add Item to Bill">↵</button>
+              </div>
             </div>
 
             <div class="form-group" style="display:flex; gap:6px;">
@@ -8267,7 +8298,7 @@ body.dark-mode .bill-save-send-btn {
                   <line x1="12" y1="5" x2="12" y2="19"/>
                   <line x1="5" y1="12" x2="19" y2="12"/>
                 </svg>
-                <span id="btnAddItemText" data-i18n="btnAddItem">+ Add Item</span>
+                <span id="btnAddItemText" data-i18n="btnAddItemShort">Add Item</span>
               </button>
               <button type="button" onclick="cancelItemEdit()" id="btnCancelEdit" data-i18n="btnCancel" class="btn btn-ghost hidden">
                 Cancel
@@ -12666,26 +12697,70 @@ function parseToastContent(message, isError) {
   return { title: cleanDetail || raw, detail: '' };
 }
 
+let activeFloatingToastEl = null;
+let activeFloatingToastFadeTimer = null;
+let activeFloatingToastRemoveTimer = null;
+
+function updateActiveFloatingToastTop() {
+  if (!activeFloatingToastEl) return;
+  const vpTop = (typeof window !== 'undefined' && window.visualViewport) ? (Number(window.visualViewport.offsetTop) || 0) : 0;
+  if (activeFloatingToastEl.style) {
+    activeFloatingToastEl.style.top = `${Math.round(vpTop + 52)}px`;
+  }
+}
+
 function showToast(message, isError = false, durationMs) {
+  if (activeFloatingToastFadeTimer) {
+    clearTimeout(activeFloatingToastFadeTimer);
+    activeFloatingToastFadeTimer = null;
+  }
+  if (activeFloatingToastRemoveTimer) {
+    clearTimeout(activeFloatingToastRemoveTimer);
+    activeFloatingToastRemoveTimer = null;
+  }
+  if (activeFloatingToastEl && typeof activeFloatingToastEl.remove === 'function') {
+    activeFloatingToastEl.remove();
+  }
+  activeFloatingToastEl = null;
+
   const container = document.getElementById('toastContainer');
-  if (!container) return;
-  container.innerHTML = '';
+  if (container) container.innerHTML = '';
+
+  const mountTarget = (typeof document !== 'undefined' && document.body) ? document.body : container;
+  if (!mountTarget) return;
+
   const { title, detail } = parseToastContent(message, isError);
   const el = document.createElement('div');
-  el.className = `toast${isError ? ' error' : ''}`;
-  const iconGlyph = isError ? '!' : '✓';
-  el.innerHTML = `
-    <span class="toast-icon-badge" aria-hidden="true">${iconGlyph}</span>
-    <span class="toast-text-col">
-      <span class="toast-title">${escapeHtml(title)}</span>
-      ${detail ? `<span class="toast-detail">${escapeHtml(detail)}</span>` : ''}
-    </span>
-  `;
-  container.appendChild(el);
+  el.className = `toast dm-floating-toast${isError ? ' error' : ''}`;
+  const glyph = isError ? '⚠️' : '✓';
+  const lineText = `${glyph} ${title}${detail ? ' ' + detail : ''}`.trim();
+  el.innerHTML = escapeHtml(lineText);
+  el.innerText = lineText;
+
+  const vpTop = (typeof window !== 'undefined' && window.visualViewport) ? (Number(window.visualViewport.offsetTop) || 0) : 0;
+  if (el.style) {
+    el.style.position = 'fixed';
+    el.style.left = '50%';
+    el.style.top = `${Math.round(vpTop + 52)}px`;
+    el.style.transform = 'translateX(-50%)';
+    el.style.zIndex = '2147483647';
+    el.style.pointerEvents = 'none';
+    el.style.whiteSpace = 'nowrap';
+    el.style.background = 'transparent';
+    el.style.border = 'none';
+    el.style.boxShadow = 'none';
+    el.style.padding = '4px 8px';
+  }
+
+  mountTarget.appendChild(el);
+  activeFloatingToastEl = el;
   const ttl = typeof durationMs === 'number' ? durationMs : (isError ? 3600 : 2400);
-  setTimeout(() => {
+  activeFloatingToastFadeTimer = setTimeout(() => {
     if (el.classList) el.classList.add('toast-leaving');
-    setTimeout(() => el.remove(), 280);
+    activeFloatingToastRemoveTimer = setTimeout(() => {
+      if (typeof el.remove === 'function') el.remove();
+      if (activeFloatingToastEl === el) activeFloatingToastEl = null;
+    }, 280);
   }, ttl);
 }
 
@@ -15670,13 +15745,17 @@ function updateRoleUI() {
 // ==================== RATE LOCK SYSTEM ====================
 function updateRateLockUI() {
   const rateInput = document.getElementById('billItemRate');
+  const rateEnterBtn = document.getElementById('btnBillRateEnter');
   const lockIcon = document.getElementById('rateLockIcon');
   const lockText = document.getElementById('rateLockText');
   const lockBtn = document.getElementById('btnRateLock');
 
   if (isRateLocked) {
-    rateInput.readOnly = true;
-    rateInput.className = 'fast-nav locked-field';
+    if (rateInput) {
+      rateInput.readOnly = true;
+      rateInput.className = 'fast-nav bill-has-enter-btn locked-field';
+    }
+    if (rateEnterBtn) rateEnterBtn.classList.add('hidden');
     if (lockIcon) lockIcon.innerText = '🔒';
     if (lockText) lockText.innerText = '';
     if (lockBtn) {
@@ -15685,8 +15764,11 @@ function updateRateLockUI() {
       lockBtn.setAttribute('aria-label', 'Locked');
     }
   } else {
-    rateInput.readOnly = false;
-    rateInput.className = 'fast-nav';
+    if (rateInput) {
+      rateInput.readOnly = false;
+      rateInput.className = 'fast-nav bill-has-enter-btn';
+    }
+    if (rateEnterBtn) rateEnterBtn.classList.remove('hidden');
     if (lockIcon) lockIcon.innerText = '🔓';
     if (lockText) lockText.innerText = '';
     if (lockBtn) {
@@ -20394,20 +20476,23 @@ function onBillItemSearchChange() {
   updateNewBillKeyboardAndAddBar();
 }
 
+function advanceFromBillQty() {
+  if (isRateLocked) {
+    addItemToCurrentInvoice();
+    return;
+  }
+  const rateEl = document.getElementById('billItemRate');
+  if (rateEl) {
+    rateEl.focus();
+    if (rateEl.select) rateEl.select();
+  }
+}
+
 function onBillQtyKeydown(e) {
   if (e.key === 'Enter') {
     e.preventDefault();
     e.stopPropagation();
-    const rateVal = String(document.getElementById('billItemRate')?.value ?? '').trim();
-    if (rateVal !== '' || isRateLocked) {
-      addItemToCurrentInvoice();
-    } else {
-      const rateEl = document.getElementById('billItemRate');
-      if (rateEl) {
-        rateEl.focus();
-        if (rateEl.select) rateEl.select();
-      }
-    }
+    advanceFromBillQty();
   }
 }
 
@@ -20531,8 +20616,8 @@ function addItemToCurrentInvoice() {
     currentInvoiceItems[editingItemIndex] = { item, qty, rate, amount: qty * rate, unit: unitShort };
     editingItemIndex = null;
     const addLabel = document.getElementById('btnAddItemText');
-    if (addLabel) addLabel.innerText = t('btnAddItem');
-    else document.getElementById('btnAddItemBtn').innerText = t('btnAddItem');
+    if (addLabel) addLabel.innerText = t('btnAddItemShort') || 'Add Item';
+    else document.getElementById('btnAddItemBtn').innerText = t('btnAddItemShort') || 'Add Item';
     document.getElementById('btnCancelEdit').classList.add('hidden');
     document.getElementById('itemEntryRowContainer').classList.remove('editing');
     document.getElementById('itemEditNotice').innerText = t('badgeItemLock');
@@ -20592,8 +20677,8 @@ function cancelItemEdit() {
   document.getElementById('billItemRate').value = '';
   document.getElementById('itemEntryRowContainer').classList.remove('editing');
   const addLabel = document.getElementById('btnAddItemText');
-  if (addLabel) addLabel.innerText = t('btnAddItem');
-  else document.getElementById('btnAddItemBtn').innerText = t('btnAddItem');
+  if (addLabel) addLabel.innerText = t('btnAddItemShort') || 'Add Item';
+  else document.getElementById('btnAddItemBtn').innerText = t('btnAddItemShort') || 'Add Item';
   document.getElementById('btnCancelEdit').classList.add('hidden');
   const noticeEl = document.getElementById('itemEditNotice');
   if (noticeEl) {
@@ -21936,16 +22021,7 @@ window.addEventListener('keydown', function (e) {
     if (['newStockQty', 'newStockPcsPerUnit', 'newStockBuyRate', 'newStockRate', 'newStockDealerPhone'].includes(activeEl.id)) return;
     e.preventDefault();
     if (activeEl.id === 'billItemQty') {
-      const rateVal = String(document.getElementById('billItemRate')?.value ?? '').trim();
-      if (rateVal !== '' || isRateLocked) {
-        addItemToCurrentInvoice();
-      } else {
-        const rateEl = document.getElementById('billItemRate');
-        if (rateEl) {
-          rateEl.focus();
-          if (rateEl.select) rateEl.select();
-        }
-      }
+      advanceFromBillQty();
       return;
     }
     if (activeEl.id === 'billItemRate') {
@@ -23938,6 +24014,11 @@ function updateNewBillKeyboardAndAddBar() {
   if (typeof document !== 'undefined' && document.body) {
     document.body.classList.toggle('bill-keyboard-open', kbOpen);
   }
+  const footer = document.getElementById('billPageFooter');
+  if (footer) {
+    footer.classList.toggle('hidden', kbOpen);
+    if (footer.style) footer.style.display = kbOpen ? 'none' : '';
+  }
 
   if (page.style) {
     if (isOpen && vv && vvShrink) {
@@ -23950,6 +24031,7 @@ function updateNewBillKeyboardAndAddBar() {
       page.style.bottom = '';
     }
   }
+  updateActiveFloatingToastTop();
 
   if (bar) {
     const itemName = String(itemInput?.value || '').trim();
@@ -23983,8 +24065,14 @@ function initNewBillKeyboardAndActionBar() {
     setTimeout(updateNewBillKeyboardAndAddBar, 80);
   });
   if (typeof window !== 'undefined' && window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
-    window.visualViewport.addEventListener('resize', updateNewBillKeyboardAndAddBar);
-    window.visualViewport.addEventListener('scroll', updateNewBillKeyboardAndAddBar);
+    window.visualViewport.addEventListener('resize', () => {
+      updateNewBillKeyboardAndAddBar();
+      updateActiveFloatingToastTop();
+    });
+    window.visualViewport.addEventListener('scroll', () => {
+      updateNewBillKeyboardAndAddBar();
+      updateActiveFloatingToastTop();
+    });
   }
   updateNewBillKeyboardAndAddBar();
 }
